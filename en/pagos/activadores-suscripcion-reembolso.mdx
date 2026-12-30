@@ -1,0 +1,151 @@
+---
+title: "Subscription and refund triggers"
+description: "Automate messages and tasks when a subscription is created, activated, or canceled, or when a refund is processed."
+icon: "bolt"
+---
+
+In addition to the **Payment received**, **Order submitted**, and invoice triggers, Chateea has two triggers designed to automate what happens after the sale: the **subscription trigger** and the **refund trigger**. With them you can welcome a new subscriber, notify your team when a trial becomes a paying customer, or confirm a refund without lifting a finger.
+
+## What each trigger does
+
+| Trigger | When it fires |
+| --- | --- |
+| **Subscription** | When a subscription is created for a customer, when it goes from trial to active, and when it's canceled |
+| **Refund** | When you or your sales team attempt a refund, whether it succeeds or fails |
+
+## Subscription trigger
+
+It's used to automate processes around subscription status changes.
+
+### Ideas for use
+
+- Send a welcome message when a subscription starts.
+- Notify your team when a free trial becomes an active subscription.
+- Ask for feedback or launch a retention offer when someone cancels.
+
+### How to set it up
+
+<Steps>
+  <Step title="Create or open a workflow">
+    Go to **Automation** and create a new workflow or open an existing one.
+  </Step>
+  <Step title="Add the trigger">
+    Click **Add trigger** and select **Subscription**.
+  </Step>
+  <Step title="Set the filters">
+    Filter by **subscription status** (for example, Active, Trial, or Canceled) or by the associated **product** so the workflow only runs when it should.
+  </Step>
+  <Step title="Add your actions">
+    Use **If/Else** conditions to branch by status or product, and personalize messages with payment custom values.
+  </Step>
+</Steps>
+
+### Available dynamic values
+
+In the **Payments** section of custom values you'll find subscription data to personalize messages and actions:
+
+| Value | What it returns |
+| --- | --- |
+| **Subscription ID** | The subscription's unique identifier |
+| **Total amount** | The total charge amount |
+| **Discount** | The amount discounted |
+| **Tax amount** | The tax applied |
+| **Subscription status** | The status at the time of the event |
+
+<Tip>
+  A message with specific details works much better than a generic one. “Your subscription was canceled” gets ignored; “Your monthly plan subscription was canceled. If it was a mistake, reply to this message and we'll reactivate it” starts a conversation.
+</Tip>
+
+## Refund trigger
+
+It's used to automate what happens when a refund is processed, whether from your account or by your sales team.
+
+### Ideas for use
+
+- Send the customer confirmation of their refund.
+- Notify your team when a refund fails so they can review it.
+- Treat a full refund (possible churn) differently from a partial one (billing adjustment).
+
+### How to set it up
+
+<Steps>
+  <Step title="Add the trigger">
+    In your workflow, click **Add trigger** and select **Refund**.
+  </Step>
+  <Step title="Branch by outcome">
+    Use conditions to separate cases by refund outcome, type, amount, or source.
+  </Step>
+  <Step title="Personalize the messages">
+    Insert refund custom values from the **Payments** section to send notifications tailored to each case.
+  </Step>
+</Steps>
+
+### Conditions you can use
+
+| Condition | Options |
+| --- | --- |
+| **Outcome** | Successful or failed |
+| **Type** | Full or partial refund |
+| **Amount** | The amount refunded |
+| **Source** | Where the refunded charge came from |
+
+### Available dynamic values
+
+| Value | What it returns |
+| --- | --- |
+| **Refund ID** | The refund identifier |
+| **Transaction ID** | The identifier of the original transaction |
+| **Refund amount** | The amount returned |
+| **Refund status** | Whether it succeeded or failed |
+
+<Warning>
+  Always set up a branch for the **failed refund**, not just the successful one. A refund that fails without anyone noticing ends with an upset customer complaining through another channel, or straight with a chargeback.
+</Warning>
+
+## Supported providers
+
+| Provider | Support |
+| --- | --- |
+| **Stripe** | Full |
+| **Authorize.net** | Full |
+| **NMI** | Full |
+| **PayPal** | Limited: the subscription trigger only fires when the subscription is created, not on later changes |
+
+Providers are connected from **Payments → Integrations**.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Which subscription events fire the workflow?">
+    Subscription creation, the move from trial to active, and cancellation.
+  </Accordion>
+  <Accordion title="Can I fire a workflow when a refund fails?">
+    Yes. The refund trigger fires on every attempt, and you can branch based on whether it succeeded or failed.
+  </Accordion>
+  <Accordion title="Can I tell full and partial refunds apart?">
+    Yes. Use the refund type condition to handle each case separately.
+  </Accordion>
+  <Accordion title="Can I personalize messages with payment data?">
+    Yes. Subscription and refund custom values are in the **Payments** section of custom values.
+  </Accordion>
+  <Accordion title="Do they work with PayPal?">
+    Only partly: with PayPal, the subscription trigger fires when the subscription is created, but not on later actions.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Payment received trigger" icon="bolt" href="/en/automatizaciones/disparador-de-flujo-de-trabajo-pago-recibido">
+    Automate what happens when a payment comes in.
+  </Card>
+  <Card title="Manage refunds" icon="rotate-left" href="/pagos/gestionar-reembolsos">
+    How to refund charges from Chateea.
+  </Card>
+  <Card title="Subscription statuses" icon="arrows-rotate" href="/pagos/gestionar-suscripciones">
+    What each subscription status means.
+  </Card>
+  <Card title="Subscription payment retries" icon="rotate-right" href="/pagos/reintentos-pago-suscripcion">
+    Recover failed charges automatically.
+  </Card>
+</CardGroup>

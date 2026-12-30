@@ -1,0 +1,107 @@
+---
+title: "21661: O número de origem não aceita SMS"
+description: "O que significa o seu número remetente não aceitar SMS, como verificar e como resolver conforme a causa."
+icon: "comment-slash"
+---
+
+O erro **21661** (ou o aviso “O número de origem não aceita SMS”) aparece quando você tenta enviar um SMS de um número que não pode ser usado para mensagens de texto. A rejeição ocorre **antes** de a mensagem sair para a operadora, então não é um problema de entrega nem de filtragem: é um problema de configuração ou de capacidade do número remetente.
+
+Ele pode aparecer em Conversas, nas ações de envio de um fluxo de trabalho, nos registros de uma campanha ou nas respostas da API.
+
+<Note>
+Se a mensagem chegou a sair e falhou depois com outro código (por exemplo, de filtragem ou de número inacessível), consulte o guia para resolver problemas de entrega de SMS.
+</Note>
+
+## Verificação rápida
+
+- **Confirme que o número aceita SMS.** Um número pode servir para chamadas e não para mensagens: poder ligar não garante que você possa enviar SMS.
+- **Confirme que o número pertence à sua conta** e está atribuído corretamente para mensagens.
+- **Números locais dos EUA (10DLC):** confirme que o número está vinculado à sua marca e campanha A2P aprovadas.
+- **Verifique o formato** se você digitar o número manualmente em um fluxo, integração ou chamada de API: use o formato E.164, com `+` e código do país (por exemplo, `+15551234567`).
+- **Verifique a compatibilidade com o destino:** o tipo de remetente (número local, gratuito, código curto ou remetente alfanumérico) precisa ser válido para o país do destinatário.
+
+## Causas e soluções
+
+<AccordionGroup>
+  <Accordion title="1. O número não tem SMS">
+    Alguns números só têm voz. É comum em números antigos, em certas portabilidades ou em números comprados sem mensagens.
+
+    **Como verificar:** vá em **Configurações → Sistema telefônico → Números de telefone**, abra o número e confirme que as mensagens estão ativas. Ao comprar um número novo, observe o ícone de **SMS** nos recursos dele.
+
+    **Solução:** use outro número com SMS ou compre um novo em **Configurações → Sistema telefônico → Números de telefone → Adicionar número**. Se o número foi comprado ou portado há pouco, espere entre **24 e 48 horas** até a ativação terminar.
+  </Accordion>
+  <Accordion title="2. O número não é válido para sua conta ou para o destino">
+    O remetente precisa estar ativo na sua conta da Chateea e ser válido para o país para o qual você escreve. Casos comuns:
+
+    - O número foi movido para outra conta e já não está disponível na sua.
+    - O tipo de remetente não é compatível com o país de destino (por exemplo, um país que exige um remetente alfanumérico).
+    - Você tenta usar um código curto para escrever a outro país. Os códigos curtos são de um único país.
+
+    **Solução:** confirme que o número está no seu sistema telefônico e, para mensagens internacionais, verifique que tipo de remetente o país de destino aceita.
+  </Accordion>
+  <Accordion title="3. O registro A2P ou a atribuição do número estão incompletos (EUA)">
+    Nos EUA, os números locais que enviam mensagens de empresa para pessoa precisam estar vinculados a uma marca e uma campanha A2P aprovadas.
+
+    **Como verificar:** em **Configurações → Sistema telefônico → Números de telefone**, confirme que o número está vinculado a uma campanha aprovada. Se a campanha está pendente ou rejeitada, o número não pode enviar mensagens A2P.
+
+    **Solução:** conclua o registro de marca e campanha ou atribua o número à campanha aprovada. Problemas de A2P podem mostrar outros códigos; se essa verificação estiver correta e o erro continuar, verifique o código exato.
+  </Accordion>
+  <Accordion title="4. O número foi movido ou portado há pouco">
+    Se o número foi portado ou movido entre contas, algumas partes da sua configuração podem continuar apontando para a configuração anterior.
+
+    **Solução:** selecione novamente o número ativo como remetente em Conversas, nas suas campanhas e fluxos de trabalho, na configuração padrão de mensagens, nos números atribuídos a usuários e em qualquer integração externa que guarde o remetente. Depois envie uma mensagem de teste.
+  </Accordion>
+  <Accordion title="5. O número está escrito errado">
+    Se você digitar o remetente manualmente em um fluxo, integração ou chamada de API, ele precisa estar no formato E.164: `+`, código do país e número completo, sem espaços nem símbolos.
+
+    **Solução:** corrija o formato. Em Conversas e campanhas não é necessário, porque o seletor de remetente já aplica o formato correto.
+  </Accordion>
+</AccordionGroup>
+
+## Casos especiais
+
+| Tipo de remetente | O que considerar |
+| --- | --- |
+| **Números gratuitos (EUA e Canadá)** | Mesmo que tenham SMS, as operadoras filtram ou bloqueiam cada vez mais o tráfego de números gratuitos não verificados. Se o número passar nas verificações, mas as mensagens falharem, confira o status da verificação e o código de erro. |
+| **Códigos curtos** | São de um único país. Um código curto dos EUA não pode escrever para o Canadá nem para outros países. |
+| **Mensagens internacionais** | Cada país tem suas regras: alguns exigem remetentes registrados, certos tipos de número ou remetentes alfanuméricos. Verifique antes de trocar o remetente. |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Este erro significa que meu número está suspenso?">
+    Não necessariamente. Indica um problema de configuração ou capacidade. Um número pode estar ativo para chamadas, mas não para SMS, ou estar atribuído a outra conta.
+  </Accordion>
+  <Accordion title="Não vejo meu número na lista de remetentes. O que faço?">
+    Se ele não aparece, não está atribuído à sua conta. Verifique em **Configurações → Sistema telefônico → Números de telefone**. Se você o adicionou há pouco, atualize a página e tente de novo.
+  </Accordion>
+  <Accordion title="O erro também afeta os MMS?">
+    Sim. Se o número não aceita SMS, também não aceita MMS. Resolva primeiro a capacidade de SMS e depois confirme que ele tem MMS.
+  </Accordion>
+  <Accordion title="Meu número é novo ou recém-portado e continua dando erro. Por quê?">
+    A ativação das mensagens pode levar entre 24 e 48 horas. Espere esse prazo e confirme que as mensagens estão ativas.
+  </Accordion>
+  <Accordion title="Posso usar um telefone fixo como remetente?">
+    Não. Telefones fixos não enviam nem recebem SMS. Só servem números móveis, gratuitos, códigos curtos ou números VoIP com mensagens. Se quiser escrever do seu número de sempre, veja a opção de hospedar seu número para SMS ou use um número dedicado da Chateea.
+  </Accordion>
+  <Accordion title="Meu número tem SMS e o erro continua. O que mais verifico?">
+    Se ele pertence à sua conta, se está atribuído às mensagens, se é válido para o país de destino e, nos EUA, se está vinculado a uma campanha A2P aprovada. Se tudo estiver certo, escreva para o suporte da Chateea em **soporte@mail.chateea.com** com o número e um exemplo da mensagem com falha.
+  </Accordion>
+  <Accordion title="Posso usar um remetente alfanumérico em vez de um número?">
+    Em alguns países sim, mas não em todos. Nos EUA e no Canadá não são aceitos para SMS comuns. Além disso, os destinatários não podem responder a um remetente alfanumérico.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Erros comuns de entrega de SMS" icon="triangle-exclamation" href="/pt/telefonia/errores-comunes-de-entrega-de-sms">
+    O que significa cada código de erro.
+  </Card>
+  <Card title="Resolver problemas de entrega de SMS" icon="screwdriver-wrench" href="/pt/telefonia/solucionar-problemas-de-entrega-de-sms">
+    Guia completo passo a passo.
+  </Card>
+  <Card title="Hospedar seu número para SMS" icon="phone" href="/pt/telefonia/alojar-numero-para-sms">
+    Envie SMS do seu número atual.
+  </Card>
+</CardGroup>

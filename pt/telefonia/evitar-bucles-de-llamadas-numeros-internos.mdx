@@ -1,0 +1,114 @@
+---
+title: "Evitar loops de chamadas ao desviar para seus números da Chateea"
+description: "Por que uma chamada pode ficar dando voltas no seu roteamento, onde aparece o aviso e como configurar desvios seguros."
+icon: "arrows-spin"
+---
+
+Na Chateea você pode usar seus números de telefone em muitos lugares: como número do seu negócio, no perfil dos seus usuários, em grupos de números e em regras de desvio. Essa flexibilidade é útil, mas, se uma chamada acaba redirecionada para o mesmo número pelo qual entrou, cria-se um **loop de chamadas**: a chamada fica dando voltas em vez de chegar a alguém e acaba falhando ou sendo encerrada.
+
+Este guia explica como um loop se forma, onde você verá o aviso e como configurar seu roteamento para evitá-lo.
+
+## O que é um loop de chamadas
+
+Um loop acontece quando uma chamada recebida é enviada de volta para o mesmo número ou para a mesma rota pela qual entrou. Em vez de avançar para um destino final, a chamada repete várias vezes as mesmas instruções.
+
+```text
+Cliente → Número do negócio → Outro número da Chateea → Número do negócio (começa de novo)
+```
+
+### Quais são as consequências
+
+| Consequência | Como se percebe |
+| --- | --- |
+| Chamadas recebidas com falha | O cliente não consegue se comunicar. |
+| Quedas inesperadas | A chamada cai sem motivo aparente. |
+| Chamadas que não chegam | Sua equipe nunca vê a chamada. |
+| Tentativas repetidas | O registro mostra várias tentativas para uma única chamada. |
+| Relatórios imprecisos | As métricas de chamadas ficam infladas ou distorcidas. |
+
+## Usar seu número da Chateea como número do negócio é permitido
+
+Colocar seu número da Chateea como **número de telefone do negócio** no seu perfil **não cria um loop** por si só. O aviso aparece porque esse mesmo número também participa do seu roteamento de chamadas recebidas. O loop só existe se, depois de passar por vários passos, a chamada voltar a esse número.
+
+Por exemplo:
+
+1. Um cliente liga para o número do seu negócio.
+2. A chamada segue a rota configurada.
+3. Um passo da rota a desvia para outro número da Chateea.
+4. Esse número a desvia de novo para o número do negócio.
+5. O sistema a recebe como uma chamada nova e tudo recomeça.
+
+<Warning>
+  O problema não é o número em si, mas **a rota completa** que a chamada segue.
+</Warning>
+
+## O aviso de loop
+
+Quando a Chateea detecta que um número poderia criar um loop, mostra este aviso:
+
+> Usar aqui o número de telefone do seu CRM pode fazer com que algumas chamadas falhem, porque pode criar um loop de chamadas.
+
+É **apenas informativo**: você pode salvar a configuração mesmo assim. Use-o como lembrete para revisar a rota antes de salvar.
+
+### Onde aparece
+
+| Local | Por que avisa |
+| --- | --- |
+| **Configurações do número** (desvio de chamadas) | Se você desvia as chamadas para um número da Chateea que as devolve à origem, forma-se um loop. |
+| **Perfil do negócio** (número de telefone do negócio) | Esse número pode fazer parte do seu roteamento de entrada. |
+| **Perfil do usuário** (telefone do usuário) | O telefone de um usuário deve ser um celular, fixo ou VoIP externo. Usar aqui um número de entrada da Chateea cria um loop imediato, por isso pode ficar bloqueado com a mensagem “Você não pode usar aqui o seu número de entrada porque criaria um loop de chamadas”. |
+| **Grupo de números** (desvio) | Se o destino do desvio devolve as chamadas ao grupo ou a um dos números dele, ocorre um loop. |
+| **Prioridades de roteamento do número** | Ao ordenar membros da equipe, números externos, IA de voz ou o número do negócio, o sistema verifica se algum destino poderia devolver a chamada ao número de entrada. |
+
+## Como evitar loops
+
+Antes de salvar qualquer mudança de roteamento:
+
+1. Identifique qual número recebe a chamada primeiro.
+2. Revise cada destino: usuários, números de desvio, URA, fluxos de trabalho, IA de voz, grupos de toque e rotas de fallback.
+3. Confirme que nenhum passo devolve a chamada ao número de entrada.
+4. Use números **externos** (celular, fixo ou VoIP de outro provedor) como destino de desvio sempre que puder.
+5. Faça uma chamada de teste de um telefone externo depois de cada mudança.
+
+<Tip>
+  Um bom fluxo de chamada sempre termina no destino final e nunca volta ao ponto de partida.
+</Tip>
+
+## Boas práticas
+
+- Nunca desvie um número para ele mesmo.
+- Revise os telefones do perfil do negócio e dos usuários cada vez que mudar o roteamento.
+- Revise URAs, regras de desvio, fluxos de trabalho e destinos de fallback.
+- Consulte o registro de chamadas depois de cada mudança para detectar chamadas com falha ou interrompidas.
+- Documente as rotas complexas para facilitar a solução de problemas depois.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso usar um número da Chateea como destino de desvio?">
+    Sim, desde que a rota não devolva a chamada ao número de entrada. Revise a rota completa e teste.
+  </Accordion>
+  <Accordion title="Por que não consigo salvar meu número de entrada no perfil de um usuário?">
+    Esse campo indica onde o usuário recebe chamadas. Se você colocar um número de entrada da Chateea, a chamada voltaria imediatamente ao sistema e criaria um loop, por isso é bloqueado.
+  </Accordion>
+  <Accordion title="Qual é o destino de desvio mais seguro?">
+    Um celular, um fixo ou um número VoIP externo, porque tira a chamada da rota original.
+  </Accordion>
+  <Accordion title="Um loop pode acontecer de forma indireta?">
+    Sim. A chamada pode passar por vários passos antes de voltar à origem. Por isso é preciso revisar toda a rota, não apenas o próximo destino.
+  </Accordion>
+  <Accordion title="Minhas chamadas continuam falhando. O que envio ao suporte?">
+    Escreva para o suporte da Chateea em **soporte@mail.chateea.com** com capturas de tela da sua configuração de roteamento e desvio, do perfil do negócio e dos usuários, e exemplos do registro das chamadas afetadas.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Tocar chamadas em vários usuários" icon="users" href="/pt/telefonia/sonar-llamadas-en-varios-usuarios">
+    Distribua as chamadas recebidas entre sua equipe.
+  </Card>
+  <Card title="Gerenciar os números de um grupo" icon="list" href="/pt/telefonia/gestionar-numeros-de-un-grupo-de-numeros">
+    Administre os números dos seus grupos de rastreamento.
+  </Card>
+</CardGroup>

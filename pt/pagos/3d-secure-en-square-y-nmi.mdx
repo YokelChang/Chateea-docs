@@ -1,0 +1,97 @@
+---
+title: "3D Secure em pagamentos com Square e NMI"
+description: "Como funciona a verificação 3DS do titular do cartão com Square e NMI, o que configurar e como resolver os erros."
+icon: "shield-check"
+---
+
+O 3D Secure (3DS) é uma verificação adicional que pede ao seu cliente para confirmar a identidade antes de aprovar o pagamento com cartão, por exemplo com um código por SMS, Face ID ou uma tela do banco dele. A Chateea é compatível com 3DS quando você cobra com Square ou NMI: menos pagamentos recusados por cartões que o exigem e mais proteção contra fraudes e chargebacks.
+
+## Por que vale a pena
+
+- **Menos pagamentos com falha** em cartões que exigem 3DS, o que melhora sua taxa de conversão.
+- **Proteção contra fraude:** quando a verificação é concluída, a responsabilidade por chargebacks de fraude passa para o banco emissor.
+- **Conformidade automática** com a autenticação forte do cliente (SCA) exigida em regiões como o Reino Unido e a União Europeia.
+- **Pouco atrito:** a verificação aparece em uma janela dentro da sua própria página de pagamento, sem tirar o cliente do seu funil.
+
+## Como funciona durante o pagamento
+
+<Steps>
+  <Step title="O cliente preenche o pagamento">
+    Ele informa o endereço de cobrança e os dados de contato em um formulário de pedido, elemento de pagamento, fatura ou loja.
+  </Step>
+  <Step title="O gateway avalia o risco">
+    A Chateea envia a transação para o Square ou o NMI. As regras de risco do gateway e do banco decidem se o 3DS é necessário conforme o cartão, o valor, o país e outros fatores.
+  </Step>
+  <Step title="Aparece a janela de verificação">
+    Se o 3DS for exigido, o cliente vê uma janela segura para se autenticar no banco.
+  </Step>
+  <Step title="É aprovado ou recusado">
+    Se a verificação der certo, o pagamento é cobrado e o pedido ou a fatura passa para **Pago**. Se falhar ou expirar, o pagamento é recusado e o cliente vê o erro para tentar com outro cartão.
+  </Step>
+</Steps>
+
+## Configuração conforme o gateway
+
+| Gateway | O que você precisa fazer |
+| --- | --- |
+| **Square** | Nada. Funciona assim que o cliente preenche o endereço e os dados de contato no pagamento. |
+| **NMI** | Uma configuração única: inscrever-se no **Payer Authentication 2.0**, confirmar que o serviço está **Active**, gerar uma **Checkout Public Key** para 3DS no portal do NMI e colá-la na integração do NMI em **Pagamentos → Integrações**. |
+
+Veja o passo a passo completo do NMI em [integração com NMI](/pagos/integracion-nmi).
+
+## Requisitos para o Square
+
+- Square conectado em **Pagamentos → Integrações** (veja [integração com Square](/pagos/integracion-square)).
+- O local do Square em modo de produção.
+- Campos de **endereço de cobrança** e **e-mail ou telefone** visíveis no formulário de pagamento, de preferência obrigatórios, para que o Square possa validar o comprador.
+- Um cartão e um banco emissor compatíveis com 3DS.
+
+O 3DS com Square funciona em todos os canais em que você já cobra com cartão pelo Square: formulários de pedido, links de pagamento, loja on-line, faturas e outros.
+
+## Erros frequentes e como ajudar seu cliente
+
+| Mensagem | O que aconteceu | O que fazer |
+| --- | --- | --- |
+| **Falha na autenticação** | O cliente digitou o código errado ou recusou a verificação | Peça que tente de novo ou use outro cartão |
+| **Recusado pelo emissor** | O banco bloqueou a transação antes ou depois do 3DS | Sugira que ligue para o banco |
+| **3DS não concluído** | O cliente fechou a janela de verificação | Peça que conclua a etapa |
+
+A resposta do gateway sempre fica registrada em **Pagamentos → Transações**.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Preciso ativar algo no painel do Square?">
+    Não. As regras padrão do Risk Manager do Square já aplicam 3DS às transações de alto risco ou que exigem SCA.
+  </Accordion>
+  <Accordion title="O 3DS se aplica a cobranças com cartão salvo?">
+    Não. Com o Square, o 3DS se aplica apenas a pagamentos que o cliente faz na hora. Cobranças em cartões salvos são isentas.
+  </Accordion>
+  <Accordion title="Tem custo extra?">
+    O Square não cobra tarifas adicionais pelo 3DS; valem as tarifas de processamento habituais dele.
+  </Accordion>
+  <Accordion title="Vai aparecer em todas as transações?">
+    Não. O banco emissor e o motor de risco do gateway decidem quando pedir. Muitos pagamentos de baixo risco são aprovados sem verificação extra.
+  </Accordion>
+  <Accordion title="Posso desativar o 3DS?">
+    Não pela Chateea. O Square gerencia as regras. Você pode ajustar as regras de risco no painel do Square, mas não é recomendável em regiões onde a SCA é obrigatória.
+  </Accordion>
+  <Accordion title="Deixa o pagamento mais lento?">
+    Só acrescenta alguns segundos e aparece na mesma página, então o atrito é mínimo.
+  </Accordion>
+  <Accordion title="Vale para cobranças presenciais com Square?">
+    Não. O 3DS é só para pagamentos on-line sem o cartão presente. Presencialmente, a segurança vem do chip ou do pagamento por aproximação.
+  </Accordion>
+  <Accordion title="Um cliente falha na verificação várias vezes. O que eu reviso?">
+    Se o endereço de cobrança é igual ao cadastrado no banco dele, se o navegador ou dispositivo permite pop-ups e, se o problema continuar, peça que tente com outro cartão.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Integração com Square" icon="credit-card" href="/pagos/integracion-square">
+    Conecte sua conta Square e escolha o local.
+  </Card>
+  <Card title="Integração com NMI" icon="credit-card" href="/pagos/integracion-nmi">
+    Conecte o NMI e ative o 3DS passo a passo.
+  </Card>
+</CardGroup>

@@ -1,0 +1,103 @@
+---
+title: "Apple Pay and Google Pay on invoices and SMS payment links"
+description: "Turn on Apple Pay and Google Pay with Stripe on your invoices and solve the most common problems."
+icon: "mobile-screen"
+---
+
+Your customers can pay invoices and SMS payment links (Text2Pay) with **Apple Pay** and **Google Pay**, using the card already saved on their phone or browser. It works with one-time and recurring invoices, and it usually speeds up payment, especially when the customer opens the invoice on their phone.
+
+## When the customer sees these options
+
+Apple Pay and Google Pay appear next to the card payment option only if **both** conditions are met:
+
+- The customer's country and browser support the wallet.
+- The customer has a payment method linked to their Apple or Google account.
+
+Supported browsers:
+
+| Browser | Platform |
+| --- | --- |
+| Chrome | Desktop and Android |
+| Safari | macOS and iOS |
+| Microsoft Edge | Windows |
+
+See the supported countries in the official [Apple Pay](https://support.apple.com/en-us/HT207957) and [Google Pay](https://support.google.com/googlepay/answer/12429287) documentation.
+
+## How to turn them on
+
+<Steps>
+  <Step title="Connect Stripe">
+    Go to **Payments → Integrations** and connect your Stripe account. These wallets are only available with Stripe connected from that screen.
+  </Step>
+  <Step title="Turn on the wallets in Stripe">
+    In your Stripe dashboard, turn on Apple Pay and Google Pay as payment methods.
+  </Step>
+  <Step title="Done">
+    The options start appearing automatically on your invoices and SMS payment links.
+  </Step>
+</Steps>
+
+<Note>
+  Apple Pay requires registering the domain where payment is accepted. Chateea does that registration for you automatically as soon as you connect Stripe.
+</Note>
+
+## Troubleshooting Apple Pay
+
+<Steps>
+  <Step title="Check the connection">
+    Confirm that Stripe is connected to your Chateea account and that the Apple Pay and Google Pay toggle is turned on.
+  </Step>
+  <Step title="Check availability in your country">
+    Make sure Apple Pay is available in your country according to [Stripe's list](https://stripe.com/docs/connect/payment-method-available-countries#apple-pay).
+  </Step>
+  <Step title="Check the domain in Stripe">
+    Go to the [Apple Pay domains section in Stripe](https://dashboard.stripe.com/settings/payments/apple_pay) and confirm that the domain where the invoice is shown appears under **Web Domains**. If it doesn't, you can add it with **Add New Domain** as a quick fix, and contact Chateea support at **soporte@mail.chateea.com** to check why it didn't register on its own.
+  </Step>
+  <Step title="Check the verification file">
+    If the domain shows as registered, confirm the association file is published: visiting `https://tudominio.com/.well-known/apple-developer-merchantid-domain-association` should download a file. More information in [Stripe's guide](https://stripe.com/docs/stripe-js/elements/payment-request-button?client=html#verifying-your-domain-with-apple-pay).
+  </Step>
+  <Step title="Check the customer's device">
+    The customer must use Safari on iOS 10 or macOS Sierra or later, with a [compatible device](https://support.apple.com/en-us/HT208531) and a card from a [participating bank](https://support.apple.com/en-us/HT204916).
+  </Step>
+</Steps>
+
+## Troubleshooting Google Pay
+
+- Stripe must be connected under **Payments → Integrations**.
+- Google Pay must be [available in your country](https://stripe.com/docs/connect/payment-method-available-countries#google-pay).
+- The customer must use Google Chrome or Safari.
+- The customer must have a valid card saved in Google Pay.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does anything change in my transaction reports?">
+    No. Stripe treats Apple Pay and Google Pay payments as card payments, and they show on the invoices and transactions pages like any other charge.
+  </Accordion>
+  <Accordion title="Does Stripe charge a different fee?">
+    Stripe processes these payments as card payments. Check the current rates in your Stripe account or in its [Apple Pay documentation](https://stripe.com/docs/apple-pay).
+  </Accordion>
+  <Accordion title="I use PayPal, Authorize.net, or NMI. Can I offer Apple Pay and Google Pay on invoices?">
+    No. On invoices and SMS payment links, these wallets are only available with Stripe.
+  </Accordion>
+  <Accordion title="Can I offer other payment methods, such as bank debit?">
+    Yes. With Stripe you can also accept ACH direct debit on invoices. See [ACH debit on invoices](/pagos/debito-ach-en-facturas).
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Apple Pay and Google Pay on order forms" icon="mobile" href="/en/pagos/apple-pay-google-pay">
+    Offer these wallets in your funnels.
+  </Card>
+  <Card title="Stripe integration" icon="credit-card" href="/pagos/integracion-stripe">
+    Connect Stripe to your Chateea account.
+  </Card>
+  <Card title="ACH debit on invoices" icon="building-columns" href="/pagos/debito-ach-en-facturas">
+    Charge directly from the customer's bank account.
+  </Card>
+  <Card title="Create and send invoices" icon="file-invoice" href="/en/pagos/crear-y-enviar-facturas">
+    Set up and issue your invoices.
+  </Card>
+</CardGroup>

@@ -1,0 +1,129 @@
+---
+title: "Resolver problemas de entrega de SMS"
+description: "Método passo a passo para descobrir por que um SMS não chega e resolver: destinatário, remetente, registro, limites e conteúdo."
+icon: "screwdriver-wrench"
+---
+
+Quando um SMS não chega, quase sempre há um motivo concreto: o contato cancelou a inscrição, o número não recebe SMS, seu registro A2P não está completo, a operadora filtrou a mensagem ou sua conta atingiu um limite. Este guia dá um método organizado para encontrar a causa e resolvê-la sem enviar a mesma mensagem várias vezes.
+
+Use-o como ponto de partida. Para o significado de cada código de erro, veja o artigo de erros comuns de SMS e o dicionário de códigos de erro.
+
+## Como um SMS viaja
+
+Antes de chegar ao destinatário, cada mensagem passa por três camadas. Saber em qual delas falhou ajuda a encontrar a solução.
+
+| Camada | O que faz | Exemplos de falha |
+| --- | --- | --- |
+| **1. Chateea** | Valida o formato da mensagem, verifica se o contato cancelou a inscrição, aplica as regras do fluxo de trabalho e os limites da conta (limite diário, período de aquecimento). | Contato descadastrado, limite diário atingido. |
+| **2. Sistema telefônico** | Valida o número remetente, verifica o registro A2P ou a verificação do número gratuito, aplica as permissões geográficas e pode filtrar por conteúdo ou política. | Número sem registro A2P, número gratuito não verificado. |
+| **3. Operadora móvel** | Entrega a mensagem ao telefone do destinatário. Pode filtrar mensagens, bloquear números inválidos ou inativos, ou recusá-las por problemas do aparelho. | Filtragem por spam, número inativo. |
+
+A maioria das falhas retorna um **código de erro** que indica a camada e o motivo.
+
+## Onde ver o erro
+
+- **Conversas:** abra a conversa do contato. As mensagens com falha mostram um indicador vermelho com o código ou a descrição do erro.
+- **Atividade do contato:** na ficha do contato, confira o histórico de comunicações.
+- **Histórico do fluxo de trabalho:** se o SMS saiu de uma automação, confira o histórico de execução para ver a falha e o código.
+
+<Tip>
+Anote sempre o código exato. É ele que indica a causa e a solução.
+</Tip>
+
+## Lista de verificação
+
+<Steps>
+  <Step title="Defina o alcance">
+    Falha com um único contato, com um único número remetente ou com todas as mensagens enviadas? Isso reduz muito as causas possíveis.
+  </Step>
+  <Step title="Revise a mensagem com falha">
+    Abra a mensagem em **Conversas** e anote o status (falhou, não entregue) e o código de erro.
+  </Step>
+  <Step title="Revise o destinatário">
+    Confirme que é um número de celular válido, no formato correto, que recebe SMS e que não está descadastrado nem em Não perturbe.
+  </Step>
+  <Step title="Revise o remetente">
+    Confirme que seu número envia SMS, está ativo, pertence à sua conta e tem o registro A2P ou a verificação de número gratuito aprovados, se for o caso.
+  </Step>
+  <Step title="Revise as restrições da sua conta">
+    Veja se você atingiu o limite diário, se está em período de aquecimento, se a conta está suspensa ou se faltam permissões geográficas para o país de destino.
+  </Step>
+  <Step title="Revise o conteúdo">
+    Verifique o tamanho da mensagem, se os anexos MMS têm menos de 5 MB, se os links funcionam e se o conteúdo cumpre a política de mensagens.
+  </Step>
+  <Step title="Procure o código no dicionário">
+    Consulte o significado exato do código e a solução recomendada.
+  </Step>
+  <Step title="Teste uma vez depois de corrigir">
+    Envie uma mensagem de teste. Não reenvie várias vezes sem ter resolvido a causa.
+  </Step>
+  <Step title="Escale com exemplos se continuar falhando">
+    Escreva para o suporte da Chateea em **soporte@mail.chateea.com** com o número remetente, o número destinatário, a data e a hora, e o código de erro.
+  </Step>
+</Steps>
+
+## Falhas mais comuns
+
+<AccordionGroup>
+  <Accordion title="O contato cancelou a inscrição">
+    Se ele respondeu STOP ou outra palavra de descadastramento, você não poderá escrever até que ele se inscreva de novo enviando START (ou outra palavra de inscrição) para o mesmo número. Revise como você obtém o consentimento para evitar descadastramentos futuros. Código habitual: 21610.
+  </Accordion>
+  <Accordion title="O número do destinatário é inválido ou não recebe SMS">
+    A mensagem falha se o número for fixo, não existir, estiver desligado ou tiver formato incorreto. Use um número de celular válido no formato internacional. Códigos habituais: 21211, 21614, 21635, 30005, 30006.
+  </Accordion>
+  <Accordion title="O registro A2P ou a verificação do número gratuito não estão completos">
+    Os números locais e gratuitos dos EUA precisam de registro ou verificação para enviar mensagens. Confirme que seu número está vinculado à campanha ou verificação aprovada. Códigos habituais: 30032 (número gratuito não verificado), 30033 (campanha A2P suspensa) e 30034 (número sem registro A2P completo).
+  </Accordion>
+  <Accordion title="A mensagem foi filtrada">
+    A Chateea ou a operadora podem bloquear mensagens que parecem spam, descumprem a política de mensagens ou usam conteúdo proibido. Revise o consentimento, o conteúdo e os links antes de reenviar. Código habitual: 30007.
+  </Accordion>
+  <Accordion title="Limites de envio ou conta suspensa">
+    A Chateea aplica limites diários e períodos de aquecimento, principalmente em números ou campanhas novos. Confira seu limite atual. Se sua conta estiver suspensa, escreva para **soporte@mail.chateea.com**. Códigos habituais: 30023, 30002, 30037.
+  </Accordion>
+  <Accordion title="Faltam permissões geográficas">
+    Para enviar a outros países, o país de destino precisa estar habilitado. Ative-o nas configurações da sua conta ou peça ao suporte. Código habitual: 21408.
+  </Accordion>
+  <Accordion title="Problemas com MMS ou o tamanho do arquivo">
+    Os MMS falham se o anexo ultrapassar o limite da operadora (normalmente 5 MB) ou se o destinatário não receber MMS. Reduza o arquivo ou envie-o como link. Código habitual: 30011.
+  </Accordion>
+  <Accordion title="Seu número remetente não envia SMS">
+    O número pode não ter mensagens ativadas, estar inativo ou mal configurado. Se for novo, confirme que a ativação terminou. Código habitual: 21661.
+  </Accordion>
+</AccordionGroup>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Onde procuro um código de erro de SMS?">
+    Abra a mensagem com falha em Conversas, anote o código e procure-o no dicionário de códigos de erro.
+  </Accordion>
+  <Accordion title="O contato diz que não recebeu a mensagem, mas não aparece nenhum erro. O que faço?">
+    Se a mensagem aparece como enviada sem erro final, a operadora ainda pode tê-la filtrado, o telefone pode ter ficado desligado ou a entrega pode ter atrasado. Revise o conteúdo e suas práticas de consentimento. Se se repetir, escreva para o suporte com exemplos.
+  </Accordion>
+  <Accordion title="O que significa a operadora ter filtrado uma mensagem?">
+    Que a operadora do destinatário a bloqueou por suspeita de spam, conteúdo proibido ou descumprimento de políticas.
+  </Accordion>
+  <Accordion title="Como sei se meu registro A2P ou de número gratuito está completo?">
+    Verifique nas configurações dos seus números se eles estão vinculados a uma campanha A2P ou a uma verificação aprovada. Os erros 30032, 30033 ou 30034 indicam que falta algo ou que há uma suspensão.
+  </Accordion>
+  <Accordion title="Posso reenviar uma mensagem com falha imediatamente?">
+    Sim, mas só depois de resolver a causa. Reenviar sem corrigir pode provocar mais falhas, restrições na sua conta ou mais filtragem.
+  </Accordion>
+  <Accordion title="Como evito problemas de entrega no futuro?">
+    Obtenha consentimento antes de escrever, evite conteúdo que pareça spam, cumpra as políticas das operadoras, conclua seu registro A2P ou de número gratuito e acompanhe seus limites de envio.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Erros comuns de entrega de SMS" icon="triangle-exclamation" href="/pt/telefonia/errores-comunes-de-entrega-de-sms">
+    O que significa cada código e o que fazer.
+  </Card>
+  <Card title="Erro 30007: filtragem pela operadora" icon="filter" href="/pt/telefonia/error-30007-como-evitar-el-filtrado-de-sms-por-los-operadores">
+    Como evitar que filtrem suas mensagens.
+  </Card>
+  <Card title="Erro 21661: o número não aceita SMS" icon="comment-slash" href="/pt/telefonia/error-21661-el-numero-de-origen-no-admite-sms">
+    Quando seu número remetente não consegue enviar SMS.
+  </Card>
+</CardGroup>

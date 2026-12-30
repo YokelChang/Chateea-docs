@@ -1,0 +1,233 @@
+---
+title: "Telefones de mesa VoIP (SIP)"
+description: "Conecte um telefone físico SIP à Chateea, atribua-o a um usuário, teste e resolva problemas de registro, áudio ou ligações em um só sentido."
+icon: "headset"
+---
+
+Se sua equipe prefere trabalhar com um telefone de mesa físico, você pode conectar um telefone VoIP compatível com SIP à Chateea. Seus usuários fazem e recebem ligações pelo aparelho de sempre, e toda a atividade fica registrada no sistema telefônico da Chateea e na ficha de cada contato.
+
+Para funcionar bem, não basta digitar as credenciais SIP no telefone: o aparelho precisa se registrar, o usuário atribuído precisa ter o telefone de mesa ativado para receber ligações e a rede precisa liberar o tráfego SIP e de áudio. Este guia cobre todo o processo, da configuração à solução de problemas.
+
+<Tip>
+  Só funciona uma direção de ligação? Vá direto para a seção **Solução de problemas quando só funciona uma direção**, mais abaixo.
+</Tip>
+
+## O que você pode fazer com um telefone de mesa
+
+- **Fazer por um aparelho físico** as ligações do sistema telefônico da Chateea.
+- **Manter tudo conectado ao CRM:** as ligações ficam no histórico do contato e nos seus relatórios.
+- **Rotear por usuário:** cada telefone é atribuído a um usuário e você decide se ele recebe ligações diretas, de **Tocar para todos** (Ring All) ou de URA.
+- **Discar por ramal** para outro telefone de mesa configurado.
+- **Transferir ligações** (transferência às cegas) para o ramal de um colega.
+- **Testar antes de usar:** a seção de ligações de teste verifica a saída e o toque de entrada.
+
+A gravação e a transcrição de ligações continuam funcionando se estiverem ativadas. A transcrição exige gravação e é um serviço pago à parte.
+
+## Quem pode configurar
+
+Somente os **administradores** da sua conta podem criar e gerenciar telefones de mesa, porque isso altera credenciais e roteamento. Os demais usuários têm acesso somente leitura e verão um aviso para pedir ajuda a um administrador.
+
+## Requisitos técnicos
+
+### Rede e protocolo
+
+| Requisito | Detalhe |
+| --- | --- |
+| Transporte SIP | UDP, TCP ou TLS. |
+| Sinalização SIP | Libere a saída pelas portas **5060 e 5061**. |
+| Áudio (RTP) | Libere UDP de **10000 a 20000**. |
+| SIP ALG | Desative no roteador ou firewall se ele interferir no registro, no áudio, no atendimento ou nas ligações recebidas. |
+| Alimentação | Conexão de rede com PoE ou o adaptador de energia do telefone. |
+
+<Warning>
+  As portas 5060 e 5061 são de **saída**. Não abra portas SIP para a internet nem crie regras de redirecionamento de portas de entrada só porque uma ligação falhou. Verifique primeiro o registro, o roteamento na Chateea, o Keep Alive, o SIP ALG e a configuração do aparelho.
+</Warning>
+
+### Como escolher o telefone
+
+- Que aceite **SIP aberto** padrão.
+- Com **PoE**, se seu escritório usar.
+- Com pelo menos **duas teclas de linha programáveis**, se sua equipe as aproveita.
+- Evite aparelhos bloqueados por uma operadora ou com provisionamento proprietário que impeçam configurar a conta SIP manualmente.
+
+Alguns modelos usados com frequência são **Yealink T54W / T58W**, **Poly VVX 450**, **Grandstream GXP 2170**, **Snom D785** e **Cisco 7841**. Não é uma lista fechada: a maioria dos telefones com registro SIP padrão funciona. Se for reaproveitar um telefone, restaure-o para os padrões de fábrica antes de configurar.
+
+### Dados que o telefone pede
+
+Cada fabricante nomeia os campos à sua maneira, mas todos precisam destes dados gerados na Chateea:
+
+| Campo no telefone | O que informar |
+| --- | --- |
+| Registrar, Servidor SIP, Server ou Proxy | O **domínio SIP** (SIP Endpoint) criado na Chateea. |
+| Usuário, Ramal ou User ID | O usuário ou ramal SIP exato. Diferencia maiúsculas de minúsculas. |
+| Senha | A senha do usuário SIP. Guarde-a: a Chateea não consegue mostrá-la depois. |
+| Transporte | UDP, TCP ou TLS, conforme o que sua rede permitir. |
+| Keep Alive | Se o telefone tiver, ative com o tipo **Options**. |
+
+## Configurar um telefone de mesa
+
+<Steps>
+  <Step title="Abra a configuração de telefones SIP">
+    Vá em **Configurações → Sistema telefônico → Configurações avançadas**, selecione **Telefone de mesa VoIP (SIP)** e clique em **Começar** (Get Started).
+  </Step>
+  <Step title="Configure o domínio SIP">
+    Em **Configurar SIP** (Setup SIP), confira o domínio sugerido e escolha o prefixo da sua empresa antes de salvar.
+
+    <Warning>
+      O domínio SIP só pode ser definido **uma vez**. Revise bem antes de salvar.
+    </Warning>
+  </Step>
+  <Step title="Crie o usuário SIP">
+    Defina o ramal ou nome de usuário e uma senha segura:
+
+    - Use ramais numéricos de **3 a 5 dígitos**.
+    - Não comece com **0**, **1** nem **9**.
+    - Um bom truque é usar os últimos dígitos do número direto do usuário.
+
+    Guarde a senha em um lugar seguro. Se você a perder, terá que redefini-la.
+  </Step>
+  <Step title="Atribua o telefone a um usuário">
+    Em **Atribuir a usuário**, vincule o dispositivo SIP à pessoa da equipe que vai usá-lo. Cada telefone precisa do próprio usuário: dois telefones não podem apontar para o mesmo usuário.
+  </Step>
+  <Step title="Ative as ligações recebidas no usuário">
+    Vá em **Configurações → Minha equipe**, edite o usuário e abra **Configurações de chamadas e correio de voz**:
+
+    - Em **Encaminhar ligações para**, ative **Telefone de mesa (SIP)** para que as ligações diretas toquem nele.
+    - Em **Canal padrão para Tocar para todos**, escolha **Telefone de mesa (SIP)** se ele receber ligações compartilhadas.
+    - Em **Canal padrão para URA**, escolha **Telefone de mesa (SIP)** se ele receber ligações roteadas por URA.
+  </Step>
+  <Step title="Configure o telefone físico">
+    No menu de conta SIP do telefone, informe o domínio SIP, o usuário ou ramal e a senha. Salve e confira se o telefone mostra a conta como **Registrada** (Registered) ou um indicador equivalente.
+  </Step>
+  <Step title="Faça as ligações de teste">
+    Vá em **Telefone de mesa VoIP (SIP) → Ligações de teste** e escolha o usuário SIP:
+
+    - **Teste de saída:** disque no telefone físico o número de teste exibido. Se estiver tudo certo, você vai ouvir uma mensagem de confirmação.
+    - **Teste de entrada:** use **Testar toque** (Test Ring) e confirme que o telefone toca.
+  </Step>
+</Steps>
+
+## Gerenciar os dispositivos
+
+### Redefinir a senha de um usuário SIP
+
+Vá em **Configurações → Sistema telefônico → Configurações avançadas → Telefone de mesa VoIP (SIP) → Gerenciar dispositivos** e clique no **lápis** do usuário SIP. Escreva a nova senha, salve e **atualize também a senha no telefone físico**. Se não fizer isso, o telefone deixará de se registrar.
+
+### Excluir um dispositivo
+
+Em **Gerenciar dispositivos**, clique na **lixeira** ao lado do usuário SIP. As credenciais dele são excluídas na hora e o telefone não poderá mais se registrar com elas.
+
+## Ligações internas e transferências
+
+### Discar por ramal
+
+Para ligar para outro telefone de mesa configurado, disque o ramal dele. Se o ramal do seu colega é **201**, disque **201**. Você não precisa de um número externo, mas os dois telefones precisam estar configurados e registrados. Essa função só está disponível entre telefones de mesa.
+
+### Transferência às cegas
+
+Durante uma ligação, inclusive as que chegam por URA:
+
+1. Pressione a função de transferência do telefone.
+2. Disque o ramal do seu colega.
+3. Conclua a transferência pelo telefone.
+
+<Note>
+  Pelo telefone de mesa só são aceitas **transferências às cegas**. As transferências assistidas (warm transfer) estão disponíveis no discador web.
+</Note>
+
+## Solução de problemas quando só funciona uma direção
+
+### Recebo ligações, mas não consigo ligar
+
+1. **Confirme que o telefone está registrado.** Se não estiver, verifique domínio, usuário e senha antes de tudo.
+2. **Confira os dados exatos:** o domínio SIP como servidor e o usuário e a senha criados na Chateea.
+3. **Verifique a saída pelas portas 5060 e 5061.**
+4. **Verifique a faixa de áudio UDP 10000 a 20000.** Se a ligação completa, mas não há áudio ou só se ouve em um sentido, o problema costuma estar aqui ou no SIP ALG.
+5. **Desative o SIP ALG** se ele estiver alterando o tráfego SIP.
+6. **Faça o teste de saída** em **Ligações de teste**.
+7. **Se aparecerem erros 401 ou 403,** o usuário ou a senha não conferem. Digite-os novamente.
+8. **Se o teste continuar falhando,** reúna os dados da lista mais abaixo e escreva para o suporte.
+
+### Consigo ligar, mas meu telefone não toca
+
+1. **Faça o teste de toque** em **Ligações de teste**.
+2. **Se não tocar,** confirme que o telefone continua registrado e que os dados estão corretos.
+3. **Confira o usuário atribuído** em **Configurar SIP** ou **Gerenciar dispositivos**.
+4. **Revise as configurações de ligação do usuário** em **Configurações → Minha equipe → Editar usuário → Configurações de chamadas e correio de voz**: **Telefone de mesa (SIP)** deve estar ativo em **Encaminhar ligações para**.
+5. **Revise os canais de Tocar para todos e URA** se a ligação chegar por esses caminhos.
+6. **Revise o roteamento do número chamado:** o usuário precisa fazer parte do fluxo da ligação, e nenhuma outra rota (como uma URA ou a IA de voz) deve atender antes.
+7. **Ative o Keep Alive** com o tipo **Options**. Em muitos telefones ele fica em **Conta → Avançado**, mas depende do fabricante.
+8. **Desative o SIP ALG** se o problema continuar.
+9. **Repita o teste de toque e uma ligação real.** Se o teste toca, mas as ligações reais não, o problema está no roteamento do número na Chateea, não no telefone.
+
+### O que enviar ao suporte
+
+Se depois dessas verificações continuar falhando, escreva para o suporte da Chateea em **soporte@mail.chateea.com** com:
+
+- Domínio SIP e usuário ou ramal (**nunca envie a senha**).
+- Usuário da Chateea atribuído.
+- Marca, modelo e versão de firmware do telefone.
+- Status de registro que o telefone mostra.
+- Resultado do teste de saída e do teste de toque.
+- Data, hora e fuso horário de uma ligação que falhou.
+- Número que ligou e número da Chateea chamado.
+- Código de erro exibido.
+- Capturas de tela das configurações de roteamento.
+- Se o SIP ALG está ativado ou desativado na sua rede.
+
+## Tabela rápida de sintomas
+
+| Sintoma | O que verificar |
+| --- | --- |
+| **401 / 403 Unauthorized** | Usuário e senha exatos (maiúsculas, espaços ao copiar e colar). |
+| **O telefone não se registra** | Domínio SIP, credenciais, transporte, saída por 5060 e 5061, SIP ALG. |
+| **Recebe, mas não liga** | Teste de saída, portas 5060 e 5061, credenciais, transporte, SIP ALG. |
+| **Liga, mas não toca** | Teste de toque, usuário atribuído, canal do telefone de mesa, Keep Alive em Options, SIP ALG. |
+| **Sem áudio ou áudio em um só sentido** | UDP 10000 a 20000 aberto e SIP ALG desativado. |
+| **Toca, mas não dá para atender** | NAT, SIP ALG e tráfego RTP liberado. |
+| **O teste toca, mas as ligações reais não** | Roteamento do número, usuários atribuídos, URA ou IA de voz, Tocar para todos. |
+| **Não é possível salvar o domínio SIP** | O nome já está em uso. Aceite a sugestão ou escolha outro disponível. |
+| **Parou de se registrar depois de mudar a senha** | Atualize a nova senha no telefone físico. |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Quais telefones são compatíveis?">
+    A maioria dos telefones com registro SIP aberto padrão. Alguns exemplos são Yealink T54W/T58W, Poly VVX 450, Grandstream GXP 2170, Snom D785 e Cisco 7841.
+  </Accordion>
+  <Accordion title="Posso conectar minha central telefônica (PBX) por tronco SIP?">
+    Não. A função cria ramais SIP individuais e não oferece troncos SIP para conectar uma central existente, como o Asterisk.
+  </Accordion>
+  <Accordion title="Posso ter vários domínios SIP?">
+    Por enquanto não. Cada conta usa um único domínio SIP, definido uma vez.
+  </Accordion>
+  <Accordion title="Dois telefones podem usar o mesmo usuário?">
+    Não. Crie um usuário diferente na Chateea para cada telefone de mesa.
+  </Accordion>
+  <Accordion title="As ligações são gravadas e transcritas?">
+    Depende das suas configurações de voz. A transcrição precisa de gravação e é um serviço pago. Verifique os requisitos de consentimento de gravação do seu país antes de ativá-la.
+  </Accordion>
+  <Accordion title="Usar um telefone de mesa tem custo?">
+    As ligações são cobradas com as taxas de voz habituais, como no discador web ou no aplicativo. Transferências pelo telefone de mesa, gravação, armazenamento e transcrição podem ter cobranças adicionais. O consumo é descontado da sua carteira, e as taxas vigentes estão em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios).
+  </Accordion>
+  <Accordion title="O botão de correio de voz do telefone abre o correio de voz da Chateea?">
+    Não. O correio de voz do próprio telefone é independente. As mensagens de voz da Chateea são consultadas em **Conversas** e nos relatórios de chamadas.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Atribuir números a usuários" icon="user-tag" href="/pt/telefonia/asignar-numeros-a-usuarios">
+    Dê a cada pessoa da equipe um número próprio.
+  </Card>
+  <Card title="Resolver problemas de qualidade nas ligações" icon="signal" href="/pt/telefonia/solucionar-mala-calidad-de-llamadas">
+    O que verificar se o áudio corta ou fica ruim.
+  </Card>
+  <Card title="Tocar ligações para vários usuários" icon="users" href="/pt/telefonia/sonar-llamadas-en-varios-usuarios">
+    Configure o Tocar para todos para sua equipe.
+  </Card>
+  <Card title="O discador telefônico da Chateea" icon="phone" href="/pt/telefonia/marcador-telefonico">
+    Tudo sobre o discador telefônico da Chateea.
+  </Card>
+</CardGroup>

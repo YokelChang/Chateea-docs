@@ -1,0 +1,151 @@
+---
+title: "Gatilhos de assinatura e reembolso"
+description: "Automatize mensagens e tarefas quando uma assinatura é criada, ativada ou cancelada, ou quando um reembolso é processado."
+icon: "bolt"
+---
+
+Além dos gatilhos de **Pagamento recebido**, **Pedido enviado** e os de faturas, a Chateea tem dois gatilhos pensados para automatizar o que acontece depois da venda: o **gatilho de assinatura** e o **gatilho de reembolso**. Com eles você pode dar as boas-vindas a um novo assinante, avisar sua equipe quando um teste vira cliente pagante ou confirmar um reembolso sem mexer um dedo.
+
+## O que faz cada gatilho
+
+| Gatilho | Quando é acionado |
+| --- | --- |
+| **Assinatura** | Quando uma assinatura é criada para um cliente, quando passa de teste para ativa e quando é cancelada |
+| **Reembolso** | Quando você ou sua equipe de vendas tentam um reembolso, tanto se der certo quanto se falhar |
+
+## Gatilho de assinatura
+
+Serve para automatizar processos em torno das mudanças de status de uma assinatura.
+
+### Ideias de uso
+
+- Enviar uma mensagem de boas-vindas quando uma assinatura começa.
+- Avisar sua equipe quando um teste grátis vira assinatura ativa.
+- Pedir feedback ou lançar uma oferta de retenção quando alguém cancela.
+
+### Como configurar
+
+<Steps>
+  <Step title="Crie ou abra um fluxo de trabalho">
+    Vá em **Automação** e crie um novo fluxo de trabalho ou abra um existente.
+  </Step>
+  <Step title="Adicione o gatilho">
+    Clique em **Adicionar gatilho** e selecione **Assinatura**.
+  </Step>
+  <Step title="Defina os filtros">
+    Filtre por **status da assinatura** (por exemplo, Ativa, Teste ou Cancelada) ou pelo **produto** associado para que o fluxo rode somente quando fizer sentido.
+  </Step>
+  <Step title="Adicione suas ações">
+    Use condições **Se/Senão** para ramificar conforme o status ou o produto, e personalize as mensagens com os valores personalizados de pagamentos.
+  </Step>
+</Steps>
+
+### Valores dinâmicos disponíveis
+
+Na seção **Pagamentos** dos valores personalizados você encontra dados da assinatura para personalizar mensagens e ações:
+
+| Valor | O que retorna |
+| --- | --- |
+| **ID da assinatura** | O identificador único da assinatura |
+| **Valor total** | O valor total da cobrança |
+| **Desconto** | O valor descontado |
+| **Valor do imposto** | O imposto aplicado |
+| **Status da assinatura** | O status no momento do evento |
+
+<Tip>
+  Uma mensagem com dados concretos funciona muito melhor do que uma genérica. “Sua assinatura foi cancelada” é ignorada; “Sua assinatura do plano mensal foi cancelada. Se foi um engano, responda esta mensagem e nós a reativamos” abre uma conversa.
+</Tip>
+
+## Gatilho de reembolso
+
+Serve para automatizar o que acontece quando um reembolso é processado, seja pela sua conta ou pela sua equipe de vendas.
+
+### Ideias de uso
+
+- Enviar ao cliente a confirmação do reembolso.
+- Avisar sua equipe quando um reembolso falha para que ela verifique.
+- Tratar de forma diferente um reembolso total (possível cancelamento) e um parcial (ajuste de cobrança).
+
+### Como configurar
+
+<Steps>
+  <Step title="Adicione o gatilho">
+    No seu fluxo de trabalho, clique em **Adicionar gatilho** e selecione **Reembolso**.
+  </Step>
+  <Step title="Ramifique conforme o resultado">
+    Use condições para separar os casos conforme o resultado do reembolso, o tipo, o valor ou a origem.
+  </Step>
+  <Step title="Personalize as mensagens">
+    Insira os valores personalizados de reembolso da seção **Pagamentos** para enviar notificações adaptadas a cada caso.
+  </Step>
+</Steps>
+
+### Condições que você pode usar
+
+| Condição | Opções |
+| --- | --- |
+| **Resultado** | Bem-sucedido ou com falha |
+| **Tipo** | Reembolso total ou parcial |
+| **Valor** | O valor reembolsado |
+| **Origem** | De onde vem a cobrança reembolsada |
+
+### Valores dinâmicos disponíveis
+
+| Valor | O que retorna |
+| --- | --- |
+| **ID do reembolso** | O identificador do reembolso |
+| **ID da transação** | O identificador da transação original |
+| **Valor do reembolso** | O valor devolvido |
+| **Status do reembolso** | Se deu certo ou falhou |
+
+<Warning>
+  Configure sempre uma ramificação para o **reembolso com falha**, não só para o bem-sucedido. Um reembolso que falha sem ninguém perceber termina em um cliente irritado que reclama por outro canal, ou direto em um chargeback.
+</Warning>
+
+## Provedores compatíveis
+
+| Provedor | Compatibilidade |
+| --- | --- |
+| **Stripe** | Completa |
+| **Authorize.net** | Completa |
+| **NMI** | Completa |
+| **PayPal** | Limitada: o gatilho de assinatura só é acionado quando a assinatura é criada, não nas mudanças posteriores |
+
+Os provedores são conectados em **Pagamentos → Integrações**.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Quais eventos de assinatura acionam o fluxo?">
+    A criação da assinatura, a passagem de teste para ativa e o cancelamento.
+  </Accordion>
+  <Accordion title="Posso acionar um fluxo quando um reembolso falha?">
+    Sim. O gatilho de reembolso é acionado a cada tentativa, e você pode ramificar conforme ela tenha dado certo ou falhado.
+  </Accordion>
+  <Accordion title="Posso diferenciar reembolsos totais e parciais?">
+    Sim. Use a condição de tipo de reembolso para tratar cada caso separadamente.
+  </Accordion>
+  <Accordion title="Posso personalizar as mensagens com dados do pagamento?">
+    Sim. Os valores personalizados de assinatura e de reembolso estão na seção **Pagamentos** dos valores personalizados.
+  </Accordion>
+  <Accordion title="Funcionam com PayPal?">
+    Só em parte: com o PayPal, o gatilho de assinatura é acionado quando a assinatura é criada, mas não nas ações posteriores.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Gatilho de pagamento recebido" icon="bolt" href="/pt/automatizaciones/disparador-de-flujo-de-trabajo-pago-recibido">
+    Automatize o que acontece quando um pagamento entra.
+  </Card>
+  <Card title="Gerenciar reembolsos" icon="rotate-left" href="/pagos/gestionar-reembolsos">
+    Como reembolsar cobranças pela Chateea.
+  </Card>
+  <Card title="Status de assinatura" icon="arrows-rotate" href="/pagos/gestionar-suscripciones">
+    O que significa cada status de uma assinatura.
+  </Card>
+  <Card title="Novas tentativas de pagamento de assinaturas" icon="rotate-right" href="/pagos/reintentos-pago-suscripcion">
+    Recupere automaticamente cobranças que falharam.
+  </Card>
+</CardGroup>

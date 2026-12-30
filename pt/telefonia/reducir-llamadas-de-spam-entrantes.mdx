@@ -1,0 +1,161 @@
+---
+title: "Como reduzir as ligações de spam recebidas"
+description: "Combine inteligência de números, disposições, Não perturbe e uma URA simples para detectar e bloquear ligações de spam."
+icon: "phone-slash"
+---
+
+Ligações de spam interrompem sua equipe e dificultam o atendimento aos clientes de verdade. Na Chateea, você pode combinar várias ferramentas para detectá-las e barrá-las: a **inteligência de números** marca as ligações suspeitas, uma **disposição** permite que sua equipe as identifique, um **fluxo de trabalho** ativa o **Não perturbe** de entrada para bloquear quem insiste e, se precisar, uma **URA** simples filtra as ligações automáticas antes que cheguem à sua equipe.
+
+<Note>
+  A inteligência de números **marca** as ligações como possível spam, mas não as bloqueia. Para impedir ligações futuras, você precisa configurar o Não perturbe ou um filtro no seu roteamento.
+</Note>
+
+## Antes de começar
+
+- Sua conta já bloqueia ligações com número oculto ou privado.
+- Muitos spammers **falsificam números locais**, então bloquear números isolados manualmente não é uma solução confiável.
+- O mais eficaz é combinar **detecção** com um pouco de **barreira** para quem liga de forma suspeita.
+
+## Como funciona a estratégia
+
+1. Um número desconhecido liga para o seu número da Chateea.
+2. A inteligência de números analisa a ligação.
+3. Se parecer suspeita, ela aparece como **Spam provável** (Spam Likely).
+4. Ao terminar, seu agente marca a ligação com a disposição **Ligação spam**.
+5. Um fluxo de trabalho detecta essa disposição e ativa o Não perturbe de entrada para o contato.
+6. As próximas ligações desse contato não tocam mais para a sua equipe.
+
+Opcionalmente, você pode colocar uma URA de “pressione 1” antes do seu roteamento para barrar ligações automatizadas.
+
+| Camada | O que faz | Onde se configura |
+| --- | --- | --- |
+| Inteligência de números | Detecta números suspeitos | **Configurações → Sistema telefônico → Configurações adicionais** |
+| Disposição e Não perturbe | Bloqueia quem você já marcou como spam | **Configurações → Sistema telefônico → Voz** e **Automação** |
+| Filtro por URA (opcional) | Obriga a pressionar uma tecla, o que para os robôs | Fluxo de trabalho com gatilho **Iniciar URA** |
+
+## Passo 1: ative a inteligência de números
+
+A inteligência de números analisa as ligações recebidas de números desconhecidos dos EUA e marca as que provavelmente são spam.
+
+<Steps>
+  <Step title="Abra as configurações adicionais">
+    Vá em **Configurações → Sistema telefônico → Configurações adicionais → Inteligência de números**.
+  </Step>
+  <Step title="Ative">
+    Marque **Coletar informações de números desconhecidos** (Gather Intelligence on Unknown Phone Numbers) e salve.
+  </Step>
+</Steps>
+
+É um serviço pago por uso: o consumo é descontado da sua carteira, e a taxa vigente está em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios). O rótulo **Spam provável** também aparece na lista e no detalhe das ligações no aplicativo da Chateea para celular, desde que ele esteja atualizado.
+
+## Passo 2: crie a disposição “Ligação spam”
+
+<Steps>
+  <Step title="Abra as disposições">
+    Vá em **Configurações → Sistema telefônico → Voz → Disposições de chamadas**.
+  </Step>
+  <Step title="Adicione a disposição">
+    Clique em **Adicionar disposição**, escreva **Ligação spam** como nome e salve.
+  </Step>
+</Steps>
+
+Depois de uma ligação suspeita, seu agente escolhe **Ligação spam** na tela de resumo. Explique à equipe quando usá-la para que todos a apliquem do mesmo jeito.
+
+## Passo 3: bloqueie quem liga de novo com o Não perturbe
+
+<Steps>
+  <Step title="Crie um fluxo de trabalho">
+    Vá em **Automação** e crie um fluxo novo.
+  </Step>
+  <Step title="Adicione o gatilho">
+    Escolha **Detalhes da ligação** com estes filtros: **Direção da ligação = Recebida** e **Disposição personalizada = Ligação spam**.
+  </Step>
+  <Step title="Adicione a ação de Não perturbe">
+    Inclua **Ativar/desativar Não perturbe**, com direção **Entrada** e apenas o canal de **ligações**.
+  </Step>
+  <Step title="Publique">
+    Salve e publique o fluxo.
+  </Step>
+</Steps>
+
+<Tip>
+  Comece bloqueando apenas **ligações recebidas**. Se você ativar o Não perturbe em todos os canais, pode deixar de receber SMS ou e-mails legítimos. Amplie o alcance só se o spam continuar.
+</Tip>
+
+### Proteja seus contatos importantes
+
+Falsos positivos acontecem. Dois padrões ajudam a corrigi-los:
+
+- **Lista segura (VIP):** coloque a tag **VIP** em clientes e fornecedores essenciais. No fluxo de Não perturbe, adicione uma condição **Se/Senão** antes da ação: se o contato tiver a tag VIP, o Não perturbe não é aplicado.
+- **Remover o bloqueio automaticamente:** crie outro fluxo com o gatilho de Não perturbe do contato, uma espera de, por exemplo, **30 dias** e a ação que desativa o Não perturbe (ou que avisa alguém para revisar).
+
+## Passo 4 (opcional): filtre com uma URA de “pressione 1”
+
+Uma URA mínima barra as ligações automáticas e quase não incomoda os clientes de verdade. Deixe-a curta se sua empresa atende urgências.
+
+<Steps>
+  <Step title="Crie o fluxo de URA">
+    Em **Automação**, crie um fluxo com o gatilho **Iniciar URA** e, nos filtros, escolha o número público que você quer proteger. Cada número só pode estar atribuído a um fluxo de URA por vez: se ele não aparecer, outro fluxo já está usando.
+  </Step>
+  <Step title="Peça uma tecla">
+    Adicione **Coletar resposta na ligação** com uma mensagem curta, por exemplo: “Obrigado por ligar para [sua empresa]. Para falar conosco, pressione 1”. Escolha idioma e voz, deixe uma única repetição e configure um tempo de espera de 3 a 5 segundos com uma nova tentativa. Aceite apenas a tecla **1**.
+  </Step>
+  <Step title="Conecte quem pressionar 1">
+    Para a opção **1**, adicione **Conectar ligação** para seus usuários ou um número. Se quiser, ative a detecção de correio de voz e a gravação, e defina um tempo de espera razoável.
+  </Step>
+  <Step title="Defina o que acontece se não pressionarem">
+    Para quem não responder ou pressionar outra tecla, adicione uma mensagem curta (“Não recebemos sua resposta”) e encerre a ligação, ou envie-a para o correio de voz.
+  </Step>
+  <Step title="Publique e teste">
+    Publique o fluxo e faça ligações de teste de um celular e de um telefone fixo para confirmar que “pressione 1” conecta e que o caminho alternativo termina corretamente.
+  </Step>
+</Steps>
+
+Se preferir um menu com opções, use duas: “Para suporte, pressione 1. Para novas consultas, pressione 2”, e conecte cada uma à equipe correspondente.
+
+## Passo 5: valide e ajuste
+
+1. Abra a configuração do número em **Configurações → Sistema telefônico → Gerenciar números** e revise os ajustes de ligações recebidas: confirme o fluxo atribuído e um tempo de toque razoável (por exemplo, cerca de 20 segundos).
+2. Faça de 3 a 5 ligações de teste: de um número desconhecido, de um marcado como spam e de um VIP.
+3. Toda semana, revise o registro de ligações, o uso da disposição, quantas pessoas não pressionam a tecla na URA e quais contatos estão com o Não perturbe de entrada. Ajuste mensagens, tempos e o treinamento da equipe conforme o que encontrar.
+
+<Note>
+  Se são os **seus** números que aparecem como “Spam provável” quando você liga para clientes, o problema é outro: a reputação das suas ligações feitas. Isso se resolve com boas práticas de reputação e o registro do seu identificador de chamadas.
+</Note>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="A inteligência de números bloqueia as ligações?">
+    Não. Ela apenas as marca como Spam provável. Quem bloqueia são seus fluxos de Não perturbe ou sua URA.
+  </Accordion>
+  <Accordion title="Ativo o Não perturbe em todos os canais?">
+    Comece com entrada e apenas ligações. Bloquear todos os canais pode impedir SMS ou e-mails legítimos.
+  </Accordion>
+  <Accordion title="E se um agente marcar um cliente de verdade por engano?">
+    Desative o Não perturbe na ficha do contato (ou deixe seu fluxo removê-lo depois dos dias definidos), adicione uma nota e coloque a tag VIP.
+  </Accordion>
+  <Accordion title="Posso mandar as ligações de spam direto para o correio de voz?">
+    Sim. Use o caminho de tempo esgotado ou resposta inválida da URA, ou adicione uma ramificação no seu fluxo que envie para o correio de voz as ligações marcadas como Ligação spam.
+  </Accordion>
+  <Accordion title="Isso afeta as ligações que eu faço?">
+    Não. O Não perturbe configurado apenas como entrada não bloqueia suas ligações para esse contato.
+  </Accordion>
+  <Accordion title="Posso filtrar também o spam por SMS?">
+    Sim, aplicando o Não perturbe ao canal de SMS. Avalie o impacto antes e use uma lógica separada para SMS e para ligações.
+  </Accordion>
+  <Accordion title="A URA é obrigatória?">
+    Não. Muitas empresas usam só inteligência de números, disposição e Não perturbe, principalmente se atendem urgências.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Gatilho Detalhes da ligação" icon="bolt" href="/pt/telefonia/disparador-detalles-de-llamada">
+    Automatize ações conforme o resultado de cada ligação.
+  </Card>
+  <Card title="O discador telefônico da Chateea" icon="phone" href="/pt/telefonia/marcador-telefonico">
+    Faça e receba ligações pelo navegador.
+  </Card>
+</CardGroup>

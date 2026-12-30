@@ -1,0 +1,166 @@
+---
+title: "Registrar o custo e a margem dos seus produtos"
+description: "Adicione o preço de custo e a margem a preços e variantes e exporte-os no CSV de transações."
+icon: "chart-line"
+---
+
+Saber quanto você realmente ganha com cada venda é essencial para definir preços e decidir quais produtos impulsionar. Na Chateea você pode registrar o **preço de custo** e a **margem** de cada preço ou variante dos seus produtos, sem planilhas à parte. Esse custo também é exportado no CSV de transações, então você pode analisar a rentabilidade venda por venda.
+
+## Conceitos básicos
+
+| Termo | O que é | Como se calcula |
+| --- | --- | --- |
+| **Preço de custo** | O que custa ao seu negócio produzir, comprar ou entregar o produto. Nunca pode ser negativo. | Você informa, ou é calculado a partir da margem. |
+| **Margem (valor)** | A diferença entre o preço de venda e o custo. Pode ser positiva ou negativa. | Preço de venda menos preço de custo |
+| **Margem (porcentagem)** | Essa mesma diferença expressa como porcentagem do custo. | (Preço de venda menos preço de custo) dividido pelo preço de custo, vezes 100 |
+
+Se o preço de custo for 0, a margem percentual é considerada 100%.
+
+## Para que serve
+
+- **Rentabilidade dentro da Chateea:** você vê a margem de cada produto sem sair da plataforma.
+- **Cálculo automático:** você digita o custo ou a margem e o outro valor é calculado sozinho.
+- **Flexível:** funciona com produtos de pagamento único e recorrentes, com preços e com variantes.
+- **Custos consistentes:** o custo não muda mesmo que você modifique manualmente o preço em uma fatura ou um calendário.
+- **Pronto para a contabilidade:** você exporta o custo por transação em CSV para conciliações e análises.
+
+## Antes de começar
+
+- Você precisa de acesso a **Pagamentos → Produtos**.
+- Deve ter pelo menos um produto criado (novo ou existente).
+- Seu usuário precisa de permissão para criar e editar produtos.
+
+## Registrar custo e margem em um produto
+
+O custo e a margem são configurados por preço nos produtos padrão.
+
+<Steps>
+  <Step title="Abra seus produtos">
+    No menu lateral, entre em **Pagamentos** e, na barra superior, clique em **Produtos**.
+  </Step>
+  <Step title="Crie ou abra um produto">
+    Clique em **Criar produto** ou abra um existente para editar.
+  </Step>
+  <Step title="Vá à seção de preços">
+    Role até a seção **Preços**. Em produtos existentes, clique em **Editar** ao lado do preço que quer configurar.
+  </Step>
+  <Step title="Ative a margem">
+    Marque a caixa **Adicionar margem** (Add Margin). Aparecem os campos de preço de custo e margem. A caixa vem desmarcada e ativá-la não afeta as transações que já existem.
+  </Step>
+  <Step title="Informe o custo ou a margem">
+    Escolha se quer ver a margem como **valor** ou como **porcentagem** no seletor ao lado do campo. Depois digite um dos dois valores e o outro é calculado automaticamente a partir do preço de venda.
+  </Step>
+  <Step title="Salve">
+    Clique em **Salvar**. A partir desse momento, o custo fica salvo nesse preço e entra nas exportações.
+  </Step>
+</Steps>
+
+<Note>
+Se você marcar **Adicionar margem** mas deixar os dois campos vazios, a Chateea considera o preço de custo igual ao preço de venda, ou seja, margem 0, e exporta assim.
+</Note>
+
+## Registrar custo e margem em variantes
+
+Em produtos com variantes, o custo e a margem são configurados variante por variante. Primeiro você precisa ter criado as variantes do produto.
+
+<Steps>
+  <Step title="Vá às variantes">
+    Dentro da edição do produto, abra a seção **Variantes**.
+  </Step>
+  <Step title="Edite a variante">
+    Clique em **Editar** na variante que quer configurar.
+  </Step>
+  <Step title="Ative a margem">
+    Na seção de preços da variante, marque **Adicionar margem**.
+  </Step>
+  <Step title="Informe o custo ou a margem">
+    Escolha valor ou porcentagem e digite um dos dois. O outro é calculado sozinho.
+  </Step>
+  <Step title="Salve e repita">
+    Salve as alterações e repita o processo em cada variante.
+  </Step>
+</Steps>
+
+<Tip>
+Cada preço e cada combinação de variantes tem o próprio custo e margem. Assim você pode medir, por exemplo, que o tamanho grande deixa mais margem que o pequeno, ou que a opção de 100 é mais rentável que a de 25.
+</Tip>
+
+## Como custo e margem se sincronizam
+
+Os dois campos ficam sincronizados com o preço de venda:
+
+- **Modo valor:** margem = preço de venda menos custo, e custo = preço de venda menos margem. O custo deve ser maior ou igual a 0. A margem pode ser positiva ou negativa.
+- **Modo porcentagem:** margem % = (preço de venda menos custo) dividido pelo custo, vezes 100. A margem percentual tem limite superior de 100% e inferior de menos 100%. Não confunda com o markup, que pode passar de 100%.
+- **Se você mudar o preço de venda:** a margem é recalculada a partir do custo que você já tinha. O custo não muda.
+- **Se você alternar entre valor e porcentagem:** os campos são recalculados sem perder dados.
+
+## Custo em faturas e calendários
+
+Em faturas e calendários, você pode mudar manualmente o preço de venda de uma linha. Nesses casos:
+
+- O custo **sempre** vem do preço original do produto. Não é recalculado com o preço modificado.
+- A margem não é recalculada no nível da fatura ou do calendário.
+- As taxas de configuração dos produtos recorrentes ficam fora do cálculo da margem.
+- Nas assinaturas, só o valor recorrente é usado para a margem, não a taxa de configuração.
+
+## Custo no CSV de transações
+
+Ao exportar suas transações, aparece a coluna **Custo da linha** (Line Item Cost Price), para você analisar a rentabilidade por transação e por produto.
+
+1. Vá em **Pagamentos → Transações**.
+2. Clique em **Exportar CSV**.
+3. A coluna aparece automaticamente com o custo de cada produto que o tiver definido.
+
+Como a coluna é preenchida:
+
+| Situação | O que mostra |
+| --- | --- |
+| O produto tem custo definido | O valor do custo |
+| O produto não tem custo definido | Vazio |
+| O preço foi modificado em uma fatura ou calendário | O custo do produto original |
+| Pagamentos únicos, de assinatura e parciais | Incluído em todos |
+| Pagamentos parciais | O custo completo do produto, não um valor proporcional |
+
+<Warning>
+O custo não é aplicado de forma retroativa. Só as transações criadas depois de configurar o custo de um produto terão essa coluna preenchida.
+</Warning>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso adicionar o custo a produtos que já tenho?">
+    Sim. Abra o produto, edite o preço ou a variante e marque **Adicionar margem**. Não afeta as transações passadas; só as futuras levarão o custo.
+  </Accordion>
+  <Accordion title="O cliente vê o preço de custo?">
+    Não. É um dado interno e não aparece no checkout, nos recibos nem nas faturas.
+  </Accordion>
+  <Accordion title="Posso colocar um custo diferente em cada variante?">
+    Sim. Cada combinação de variantes tem os próprios campos de custo e margem.
+  </Accordion>
+  <Accordion title="Se eu mudar o preço de venda, o custo muda?">
+    Não. A margem é recalculada a partir do custo que você já tinha, assim seus dados se mantêm e a margem continua correta.
+  </Accordion>
+  <Accordion title="Posso editar custos de muitos produtos de uma vez?">
+    Por enquanto, não. A edição em massa do custo ainda não está disponível.
+  </Accordion>
+  <Accordion title="As taxas de configuração contam para a margem?">
+    Não. Nos produtos recorrentes, só o valor recorrente é usado para calcular custo e margem.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Importar transações por CSV" icon="file-csv" href="/pagos/importar-transacciones-csv">
+    Formatos de campo para trabalhar com transações em CSV.
+  </Card>
+  <Card title="Crie produtos e venda-os com funis" icon="box-open" href="/pagos/productos-y-embudos">
+    Crie produtos e conecte-os aos seus processos de venda.
+  </Card>
+  <Card title="Peso, dimensões e SKU" icon="weight-scale" href="/tienda/peso-dimensiones-y-sku">
+    Complete os dados de estoque dos seus produtos.
+  </Card>
+  <Card title="Novo editor de faturas" icon="file-invoice" href="/pagos/nuevo-editor-facturas">
+    Crie e envie faturas mais rápido.
+  </Card>
+</CardGroup>

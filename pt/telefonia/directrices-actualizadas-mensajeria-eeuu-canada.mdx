@@ -1,0 +1,130 @@
+---
+title: "Requisitos de mensagens nos Estados Unidos e Canadá: A2P e verificação"
+description: "Quando você precisa do registro A2P ou da verificação de identidade conforme a rota do SMS, e como resolver os erros 30034, 1002 e 21612."
+icon: "flag-usa"
+---
+
+Os requisitos para enviar SMS a partir de números dos Estados Unidos e do Canadá dependem da **rota** da mensagem: se vai para um número do mesmo país ou região, ou para outro país. Em alguns casos você precisa do registro **A2P 10DLC** e em outros basta a **verificação de identidade** (Persona). Este guia resume o que é exigido em cada rota e o que fazer se você vir os erros 30034, 1002 ou 21612.
+
+## Mensagens nacionais (Estados Unidos, Canadá e Porto Rico)
+
+Para mensagens entre números dos Estados Unidos, do Canadá ou de Porto Rico, o **registro A2P é obrigatório**. Rotas como Estados Unidos → Estados Unidos, Estados Unidos → Canadá ou Canadá → Estados Unidos ou Porto Rico precisam sair de um número com registro A2P aprovado. As operadoras exigem isso para conter o spam e as mensagens não autorizadas.
+
+Se o número não tem registro A2P, a mensagem falha com este erro:
+
+<Warning>
+  **Erro 30034:** o número não atende aos requisitos A2P. Registre-o no A2P.
+</Warning>
+
+**Exemplos:**
+
+- De um número comercial dos Estados Unidos para um cliente dos Estados Unidos: **exige A2P**.
+- De um número dos Estados Unidos para um do Canadá, ou o contrário: **exige A2P**.
+
+### Exceção: do Canadá para o Canadá
+
+| Data de compra do número canadense | Requisito para enviar ao Canadá |
+| --- | --- |
+| Antes de 26 de março de 2025 | Não precisa de registro A2P. Envia normalmente |
+| A partir de 26 de março de 2025 | Pode enviar com registro A2P ou, se não tiver, apenas com a verificação de identidade (Persona) |
+
+## Mensagens internacionais (dos Estados Unidos ou Canadá para outros países)
+
+Para enviar de um número dos Estados Unidos ou do Canadá para outros países, **você não precisa de registro A2P**. Basta a **verificação de identidade** (Persona), que confirma que os dados do remetente estão autenticados e aprovados.
+
+- Se sua identidade está verificada, a mensagem é entregue normalmente.
+- Se você não tem registro A2P nem verificação de identidade, a mensagem é bloqueada com este erro:
+
+<Warning>
+  **Erro 1002:** mensagem bloqueada. É necessário o registro A2P ou a verificação de identidade.
+</Warning>
+
+**Exemplos:**
+
+- De um número dos Estados Unidos para um cliente na França: **permitido** com verificação de identidade.
+- De um número do Canadá para um cliente na Austrália: **permitido** com verificação de identidade.
+- Sem verificação de identidade: **bloqueado** com o erro 1002.
+
+### Como resolver o erro 1002
+
+Se a verificação de identidade não foi iniciada na compra do número, você pode iniciá-la manualmente:
+
+<Steps>
+  <Step title="Abra a IA de voz">
+    Vá em **IA** e selecione **IA de voz**.
+  </Step>
+  <Step title="Habilite as chamadas realizadas">
+    Clique em **Habilitar chamadas realizadas** (Enable Outbound Calls).
+  </Step>
+  <Step title="Inicie a verificação">
+    Marque a caixa **Persona** para iniciar a verificação de identidade.
+  </Step>
+</Steps>
+
+Quando a verificação for aprovada, suas mensagens voltarão a ser enviadas normalmente.
+
+## Exceção: o Reino Unido
+
+O Reino Unido tem regras próprias:
+
+- Mensagens **dos Estados Unidos para o Reino Unido não são permitidas** e falham automaticamente.
+- Mensagens **do Reino Unido para o Reino Unido** são permitidas.
+
+<Warning>
+  **Erro 21612:** a mensagem não pode ser enviada com a combinação atual de números de origem e destino.
+</Warning>
+
+Veja os requisitos completos em [SMS internacional: Reino Unido e Turquia](/pt/telefonia/sms-internacional-reino-unido-y-turquia).
+
+## Resumo
+
+| Rota | Requisito |
+| --- | --- |
+| Nacional (Estados Unidos, Canadá, Porto Rico) | Registro A2P obrigatório |
+| Do Canadá para o Canadá | Números anteriores a 26/03/2025: nada. Números posteriores: A2P ou verificação de identidade |
+| Internacional (dos Estados Unidos ou Canadá para outros países) | Apenas verificação de identidade |
+| Sem A2P nem verificação de identidade | Mensagem bloqueada com o erro 1002 |
+| Dos Estados Unidos para o Reino Unido | Não aceito. Erro 21612 |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Qual é a diferença entre o registro A2P e a verificação de identidade?">
+    O registro A2P aprova sua campanha de mensagens junto às operadoras e é obrigatório para mensagens nacionais nos Estados Unidos, Canadá e Porto Rico. A verificação de identidade (Persona) autentica o remetente e é o que habilita as mensagens internacionais a partir de números dos Estados Unidos ou do Canadá.
+  </Accordion>
+  <Accordion title="Estou vendo o erro 30034. O que faço?">
+    Seu número não tem registro A2P. Conclua-o antes de enviar mensagens nacionais; a entrega será retomada quando for aprovado.
+  </Accordion>
+  <Accordion title="Como inicio a verificação de identidade se ela não foi feita na compra do número?">
+    Vá em **IA → IA de voz**, clique em **Habilitar chamadas realizadas** e marque a caixa **Persona**. Quando for aprovada, suas mensagens serão enviadas normalmente.
+  </Accordion>
+  <Accordion title="Preciso de A2P para escrever a clientes de outros países?">
+    Não. As mensagens internacionais a partir de números dos Estados Unidos ou do Canadá exigem apenas a verificação de identidade.
+  </Accordion>
+  <Accordion title="Por que não consigo enviar SMS dos Estados Unidos para o Reino Unido?">
+    Essa rota não é aceita e falha com o erro 21612. Para escrever ao Reino Unido, você precisa de um remetente britânico.
+  </Accordion>
+  <Accordion title="Os números canadenses são isentos de A2P?">
+    Apenas para mensagens do Canadá para o Canadá e somente se o número foi comprado antes de 26 de março de 2025. Os comprados depois podem enviar com A2P ou, se não tiverem, com a verificação de identidade.
+  </Accordion>
+  <Accordion title="O que acontece se um número não tiver A2P nem verificação de identidade?">
+    A mensagem é bloqueada com o erro 1002. Conclua o registro A2P (rotas nacionais) ou a verificação de identidade (rotas internacionais).
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Erro 30034" icon="triangle-exclamation" href="/pt/telefonia/error-30034-numero-no-cumple-requisitos-a2p-registrese-en-a2p">
+    O número não atende aos requisitos A2P.
+  </Card>
+  <Card title="Erro 21612" icon="triangle-exclamation" href="/pt/telefonia/error-21612-mensajes-a-to-country-no-permitidos-con-numeros-de">
+    Combinação de país de origem e destino não permitida.
+  </Card>
+  <Card title="SMS internacional: Reino Unido e Turquia" icon="globe" href="/pt/telefonia/sms-internacional-reino-unido-y-turquia">
+    Requisitos de remetente e conteúdo por país.
+  </Card>
+  <Card title="Configure e-mail, telefone e SMS" icon="gear" href="/pt/primeros-pasos/configura-correo-telefono-y-sms">
+    Primeiros passos com seu sistema telefônico.
+  </Card>
+</CardGroup>

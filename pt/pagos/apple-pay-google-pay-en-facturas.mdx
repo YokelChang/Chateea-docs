@@ -1,0 +1,103 @@
+---
+title: "Apple Pay e Google Pay em faturas e links de pagamento por SMS"
+description: "Ative o Apple Pay e o Google Pay com o Stripe nas suas faturas e resolva os problemas mais comuns."
+icon: "mobile-screen"
+---
+
+Seus clientes podem pagar faturas e links de pagamento por SMS (Text2Pay) com **Apple Pay** e **Google Pay**, usando o cartão que já têm salvo no celular ou no navegador. Funciona com faturas únicas e recorrentes, e costuma acelerar o recebimento, principalmente quando o cliente abre a fatura pelo celular.
+
+## Quando o cliente vê essas opções
+
+O Apple Pay e o Google Pay aparecem ao lado da opção de pagamento com cartão somente se **as duas** condições forem atendidas:
+
+- O país do cliente e o navegador dele aceitam a carteira digital.
+- O cliente tem uma forma de pagamento vinculada à conta da Apple ou do Google.
+
+Navegadores compatíveis:
+
+| Navegador | Plataforma |
+| --- | --- |
+| Chrome | Computador e Android |
+| Safari | macOS e iOS |
+| Microsoft Edge | Windows |
+
+Consulte os países compatíveis na documentação oficial do [Apple Pay](https://support.apple.com/pt-br/HT207957) e do [Google Pay](https://support.google.com/googlepay/answer/12429287).
+
+## Como ativar
+
+<Steps>
+  <Step title="Conecte o Stripe">
+    Vá em **Pagamentos → Integrações** e conecte sua conta Stripe. Essas carteiras só estão disponíveis com o Stripe conectado a partir dessa tela.
+  </Step>
+  <Step title="Ative as carteiras no Stripe">
+    No painel do Stripe, ative o Apple Pay e o Google Pay como formas de pagamento.
+  </Step>
+  <Step title="Pronto">
+    As opções passam a aparecer automaticamente nas suas faturas e links de pagamento por SMS.
+  </Step>
+</Steps>
+
+<Note>
+  O Apple Pay exige o registro do domínio em que o pagamento é aceito. A Chateea faz esse registro por você automaticamente assim que você conecta o Stripe.
+</Note>
+
+## Solução de problemas com o Apple Pay
+
+<Steps>
+  <Step title="Confira a conexão">
+    Confirme que o Stripe está conectado à sua conta Chateea e que o botão de ativação do Apple Pay e do Google Pay está ligado.
+  </Step>
+  <Step title="Confira a disponibilidade no seu país">
+    Verifique se o Apple Pay está disponível no seu país na [lista do Stripe](https://stripe.com/docs/connect/payment-method-available-countries#apple-pay).
+  </Step>
+  <Step title="Confira o domínio no Stripe">
+    Entre na seção de [domínios do Apple Pay no Stripe](https://dashboard.stripe.com/settings/payments/apple_pay) e confirme que o domínio em que a fatura é exibida aparece em **Web Domains**. Se não aparecer, você pode adicioná-lo com **Add New Domain** como solução rápida, e escreva para o suporte da Chateea em **soporte@mail.chateea.com** para verificar por que ele não foi registrado sozinho.
+  </Step>
+  <Step title="Confira o arquivo de verificação">
+    Se o domínio aparece como registrado, confirme que o arquivo de associação está publicado: ao acessar `https://tudominio.com/.well-known/apple-developer-merchantid-domain-association`, um arquivo deve ser baixado. Mais informações no [guia do Stripe](https://stripe.com/docs/stripe-js/elements/payment-request-button?client=html#verifying-your-domain-with-apple-pay).
+  </Step>
+  <Step title="Confira o dispositivo do cliente">
+    O cliente deve usar o Safari no iOS 10 ou no macOS Sierra em diante, com um [dispositivo compatível](https://support.apple.com/pt-br/HT208531) e um cartão de um [banco participante](https://support.apple.com/pt-br/HT204916).
+  </Step>
+</Steps>
+
+## Solução de problemas com o Google Pay
+
+- O Stripe deve estar conectado em **Pagamentos → Integrações**.
+- O Google Pay deve estar [disponível no seu país](https://stripe.com/docs/connect/payment-method-available-countries#google-pay).
+- O cliente deve usar o Google Chrome ou o Safari.
+- O cliente deve ter um cartão válido cadastrado no Google Pay.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Muda algo nos meus relatórios de transações?">
+    Não. O Stripe trata os pagamentos com Apple Pay e Google Pay como pagamentos com cartão, e eles aparecem nas páginas de faturas e transações como qualquer outra cobrança.
+  </Accordion>
+  <Accordion title="O Stripe cobra uma taxa diferente?">
+    O Stripe processa esses pagamentos como pagamentos com cartão. Confira as tarifas em vigor na sua conta Stripe ou na [documentação do Apple Pay](https://stripe.com/docs/apple-pay) dele.
+  </Accordion>
+  <Accordion title="Uso PayPal, Authorize.net ou NMI. Posso oferecer Apple Pay e Google Pay em faturas?">
+    Não. Em faturas e links de pagamento por SMS, essas carteiras só estão disponíveis com o Stripe.
+  </Accordion>
+  <Accordion title="Posso oferecer outras formas de pagamento, como débito bancário?">
+    Sim. Com o Stripe você também pode aceitar débito direto ACH em faturas. Consulte [Débito ACH em faturas](/pagos/debito-ach-en-facturas).
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Apple Pay e Google Pay em formulários de pedido" icon="mobile" href="/pt/pagos/apple-pay-google-pay">
+    Ofereça essas carteiras nos seus funis.
+  </Card>
+  <Card title="Integração com Stripe" icon="credit-card" href="/pagos/integracion-stripe">
+    Conecte o Stripe à sua conta Chateea.
+  </Card>
+  <Card title="Débito ACH em faturas" icon="building-columns" href="/pagos/debito-ach-en-facturas">
+    Cobre direto da conta bancária do cliente.
+  </Card>
+  <Card title="Crie e envie faturas" icon="file-invoice" href="/pt/pagos/crear-y-enviar-facturas">
+    Configure e emita suas faturas.
+  </Card>
+</CardGroup>

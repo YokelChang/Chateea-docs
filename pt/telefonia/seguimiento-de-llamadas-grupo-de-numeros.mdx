@@ -1,0 +1,168 @@
+---
+title: "Rastreamento de chamadas com grupos de números"
+description: "Mostre um número diferente conforme a origem de cada visitante e descubra qual campanha, página e palavra-chave gerou cada ligação."
+icon: "chart-line"
+---
+
+Com um **grupo de números** (number pool), cada visitante do seu site vê um número de telefone diferente conforme a origem dele. Quando ele liga, a Chateea sabe qual campanha, página e até qual palavra-chave gerou aquela ligação. É a forma de medir quantas ligações cada anúncio traz e decidir com dados onde investir.
+
+## Como funciona
+
+1. Você cria um grupo com vários números de rastreamento.
+2. Cola um trecho de código no seu site ou funil.
+3. Quando um visitante chega, o código troca o número visível da sua página por um do grupo.
+4. Se o visitante ligar para esse número, a Chateea cruza a ligação com os dados da visita e atribui a origem, a página e a palavra-chave.
+5. A ligação é encaminhada para o número da empresa que você escolher.
+
+## Criar um grupo de números
+
+<Steps>
+  <Step title="Abra seus números">
+    Vá em **Configurações → Sistema telefônico → Números de telefone**.
+  </Step>
+  <Step title="Adicione um grupo">
+    No menu **+ Adicionar número**, escolha **Adicionar grupo de números**.
+  </Step>
+  <Step title="Escolha Atividade dos visitantes">
+    Selecione **Atividade dos visitantes** (Visitors Activity) e depois quais visitantes quer rastrear. Recomendamos **Todos os visitantes**. Clique em **Avançar: criar grupo**.
+
+    Se escolher **Busca paga** (PPC), o número só mudará quando o visitante chegar por um anúncio pago.
+  </Step>
+  <Step title="Dê um nome ao grupo e defina o tamanho">
+    - **Nome:** um nome para identificar o grupo, por exemplo “Google Ads março”.
+    - **Tamanho do grupo:** cada grupo tem no mínimo **4 números**. Quanto mais ligações e visitas simultâneas você esperar, mais números vai precisar.
+  </Step>
+  <Step title="Defina o número de encaminhamento e o número a substituir">
+    - **Número de encaminhamento:** o número da sua empresa onde você quer receber as ligações que entrarem pelos números de rastreamento.
+    - **Número a substituir:** o número que aparece hoje no seu site e que o código vai substituir. Pode ser o mesmo do encaminhamento, ou desmarque a caixa para informar outro.
+
+    Ao marcar a caixa de confirmação, você aceita a compra dos números do grupo. Clique em **Avançar: escolher números**.
+
+    <Warning>
+      Não use um número da Chateea como número de encaminhamento. Isso criaria um loop de ligações. Use um número externo diferente.
+    </Warning>
+  </Step>
+  <Step title="Escolha os números de rastreamento">
+    Você tem três opções:
+
+    - **Número local:** números com o mesmo prefixo do seu número de encaminhamento.
+    - **Números gratuitos:** útil quando não há números disponíveis no seu prefixo. Escolha o prefixo no menu suspenso.
+    - **Números de qualquer prefixo:** escreva o prefixo e clique em **Verificar disponibilidade**.
+
+    Depois clique em **Avançar: recursos do número**.
+  </Step>
+  <Step title="Configure a mensagem sussurrada e a gravação">
+    - **Mensagem sussurrada:** você a ouve ao atender, o cliente não. Por exemplo, se configurar “Ligação de [Origem]”, vai ouvir algo como “Ligação da campanha de anúncios”.
+    - **Gravação de ligações:** marque a caixa para gravar e personalize o aviso que quem liga ouve, por exemplo “Esta ligação será gravada para fins de qualidade”.
+  </Step>
+  <Step title="Ative o grupo">
+    Clique em **Ativar número**.
+  </Step>
+</Steps>
+
+## Instalar o código no seu site ou funil
+
+<Steps>
+  <Step title="Copie o código">
+    Vá em **Grupos de números**, clique nos três pontos do grupo e escolha **Informações do grupo de números**. Copie o **Código normal** (Normal Snippet Code).
+  </Step>
+  <Step title="Cole em todo o funil ou site">
+    Vá em **Sites**, abra o funil ou site, entre na aba **Configurações** e cole o código no final do campo **Código de rastreamento do body**. Clique em **Salvar**. O número mudará em todas as páginas.
+  </Step>
+  <Step title="Ou cole só em uma página">
+    Se quiser que mude em apenas uma página, abra-a no editor, clique no ícone de **código de rastreamento**, escolha **Código de rastreamento do rodapé** e cole o código. Clique em **Salvar**.
+  </Step>
+  <Step title="Mude o número a substituir se precisar">
+    Nos três pontos do grupo, escolha **Editar configurações**, desmarque **Número a substituir igual ao número de encaminhamento**, escreva o número que aparece no seu site e clique em **Adicionar**.
+  </Step>
+</Steps>
+
+## Ver a atribuição nos seus relatórios
+
+Com o grupo funcionando, vá ao **Relatório de chamadas** em **Relatórios**. Na coluna **Palavra-chave** você verá qual busca levou o visitante a ligar. Se rolar a tabela para a direita e abrir o detalhe, também verá a página que ele estava visitando. Clique no nome do contato para ver toda a atividade dele.
+
+## Testar se o número muda
+
+1. Abra uma janela anônima no navegador.
+2. Digite o endereço da sua página, por exemplo `tusitio.com/pagina-de-destino`.
+3. Confirme que aparece um número do grupo no lugar do seu número habitual.
+
+Se você escolheu **Todos exceto diretos**, entrar digitando o endereço não conta. Coloque um link para a página em outro site e entre clicando nesse link.
+
+<Note>
+  Para simular tráfego do Google Ads, não adianta adicionar manualmente o parâmetro `gclid` ao endereço. Ele precisa vir de um anúncio real.
+</Note>
+
+## Rastreamento de palavras-chave
+
+Para ver a palavra-chave que o visitante pesquisou, adicione este parâmetro à URL de destino dos seus anúncios do Google Ads:
+
+```text
+?keyword={keyword}
+```
+
+Por exemplo, se o anúncio leva a `tusitio.com/pagina`, a URL ficaria:
+
+```text
+tusitio.com/pagina/?keyword={keyword}
+```
+
+## Mudar o número em um botão
+
+Para que o número também mude em um botão ou link de ligação, use um link `tel:` com o número no mesmo formato do número visível:
+
+```html
+<a href="tel:(972) 421-5139" class="btn btn-blue">Ligue para nós</a>
+```
+
+<Warning>
+  O número dentro de `href="tel:..."` precisa ter **exatamente o mesmo formato** do número visível e do número a substituir. O sistema não considera iguais o formato local e o internacional: por exemplo, `(02) 6193 4089` e `+61261934089` são tratados como números diferentes. Escolha um formato e use-o igual em todos os lugares.
+</Warning>
+
+## ID de grupo
+
+O **ID de grupo** serve quando você tem vários grupos na mesma página e quer que só um número mude, o do grupo que melhor corresponder à origem do visitante.
+
+Exemplo: você tem dois anúncios. Quem chega pelo primeiro vê um número e quem chega pelo segundo vê outro. Para isso, ajuste a origem de cada grupo conforme o anúncio e atribua um ID de grupo a cada um:
+
+1. Edite o grupo de números.
+2. Clique em **Adicionar ou editar ID de grupo**.
+3. Escreva o nome do ID e clique em **Atualizar**.
+4. Com o ícone de informação, copie o código do grupo e cole no rodapé do seu site.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que usar grupos de números para rastrear ligações?">
+    Porque é a única forma de saber de qual origem veio uma ligação. O código detecta a origem do visitante (por exemplo, o parâmetro que o Google Ads adiciona aos anúncios), troca o número e, quando ligam, cruza a ligação com os dados da visita.
+  </Accordion>
+  <Accordion title="Quanto custa um grupo de números?">
+    Cada número do grupo é cobrado como um número normal da sua conta, e o mínimo são 4 números por grupo. As cobranças são descontadas da sua carteira. Consulte as taxas em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios). Escolha o tamanho do grupo conforme seu volume de tráfego.
+  </Accordion>
+  <Accordion title="Posso receber as ligações do grupo no aplicativo web ou para celular?">
+    Por enquanto não. As ligações para um grupo de números só são encaminhadas para o número de encaminhamento que você configurou.
+  </Accordion>
+  <Accordion title="O número visível e o link tel: precisam ter o mesmo formato?">
+    Sim. Se usarem formatos diferentes, o número visível pode mudar, mas o link não. Por exemplo, se você mostra `(02) 6193 4089`, o link deve ser `tel:(02) 6193 4089`.
+  </Accordion>
+  <Accordion title="Posso usar o formato internacional (E.164)?">
+    Sim, desde que use igual no número a substituir, no número visível e no link `tel:`. Se configurar `+61261934089`, sua página deve mostrar `+61261934089` e o link deve ser `tel:+61261934089`.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Gerenciar os números de um grupo" icon="list" href="/pt/telefonia/gestionar-numeros-de-un-grupo-de-numeros">
+    Mova, adicione ou exclua números dos seus grupos.
+  </Card>
+  <Card title="Gatilho Detalhes da ligação" icon="bolt" href="/pt/telefonia/disparador-detalles-de-llamada">
+    Automatize ações para as ligações de um grupo específico.
+  </Card>
+  <Card title="Códigos de rastreamento e pixels" icon="code" href="/sitios/codigos-de-seguimiento-y-pixeles">
+    Onde colar códigos nos seus sites e funis.
+  </Card>
+  <Card title="Links de ligação, SMS e e-mail" icon="link" href="/sitios/enlaces-de-llamada-sms-y-correo">
+    Crie botões que abrem uma ligação.
+  </Card>
+</CardGroup>

@@ -1,0 +1,142 @@
+---
+title: "Apple Pay e Google Pay em formulários de pedido"
+description: "Ative o Apple Pay e o Google Pay com o Stripe nos seus formulários de pedido e resolva por que não aparecem."
+icon: "wallet"
+---
+
+O Apple Pay e o Google Pay permitem que seus clientes paguem com um toque, usando o cartão que já têm salvo no celular ou no navegador, sem digitar os dados. Menos etapas no checkout costumam significar mais compras concluídas, principalmente pelo celular.
+
+Na Chateea você pode oferecer essas carteiras digitais nos formulários de pedido de uma e duas etapas quando usa o **Stripe** como provedor de pagamento.
+
+<Warning>
+Ativar uma carteira não garante que todos os seus clientes a vejam. A exibição depende do tipo de checkout, do modo (teste ou produção), da sua conta Stripe, do país do cliente, do navegador e dispositivo dele, de ele ter um cartão na carteira e, no caso do Apple Pay, de o seu domínio estar verificado.
+</Warning>
+
+## Vantagens
+
+- **Checkout mais rápido:** o cliente paga com a carteira, sem digitar o cartão.
+- **Controle centralizado:** você gerencia as formas de pagamento do Stripe pela sua conta Chateea.
+- **Configuração por tipo de checkout:** você decide se a carteira aparece no formulário de uma etapa, no de duas etapas ou em ambos.
+- **Teste e produção separados:** você pode testar sem mexer no que já está cobrando.
+- **Opções para assinaturas:** checkouts com produtos recorrentes têm a própria configuração.
+
+## Antes de começar
+
+- O Stripe precisa estar conectado à sua conta. Se ainda não estiver, siga [Integração de pagamentos com Stripe](/pagos/integracion-stripe).
+- As carteiras precisam estar ativadas para o tipo de checkout que você usa.
+- Confirme se você está configurando o modo **Teste** ou **Produção**.
+- O país, o dispositivo, o navegador e a carteira do cliente precisam ser compatíveis, e o cliente precisa ter uma forma de pagamento válida nela.
+- O **Apple Pay** exige que seu domínio esteja verificado.
+- A configuração de **Assinaturas** aparece quando você já adicionou pelo menos um produto de assinatura no modo de produção.
+
+<Note>
+O Apple Pay e o Google Pay em formulários de pedido são oferecidos pelo Stripe. Outros provedores (por exemplo, o PayPal) têm as próprias formas de pagamento e não mostram essas carteiras.
+</Note>
+
+## Configure o Apple Pay e o Google Pay
+
+<Steps>
+  <Step title="Abra a integração do Stripe">
+    Vá em **Pagamentos → Integrações**, localize o **Stripe** e clique em **Gerenciar**.
+  </Step>
+  <Step title="Confira o domínio para o Apple Pay">
+    Na página de gerenciamento da integração, confirme que o Stripe está conectado e verifique a opção **Registrar domínios para Apple Pay e Link**. Seu domínio precisa estar verificado para que o Apple Pay possa aparecer.
+  </Step>
+  <Step title="Abra as formas de pagamento">
+    Clique em **Gerenciar formas de pagamento**.
+  </Step>
+  <Step title="Ative as carteiras no seu tipo de formulário">
+    Procure a configuração **Funis: formulário de pedido de uma etapa** ou **Funis: formulário de pedido de duas etapas**, conforme o que você usa. Ative **Apple Pay** e **Google Pay** e salve as alterações.
+  </Step>
+  <Step title="Verifique o modo">
+    As configurações de **Teste** e **Produção** são independentes. Ative as carteiras no modo que você vai usar e salve antes de testar.
+  </Step>
+  <Step title="Revise as assinaturas, se você vende produtos recorrentes">
+    Abra a configuração **Assinaturas**, ative as carteiras disponíveis e salve.
+  </Step>
+</Steps>
+
+## O que define se a carteira aparece
+
+| Fator | Por que importa |
+| --- | --- |
+| Tipo de checkout | A carteira precisa estar ativada na configuração daquele formulário. |
+| Modo teste ou produção | Precisa estar ativada no mesmo modo em que o checkout funciona. |
+| Conta Stripe | A disponibilidade depende de sua conta estar ativada e ser elegível na sua região. |
+| Localização do cliente | Algumas carteiras só funcionam em certos países. |
+| Dispositivo e navegador | O ambiente do cliente precisa aceitar a carteira. |
+| Carteira do cliente | Ele precisa ter um cartão válido salvo no Apple Pay ou no Google Pay. |
+| Domínio verificado | O Apple Pay não aparece na web sem a verificação do domínio. |
+
+### Navegadores mais comuns
+
+| Navegador | Plataforma |
+| --- | --- |
+| Chrome | Computador e Android |
+| Safari | macOS e iOS |
+| Microsoft Edge | Windows |
+
+Consulte os países e dispositivos compatíveis na documentação oficial do [Apple Pay](https://support.apple.com/pt-br/HT207957) e do [Google Pay](https://support.google.com/googlepay/answer/12429287), e a disponibilidade por país no [Stripe](https://stripe.com/docs/connect/payment-method-available-countries).
+
+## Solução de problemas
+
+<AccordionGroup>
+  <Accordion title="O Apple Pay não aparece">
+    1. Vá em **Pagamentos → Integrações** e clique em **Gerenciar** no Stripe.
+    2. Abra **Gerenciar formas de pagamento** e confirme que o Apple Pay está ativo no seu formulário de uma ou duas etapas.
+    3. Verifique se você está no modo correto (**Teste** ou **Produção**).
+    4. Se o checkout inclui uma assinatura, revise a configuração **Assinaturas**.
+    5. Confirme que sua conta Stripe está ativada e é elegível para o Apple Pay.
+    6. Confirme que a verificação do domínio está concluída.
+    7. Teste em um dispositivo Apple compatível e com o Apple Pay configurado.
+  </Accordion>
+  <Accordion title="O Google Pay não aparece">
+    1. Vá em **Pagamentos → Integrações** e clique em **Gerenciar** no Stripe.
+    2. Abra **Gerenciar formas de pagamento** e confirme que o Google Pay está ativo no seu tipo de formulário.
+    3. Verifique o modo (**Teste** ou **Produção**).
+    4. Se o checkout inclui uma assinatura, revise a configuração **Assinaturas**.
+    5. Confirme que sua conta Stripe é elegível.
+    6. Teste em um navegador compatível com um cartão salvo no Google Pay.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+Antes de modificar o formulário de pedido, revise nesta ordem: tipo de checkout, modo teste ou produção, status da forma de pagamento, elegibilidade no Stripe e ambiente do cliente. A maioria dos casos se resolve em um desses pontos.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Ativei a carteira e ela não aparece. Por quê?">
+    Além de estar ativada, todo o resto precisa ser atendido: tipo de checkout correto, mesmo modo, conta Stripe elegível, país, navegador ou dispositivo compatíveis e um cartão salvo na carteira. O Apple Pay ainda exige o domínio verificado.
+  </Accordion>
+  <Accordion title="Posso configurar o modo de teste e o de produção separadamente?">
+    Sim. Cada modo tem a própria configuração de formas de pagamento.
+  </Accordion>
+  <Accordion title="Funcionam com produtos de assinatura?">
+    Os checkouts com assinaturas usam a configuração **Assinaturas**. Ative ali as carteiras disponíveis.
+  </Accordion>
+  <Accordion title="Não vejo a configuração de Assinaturas">
+    Ela aparece quando você adiciona pelo menos um produto de assinatura no modo de produção.
+  </Accordion>
+  <Accordion title="Essas vendas aparecem nos meus relatórios?">
+    Sim. Elas são registradas em **Pagamentos** como qualquer outra transação, e os gatilhos **Pedido enviado** e **Pagamento recebido** funcionam do mesmo jeito.
+  </Accordion>
+  <Accordion title="A taxa do Stripe é a mesma do cartão?">
+    Não necessariamente. As taxas do Stripe variam conforme o país e a forma de pagamento. Confira as tarifas em vigor da sua conta Stripe.
+  </Accordion>
+  <Accordion title="Posso oferecer outras formas de pagamento do Stripe?">
+    Sim. A Chateea aceita outras formas do Stripe conforme o tipo de checkout, sua região e sua conta. Consulte [Formas de pagamento com Stripe](/pagos/metodos-de-pago-con-stripe).
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Formas de pagamento com Stripe" icon="credit-card" href="/pagos/metodos-de-pago-con-stripe">
+    Ative ou desative formas de pagamento por canal.
+  </Card>
+  <Card title="Venda produtos em formulários de pedido" icon="cart-shopping" href="/pagos/vender-productos-en-formularios-de-pedido">
+    Provedores, vendas adicionais e limites do checkout.
+  </Card>
+</CardGroup>
