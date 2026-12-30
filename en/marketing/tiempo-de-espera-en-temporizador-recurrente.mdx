@@ -1,0 +1,123 @@
+---
+title: "Cooldown period in recurring timers"
+description: "Add a pause between cycles of a recurring timer for every-Friday sales, weekly webinars, or monthly launches."
+icon: "pause"
+---
+
+The custom cooldown makes a recurring timer pause for a set period after it reaches `00 : 00 : 00` and then start the next cycle on its own. With it you can set up an “every Friday sale,” a countdown to the weekly webinar, or a monthly launch without rebuilding the timer every time.
+
+## Benefits
+
+- **Automatic recurring promotions:** Friday sales, weekly challenges, or monthly launches.
+- **Always-on webinars:** the countdown points to the next session every week.
+- **Visibility control:** you can hide the timer in your funnels outside the offer window.
+- **A single timer:** you reuse it in emails and funnels without cloning it.
+- **Consistent logic:** emails and pages share the same behavior at zero and the same redirects.
+
+## How to set up a cooldown in a recurring timer
+
+<Steps>
+<Step title="Create a timer">
+Go to **Marketing → Countdown Timers** and click **New**.
+</Step>
+<Step title="Choose a template">
+Select a design and click **Continue with this template**.
+</Step>
+<Step title="Set up the cycle">
+Select **Recurring** as the timer type and set the start and end of each cycle.
+</Step>
+<Step title="Set the repetitions">
+In **Loop Events**, enter how many times the cycle will repeat in total.
+</Step>
+<Step title="Set the cooldown">
+Set the length of the pause, for example 5 days and 12 hours.
+</Step>
+<Step title="Decide whether to hide it during the cooldown (optional)">
+Turn on **Hide the timer during cooldown** if you want it to disappear from your funnels while the pause lasts. This option only affects funnels and sites: in emails it always shows at zero.
+</Step>
+<Step title="Choose the expired page">
+Select the URL people will reach if they click the timer or reload the funnel during the cooldown.
+</Step>
+<Step title="Save and insert it">
+Save the timer and insert it into your funnels, emails, or both.
+</Step>
+</Steps>
+
+## Timer life cycle
+
+The timer repeats this sequence automatically:
+
+```text
+Active cycle
+   │ reaches 00:00:00
+   ▼
+Cooldown (custom duration)
+   │ restarts on its own
+   ▼
+Next active cycle → ... (repeats)
+```
+
+| Status | In emails | In funnels and sites |
+| --- | --- | --- |
+| **Active** | Countdown running | Countdown running |
+| **Cooldown** | Shows `00 : 00 : 00`; clicking goes to the expired page | Hidden or shown at zero, depending on your setting. If the page is reloaded during the cooldown, it redirects to the expired page |
+| **Restart** | A new cycle starts automatically | A new cycle starts automatically |
+
+## Ready-to-use examples
+
+| Scenario | Start → end | Cooldown | Result |
+| --- | --- | --- | --- |
+| Every Friday sale | Friday 00:00 → Friday 23:59 | 6 days and 1 minute | It reactivates the next Friday at midnight |
+| Weekly webinar | Monday 09:00 → Thursday 17:00 | 3 days and 16 hours | The countdown returns every Monday morning |
+| Monthly launch | Day 1, 00:00 → day 3, 23:59 | 27 days | Runs the first three days of each month |
+
+## Behaviors you should know
+
+- **In emails, the zero state is unstyled:** `00 : 00 : 00` shows in the default font and color. Your custom styles don't apply during the cooldown.
+- **Hiding the timer only affects funnels and sites.** In emails it always shows at zero.
+- **No automatic redirect during the same visit:** if someone is on the page when the timer goes from active to cooldown, they stay on it until they reload it.
+- **Cooldown limits:** minimum 1 minute and maximum 365 days.
+- **Expiration event:** the moment the cooldown starts, an expired timer event is recorded. You can use it to trigger automations after the promotion.
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Does the cooldown work if there's a daylight saving time change?">
+Yes. The timer stores durations, not fixed dates, and recalculates offsets when the clocks change.
+</Accordion>
+<Accordion title="What happens if I change the cooldown later?">
+The new duration applies the next time the timer goes into cooldown. The current cycle isn't affected.
+</Accordion>
+<Accordion title="Can I style the zero state in emails?">
+Not for now. It uses the default font and color to make sure it displays correctly in all email clients.
+</Accordion>
+<Accordion title="If I don't hide the timer, does reloading the funnel still redirect?">
+Yes. Reloading the page during the cooldown always redirects to the expired page, whether or not the timer is visible.
+</Accordion>
+<Accordion title="How many cycles can a timer run?">
+As many as you set in the repetitions field. Cycles continue until that number is reached or until you archive or delete the timer.
+</Accordion>
+<Accordion title="Will contacts see different times if their email caches the image?">
+The email timer is generated with up-to-date data every time it's opened. Still, some email clients cache images; test your send before launching it.
+</Accordion>
+<Accordion title="Can I add a cooldown to a timer that isn't recurring?">
+No. The cooldown is exclusive to the recurring type.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Create a recurring timer" icon="rotate" href="/en/marketing/crear-temporizador-recurrente">
+Set up cycles and repetitions.
+</Card>
+<Card title="Countdown timer in emails" icon="envelope" href="/en/marketing/temporizador-en-correos">
+Add urgency to your email campaigns.
+</Card>
+<Card title="Countdown timer in funnels and sites" icon="globe" href="/en/marketing/temporizador-en-embudos-y-sitios">
+Show the countdown on your pages.
+</Card>
+<Card title="Sync emails and funnels" icon="arrows-rotate" href="/en/marketing/sincronizar-temporizador-en-correos-y-embudos">
+The same deadline from the email to the page.
+</Card>
+</CardGroup>

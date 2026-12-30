@@ -1,0 +1,159 @@
+---
+title: "Preventive tracking script for Google Ads"
+description: "Install a script in Google Ads that applies the tracking template as a backup for your attribution."
+icon: "code"
+---
+
+The preventive tracking script is a backup for your Google Ads attribution. If the UTM tracking template fails to capture the data, the script automatically applies a tracking template to each active ad group, using the real names of the campaign, ad group, and ad. That way leads keep reaching Chateea with the correct source.
+
+You install it once inside your Google Ads account, and it runs every hour.
+
+## Before you start
+
+- First set up the Google Ads report and the UTM template. See [Set up Google Ads reporting](/en/informes/configurar-informes-de-google-ads).
+- You need administrator access to the Google Ads account.
+
+## Install the script
+
+<Steps>
+  <Step title="Open your Google Ads account">
+    Sign in to Google Ads.
+  </Step>
+  <Step title="Go to Scripts">
+    Click **Tools and settings → Bulk actions → Scripts**. If you don’t see **Tools and settings**, switch to the advanced view.
+  </Step>
+  <Step title="Create a new script and paste the code">
+    Create a new script, delete the default code, and paste the following:
+
+    ```javascript
+    function main() {
+        var TrackingTemplate = "{lpurl}?utm_source=adwords&utm_medium={AdName}&utm_campaign={CampaignName}&utm_content={AdGroupName}&utm_keyword={keyword}&utm_matchtype={matchtype}&campaign_id={campaignid}&ad_group_id={adgroupid}&ad_id={creative}";
+
+        var _CAMPAIGN_CONTAINS = "";
+        var _ADGROUP_CONTAINS = "";
+        var STATUS = "ENABLED";
+
+        if (TrackingTemplate.search(/{AdGroupName}|{CampaignName}|{AdName}/g) == -1) {
+            Logger.log("Enter at least one of the {CampaignName} or {AdGroupName} or {AdName} parameter in the tracking template");
+            return
+        }
+
+        if (TrackingTemplate.search("{AdGroupName}") > 0) {
+            var adgroupIterator = {
+                hasNext: function() {
+                    return false
+                }
+            }
+            if (_ADGROUP_CONTAINS == "" && _CAMPAIGN_CONTAINS == "") {
+                adgroupIterator = AdsApp.adGroups().withCondition("Status = " + STATUS).get();
+            } else if (_ADGROUP_CONTAINS == "" && _CAMPAIGN_CONTAINS !== "") {
+                adgroupIterator = AdsApp.adGroups().withCondition("CampaignName contains '" + _CAMPAIGN_CONTAINS + "'").withCondition("Status = " + STATUS).get();
+            } else if (_ADGROUP_CONTAINS !== "" && _CAMPAIGN_CONTAINS !== "") {
+                adgroupIterator = AdsApp.adGroups().withCondition("CampaignName contains '" + _CAMPAIGN_CONTAINS + "'").withCondition("Name contains '" + _ADGROUP_CONTAINS + "'").withCondition("Status = " + STATUS).get();
+            } else if (_ADGROUP_CONTAINS !== "" && _CAMPAIGN_CONTAINS == "") {
+                adgroupIterator = AdsApp.adGroups().withCondition("Name contains '" + _ADGROUP_CONTAINS + "'").withCondition("Status = " + STATUS).get();
+            }
+
+            if (!adgroupIterator.hasNext()) {
+                Logger.log("No Campaigns/Adgroups matched with this condition");
+                return
+            }
+            while (adgroupIterator.hasNext()) {
+                var adgroup = adgroupIterator.next();
+                var adgrouptemplate = TrackingTemplate.replace(/{AdGroupName}/g, adgroup.getName().replace(/\s/g, '%20'))
+                if (TrackingTemplate.search("{CampaignName}") > 0) {
+                    adgrouptemplate = adgrouptemplate.replace(/{CampaignName}/g, adgroup.getCampaign().getName().replace(/\s/g, '%20'))
+                }
+
+                if (TrackingTemplate.search("{AdName}") > 0) {
+                    var adsIterator = adgroup.ads().get();
+                    while (adsIterator.hasNext()) {
+                      var ad = adsIterator.next();
+                      var adType = ad.getType();
+                      var headline = "";
+
+                      if (ad.getHeadline()) {
+                        headline = ad.getHeadline();
+                      } else if(ad.isType().expandedTextAd()) {
+                        headline = ad.asType().expandedTextAd().getHeadlinePart1();
+                      } else if(ad.isType().gmailImageAd()) {
+                        headline = ad.asType().gmailImageAd().getName();
+                      } else if(ad.isType().gmailMultiProductAd()) {
+                        headline = ad.asType().gmailMultiProductAd().getHeadline();
+                      } else if(ad.isType().gmailSinglePromotionAd()) {
+                        headline = ad.asType().gmailSinglePromotionAd().getHeadline();
+                      } else if(ad.isType().html5Ad()) {
+                        headline = ad.asType().html5Ad().getName();
+                      } else if(ad.isType().imageAd()) {
+                        headline = ad.asType().imageAd().getName();
+                      } else if(ad.isType().responsiveDisplayAd()) {
+                        headline = ad.asType().responsiveDisplayAd().getShortHeadline();
+                      } else if(ad.isType().responsiveSearchAd()) {
+                        var headlines = ad.asType().responsiveSearchAd().getHeadlines();
+                        if (headlines && headlines[0].text) {
+                          headline = headlines[0].text;
+                        }
+                      }
+
+                      Logger.log("Headline text : " + headline);
+
+                      if (headline) {
+                        adgrouptemplate = adgrouptemplate.replace(/{AdName}/g, headline.replace(/\s/g, '%20'))
+                      } else {
+                        adgrouptemplate = adgrouptemplate.replace(/{AdName}/g, ad.getId())
+                      }
+                    }
+                }
+                adgroup.urls().setTrackingTemplate(adgrouptemplate);
+                Logger.log(adgroup.getCampaign().getName() + " => " + adgroup.getName() + " => " + adgrouptemplate)
+            }
+        }
+    }
+    ```
+  </Step>
+  <Step title="Authorize and check the preview">
+    Google Ads will ask you to authorize the script, because it modifies your account. Before running it, use **preview**: most campaigns should show as successful and with the landing page found.
+  </Step>
+  <Step title="Name it and schedule it">
+    Close the editor, rename the script to something recognizable, and under **Frequency**, choose **Hourly**.
+  </Step>
+</Steps>
+
+## Script options
+
+At the top of the code there are three variables you can adjust if you don’t want to apply it to the whole account:
+
+| Variable | What it’s for | Default value |
+| --- | --- | --- |
+| `_CAMPAIGN_CONTAINS` | Apply the script only to campaigns whose name contains this text | Empty (all) |
+| `_ADGROUP_CONTAINS` | Apply the script only to ad groups whose name contains this text | Empty (all) |
+| `STATUS` | Status of the ad groups it applies to | `ENABLED` (active) |
+
+<Warning>
+  Don’t change the tracking template inside the script. It must match the UTM template Chateea uses to attribute leads.
+</Warning>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="If I already have another script, will it be affected?">
+    It can be. If another script also modifies tracking templates or UTM parameters, one can overwrite the other. Check what each script does before turning them on together.
+  </Accordion>
+  <Accordion title="Why do I have to authorize it?">
+    Because the script runs inside your Google Ads account and changes the tracking template of your ad groups. Always check the preview before running it.
+  </Accordion>
+  <Accordion title="Does it replace the account’s UTM template?">
+    No. It’s a backup. Keep the UTM template set up as explained in [Set up Google Ads reporting](/en/informes/configurar-informes-de-google-ads).
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Set up Google Ads reporting" icon="gear" href="/en/informes/configurar-informes-de-google-ads">
+    Connect your account and add the UTM template.
+  </Card>
+  <Card title="Troubleshoot Google Ads" icon="wrench" href="/en/informes/solucionar-problemas-informes-de-google-ads">
+    What to check if data is missing.
+  </Card>
+</CardGroup>

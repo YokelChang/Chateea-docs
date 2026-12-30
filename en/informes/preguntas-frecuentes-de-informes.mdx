@@ -1,0 +1,131 @@
+---
+title: "Report FAQs"
+description: "Why numbers don’t match between reports: calls, time zones, revenue, ads, SMTP, and GA4."
+icon: "circle-question"
+---
+
+When two reports show different numbers for the same thing, it’s almost never an error: each report measures with different rules. Here are the answers to the most common questions about your data in Chateea, grouped by topic.
+
+## Call report and user report
+
+<AccordionGroup>
+  <Accordion title="How are they different?">
+    The [call report](/en/informes/informe-de-llamadas) counts calls by phone number. The [user report](/en/informes/informe-de-usuarios) counts them by team member.
+  </Accordion>
+  <Accordion title="How do the filters differ?">
+    In the call report you filter by phone number (which may have a name, for example “Max”). In the user report you filter by user.
+  </Accordion>
+  <Accordion title="Why doesn’t the data match?">
+    The user report includes calls made or received by Max and also those of all contacts assigned to Max. In the call report, a call to a contact assigned to Max may have been answered by someone else. That’s why the figures can differ.
+  </Accordion>
+  <Accordion title="How do I compare both reports without getting confused?">
+    Keep each one’s filters and the way it counts calls in mind. Always compare the same date range and decide beforehand what question you want to answer: performance by number or performance by person.
+  </Accordion>
+  <Accordion title="Why doesn’t the number of Google Ads calls match the call report?">
+    Chateea doesn’t show the call count from the Google Ads platform. To track in Chateea the calls that come from Google Ads, set up a tracking number pool and add its script on the site where you want to measure. If you already have it and the data doesn’t add up, check that the script is installed correctly on all pages.
+  </Accordion>
+</AccordionGroup>
+
+## Different data between users
+
+<AccordionGroup>
+  <Accordion title="Why do two users see different data?">
+    A common cause is time zone. If users are in different time zones, events are grouped into different days and totals for the same range can vary.
+  </Accordion>
+  <Accordion title="How does time zone affect it?">
+    Timed events, such as calls or activities, are recorded according to local time. When comparing between users in different time zones, an event may fall on one day for one of them and on another day for the other. Check the [dashboard time zone](/en/informes/zona-horaria-del-panel).
+  </Accordion>
+</AccordionGroup>
+
+## Revenue in reports and dashboards
+
+<AccordionGroup>
+  <Accordion title="Why doesn’t the revenue in the Facebook report match Facebook?">
+    Revenue, sales, and leads in the Facebook ads report come from your opportunities in Chateea, not from the Facebook ads platform. For them to fill in correctly, set up the workflows that send lead events to the Facebook Conversions API.
+  </Accordion>
+  <Accordion title="How is revenue on your account’s dashboard calculated?">
+    It’s the sum of the monetary value of **won** opportunities, not of payments received. This metric depends on opportunities and isn’t linked to your payment gateways.
+  </Accordion>
+</AccordionGroup>
+
+## Google Ads tracking
+
+<AccordionGroup>
+  <Accordion title="Why is the lead count zero?">
+    A Google Ads lead is a contact whose first attribution is “Paid search,” with `utm_source=adwords` and a `gclid`. If the tracking template or the preventive script is missing, leads aren’t attributed. It also happens if the actual campaign name differs from the one saved on the contact or if the name is longer than 250 characters.
+  </Accordion>
+  <Accordion title="Why are sales zero?">
+    Sales are Google Ads leads whose opportunity is marked as **won**. If the opportunity changed to another status, or if leads are zero, sales will be too. Sales are always a subset of leads.
+  </Accordion>
+  <Accordion title="Why do sales change for a past date range?">
+    If an opportunity was marked as won several times or changed status, the count adjusts. The date of the last change to won is used, and an opportunity that’s no longer won drops out of the count.
+  </Accordion>
+  <Accordion title="Why don’t Google conversions work?">
+    Usually the tracking template or the preventive script is missing, which leaves data incomplete. They can also fail if the data sent to Google Ads doesn’t match the actual data. Check that both scripts are installed and see [Offline conversion actions in Google Ads](/en/informes/acciones-de-conversion-offline-en-google-ads).
+  </Accordion>
+</AccordionGroup>
+
+## Facebook ads report
+
+<AccordionGroup>
+  <Accordion title="Why are sales zero?">
+    Sales are Facebook leads whose opportunity is marked as **won**, and they depend directly on the lead count. They only appear if the lead event workflow is set up correctly. If the opportunity changes from won to another status, or if leads are zero, sales will be zero.
+  </Accordion>
+  <Accordion title="Why do sales change for a past date range?">
+    Because of opportunity status changes. The date of the last change to won is used, and an opportunity that’s no longer won drops out of the count.
+  </Accordion>
+  <Accordion title="Contacts are repeated across several campaigns, ad sets, or ads">
+    The report groups leads and sales by campaign, ad set, and ad name. If two have the same name, the contact appears in both. Use unique names. More details in [Troubleshoot the Facebook report](/en/informes/solucionar-problemas-de-anuncios-de-facebook).
+  </Accordion>
+</AccordionGroup>
+
+## Statistics for email sent via SMTP
+
+<AccordionGroup>
+  <Accordion title="Which events are recorded with your own SMTP?">
+    Opens, clicks, replies, and bounces.
+  </Accordion>
+  <Accordion title="Why don’t delivered and unsubscribes appear?">
+    SMTP integrations don’t report all email events, so Chateea only receives opens, clicks, replies, and bounces.
+  </Accordion>
+  <Accordion title="How are the missing events completed?">
+    Chateea infers some events from others. For example, if an email was opened, it’s assumed it was delivered and is added to delivered.
+  </Accordion>
+  <Accordion title="Why do opened and delivered show the same number?">
+    Because of that same inference: every open also counts as a delivery, so both counts can match.
+  </Accordion>
+</AccordionGroup>
+
+## GA4 events from workflows
+
+<AccordionGroup>
+  <Accordion title="Can I send parameter and value pairs with a GA4 event?">
+    For now there’s no direct way to send custom parameter names and values in the workflow’s GA4 action. See [Send events to Google Analytics 4](/en/informes/enviar-eventos-a-google-analytics-4).
+  </Accordion>
+  <Accordion title="What is the event value in GA4?">
+    A number you assign to the event to indicate its importance or monetary value. It helps measure the impact of each interaction on your goals.
+  </Accordion>
+</AccordionGroup>
+
+## General
+
+<AccordionGroup>
+  <Accordion title="Why does a user see no data in the dashboard widgets?">
+    Check three things:
+
+    - **Permissions:** the user’s role must have the module’s permissions turned on. For example, to see contact widgets they need contacts permission. See [dashboard permissions](/en/informes/permisos-de-paneles).
+    - **Only assigned data:** if the option to see only assigned data is on, the user will only see data linked to them. See [assigned data on dashboards](/en/informes/datos-asignados-en-paneles).
+    - **Date range:** if you compare the dashboard with another page, such as Contacts, use the same date range on both.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Reports and attribution" icon="chart-line" href="/en/informes/introduccion">
+    How to read your numbers without fooling yourself.
+  </Card>
+  <Card title="Facebook report terms" icon="book" href="/en/informes/terminos-de-informes-de-anuncios-de-facebook">
+    What each metric means.
+  </Card>
+</CardGroup>

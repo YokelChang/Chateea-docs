@@ -1,0 +1,137 @@
+---
+title: "Set up the Facebook Ads report"
+description: "Add UTM parameters and name your campaigns well to attribute leads and sales to each Facebook ad."
+icon: "facebook"
+---
+
+Chateea tries to attribute each lead to the Facebook campaign, ad set, and ad that brought it in. To make that attribution accurate and spot your winning campaigns, add UTM parameters to your ads, name your campaigns well, and, if you send traffic to a page, set up the Facebook pixel and the Conversions API in your workflows.
+
+## Before you start
+
+- If you send traffic to a landing page, set up the Facebook pixel and the Facebook Conversions API in your workflows.
+- Don’t use special characters or emojis in UTM parameters or in any parameter you want to track.
+- Facebook doesn’t add UTM parameters to links when you preview the ad. It’s normal not to see them while testing.
+
+### Entry points that record first attribution
+
+The ad’s first-attribution data is saved only when the contact arrives through one of these entry points. In any other case, first attribution is left empty.
+
+- Form submissions
+- Survey submissions
+- Calendars
+- Facebook lead forms
+- Two-step order form
+- Chat widget
+- Inbound calls from a click-to-call link (doesn’t work if the lead dials a number pool number directly)
+
+### Parameters available on the contact
+
+This attribution data is saved on each contact and you can use it as variables:
+
+| Data | Variable |
+| --- | --- |
+| Campaign name | `{{contact.attributionSource.utmCampaign}}` |
+| Ad set name | `{{contact.attributionSource.utmMedium}}` |
+| Ad name | `{{contact.attributionSource.utmContent}}` |
+| Campaign ID | `{{contact.attributionSource.campaignId}}` |
+| fbclid | `{{contact.attributionSource.fbclid}}` |
+| gclid | `{{contact.attributionSource.gclid}}` |
+| Referrer page | `{{contact.attributionSource.referrer}}` |
+
+The contact’s **source** is assigned automatically based on traffic classification rules (organic, paid, social media, direct, referral).
+
+## Name your campaigns so the report is accurate
+
+<Warning>
+- Campaign, ad set, and ad names must be **unique**.
+- Don’t change those names while the campaign is running. If you need a different name, create a new campaign, ad set, or ad.
+- If you change the name without creating a new one, Chateea will keep linking the data to the original campaign.
+</Warning>
+
+Example of a correct structure:
+
+| Level | Name |
+| --- | --- |
+| Campaign | Campaign - Happy Smile |
+| Ad set | Campaign 1 - Happy Smile - Audience 1 (Monterrey, 30 km, M and W) |
+| Ad 1 | Happy Smile - Carousel - Audience 1 |
+| Ad 2 | Happy Smile - Video - Audience 1 |
+| Ad 3 | Happy Smile - Image - Audience 1 |
+
+## Add the UTM parameters in Meta Ads Manager
+
+<Steps>
+  <Step title="Open the ad">
+    Go to [Meta Ads Manager](https://business.facebook.com/adsmanager/manage/ads/), select the campaign, and go to **Ads**. Choose the ad and click **Edit**.
+  </Step>
+  <Step title="Find the Tracking section">
+    Scroll down to the **Tracking** section.
+  </Step>
+  <Step title="Create the URL parameters">
+    Click **Build a URL parameter**.
+  </Step>
+  <Step title="Fill in the parameters">
+    Fill in the fields like this:
+
+    1. **Campaign Source**: type `fb_ad`.
+    2. **Campaign Medium**: choose `{{adset.name}}` from the menu.
+    3. **Campaign Name**: choose `{{campaign.name}}`.
+    4. **Campaign Content**: choose `{{ad.name}}`.
+    5. Click **Add parameter**.
+    6. In **Parameter name**, type `campaign_id` and choose `{{campaign.id}}` as the value.
+    7. Click **Apply** to save.
+  </Step>
+</Steps>
+
+<Note>
+Meta takes a while to review and approve your ads. Once approved, they start recording UTM parameters in Chateea.
+</Note>
+
+If you use a single destination site, the result will look like this:
+
+```text
+https://tusitio.com/?utm_source=fb_ad&utm_medium={{adset.name}}&utm_campaign={{campaign.name}}&utm_content={{ad.name}}&campaign_id={{campaign.id}}
+```
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="I don’t see the UTM parameters in the ad preview">
+    That’s normal. Facebook doesn’t add UTM parameters when you preview the ad. They appear when someone clicks the published ad.
+  </Accordion>
+  <Accordion title="My contacts have no first-attribution data">
+    First attribution is recorded only at the entry points listed above. If the contact came in another way, for example through an import or a direct call to a number pool number, it’s left empty.
+  </Accordion>
+  <Accordion title="I changed something in my ad and now the report doesn’t add up">
+    Campaign, ad set, and ad names must be unique and shouldn’t change during their lifetime. If you change a name without creating a new item, the data stays linked to the original.
+  </Accordion>
+  <Accordion title="I don’t have a business account or Ads Manager">
+    First create your [Meta business portfolio](https://www.facebook.com/business/help/1710077379203657) and then your [ad account](https://www.facebook.com/business/help/407323696966570).
+  </Accordion>
+  <Accordion title="I use lead ads. Do I still need UTMs?">
+    Yes. We recommend adding UTM parameters to lead ads too, so you get more complete reports.
+  </Accordion>
+  <Accordion title="Do I put the UTMs in tracking or in the destination URL?">
+    In the **Tracking** section. That way each click or visit is recorded with its unique fbclid.
+  </Accordion>
+  <Accordion title="What is the Objectives menu in the report for?">
+    The **Objectives** menu, at the top left of the ads report, shows what goal the business had when it created the campaign, so you can filter and compare campaigns with the same purpose.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Facebook report terms" icon="book" href="/en/informes/terminos-de-informes-de-anuncios-de-facebook">
+    What each metric in the report means.
+  </Card>
+  <Card title="Troubleshoot the Facebook report" icon="circle-question" href="/en/informes/solucionar-problemas-de-anuncios-de-facebook">
+    Check your setup step by step.
+  </Card>
+  <Card title="The Facebook Conversions API isn’t working" icon="bolt" href="/en/automatizaciones/conversion-api-de-facebook-no-funciona">
+    Diagnose event sending from your workflows.
+  </Card>
+  <Card title="Reports and attribution" icon="chart-line" href="/en/informes/introduccion">
+    Why tagging the source is the foundation of everything.
+  </Card>
+</CardGroup>

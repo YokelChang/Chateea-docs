@@ -1,0 +1,152 @@
+---
+title: "Your contacts’ attribution sources"
+description: "Understand first and last attribution, what each source means, and how Chateea decides which one to assign."
+icon: "route"
+---
+
+Attribution tells you which channel or source each contact came from. With that data you know which channels bring the most customers and where it’s worth investing. For example, if you advertise on Facebook and Google, attribution shows you which of the two generates more leads in Chateea.
+
+In this guide you’ll see what first and last attribution are, where to check them, what each source means, and how Chateea decides which one to assign.
+
+## First attribution and latest attribution
+
+Each contact always keeps both:
+
+- **First attribution:** the contact’s first recorded interaction with your business, for example when they submit your contact form. It never changes.
+- **Latest attribution:** the last recorded interaction. For example, if after filling out the form they buy through a two-step order form, that purchase becomes the latest attribution. It changes with each new recorded interaction.
+
+When the contact is created:
+
+- **First attribution** is their first recorded interaction, usually their first visit to your site or an interaction with any of the sources below.
+- **Latest attribution** is their last interaction before becoming a contact.
+
+## Where to see a contact’s attribution
+
+Go to **Contacts**, open the contact’s profile and, in the **Activity** tab, find the attribution data in the right column, at the bottom.
+
+## Source types
+
+| Source | Where the contact comes from |
+| --- | --- |
+| **Paid Search** | Paid search campaigns, such as Google Ads |
+| **Paid Social** | Paid ads on social networks, such as Facebook and Instagram |
+| **Direct traffic** | No source indication: they typed the URL by hand or came in without parameters |
+| **Organic search** | Unpaid results from search engines such as Google, Bing, Yahoo, or DuckDuckGo |
+| **Social media** | Social network sites or apps, for example when someone shares your content and their followers click |
+| **Referral** | Other websites that link to yours (that aren’t search engines or social networks) |
+| **Other** | Inbound calls, SMS, emails, WhatsApp, Facebook messages, or other sources not covered |
+| **CRM UI** | Contacts created by hand inside Chateea |
+| **Third party** | Contacts created by an external integration, such as Zapier |
+
+### Paid search (Google Ads)
+
+For a contact to be attributed to Google Ads, the destination URL must carry the exact UTM parameters. They’re case-sensitive:
+
+```text
+https://tupagina.com?utm_source=adwords&utm_medium={adname}&utm_campaign={campaignname}&utm_content={adgroupname}&utm_keyword={keyword}&utm_matchtype={matchtype}&campaign_id={campaignid}&ad_group_id={adgroupid}&ad_id={creative}
+```
+
+| Name | Parameter | Value |
+| --- | --- | --- |
+| UTM Source | `utm_source` | `adwords` |
+| UTM Medium | `utm_medium` | `{adname}` |
+| UTM Campaign | `utm_campaign` | `{campaignname}` |
+| UTM Content | `utm_content` | `{adgroupname}` |
+| UTM Keyword | `utm_keyword` | `{keyword}` |
+| Match Type | `utm_matchtype` | `{matchtype}` |
+| Campaign ID | `campaign_id` | `{campaignid}` |
+| Ad Group ID | `ad_group_id` | `{adgroupid}` |
+| Ad ID | `ad_id` | `{creative}` |
+
+Google Ads fills in the values in braces automatically. The full setup is in [Set up Google Ads reports](/en/informes/configurar-informes-de-google-ads).
+
+### Paid social (Facebook and Instagram)
+
+For Meta ads, use these exact parameters:
+
+```text
+https://tupagina.com?utm_source=fb_ad&utm_medium={{adset.name}}&utm_campaign={{campaign.name}}&utm_content={{ad.name}}&campaign_id={{campaign.id}}
+```
+
+| Name | Parameter | Value |
+| --- | --- | --- |
+| UTM Source | `utm_source` | `fb_ad` |
+| UTM Medium | `utm_medium` | `{{adset.name}}` |
+| UTM Campaign | `utm_campaign` | `{{campaign.name}}` |
+| UTM Content | `utm_content` | `{{ad.name}}` |
+| Campaign ID | `campaign_id` | `{{campaign.id}}` |
+
+See [Set up Facebook Ads reports](/en/informes/configurar-informes-de-anuncios-de-facebook).
+
+### Direct traffic and organic search
+
+- Under **direct traffic**, click the source to see the source URLs of those visits.
+- Under **organic search**, click the source to see the keywords. If you see “Unknown (SSL),” it’s because the search engine encrypts its users’ search terms, as Google does.
+
+## Which actions record attribution
+
+In the same session, the contact must do at least one of these actions:
+
+1. Submit a form or survey.
+2. Book on a calendar.
+3. Send their details through the chat widget.
+4. Submit an order form (one-step or two-step).
+
+Chateea forms, surveys, calendars, chat widgets, and order forms record attribution automatically. Forms on other sites can do it too if you use [external tracking](/sitios/seguimiento-externo), which detects compatible forms and captures UTM parameters, page URL, and session data.
+
+## How Chateea decides the source
+
+Chateea checks the full page URL and the referring domain (if there is one) and applies these rules in order. It keeps the first one that matches:
+
+| Order | Rule | Source |
+| --- | --- | --- |
+| 1 | `utm_source` contains `adwords` | Paid search |
+| 2 | There’s a Google click identifier (`gclid`, `wbraid`, or `gbraid`) or a Microsoft one for Bing/Yahoo (`msclkid`) | Paid search |
+| 3 | There’s `utm_source`, `utm_medium`, or `utm_campaign` and the referring domain is google.com | Paid search |
+| 4 | `utm_source` contains `fb_ad` (Facebook), `linkedin_ad` (LinkedIn), `twitter_ad` (X/Twitter), or `reddit_ad` (Reddit), or there’s `ctwa_clid` (WhatsApp conversations from ads) | Paid social |
+| 5 | The referring domain is a social network | Social media |
+| 6 | The referring domain is a search engine (Google, Yahoo, Bing, DuckDuckGo) | Organic search |
+| 7 | The referring domain is neither a social network nor a search engine | Referral |
+| 8 | There’s no referring domain or URL with parameters | Direct traffic |
+| 9 | The lead came in by call, SMS, email, WhatsApp, Facebook message, or another source not covered | Other |
+| 10 | The lead was created by hand in the CRM | CRM UI |
+| 11 | The lead was created with a third-party integration, such as Zapier | Third party |
+
+<Warning>
+  `utm_source=facebook` is no longer used for Meta ads. Always use `fb_ad`.
+</Warning>
+
+## If attribution isn’t recorded
+
+<AccordionGroup>
+  <Accordion title="Check spaces, typos, and capitalization">
+    Parameters are case-sensitive. Copy and paste the templates from this guide into the **final URL** (the page the person lands on when they click the ad) and check that there are no extra spaces.
+  </Accordion>
+  <Accordion title="Make the conversion happen on the final URL">
+    Parameters are recorded only if the person submits the form on the same page they reached from the ad. If they click a button that takes them to another page to fill out the form, the parameters are lost. Use a pop-up or a section with the form on the landing page itself.
+  </Accordion>
+  <Accordion title="Don’t add your own UTM parameters">
+    Don’t modify or add parameters to the Google Ads and Meta templates. Doing so can cause incomplete data or nothing being recorded.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  For advanced tracking and attribution setups outside Chateea, you may want help from a digital advertising specialist.
+</Tip>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Set up Google Ads reports" icon="google" href="/en/informes/configurar-informes-de-google-ads">
+    Connect your account and add the UTM template.
+  </Card>
+  <Card title="Attribution and UTM filters in widgets" icon="filter" href="/en/informes/filtros-de-atribucion-y-utm-en-widgets">
+    Use attribution in your dashboards.
+  </Card>
+  <Card title="Traffic sources in analytics" icon="chart-column" href="/sitios/fuentes-de-trafico-en-analisis">
+    How visits to your sites are classified.
+  </Card>
+  <Card title="Reports and attribution" icon="chart-line" href="/en/informes/introduccion">
+    How to read your numbers to decide better.
+  </Card>
+</CardGroup>

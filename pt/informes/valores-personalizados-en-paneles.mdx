@@ -1,0 +1,159 @@
+---
+title: "Valores personalizados em painéis e relatórios"
+description: "Insira dados dinâmicos da sua conta, do usuário ou seus valores personalizados em widgets e elementos do painel."
+icon: "code"
+---
+
+Os valores personalizados permitem inserir dados dinâmicos nos seus painéis e relatórios personalizados. Em vez de digitar à mão o nome do negócio, um endereço ou um link, você insere um marcador como `{{ location.name }}` e a Chateea o substitui pelo valor real quando alguém abre o painel.
+
+Assim, o mesmo painel se adapta sozinho à conta e ao usuário que o está vendo, e quando um dado muda você o atualiza em um único lugar.
+
+## Quem pode usá-los
+
+Somente quem pode **editar** o painel ou o relatório pode inserir valores personalizados. Quem tem apenas acesso de leitura vê o valor já preenchido.
+
+## Para que servem
+
+- **Reutilizar um painel:** o mesmo layout mostra a informação correta sem criar cópias.
+- **Mostrar dados da sua conta:** nome, endereço, telefone ou site são preenchidos sozinhos.
+- **Personalizar por usuário:** mostre o nome ou a função de quem está vendo o painel.
+- **Usar seus próprios valores:** aqueles que você já criou em **Configurações → Valores personalizados**.
+- **Menos manutenção:** você muda o valor de origem uma vez e ele é atualizado em todos os painéis que o usam.
+
+## Onde podem ser usados
+
+Sempre que você vir o botão `{}` ao lado de um campo de texto, esse campo aceita valores personalizados:
+
+| Local | Exemplo |
+| --- | --- |
+| **Condições de widgets** | No valor de uma condição, em vez de um texto fixo |
+| **Elemento Incorporar** | Dentro da URL, por exemplo `https://tuherramienta.com/embed/{{ location.id }}/inicio` |
+| **Elemento Título** | `{{ location.name }}: painel de desempenho` |
+| **Elemento Caixa de texto** | Dentro do editor de texto; o valor aparece como texto normal |
+
+<Note>
+  O elemento Imagem não aceita valores personalizados. Se a imagem estiver disponível em uma URL, você pode mostrá-la com um elemento **Incorporar** que use um valor personalizado.
+</Note>
+
+## Valores disponíveis
+
+Ao clicar em `{}`, abre-se um seletor com três categorias e uma barra de busca que pesquisa em todas:
+
+### Conta
+
+Dados da conta da Chateea em que o painel está sendo visto: ID, nome, e-mail, telefone, site, endereço, cidade, estado ou província, país, CEP e fuso horário. Por exemplo, `{{ location.address }}` mostra o endereço da sua conta.
+
+### Usuário
+
+Dados do usuário que fez login: ID, e-mail, telefone, função, tipo, nome, sobrenome, nome e nome completo.
+
+### Valores personalizados
+
+Todos os valores que você criou em **Configurações → Valores personalizados**, organizados por pasta. Por exemplo, um horário de atendimento, um telefone de suporte, um link interno ou o tema semanal de um treinamento: `{{ custom_values.tema_semanal }}`.
+
+## Inserir um valor em uma condição de widget
+
+<Steps>
+  <Step title="Entre no modo de edição">
+    Abra o painel e ative o modo de edição.
+  </Step>
+  <Step title="Abra as condições do widget">
+    Adicione ou edite um widget e vá para a aba **Condições**.
+  </Step>
+  <Step title="Defina a condição">
+    Escolha o campo (por exemplo, **Endereço**) e o operador (por exemplo, **É**).
+  </Step>
+  <Step title="Insira o valor">
+    Clique em `{}` no campo de valor, pesquise ou navegue por **Conta**, **Usuário** ou **Valores personalizados** e selecione o que quiser. O marcador aparecerá no campo.
+  </Step>
+  <Step title="Salve">
+    Clique em **Salvar** no widget e depois salve as alterações do painel.
+  </Step>
+</Steps>
+
+## Inserir um valor em um elemento do painel
+
+<Steps>
+  <Step title="Entre no modo de edição">
+    Abra o painel e ative o modo de edição.
+  </Step>
+  <Step title="Adicione ou edite um elemento">
+    Clique em **Adicionar elemento** e escolha **Incorporar**, **Título** ou **Caixa de texto**, ou edite um existente.
+  </Step>
+  <Step title="Insira o valor">
+    Clique em `{}` ao lado do campo, escolha a categoria e o valor. Você pode combinar texto fixo com vários marcadores.
+  </Step>
+  <Step title="Salve e confira">
+    Salve o elemento e o painel. Mude para o modo de visualização para ver o valor já preenchido.
+  </Step>
+</Steps>
+
+## Criar um novo valor personalizado
+
+Se o dado que você precisa ainda não existe:
+
+<Steps>
+  <Step title="Acesse as configurações">
+    Entre em **Configurações → Valores personalizados**.
+  </Step>
+  <Step title="Crie o valor">
+    Clique em **+ Adicionar valor personalizado**, escreva o nome e o valor e, se quiser, atribua-o a uma pasta.
+  </Step>
+  <Step title="Salve e use">
+    Clique em **Criar**. O valor aparecerá no seletor `{}` dentro de **Valores personalizados**.
+  </Step>
+</Steps>
+
+## O que acontece se um valor estiver vazio
+
+Se um marcador não tiver valor, ele aparece **em branco** no modo de visualização. Para evitar isso:
+
+- Para os dados de **Conta** e **Usuário**, complete o perfil do negócio e o perfil de usuário em **Configurações**.
+- Para os seus **valores personalizados**, confirme que o valor existe e tem conteúdo em **Configurações → Valores personalizados**.
+
+## Solução de problemas
+
+| Problema | O que verificar |
+| --- | --- |
+| O botão `{}` não aparece | Esse campo não aceita valores personalizados. |
+| Não encontro meu valor personalizado | Confirme que ele foi criado e salvo em **Configurações → Valores personalizados**. |
+| Aparece um espaço em branco | O valor está vazio na sua conta ou no perfil do usuário. |
+| Aparecem dados de outra conta | Os dados de conta vêm da conta que está aberta; confirme que você está na correta. |
+| Aparecem dados de outro usuário | Os dados de usuário sempre correspondem a quem fez login. |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso misturar texto fixo e marcadores no mesmo campo?">
+    Sim. Por exemplo: `Boas-vindas à {{ location.name }}. Nosso endereço é {{ location.address }}.`
+  </Accordion>
+  <Accordion title="Posso usar valores de conta, de usuário e personalizados no mesmo painel?">
+    Sim, em qualquer campo que tenha o botão `{}`.
+  </Accordion>
+  <Accordion title="Eles são atualizados se eu abrir o painel a partir de outra conta?">
+    Sim. Os marcadores sempre são preenchidos com os dados da conta ativa.
+  </Accordion>
+  <Accordion title="Quem apenas visualiza o painel pode inserir valores?">
+    Não. Somente os editores. Os demais veem os valores já preenchidos.
+  </Accordion>
+  <Accordion title="Eles funcionam nos relatórios personalizados?">
+    Sim, nos campos compatíveis dos relatórios personalizados.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Títulos, textos e imagens" icon="heading" href="/pt/informes/titulos-textos-e-imagenes-en-el-panel">
+    Adicione elementos ao painel.
+  </Card>
+  <Card title="Incorporar conteúdo externo" icon="window-maximize" href="/informes/incrustar-contenido-externo-en-el-panel">
+    Mostre páginas externas dentro do painel.
+  </Card>
+  <Card title="Personalizar widgets" icon="sliders" href="/informes/personalizar-widgets">
+    Configure condições e filtros.
+  </Card>
+  <Card title="Variáveis e campos personalizados" icon="code" href="/pt/configuracion/introduccion-3">
+    Como funcionam as variáveis na Chateea.
+  </Card>
+</CardGroup>

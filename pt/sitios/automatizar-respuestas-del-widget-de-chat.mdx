@@ -1,0 +1,134 @@
+---
+title: "Automatizar respostas do widget de chat Tudo em um"
+description: "Dispare fluxos de trabalho quando um cliente responder por um widget de chat Tudo em um específico e direcione cada conversa."
+icon: "bolt"
+---
+
+Quando um cliente escreve pelo widget de chat **Tudo em um** (All-in-One) do seu site, você pode disparar um fluxo de trabalho na hora: confirmar que recebeu a mensagem, atribuí-la à pessoa certa, adicionar uma tag ou avisar sua equipe. O segredo está no gatilho **Cliente respondeu** (Customer Replied) e nos filtros dele, que permitem limitar o fluxo a um tipo de chat e a um widget específico.
+
+## Como o gatilho funciona
+
+O gatilho é configurado em camadas. O fluxo só é executado quando todas são atendidas:
+
+| Camada | O que você define | Opções |
+| --- | --- | --- |
+| **1. Evento** | O que precisa acontecer | **Cliente respondeu**: o cliente envia uma mensagem |
+| **2. Canal de resposta** | Por onde a mensagem chega | **Chat Tudo em um** |
+| **3. Tipo de chat** | Qual experiência de chat | **Widget de chat** ou **Chat ao vivo** |
+| **4. Configuração específica** | Qual widget exatamente | O widget ou a configuração de chat ao vivo que você escolher |
+
+Os filtros das camadas 3 e 4 só aparecem depois que você escolhe **Chat Tudo em um** como canal de resposta.
+
+## Antes de começar
+
+- Ter pelo menos um widget de chat **Tudo em um** configurado.
+- Ter acesso à **Automação**.
+- Se for atribuir conversas, ter os usuários ou equipes criados.
+- Se for usar tags ou pipelines, definir antes como vai nomeá-los.
+
+## Como configurar
+
+<Steps>
+  <Step title="Crie ou abra um fluxo de trabalho">
+    Vá em **Automação → Fluxos de trabalho**, clique em **Criar fluxo de trabalho** (ou abra um existente) e selecione **Adicionar gatilho** (Add Trigger).
+  </Step>
+  <Step title="Escolha o gatilho">
+    Selecione **Cliente respondeu**. O painel de configuração será aberto.
+  </Step>
+  <Step title="Defina o canal de resposta">
+    No menu suspenso **Canal de resposta**, escolha **Chat Tudo em um**. Com isso, aparecem os filtros avançados.
+  </Step>
+  <Step title="Escolha o tipo de chat">
+    Em **Tipo de chat**, selecione **Widget de chat** se quiser as respostas que chegam pela interface do widget, ou **Chat ao vivo** se quiser as respostas associadas a uma configuração de chat ao vivo.
+  </Step>
+  <Step title="Selecione a configuração exata">
+    O último menu suspenso muda conforme o tipo de chat: **O widget de chat é** ou **O chat ao vivo é**. Escolha o widget ou a configuração específica. Só aparecem as opções correspondentes.
+  </Step>
+  <Step title="Salve o gatilho">
+    Clique em **Salvar gatilho**. A partir de agora, o fluxo só é executado com as respostas que chegam por essa configuração.
+  </Step>
+</Steps>
+
+## Ideias de uso
+
+### Confirmação automática
+
+Gatilho limitado ao seu widget de suporte. Ações:
+
+- Enviar uma mensagem: "Recebemos sua mensagem e respondemos em alguns minutos".
+- Atribuir o contato a alguém da equipe.
+- Adicionar a tag `respuesta-recibida`.
+- Opcional: criar uma tarefa interna.
+
+Escreva uma confirmação curta e com tom humano, não como um aviso de sistema.
+
+### Direcionamento por área (vendas ou suporte)
+
+Crie um fluxo por widget:
+
+- **Widget de vendas:** atribuir a um vendedor (ou em rodízio), adicionar a tag `consulta-ventas`, criar uma oportunidade e avisar a equipe comercial.
+- **Widget de suporte:** atribuir a um atendente de suporte, adicionar a tag `soporte`, criar uma tarefa de atendimento e enviar uma mensagem de confirmação.
+
+### Alerta de alta prioridade
+
+Para um widget dedicado a clientes-chave: enviar uma notificação interna, criar uma tarefa de alta prioridade, adicionar a tag `vip` e atribuir a alguém mais experiente.
+
+### Qualificação conforme a mensagem
+
+No seu widget principal, adicione condições:
+
+- Se a mensagem contiver "preço" ou "custo", adicione a tag `interes-precio`.
+- Se contiver "cancelar" ou "reembolso", adicione a tag `riesgo-de-baja`.
+- Direcione para a equipe certa e envie uma pergunta de acompanhamento.
+
+### Escalonamento se ninguém responder
+
+Para uma configuração de chat ao vivo:
+
+1. Espere 10 minutos.
+2. Se não houve resposta (conforme o indicador que você escolher), avise um usuário reserva, reatribua a conversa e ofereça ao cliente retornar a ligação.
+
+### Vários sites ou marcas
+
+- Crie um fluxo por widget.
+- Use nomes claros, por exemplo `Resposta - Widget suporte - Direcionamento`.
+- Mantenha as mesmas regras de tags em todos.
+- Não misture widgets sem relação no mesmo fluxo.
+
+## Boas práticas
+
+- Se você tem vários widgets, sempre selecione a configuração específica.
+- Mantenha a lógica de direcionamento separada em fluxos pequenos.
+- Não combine a lógica de **Widget de chat** e **Chat ao vivo** no mesmo fluxo, a menos que seja intencional.
+- Revise seus fluxos a cada trimestre para evitar gatilhos sobrepostos.
+
+## Solução de problemas
+
+<AccordionGroup>
+  <Accordion title="Chat Tudo em um não aparece no canal de resposta">
+    Confirme que o gatilho escolhido é **Cliente respondeu** e que você tem pelo menos um widget de chat Tudo em um criado na sua conta.
+  </Accordion>
+  <Accordion title="O widget que procuro não aparece">
+    Mude o tipo de chat (Widget de chat ou Chat ao vivo) e confirme que esse widget existe e está ativo.
+  </Accordion>
+  <Accordion title="O fluxo é executado quando não deveria">
+    Verifique se você escolheu a configuração específica, procure fluxos duplicados e confirme que não há outros gatilhos com condições sobrepostas.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Lista de gatilhos" icon="bolt" href="/pt/automatizaciones/lista-de-disparadores">
+    Todos os gatilhos disponíveis nos fluxos.
+  </Card>
+  <Card title="Primeiros passos com fluxos de trabalho" icon="diagram-project" href="/pt/automatizaciones/primeros-pasos-con-flujos-de-trabajo">
+    Crie sua primeira automação.
+  </Card>
+  <Card title="Atribuir contatos automaticamente" icon="users" href="/pt/automatizaciones/asignar-contactos-a-usuarios-automaticamente">
+    Distribua as conversas entre sua equipe.
+  </Card>
+  <Card title="Chat ao vivo em Conversas" icon="comments" href="/pt/conversaciones/chat-en-vivo">
+    Atenda seus visitantes em tempo real.
+  </Card>
+</CardGroup>

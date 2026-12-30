@@ -1,0 +1,129 @@
+---
+title: "Por que o código de rastreamento não é copiado ao duplicar uma página"
+description: "Entenda por que a cópia não inclui o código da página e como configurá-lo de novo sem duplicar eventos."
+icon: "code"
+---
+
+Quando você copia uma etapa de funil ou uma página de site, o código de rastreamento que estava adicionado diretamente nessa página **não é copiado**. É proposital: assim você evita que pixels antigos, scripts de análise ou eventos de conversão acabem funcionando na página errada. Aqui explicamos por que isso acontece, qual é a diferença entre o rastreamento por página e o do funil ou site inteiro, e como configurá-lo de novo com segurança.
+
+## O que acontece ao copiar uma página
+
+O design e o conteúdo da página são duplicados, mas a cópia começa com a área de **Código de rastreamento** vazia. Se você abrir o código de rastreamento da página copiada, não verá o script que a original tinha.
+
+<Warning>
+Antes de adicionar código à página copiada, verifique se esse mesmo script já está configurado no nível do funil ou do site. Se você instalá-lo nos dois níveis, terá visitas, eventos ou conversões duplicados.
+</Warning>
+
+## Por que ele não é copiado
+
+Os scripts de uma página costumam estar ligados a algo específico: uma campanha, um evento de conversão, uma propriedade de análise ou uma conta de anúncios. Se fossem copiados automaticamente, você poderia:
+
+- **Duplicar eventos:** a mesma visita ou conversão seria registrada mais de uma vez.
+- **Executar scripts onde não deve:** um evento pensado para uma página funcionaria em outra.
+- **Atribuir resultados errados:** os dados de anúncios e análise deixariam de corresponder à página certa.
+- **Compartilhar identificadores sem querer:** pixels ou IDs de rastreamento poderiam acabar em páginas reaproveitadas para outro fim.
+
+Ao começar do zero, você decide com calma o que a nova página deve medir e em que nível é melhor instalar o código.
+
+## Rastreamento por página ou para o funil ou site inteiro
+
+| Tipo | Use para | Onde se adiciona |
+| --- | --- | --- |
+| **Por página** | Scripts ou eventos que só devem ser executados em uma etapa ou página específica, como uma conversão na página de agradecimento. | No construtor, pelo ícone de **Código de rastreamento**: **Rastreamento no cabeçalho** ou **Rastreamento no rodapé**. |
+| **Para o funil ou site inteiro** | Scripts que devem ser executados em todas as páginas, como o código base do Google Analytics ou do pixel da Meta. | Nas **Configurações** do funil ou site, nos campos de código de rastreamento do **Head** ou do **Body**. |
+
+## Como adicionar o código depois de copiar uma página
+
+### Só em uma página
+
+<Steps>
+<Step title="Abra a página copiada">
+Vá em **Sites → Funis** ou **Sites → Sites**, abra o funil ou site e entre no construtor da página copiada.
+</Step>
+<Step title="Abra o código de rastreamento">
+Clique no ícone de **Código de rastreamento** do construtor.
+</Step>
+<Step title="Cole o script">
+Cole o script próprio dessa página em **Rastreamento no cabeçalho** ou em **Rastreamento no rodapé**, conforme a orientação do fornecedor.
+</Step>
+<Step title="Salve e teste">
+Clique em **Salvar** e teste a página antes de enviar tráfego real.
+</Step>
+</Steps>
+
+### No funil ou site inteiro
+
+<Steps>
+<Step title="Abra as configurações">
+Entre no funil ou site e abra as **Configurações**.
+</Step>
+<Step title="Cole o script">
+Encontre os campos de código de rastreamento do **Head** ou do **Body** e cole o script onde o fornecedor indicar.
+</Step>
+<Step title="Salve e verifique">
+Salve as alterações e confira o script nas páginas publicadas que devem usá-lo.
+</Step>
+</Steps>
+
+<Tip>
+Se o script base já está nas configurações do funil ou site, não o repita na página. Adicione na página só o código do evento específico de que ela precisar, se houver.
+</Tip>
+
+## Como confirmar que o rastreamento funciona
+
+1. Salve e publique a página copiada quando ela estiver pronta para testes.
+2. Abra a versão publicada em uma nova janela do navegador.
+3. Faça a ação que você quer medir: ver a página, enviar um formulário ou chegar à confirmação.
+4. Use a ferramenta de teste do seu fornecedor de análise ou publicidade, se houver, para confirmar que ele recebeu o evento.
+5. Confira que o evento está associado à página ou URL certa.
+6. Verifique que o evento é registrado apenas a quantidade de vezes esperada.
+7. Se precisar investigar mais, use as ferramentas de desenvolvedor do navegador e a atividade de rede.
+
+<Note>
+O código de rastreamento pode ser inserido de forma dinâmica no navegador, então talvez você não o veja em **Ver código-fonte**. Para validá-lo, use as ferramentas de teste do fornecedor ou a aba de rede do navegador.
+</Note>
+
+## Solução de problemas
+
+| Problema | O que verificar |
+| --- | --- |
+| O rastreamento sumiu ao copiar a página | É o esperado. Abra a página copiada e adicione o script correto se ainda precisar dele. |
+| A página copiada não registra eventos | Confira tanto o código de rastreamento da página quanto as configurações do funil ou site para confirmar onde está instalado. |
+| Os eventos são registrados duas vezes | Veja se o mesmo script está instalado na página e nas configurações do funil ou site. |
+| Na cópia é disparada a conversão errada | Verifique se a página usa o código de evento, o ID de rastreamento, a propriedade de análise, o pixel e a URL de destino corretos. |
+| O código não aparece no código-fonte | Ele pode ser inserido dinamicamente. Teste com as ferramentas de rede do navegador ou do fornecedor. |
+| Um código personalizado afeta a aparência da página | Remova temporariamente o código personalizado, o código de rastreamento da página e o CSS personalizado para isolar o script que causa o problema. |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Sempre preciso adicionar o script de novo?">
+Não. Se o script está configurado no nível do funil ou site, a página copiada já recebe o rastreamento base sem precisar de outra cópia.
+</Accordion>
+<Accordion title="Posso usar rastreamento por página em uma página de agradecimento?">
+Sim. É justamente o caso ideal: um evento de conversão que só deve ser executado nessa página.
+</Accordion>
+<Accordion title="Posso configurar o Google Analytics ou o pixel da Meta para o site inteiro?">
+Sim. Se o script base precisa ser executado em todas as páginas, use as configurações de rastreamento do funil ou site e adicione os eventos específicos só onde forem necessários.
+</Accordion>
+<Accordion title="Ao copiar uma página, as estatísticas dela também são copiadas?">
+Não. A cópia é uma página ou etapa independente. As estatísticas históricas da página original não são transferidas.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Códigos de rastreamento e pixels" icon="code" href="/pt/sitios/codigos-de-seguimiento-y-pixeles">
+Instale scripts e pixels nos seus funis e sites.
+</Card>
+<Card title="Pixel ID para rastreamento de eventos" icon="bullseye" href="/pt/sitios/comprender-el-pixel-id-para-el-seguimiento-de-eventos-en-tu">
+Entenda como seus eventos são identificados.
+</Card>
+<Card title="Token de acesso da API de Conversões da Meta" icon="key" href="/sitios/configurar-el-token-de-acceso-a-la-api-de-meta-conversions">
+Envie conversões à Meta pelo servidor.
+</Card>
+<Card title="Importar páginas entre funis e sites" icon="file-import" href="/sitios/importar-paginas-entre-embudos-y-sitios">
+Reaproveite páginas em outros funis ou sites.
+</Card>
+</CardGroup>

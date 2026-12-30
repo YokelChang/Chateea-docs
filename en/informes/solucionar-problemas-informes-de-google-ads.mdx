@@ -1,0 +1,86 @@
+---
+title: "Troubleshoot the Google Ads report"
+description: "Check the integration, the UTM template, and campaign names when data is missing from the Google Ads report."
+icon: "wrench"
+---
+
+If your Google Ads report in Chateea shows no leads, shows incomplete data, or repeats ads, it’s almost always due to one of three things: the integration, the tracking template, or your campaign names. Check these points in order.
+
+## 1. Check the Google Ads integration
+
+<Steps>
+  <Step title="Confirm it’s connected">
+    Go to **Settings → Integrations → Google Ads** and verify that the integration shows as connected.
+  </Step>
+  <Step title="Check the connected email">
+    The connected Gmail address must be the same one associated with your Google Ads account.
+  </Step>
+  <Step title="Check the permissions">
+    That user must have the highest permission level (administrator) on your Google Ads account.
+  </Step>
+</Steps>
+
+<Note>
+  The connected Google account must be listed as a **user** (with a standard or administrator role) inside the Google Ads account. It can’t have only a manager account role.
+</Note>
+
+## 2. Use the tracking template in only one place
+
+You can add the UTM template in the account, campaign, or ad settings, but it must be at **only one** of those levels. If it’s in several, Google Ads applies the account → campaign → ad hierarchy and you may get unexpected results.
+
+<Warning>
+  The template is case-sensitive. Copy it **exactly** as it appears in [Set up Google Ads reporting](/en/informes/configurar-informes-de-google-ads), with no uppercase letters.
+</Warning>
+
+## 3. Use unique names
+
+Campaign, ad group, and ad names must be unique. If they repeat, the report will show duplicates across different ad groups or ads.
+
+### Incorrect setup
+
+| Campaign | ID | Ad group | Ad |
+| --- | --- | --- | --- |
+| Winter shoes | 12345 | Sport shoes 1 | Nike Sport Shoes 1 |
+| Winter shoes | 12345 | Sport shoes 2 | Nike Sport Shoes 1 |
+
+The ad “Nike Sport Shoes 1” is written the same way in two ad groups. If **Customer A** arrives through paid search, they’ll appear in the report’s leads column with that ad in both groups, because the name is repeated. This is what their URL would look like:
+
+```text
+https://ejemplo.com?utm_source=adwords&utm_medium=NikeSportShoes1&utm_campaign=Wintershoes&utm_content=sportshoes1&utm_keyword=sports&utm_matchtype=e&campaign_id=12345&ad_group_id=123456789&ad_id=sportshoes
+```
+
+### Correct setup
+
+| Campaign | ID | Ad group | Ad |
+| --- | --- | --- | --- |
+| Winter shoes | 12345 | Sport shoes 1 York | Nike Sport Shoes 1.1 York logo |
+| Winter shoes | 12345 | Sport shoes 2 John | Nike Sport Shoes 1.2 John logo |
+
+Each ad group and each ad has a different name, so every lead is attributed without ambiguity.
+
+## 4. Don’t rename active campaigns
+
+If you rename a campaign, ad group, or ad, the UTM parameters already generated don’t change: leads are still attributed to the old parameters. In the Google Ads report list you’ll see the new name, but the data will stop adding up sales, leads, and ROI because it keeps arriving under the old name.
+
+<Tip>
+  If you need a different name, create a new campaign, ad group, or ad instead of renaming the existing one.
+</Tip>
+
+## Other things to check
+
+- **The conversion must happen on the landing page.** If the person browses to another page before submitting the form, the UTM parameters are lost. See [Attribution sources](/en/informes/fuentes-de-atribucion).
+- **Install the preventive script** as a backup for the UTM template. See [Preventive tracking script for Google Ads](/en/informes/script-preventivo-de-seguimiento-google-ads).
+- **Enter the value of your won opportunities** so the report can calculate revenue and ROI. See [Google Ads report terms](/en/informes/terminos-de-informes-de-google-ads).
+
+If you checked everything and the problem persists, email Chateea support at **soporte@mail.chateea.com**.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Set up Google Ads reporting" icon="gear" href="/en/informes/configurar-informes-de-google-ads">
+    Connect your account and add the UTM template.
+  </Card>
+  <Card title="Attribution sources" icon="route" href="/en/informes/fuentes-de-atribucion">
+    How each contact’s source is classified.
+  </Card>
+</CardGroup>

@@ -1,0 +1,108 @@
+---
+title: "Copiar o código de um contador regressivo"
+description: "Insira seu contador em sites ou e-mails externos com Copiar código e ajuste startDate e uniqueID conforme o caso."
+icon: "code"
+---
+
+A função **Copiar código** fornece um trecho de código para inserir seu contador regressivo fora dos editores da Chateea: em um site feito em outra plataforma, no HTML de um e-mail enviado por outra ferramenta ou em um bloco de código de qualquer construtor. Assim você mostra a mesma contagem regressiva em todos os seus canais.
+
+## Quando usar Copiar código
+
+- **Em sites externos:** cole o trecho no HTML da sua página para mostrar ofertas com prazo, contagens regressivas para eventos ou lançamentos.
+- **Em e-mails enviados por outra plataforma:** insira o código no HTML do e-mail para que seus destinatários vejam a contagem regressiva.
+- **Em um bloco de código:** dentro dos editores da Chateea você não precisa dele, porque pode inserir o contador diretamente, mas pode usá-lo em um elemento de código.
+
+## Quais dados cada tipo de contador precisa
+
+| Tipo | Como funciona | Dados usados pelo código |
+| --- | --- | --- |
+| **Fixo** | Termina sempre no mesmo horário | Data de término |
+| **Recorrente** | Conta, reinicia e volta a contar | Data de início, duração e número de repetições |
+| **Dinâmico** | Cada pessoa tem o próprio prazo | Identificador único (`uniqueID`) e duração; a data de início depende de quando cada pessoa o ativa |
+
+## Preciso editar o código?
+
+| Onde você vai usar | Editar `startDate`? | Editar `uniqueID`? | Motivo |
+| --- | --- | --- | --- |
+| Site ou landing page (qualquer construtor) | Não, cole como está | Opcional; deixe o valor padrão, a menos que queira análise por página | Todos os visitantes veem o mesmo prazo |
+| E-mail estático (mesmo prazo para todos) | Sim, com o momento do envio, por exemplo `2025-01-01T15:30:00Z` | Você pode apagá-lo ou ignorá-lo | Todos compartilham o mesmo prazo |
+| E-mail dinâmico enviado pela Chateea | Sim, com `{{right_now.date_time_iso}}` | Deixe `{{contact.id}}` ou use outro campo do contato | A Chateea preenche essas variáveis no envio, então cada contato tem o próprio relógio |
+| E-mail dinâmico de outra plataforma | Sim, com a variável de “data e hora atual” dessa plataforma (por exemplo `*NOW*`) | Use a variável de identificador do contato dessa plataforma | Cada destinatário precisa do próprio início e do próprio identificador |
+
+<Info>
+**Conceitos-chave**
+
+- **Contador estático:** um único prazo compartilhado por todos.
+- **Contador dinâmico:** um prazo calculado para cada destinatário; por isso precisa de um `startDate` e um `uniqueID` próprios de cada pessoa.
+- **`startDate`** é o botão de partida do cronômetro. Se o construtor não conseguir calcular o “agora” automaticamente, você precisa informá-lo.
+- **`uniqueID`** é o número de série do cronômetro. Ele evita que o cache faça todos os destinatários verem a mesma imagem.
+</Info>
+
+## Como usar Copiar código
+
+<Steps>
+<Step title="Crie o contador">
+Configure seu contador com a data e hora de término, a aparência e o formato (dias, horas, minutos e segundos).
+</Step>
+<Step title="Copie o código">
+Abra o contador em **Marketing → Contadores regressivos** e clique em **Copiar código**, no canto superior direito.
+</Step>
+<Step title="Escolha o destino e o alinhamento">
+Selecione se o código será usado em um **e-mail** ou em um **site** e escolha o alinhamento que melhor combina com seu design.
+</Step>
+<Step title="Ajuste o identificador único (contadores dinâmicos)">
+Nos contadores dinâmicos, substitua `contact.id` dentro das chaves pelo identificador único que você quer usar para personalizar a contagem de cada pessoa. Por exemplo, se o seu identificador for `contact.no`, o trecho ficaria assim:
+
+```text
+...uniqueID={{contact.no}}&...
+```
+</Step>
+<Step title="Informe a data de início correta">
+O campo `startDate` é obrigatório quando o contador é usado em um bloco de código.
+
+- **E-mails enviados fora da Chateea:** coloque a data em que o e-mail foi enviado, mesmo que o gatilho seja a abertura ou o clique. Se você enviou o e-mail em 1º de janeiro de 2025 às 15:30 (UTC), substitua `startDate=YYYY-MM-DDTHH:mm:ss.sssZ` por `startDate=2025-01-01T15:30:00Z`.
+- **Contador dinâmico no editor de e-mails da Chateea:** substitua `startDate=YYYY-MM-DDTHH:mm:ss.sssZ` por `startDate={{right_now.date_time_iso}}`.
+</Step>
+</Steps>
+
+## Lista de verificação
+
+| Problema | O que conferir |
+| --- | --- |
+| O contador nunca começa | Se `startDate` tem uma data ISO real ou uma variável válida entre chaves duplas |
+| Todos veem o mesmo tempo | Se `uniqueID` é diferente para cada destinatário (uma variável, não um valor fixo) |
+| O fuso horário está errado | Se a data termina em `Z` (UTC) ou inclui o deslocamento horário, por exemplo `-05:00` |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Preciso modificar o código para usá-lo em um site da Chateea?">
+Não. O trecho padrão já funciona porque todos os visitantes compartilham o mesmo prazo.
+</Accordion>
+<Accordion title="O identificador único é mesmo opcional?">
+Só nos contadores estáticos. Nos dinâmicos ele é necessário; do contrário, todos os destinatários vão compartilhar a mesma imagem em cache.
+</Accordion>
+<Accordion title="Posso testar um contador dinâmico em um e-mail antes de enviar?">
+Sim. Envie um teste para você mesmo: as variáveis são preenchidas com os dados do seu próprio contato e você verá exatamente o que seus destinatários verão.
+</Accordion>
+<Accordion title="Preciso de Copiar código dentro dos editores da Chateea?">
+Não, porque você pode inserir o contador diretamente com o elemento dele. Mesmo assim, pode usar o código em um elemento de código, se preferir.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Contador em funis e sites" icon="globe" href="/marketing/temporizador-en-embudos-y-sitios">
+Insira o contador nas suas páginas.
+</Card>
+<Card title="Contador em e-mails" icon="envelope" href="/marketing/temporizador-en-correos">
+Adicione urgência às suas campanhas de e-mail.
+</Card>
+<Card title="Introdução aos contadores" icon="hourglass-half" href="/marketing/introduccion-temporizador-de-cuenta-regresiva">
+Tipos, usos e boas práticas.
+</Card>
+<Card title="Fuso horário nos contadores" icon="clock" href="/marketing/zona-horaria-en-temporizadores">
+Prazos no horário local de cada pessoa.
+</Card>
+</CardGroup>

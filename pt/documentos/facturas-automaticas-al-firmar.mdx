@@ -1,0 +1,131 @@
+---
+title: "Gerar faturas automaticamente ao assinar um documento"
+description: "Gere uma fatura no momento da assinatura para que seu cliente assine e pague na mesma etapa."
+icon: "file-invoice-dollar"
+---
+
+Com os documentos “2 em 1” da Chateea, seu cliente assina o contrato e paga na mesma etapa. Se o documento incluir uma lista de produtos, a assinatura gera automaticamente uma fatura (única ou recorrente), e o signatário principal pode ser redirecionado para pagá-la na hora. Menos etapas para o cliente e cobranças mais rápidas para você.
+
+## Enviar um documento que gera fatura
+
+<Steps>
+  <Step title="Crie o documento">
+    Acesse **Pagamentos → Documentos e contratos → Novo documento**.
+  </Step>
+  <Step title="Adicione o signatário principal">
+    Adicione o **signatário principal**: é quem recebe a fatura e quem paga.
+  </Step>
+  <Step title="Adicione a lista de produtos">
+    Insira uma **Lista de produtos**. Com **Mostrar imagem na lista**, você decide se a foto do produto aparece, e, se criar um produto pelo editor, pode enviar a imagem dele. Nas propriedades à direita, você pode marcar um produto como opcional e permitir que a quantidade seja editada.
+  </Step>
+  <Step title="Configure a cobrança">
+    Na seção **Pagamentos** do painel esquerdo, ajuste **Pagamento direto**, **Enviar fatura** e **Pagamento automático** (veja a tabela de configurações). Se houver produtos recorrentes, escolha também a frequência da fatura.
+  </Step>
+  <Step title="Envie o documento">
+    Clique em **Enviar**.
+  </Step>
+</Steps>
+
+## Que tipo de fatura é gerada
+
+| Produtos na lista | Fatura gerada |
+| --- | --- |
+| Somente produtos de pagamento único | Fatura única |
+| Pelo menos um produto recorrente | Fatura recorrente |
+| Produtos únicos e recorrentes marcados como opcionais | Depende do que o cliente selecionar. Se escolher apenas produtos únicos, a fatura é única. |
+
+<Note>
+Um documento só pode ter **uma frequência de cobrança recorrente**. Configure-a nos ajustes de frequência da fatura.
+</Note>
+
+## Configurações
+
+| Opção | Ativada | Desativada |
+| --- | --- | --- |
+| **Pagamento direto** | Se houver uma fatura no momento da assinatura, o signatário principal vai direto para a página de pagamento ao assinar. O e-mail com a fatura também é enviado. | Não há redirecionamento. O cliente paga pela fatura que recebe por e-mail, ou você a envia depois a partir dos rascunhos. |
+| **Enviar fatura** | A fatura é enviada por e-mail automaticamente quando é gerada (na assinatura ou conforme o cronograma). | A fatura fica como **rascunho** para você revisar e enviar manualmente. |
+| **Pagamento automático** | Salva o cartão (nos provedores compatíveis) e cobra automaticamente as próximas faturas da assinatura ou do cronograma de pagamentos. | O cliente paga cada fatura manualmente. |
+
+O pagamento automático afeta as cobranças recorrentes. Os produtos de pagamento único são cobrados no pagamento imediato.
+
+<Warning>
+Os modelos de Documentos e contratos não têm um botão de ativação do modo de teste. Para fazer testes, use uma experiência de pagamento que aceite modo de teste (como faturas ou links de pagamento) ou a configuração de testes do seu provedor de pagamentos.
+</Warning>
+
+## O que acontece na assinatura
+
+| Situação | Resultado |
+| --- | --- |
+| Fatura única | O signatário principal vai para a fatura para pagar imediatamente. |
+| Recorrente que começa na assinatura | O signatário principal vai pagar a primeira fatura imediatamente. |
+| Recorrente que começa mais tarde | Não há redirecionamento. A primeira fatura é criada e enviada conforme o cronograma. |
+
+Somente o **signatário principal** é redirecionado para o pagamento. Os demais signatários apenas assinam. Se **Enviar fatura** estiver ativado, o e-mail com a fatura também é enviado.
+
+## Automatizar com um modelo e um fluxo
+
+<Steps>
+  <Step title="Crie o modelo">
+    Acesse **Pagamentos → Documentos e contratos → Modelos → Novo modelo**.
+  </Step>
+  <Step title="Adicione assinatura e produtos">
+    Insira os campos de **Assinatura** e uma **Lista de produtos**. As etiquetas de tipo (único ou recorrente) aparecem automaticamente.
+  </Step>
+  <Step title="Defina o início da cobrança recorrente">
+    Se houver produtos recorrentes, escolha se o cronograma começa **na assinatura** ou em uma **data ou dia futuro**.
+  </Step>
+  <Step title="Configure a cobrança">
+    Ajuste **Pagamento direto**, **Enviar fatura** e **Pagamento automático**, e salve o modelo.
+  </Step>
+  <Step title="Envie com um fluxo">
+    Em **Automação → Fluxos de trabalho**, adicione a ação **Enviar documentos e contratos** e selecione o modelo. Quando o fluxo é disparado, o signatário recebe o documento e, ao assinar, aplica-se a mesma lógica de redirecionamento.
+  </Step>
+</Steps>
+
+## Acompanhamento
+
+- **Pagamentos → Documentos e contratos**: status do documento, da assinatura e do pagamento em um só lugar.
+- **Pagamentos → Faturas**: cada fatura com seu status de pagamento, o andamento do cronograma recorrente e os resultados do pagamento automático.
+
+## Casos especiais
+
+- **Exemplo semanal**: se o cronograma for “toda quinta-feira” e a assinatura for concluída em uma quinta, a primeira fatura é gerada imediatamente e o redirecionamento é aplicado. Se for assinado em outro dia, a primeira fatura sai na quinta-feira seguinte.
+- **Vários destinatários**: somente o signatário principal é redirecionado para pagar.
+- **Produtos misturados**: os produtos únicos são cobrados na primeira fatura e os recorrentes seguem o cronograma.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que meu cliente não foi redirecionado para o pagamento depois de assinar?">
+    Ou o **Pagamento direto** está desativado, ou não havia uma fatura no momento da assinatura (por exemplo, uma cobrança recorrente que começa mais tarde). Ative o **Pagamento direto** e, se for recorrente, configure o início **na assinatura**.
+  </Accordion>
+  <Accordion title="Onde vejo o andamento?">
+    Em **Documentos e contratos** você vê o status do documento e, em **Faturas**, o status de cada fatura, os cronogramas e os resultados do pagamento automático.
+  </Accordion>
+  <Accordion title="Posso combinar produtos únicos e recorrentes?">
+    Sim. As etiquetas da lista de produtos mostram o tipo de cada um. Os únicos são cobrados primeiro e os recorrentes continuam conforme o cronograma.
+  </Accordion>
+  <Accordion title="Eu tinha um cronograma de pagamentos no documento, mas a fatura não foi gerada">
+    Isso costuma acontecer quando uma das datas do cronograma fica depois da data de vencimento da fatura, algo comum se o primeiro pagamento foi configurado com uma data personalizada. Configure o primeiro pagamento como **Na assinatura do signatário principal** para que o cronograma se alinhe e a fatura seja gerada.
+  </Accordion>
+  <Accordion title="Posso enviar faturas em modo de teste a partir de um modelo?">
+    Não. Os modelos de Documentos e contratos não têm botão de ativação de modo real ou de teste. Para testar cobranças, use links de pagamento ou faturas com modo de teste, ou a configuração de testes do seu provedor.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Orçamentos com itens opcionais" icon="list-check" href="/pt/documentos/presupuestos-con-articulos-opcionales">
+    Deixe o cliente escolher extras.
+  </Card>
+  <Card title="Como criar faturas recorrentes" icon="rotate" href="/pt/pagos/facturas-recurrentes">
+    Cobranças periódicas a partir de Pagamentos.
+  </Card>
+  <Card title="Configurar provedores de pagamento" icon="credit-card" href="/pt/pagos/configurar-proveedores-pago">
+    Conecte Stripe, PayPal e outros.
+  </Card>
+  <Card title="Enviar modelos com fluxos de trabalho" icon="diagram-project" href="/pt/documentos/enviar-plantillas-con-flujos">
+    Automatize o envio de contratos.
+  </Card>
+</CardGroup>

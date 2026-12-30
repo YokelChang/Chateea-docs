@@ -1,0 +1,134 @@
+---
+title: "Usar campos de oportunidade em modelos de documentos"
+description: "Preencha seus modelos de documentos com dados de cada oportunidade, como orçamento ou data de fechamento."
+icon: "filter-circle-dollar"
+---
+
+Os campos personalizados de oportunidade permitem preencher seus modelos de documentos e contratos com dados de cada negócio em andamento: o orçamento do projeto, o tipo de serviço, a data de fechamento ou o nome do pacote contratado. Quando um fluxo de trabalho gera o documento, a Chateea substitui cada campo de mesclagem pelo valor salvo na oportunidade correspondente. Assim, você não precisa editar cada proposta manualmente e mantém a informação exata e consistente.
+
+## Por que usar dados da oportunidade e não do contato
+
+Os campos de contato guardam informações que não mudam entre negócios (nome, e-mail, endereço). Já os campos de oportunidade guardam informações de **uma negociação específica**. Um mesmo contato pode ter várias oportunidades abertas, cada uma com o próprio orçamento ou data, e o documento vai usar os valores da oportunidade que disparou o fluxo.
+
+Principais benefícios:
+
+- **Documentos mais rápidos:** envie propostas e contratos sem retocar valores nem datas.
+- **Dados exatos:** a informação sai direto do registro da oportunidade.
+- **Automação reutilizável:** um único modelo serve para todas as suas oportunidades e pipelines.
+- **Consistência:** toda a sua equipe envia documentos com o mesmo formato e estrutura.
+
+<Note>
+Estas instruções valem para **modelos** reutilizáveis, não para documentos individuais. Acesse **Pagamentos → Documentos e contratos → Modelos** e confirme que você está na aba **Modelos**. Enquanto você edita um modelo, o endereço do navegador inclui `/templates/`.
+</Note>
+
+## Antes de começar
+
+Para que os valores da oportunidade apareçam no documento, confira se tudo o que está abaixo é verdade:
+
+- O campo foi criado como campo personalizado de **oportunidade** (não de contato).
+- A oportunidade tem um valor salvo nesse campo.
+- A oportunidade está associada ao contato correto.
+- O modelo foi salvo antes de ser selecionado no fluxo.
+- O fluxo usa um gatilho relacionado a oportunidades.
+- O contato tem um e-mail válido.
+
+<Tip>
+Se o seu modelo tiver vários signatários (funções), atribua pelo menos um elemento preenchível à função **Contato** antes de usá-lo em um fluxo. Os dados de função que você digitar no fluxo substituem os valores padrão do modelo.
+</Tip>
+
+## Adicionar campos de oportunidade ao modelo
+
+Usar o menu de campos de mesclagem insere o código exato do campo e evita erros de digitação.
+
+<Steps>
+  <Step title="Abra o modelo">
+    Acesse **Pagamentos → Documentos e contratos → Modelos**. Clique em **+ Novo** ou abra um modelo existente.
+  </Step>
+  <Step title="Adicione um bloco de texto ou uma tabela">
+    Clique no ícone **+** e adicione um bloco de **Texto** ou uma **Tabela** onde quiser mostrar os dados da negociação.
+  </Step>
+  <Step title="Insira o campo de mesclagem">
+    Coloque o cursor no lugar exato e clique no ícone **Campos de mesclagem** (Merge Fields). Depois, escolha **Contato → Campos personalizados → Detalhes da oportunidade → nome do campo**.
+  </Step>
+  <Step title="Revise e salve">
+    Confirme que o código do campo aparece onde você precisa e clique em **Salvar**.
+  </Step>
+</Steps>
+
+<Tip>
+Selecione os campos pelo menu em vez de digitar um código genérico como `{{opportunity.xyz}}`. O menu insere a chave exata do campo escolhido.
+</Tip>
+
+## Usar o modelo em um fluxo de trabalho
+
+É o gatilho de oportunidade que dá à Chateea o contexto da negociação para preencher os campos.
+
+<Steps>
+  <Step title="Crie ou abra um fluxo">
+    Acesse **Automação → Fluxos de trabalho** e crie um fluxo novo ou abra um existente.
+  </Step>
+  <Step title="Escolha o gatilho">
+    Adicione o gatilho que corresponde ao seu processo:
+    - **Etapa do pipeline alterada:** inicia o fluxo quando a oportunidade entra em uma etapa específica.
+    - **Status da oportunidade alterado:** inicia o fluxo quando a oportunidade passa para um status como Ganha ou Perdida.
+
+    Você só precisa dos dois gatilhos se qualquer um desses eventos deve iniciar o fluxo. Configure os filtros de pipeline, etapa ou status.
+  </Step>
+  <Step title="Adicione a ação de envio">
+    Clique em **+ Adicionar ação** e escolha **Enviar documentos e contratos**.
+  </Step>
+  <Step title="Configure a ação">
+    - Selecione o usuário remetente (**Do usuário**).
+    - Escolha o modelo salvo.
+    - Decida entre **Criar como rascunho** ou **Enviar diretamente**.
+    - Selecione o canal de envio.
+    - Preencha os dados de destinatários ou signatários solicitados.
+  </Step>
+  <Step title="Salve e publique">
+    Clique em **Salvar ação** e publique o fluxo.
+  </Step>
+</Steps>
+
+<Tip>
+Enquanto testa, use **Criar como rascunho**. Abra o rascunho gerado, confira se cada campo de oportunidade mostra o valor esperado e, quando estiver tudo certo, mude a ação para **Enviar diretamente**.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que um valor da oportunidade sai em branco no documento?">
+    Confira se o campo tem um valor na oportunidade que disparou o fluxo. Verifique também se você escolheu o campo dentro de **Detalhes da oportunidade** e se salvou o modelo antes de o fluxo ser executado.
+  </Accordion>
+  <Accordion title="Por que o código do campo continua visível?">
+    É normal vê-lo enquanto você edita o modelo. Ele deve ser substituído quando o fluxo gera o documento. Se aparecer no documento gerado, insira o campo novamente pelo menu **Campos de mesclagem** e teste de novo.
+  </Accordion>
+  <Accordion title="Posso digitar manualmente um campo de oportunidade?">
+    Sim, mas o código precisa ser exatamente igual à chave do campo. Usar o menu reduz erros de digitação e de formato.
+  </Accordion>
+  <Accordion title="Qual gatilho é o melhor para mim?">
+    Use **Etapa do pipeline alterada** quando o documento deve ser criado ao chegar a uma etapa específica. Use **Status da oportunidade alterado** quando ele deve ser criado depois de uma mudança de status, por exemplo ao marcar a negociação como Ganha.
+  </Accordion>
+  <Accordion title="Por que meu modelo não aparece na ação do fluxo?">
+    Confirme que você criou um modelo (não um documento individual) e que clicou em **Salvar**. Apenas modelos salvos aparecem na ação **Enviar documentos e contratos**.
+  </Accordion>
+  <Accordion title="Por que o documento ficou nos rascunhos?">
+    Confira se a ação está em **Criar como rascunho**. Confirme também que o contato tem um e-mail válido: ele é obrigatório mesmo que você escolha enviar por SMS.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Pipelines e oportunidades" icon="filter" href="/pt/oportunidades/pipelines">
+    Organize suas negociações por etapas e status.
+  </Card>
+  <Card title="Funções de signatários em modelos" icon="users" href="/pt/documentos/roles-de-firmantes-en-plantillas">
+    Defina vários signatários e envie por um fluxo.
+  </Card>
+  <Card title="Data do agendamento em contratos" icon="calendar" href="/pt/documentos/fecha-de-cita-en-contratos">
+    Inclua automaticamente a data reservada no contrato.
+  </Card>
+  <Card title="Como funcionam os fluxos" icon="bolt" href="/pt/automatizaciones/introduccion">
+    Conceitos básicos de gatilhos e ações.
+  </Card>
+</CardGroup>

@@ -1,0 +1,86 @@
+---
+title: "Resolver problemas do relatório do Google Ads"
+description: "Confira a integração, o modelo UTM e os nomes das campanhas quando faltarem dados no relatório do Google Ads."
+icon: "wrench"
+---
+
+Se o seu relatório do Google Ads na Chateea não mostra leads, mostra dados incompletos ou repete anúncios, a causa quase sempre é uma destas três: a integração, o modelo de rastreamento ou os nomes das suas campanhas. Verifique estes pontos na ordem.
+
+## 1. Confira a integração com o Google Ads
+
+<Steps>
+  <Step title="Confirme que está conectada">
+    Acesse **Configurações → Integrações → Google Ads** e verifique se a integração aparece como conectada.
+  </Step>
+  <Step title="Confira o e-mail conectado">
+    O e-mail do Gmail conectado precisa ser o mesmo associado à sua conta do Google Ads.
+  </Step>
+  <Step title="Confira as permissões">
+    Esse usuário precisa ter o nível máximo de permissões (administrador) na sua conta do Google Ads.
+  </Step>
+</Steps>
+
+<Note>
+  A conta do Google conectada deve constar como **usuário** (com função padrão ou de administrador) dentro da conta do Google Ads. Ela não pode ter apenas uma função de administrador de contas (manager).
+</Note>
+
+## 2. Use o modelo de rastreamento em um único lugar
+
+O modelo UTM pode ser adicionado nas configurações da conta, da campanha ou do anúncio, mas deve estar **em apenas um** desses níveis. Se estiver em vários, o Google Ads aplica a hierarquia conta → campanha → anúncio e você pode ter resultados inesperados.
+
+<Warning>
+  O modelo diferencia maiúsculas e minúsculas. Copie-o **exatamente** como aparece em [Configurar relatórios do Google Ads](/informes/configurar-informes-de-google-ads), sem letras maiúsculas.
+</Warning>
+
+## 3. Use nomes exclusivos
+
+Os nomes de campanhas, grupos de anúncios e anúncios devem ser exclusivos. Se houver repetição, o relatório vai mostrar duplicados em grupos ou anúncios diferentes.
+
+### Configuração incorreta
+
+| Campanha | ID | Grupo de anúncios | Anúncio |
+| --- | --- | --- | --- |
+| Sapatos de inverno | 12345 | Tênis esportivos 1 | Nike Sport Shoes 1 |
+| Sapatos de inverno | 12345 | Tênis esportivos 2 | Nike Sport Shoes 1 |
+
+O anúncio “Nike Sport Shoes 1” está escrito da mesma forma em dois grupos. Se o **Cliente A** chegar por busca paga, ele vai aparecer na coluna de leads do relatório com esse anúncio nos dois grupos, porque o nome se repete. A URL dele ficaria assim:
+
+```text
+https://ejemplo.com?utm_source=adwords&utm_medium=NikeSportShoes1&utm_campaign=Wintershoes&utm_content=sportshoes1&utm_keyword=sports&utm_matchtype=e&campaign_id=12345&ad_group_id=123456789&ad_id=sportshoes
+```
+
+### Configuração correta
+
+| Campanha | ID | Grupo de anúncios | Anúncio |
+| --- | --- | --- | --- |
+| Sapatos de inverno | 12345 | Tênis esportivos 1 York | Nike Sport Shoes 1.1 logo York |
+| Sapatos de inverno | 12345 | Tênis esportivos 2 John | Nike Sport Shoes 1.2 logo John |
+
+Cada grupo e cada anúncio tem um nome diferente, então cada lead é atribuído sem ambiguidade.
+
+## 4. Não mude nomes de campanhas ativas
+
+Se você mudar o nome de uma campanha, um grupo de anúncios ou um anúncio, os parâmetros UTM já gerados não mudam: os leads continuam sendo atribuídos aos parâmetros antigos. Na lista do relatório do Google Ads você verá o nome novo, mas os dados deixarão de somar vendas, leads e ROI, porque continuam chegando com o nome anterior.
+
+<Tip>
+  Se precisar de outro nome, crie uma campanha, um grupo de anúncios ou um anúncio novo em vez de renomear o existente.
+</Tip>
+
+## Outros pontos para verificar
+
+- **A conversão precisa acontecer na página de destino.** Se a pessoa navegar para outra página antes de enviar o formulário, os parâmetros UTM se perdem. Veja [Fontes de atribuição](/informes/fuentes-de-atribucion).
+- **Instale o script preventivo** como backup do modelo UTM. Veja [Script preventivo de rastreamento para o Google Ads](/pt/informes/script-preventivo-de-seguimiento-google-ads).
+- **Informe o valor das suas oportunidades ganhas** para que o relatório calcule a receita e o ROI. Veja [Termos dos relatórios do Google Ads](/pt/informes/terminos-de-informes-de-google-ads).
+
+Se você verificou tudo e o problema continua, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Configurar relatórios do Google Ads" icon="gear" href="/informes/configurar-informes-de-google-ads">
+    Conecte sua conta e adicione o modelo UTM.
+  </Card>
+  <Card title="Fontes de atribuição" icon="route" href="/informes/fuentes-de-atribucion">
+    Como a origem de cada contato é classificada.
+  </Card>
+</CardGroup>

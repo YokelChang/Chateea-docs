@@ -1,0 +1,106 @@
+---
+title: "Search and replace text on your WordPress site"
+description: "Change domains, links, or emails across your WordPress site’s whole database at once, with a preview and safely."
+icon: "magnifying-glass"
+---
+
+The **Search & Replace** tool in Chateea’s WordPress hosting changes text across your site’s whole database in one go, without plugins or scripts. First it tells you how many matches there are, and then it applies the replacement, on the live site or in the staging environment. It’s ideal after a migration, to move links from HTTP to HTTPS, or to bulk-fix a URL or email that appears on many pages.
+
+## What it’s for
+
+- **Built in and safe:** you don’t need to install plugins or run code.
+- **You review first:** a search without replacement shows you how many matches there are before anything changes.
+- **Live or staging:** it works on the published site and in the staging environment, so you can rehearse first.
+- **With a safety net:** it reminds you to make a backup and asks for confirmation before modifying data.
+- **Saves hours:** one bulk change replaces manual page-by-page editing.
+
+## Common use cases
+
+| Situation | What you search for | What you put instead |
+| --- | --- | --- |
+| You changed domains after migrating | `https://dominio-anterior.com` | `https://dominio-nuevo.com` |
+| You turned on SSL | `http://tudominio.com` | `https://tudominio.com` |
+| A contact email changed | `ventas@tudominio.com` | `hola@tudominio.com` |
+
+## Before you start
+
+<Warning>
+  The replacement directly modifies the database. Back up your site before running it. If something goes wrong, the way to undo it is to restore that backup.
+</Warning>
+
+- If it’s a big change, test it in the staging environment first.
+- On sites with lots of content, run it during low-traffic hours.
+
+## Search without replacing (preview)
+
+The preview lets you confirm exactly what will change:
+
+1. Enter the text to search for and run only the search, with no replacement value.
+2. Check the number of matches. An unexpectedly high number usually means the text is too general.
+3. Adjust the search to make it more specific before replacing.
+
+## How the tool searches
+
+| Rule | What it means for you |
+| --- | --- |
+| **Case-sensitive** | `HTTP` and `http` are different text. Type the text exactly as it’s stored |
+| **Partial matches** | It finds the text even when it’s part of a longer string. Use specific text so you don’t change too much |
+| **WordPress data** | It’s designed for standard WordPress content and metadata. Don’t use it on sensitive system data, such as credentials |
+| **No regular expressions or wildcards** | It only searches literal text |
+
+## Use Search & Replace
+
+<Steps>
+  <Step title="Open your site">
+    Go to **Sites → WordPress** and select the site.
+  </Step>
+  <Step title="Open the tool">
+    In **Quick Actions**, choose **Search & Replace**.
+  </Step>
+  <Step title="Define the change">
+    Fill in the text to search for, the tables, and the replacement text. Click **Next**.
+  </Step>
+  <Step title="Confirm and review">
+    Wait for the completion message, review the summary, and open several pages and posts to check that the change looks right.
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I undo a replacement?">
+    Yes, by restoring the backup you made before using the tool.
+  </Accordion>
+  <Accordion title="Does it support regular expressions or wildcards?">
+    No. Use literal, precise text to get predictable results.
+  </Accordion>
+  <Accordion title="Does it handle serialized data well?">
+    It’s designed for standard WordPress data. If you have custom tables or complex plugins, try it in the staging environment first.
+  </Accordion>
+  <Accordion title="Is it case-sensitive?">
+    Yes. That way you avoid unwanted changes. Type the text as it’s stored.
+  </Accordion>
+  <Accordion title="Does it work on WordPress multisite?">
+    You must run it site by site. It doesn’t replace across the whole network at once.
+  </Accordion>
+  <Accordion title="How do I know who made a replacement?">
+    Check your site’s activity or security logs, where administrative actions are recorded.
+  </Accordion>
+  <Accordion title="How long does it take?">
+    It depends on database size and server load. On large sites, do it during low-traffic hours and test in the staging environment first.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Add domains to your WordPress site" icon="globe" href="/sitios/wordpress-agregar-dominios-a-tu-sitio">
+    Connect your new domain before updating links.
+  </Card>
+  <Card title="SSH access and SSH keys" icon="terminal" href="/sitios/acceso-ssh-y-gestion-de-claves-ssh-en-tu-alojamiento">
+    For advanced changes with WP-CLI from the terminal.
+  </Card>
+  <Card title="WordPress SEO report" icon="magnifying-glass-chart" href="/sitios/informe-seo-alojamiento-wordpress">
+    Review titles and descriptions after migrating.
+  </Card>
+</CardGroup>

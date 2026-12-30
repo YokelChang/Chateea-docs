@@ -1,0 +1,103 @@
+---
+title: "API de documentos e contratos"
+description: "Liste, envie e gere documentos a partir de modelos por API quando o processo começa fora da plataforma."
+icon: "code"
+---
+
+A API da Chateea inclui endpoints para Documentos e contratos que permitem à sua equipe técnica listar documentos e modelos, enviar documentos existentes e gerar e enviar documentos a partir de modelos, tudo sem entrar manualmente na plataforma. É útil quando o processo começa fora da Chateea (no seu site, em um portal próprio, um ERP ou um app interno), mas você quer continuar usando os seus modelos e o sistema de assinatura da Chateea.
+
+<Info>
+Este artigo é voltado a desenvolvedores ou ao responsável técnico do seu negócio. Se você só precisa enviar documentos automaticamente sem programar, use a ação **Enviar documentos e contratos** em um fluxo de trabalho.
+</Info>
+
+## Para que serve
+
+- **Automatizar envios:** envie documentos por ferramentas externas ou apps próprios sem abrir a Chateea.
+- **Aproveitar os seus modelos:** crie um documento novo a partir de um modelo e envie-o em uma única chamada.
+- **Manter os dados sincronizados:** consulte a lista de documentos e modelos para relatórios ou para sincronizar com outros sistemas.
+- **Escalar os processos:** combine os envios por API com gatilhos de fluxos para lembretes e acompanhamentos.
+- **Reduzir erros:** padronize qual modelo é usado e como é enviado em todos os seus sistemas.
+
+## Endpoints disponíveis
+
+Todos os endpoints trabalham com os dados da sua conta da Chateea: os documentos e modelos retornados são os daquela conta.
+
+| Endpoint | O que faz | Casos de uso |
+| --- | --- | --- |
+| **Listar documentos** | Retorna os documentos da sua conta. | Sincronizar o inventário de documentos com outro sistema, mostrar documentos em uma ferramenta interna, verificar o que existe antes de criar algo novo. |
+| **Enviar documento** | Envia um documento que já existe para um ou vários contatos. | Disparar o envio a partir de um formulário externo, um portal ou um app. Eliminar passos manuais da equipe de vendas ou de cadastro de clientes. |
+| **Listar modelos** | Retorna os modelos da sua conta. | Preencher um seletor de modelos em um app externo, verificar se um modelo existe antes de usá-lo. |
+| **Enviar modelo** | Cria um documento novo a partir de um modelo e o envia na mesma chamada. | Automatizar propostas, acordos e contratos repetitivos, gerando um documento novo para cada contato. |
+
+### Enviar documento ou enviar modelo
+
+- **Enviar documento** envia um documento que **já existe** na Chateea. O documento precisa ter sido criado antes da chamada.
+- **Enviar modelo** **cria** um documento novo a partir de um modelo e o envia na hora. É a melhor opção quando você precisa de um documento novo para cada contato e já trabalha com modelos padronizados.
+
+## Como começar
+
+<Steps>
+  <Step title="Prepare os documentos e modelos">
+    Confirme que os documentos ou modelos que vai usar já existem na sua conta da Chateea e têm os campos de mesclagem corretos.
+  </Step>
+  <Step title="Obtenha as credenciais">
+    Crie um token de integração privada em **Configurações → Integrações privadas**. É o método recomendado em vez das chaves de API, porque oferece mais segurança e controle de permissões.
+  </Step>
+  <Step title="Consulte a documentação da API">
+    Para saber a URL base, o formato de cada requisição e os parâmetros de cada endpoint, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+  </Step>
+  <Step title="Teste as chamadas">
+    Use uma ferramenta como o Postman para fazer requisições de teste. Envie o token no cabeçalho de autenticação e preencha os parâmetros solicitados (ID do documento, ID do modelo, ID dos contatos).
+  </Step>
+  <Step title="Valide as respostas">
+    Revise o JSON retornado por cada chamada e confirme que os documentos ou modelos são listados e enviados corretamente.
+  </Step>
+  <Step title="Integre e automatize">
+    Incorpore as chamadas ao seu CRM, aos seus scripts ou ao seu backend. Se quiser ações posteriores, crie fluxos de trabalho com o gatilho de documentos e contratos (enviado, visualizado, assinado ou concluído).
+  </Step>
+  <Step title="Implante com segurança">
+    Guarde os tokens em um lugar seguro, renove-os periodicamente e acompanhe o uso da API para não ultrapassar os limites de requisições.
+  </Step>
+</Steps>
+
+```text
+Authorization: Bearer SEU_TOKEN_DE_INTEGRACAO_PRIVADA
+```
+
+<Warning>
+As permissões (scopes) definem o que o token pode ler ou fazer na sua conta. Conceda apenas as permissões estritamente necessárias para os endpoints que vai usar.
+</Warning>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Quais endpoints estão incluídos?">
+    Listar documentos, enviar documento, listar modelos e enviar modelo.
+  </Accordion>
+  <Accordion title="Preciso de permissões especiais?">
+    Sim. Você precisa de credenciais válidas, de preferência um token de integração privada com as permissões de documentos e contratos.
+  </Accordion>
+  <Accordion title="Posso usar a API no lugar dos fluxos de trabalho?">
+    Sim, quando o processo começa fora da Chateea ou precisa de lógica personalizada. Para automações sem código dentro da Chateea, os fluxos de trabalho costumam ser a melhor opção.
+  </Accordion>
+  <Accordion title="Posso automatizar acompanhamentos depois de um envio por API?">
+    Sim. Combine os envios por API com o gatilho de documentos e contratos em um fluxo para enviar lembretes, notificar a equipe ou mover oportunidades conforme o status do documento.
+  </Accordion>
+  <Accordion title="Como testo a API sem riscos?">
+    Use o Postman ou outro cliente de API com dados de teste (por exemplo, um contato interno) antes de ir para a produção.
+  </Accordion>
+  <Accordion title="Posso gerenciar qualquer ação de documentos com a API?">
+    Os endpoints documentados cobrem listar e enviar documentos e modelos. Para confirmar a cobertura mais recente, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Integrações privadas" icon="key" href="/pt/integraciones/integraciones-privadas">
+    Crie tokens para conectar as suas próprias ferramentas.
+  </Card>
+  <Card title="Como funcionam os fluxos" icon="bolt" href="/pt/automatizaciones/introduccion">
+    Automatize ações após o envio ou a assinatura.
+  </Card>
+</CardGroup>

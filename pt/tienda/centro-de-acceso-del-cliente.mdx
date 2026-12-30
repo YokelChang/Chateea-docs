@@ -1,0 +1,102 @@
+---
+title: "Central de acesso do cliente para ver os pedidos"
+description: "Permita que seus clientes consultem pedidos, rastreamento e downloads com o e-mail e um código de verificação."
+icon: "user"
+---
+
+A central de acesso do cliente é um portal seguro onde seus compradores consultam os pedidos sem precisar escrever para você. Ali eles veem o pedido atual, o histórico de compras, o status do despacho com o número de rastreamento e, se compraram produtos digitais, os downloads. Para entrar, só precisam do e-mail usado no pagamento e de um código de verificação (OTP).
+
+## O que seus clientes podem ver
+
+| Seção | Conteúdo |
+| --- | --- |
+| Pedido atual | Itens, detalhamento de preços, status do pedido, impostos e entrega. |
+| Status do despacho | Se você registrou o despacho, mostra se é parcial ou completo, o número de rastreamento, a URL de rastreamento e o nome da transportadora. |
+| Pedidos anteriores | Todo o histórico de compras, pelo botão **Pedidos** do menu de navegação. |
+| Downloads digitais | Os arquivos dos produtos digitais comprados, quando há arquivos carregados. |
+
+## Antes de começar
+
+- Sua loja precisa ter um **domínio conectado**, e o domínio precisa ter como rota padrão alguma página da loja. Sem isso, o portal não funciona corretamente.
+- Você precisa ativar o e-mail de confirmação de pedido, que é a porta de entrada do portal.
+
+## Como ativar o acesso
+
+<Steps>
+  <Step title="Ative o e-mail de confirmação de pedido">
+    Acesse **Pagamentos → Configurações → Notificações**, procure **E-mail de confirmação de pedido para lojas** (Order Confirmation Email for Stores), ative **Habilitar e-mail de confirmação de pedido** e clique em **Salvar**. Se essa opção estiver desativada, seus clientes não recebem o e-mail de acesso.
+  </Step>
+  <Step title="Seu cliente recebe o e-mail">
+    Depois de cada compra, o cliente recebe o e-mail de confirmação com o botão **Ver pedido** (View Order).
+  </Step>
+  <Step title="Seu cliente faz login">
+    Ao clicar no botão, a central de acesso se abre. O cliente digita o mesmo e-mail usado no pagamento e recebe um código de verificação para entrar.
+  </Step>
+</Steps>
+
+### Acesso direto por URL
+
+Seus clientes também podem entrar diretamente por esta rota da sua loja:
+
+```text
+<url-da-sua-loja>/store/account/orders
+```
+
+Por exemplo: `mitienda.com/store/account/orders`. Você pode compartilhar esse link na página de agradecimento, nos seus e-mails ou no menu da loja.
+
+## Verificação automática
+
+Os pedidos de código de verificação são protegidos automaticamente contra bots com o Cloudflare Turnstile. Normalmente a verificação acontece em segundo plano, sem que o cliente faça nada. Se for necessária uma verificação extra, aparece um pequeno desafio antes do envio do código. Você não precisa configurar nada.
+
+## Downloads de produtos digitais
+
+Se você vende produtos digitais, o portal também é o lugar onde seus clientes os baixam:
+
+- O botão de download aparece só se o produto ou a variante comprada tiver pelo menos um arquivo válido carregado.
+- Se não houver arquivos carregados, o botão não aparece e o portal mostra a mensagem **Ainda não há downloads disponíveis**.
+- Se você carregar os arquivos depois da compra, o portal se atualiza sozinho e o download fica disponível na hora.
+- Se você excluir todos os arquivos, o botão de download desaparece imediatamente.
+- Em pedidos mistos, os produtos digitais com arquivos mostram o botão de download, os digitais sem arquivos mostram a mensagem de “sem downloads” e os produtos físicos nunca mostram botão de download.
+
+Consulte [Entregar produtos digitais na sua loja](/pt/tienda/entregar-productos-digitales) para configurá-los.
+
+## Idioma do portal
+
+Os e-mails do sistema e as mensagens do portal são exibidos automaticamente no idioma preferido do cliente. Isso inclui o e-mail de confirmação de pedido, o texto do botão **Ver pedido**, as mensagens do portal, as mensagens de download e as telas do código de verificação. Você não precisa configurar nada.
+
+## Detalhes a considerar
+
+- Se vários contatos usam o mesmo e-mail, o contato criado primeiro é usado no login.
+- Se o contato persistente (sticky contact) estiver ativado, todos os pedidos de uma mesma sessão do navegador são agrupados.
+- Os downloads digitais estão disponíveis apenas para produtos marcados como digitais que tenham arquivos carregados.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Meu cliente não recebeu o e-mail de confirmação de pedido">
+    Confira se **Habilitar e-mail de confirmação de pedido** está ativado em **Pagamentos → Configurações → Notificações**. Peça também que ele verifique a pasta de spam.
+  </Accordion>
+  <Accordion title="Meu cliente não consegue entrar no portal">
+    Confirme que ele está usando o mesmo e-mail do pagamento e que sua loja tem um domínio conectado cuja rota padrão aponta para uma página da loja.
+  </Accordion>
+  <Accordion title="Por que o botão de download não aparece?">
+    O botão aparece só quando o produto ou a variante comprada tem pelo menos um arquivo digital válido carregado.
+  </Accordion>
+  <Accordion title="Por que o portal diz que não há downloads disponíveis?">
+    O produto digital comprado não tem arquivos carregados. Assim que você os carregar, o download aparece automaticamente.
+  </Accordion>
+  <Accordion title="Os e-mails são enviados em outros idiomas?">
+    Sim. Os e-mails do sistema e as mensagens do portal são exibidos no idioma preferido do cliente.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Entregar produtos digitais" icon="download" href="/pt/tienda/entregar-productos-digitales">
+    Venda e-books, áudios, vídeos e outros arquivos para download.
+  </Card>
+  <Card title="Imprimir listas de separação" icon="print" href="/pt/tienda/imprimir-listas-de-empaque">
+    Prepare e despache os pedidos da sua loja.
+  </Card>
+</CardGroup>

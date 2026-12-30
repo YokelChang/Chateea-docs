@@ -1,0 +1,141 @@
+---
+title: "Embed external content in the dashboard"
+description: "Show videos, documents, and external pages on your dashboard, with dynamic user or account data in the URL."
+icon: "code"
+---
+
+You can show content from other platforms directly on your **Dashboard**: web pages, Looker Studio reports (formerly Google Data Studio), Google documents, presentations, calendars, YouTube or Loom videos, social media posts, and more. That way your team has Chateea metrics and information that lives outside the platform in one place.
+
+<Note>
+  You can only embed content from platforms that allow it. Some sites block their content from being shown inside other pages; in that case the element will appear empty or with an error.
+</Note>
+
+## Add embedded content
+
+<Steps>
+  <Step title="Open the dashboard in edit mode">
+    Go to **Dashboard** and click the pencil icon (**Edit dashboard**).
+  </Step>
+  <Step title="Open the Elements tab">
+    Click **Add widget** and switch to the **Elements** tab.
+  </Step>
+  <Step title="Choose Embed">
+    Click **Embed**.
+  </Step>
+  <Step title="Set up the element">
+    Type a title and choose the content type:
+
+    - **URL:** paste only a full address, with nothing else. For example: `https://www.instagram.com/p/C04TE0DsEkW/embed/`
+    - **IFRAME:** paste the full iframe code snippet the other platform gives you.
+
+    In the advanced settings you can show or hide the element title.
+  </Step>
+  <Step title="Save">
+    Click **Save** to add the element to the dashboard.
+  </Step>
+</Steps>
+
+Example of an iframe with an OpenStreetMap map:
+
+```html
+<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-0.0040%2C51.4761%2C0.0003%2C51.4785&layer=mapnik"></iframe>
+```
+
+## How to prepare links from popular platforms
+
+Many platforms need a special “embed” address instead of the normal link.
+
+### YouTube
+
+Take the video ID (what comes after `v=` in the link) and add it to `https://www.youtube.com/embed/`.
+
+| Normal link | Embed link |
+| --- | --- |
+| `https://www.youtube.com/watch?v=bFTIQDCvIrc` | `https://www.youtube.com/embed/bFTIQDCvIrc` |
+
+### TikTok
+
+Take the video number (what appears after `/video/` in the link) and add it to `https://www.tiktok.com/embed/`.
+
+### Instagram posts
+
+1. Copy the post’s share link. It will look like `https://www.instagram.com/p/C04TE0DsEkW/?utm_source=ig_web_copy_link`
+2. Replace `?utm_source=ig_web_copy_link` with `/embed/`. You’ll get `https://www.instagram.com/p/C04TE0DsEkW/embed/`
+3. Paste that final address into the **Embed** element.
+
+## Send user or account data to the embedded content
+
+You can add dynamic parameters to the embedded content’s URL. Chateea replaces each variable with the real data of whoever is viewing the dashboard or of your account. This is useful, for example, to show an external report filtered by user or to open a page of your system with the salesperson already identified.
+
+### Account variables
+
+| Variable | What it inserts |
+| --- | --- |
+| `{{location.id}}` | Your Chateea account ID |
+| `{{location.name}}` | Your account name |
+
+Example of a URL that opens your own account’s conversations:
+
+```text
+https://app.chateea.com/v2/location/{{location.id}}/conversations
+```
+
+### User variables
+
+Use the format `{{user.propiedad}}` with any of these properties:
+
+| Property | Example |
+| --- | --- |
+| `companyId` | `{{user.companyId}}` |
+| `email` | `{{user.email}}` |
+| `phone` | `{{user.phone}}` |
+| `role` | `{{user.role}}` |
+| `type` | `{{user.type}}` |
+| `firstName` | `{{user.firstName}}` |
+| `lastName` | `{{user.lastName}}` |
+| `name` | `{{user.name}}` |
+| `fullName` | `{{user.fullName}}` |
+
+Example of sending the user’s name to your own page:
+
+```text
+https://tusitio.com/?user={{user.firstName}}
+```
+
+### Steps
+
+<Steps>
+  <Step title="Add an Embed element">
+    Enter the dashboard’s edit mode, open **Add widget → Elements**, and choose **Embed**.
+  </Step>
+  <Step title="Type the base URL">
+    Paste the address of the content you want to show.
+  </Step>
+  <Step title="Add the parameters">
+    Add the parameters that page needs, using account or user variables where appropriate.
+  </Step>
+  <Step title="Save and test">
+    Save the dashboard and open it with different users to confirm each one sees their own information.
+  </Step>
+</Steps>
+
+<Warning>
+  The data you put in the URL travels to the external platform. Send only what’s necessary, and only to sites you trust.
+</Warning>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Headings, text, and images on the dashboard" icon="heading" href="/en/informes/titulos-textos-e-imagenes-en-el-panel">
+    Organize your dashboard with headings, notes, and images.
+  </Card>
+  <Card title="Edit a dashboard" icon="pen-to-square" href="/en/informes/editar-un-panel">
+    Change the layout and content of your dashboards.
+  </Card>
+  <Card title="Resize and move widgets" icon="up-down-left-right" href="/en/informes/cambiar-tamano-y-mover-widgets">
+    Put each element where you need it.
+  </Card>
+  <Card title="Delete a widget" icon="trash" href="/en/informes/eliminar-un-widget">
+    Remove what you no longer use from the dashboard.
+  </Card>
+</CardGroup>

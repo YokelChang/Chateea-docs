@@ -1,0 +1,133 @@
+---
+title: "Colunas do CSV para publicações em massa"
+description: "Referência de colunas, cabeçalhos e valores do CSV básico e avançado para agendar publicações em lote."
+icon: "table"
+---
+
+Agendar publicações em lote com um arquivo CSV permite deixar pronto o conteúdo de semanas ou meses em poucos minutos. O Planejador social aceita arquivos **.csv** e **.xlsx** e oferece dois formatos de upload. Esta página explica cada coluna, como ela deve se chamar e quais valores aceita.
+
+## Formato básico e formato avançado
+
+| Formato | O que inclui |
+| --- | --- |
+| **Básico** | Data e hora, conteúdo, link de prévia, imagens, GIF, vídeos e miniatura |
+| **Avançado** | Tudo do básico mais tipos de publicação por rede (publicação, story, reel, short), marca d'água, tags, categorias, primeiro comentário, opções do Perfil da Empresa no Google, YouTube, TikTok, PDF do LinkedIn, Comunidades e Pinterest |
+
+Em cada coluna abaixo, está indicado se ela vale para **os dois** formatos ou só para o **avançado**.
+
+<Warning>
+Os nomes das colunas devem ser escritos exatamente como indicados. Se um cabeçalho não coincidir, o sistema não reconhecerá a coluna.
+</Warning>
+
+## Colunas comuns (os dois formatos)
+
+### Data e hora
+
+Cabeçalho: `postAtSpecificTime (YYYY-MM-DD HH:mm)`
+
+- Use o formato de **24 horas**. Exemplo: `2025-08-25 21:30`.
+- Se você deixar a data vazia, a publicação é salva como **rascunho**.
+- Formatos aceitos: `YYYY-MM-DD HH:mm`, `YYYY-MM-DD HH:mm:ss`, `YYYY/MM/DD HH:mm:ss`, `YYYY/MM/DD HH:mm`, `M/D/YYYY H:mm:ss` e `M/D/YYYY H:mm`.
+- Agende cada publicação para pelo menos **10 minutos** depois do momento em que você sobe o arquivo. Por exemplo, para uma publicação às 15:00, suba o CSV no máximo às 14:50.
+
+### Conteúdo
+
+Cabeçalho: `content`
+
+O texto da publicação. Você pode incluir hashtags. Ele deve respeitar o limite de caracteres de cada rede em que você publicar.
+
+### Link de prévia
+
+Cabeçalho: `link (OGmetaUrl)`
+
+A URL que você quer mostrar como cartão de prévia. Se você também preencher colunas de imagens, GIF ou vídeos, elas têm prioridade e o link é adicionado ao texto como um link comum.
+
+### Imagens
+
+Cabeçalho: `imageUrls`
+
+URLs das imagens, separadas por vírgulas. Devem ser PNG ou JPEG/JPG e atender aos requisitos de cada rede. Máximo de 10 imagens por publicação.
+
+### GIF
+
+Cabeçalho: `gifUrl`
+
+URL do GIF. Se usar esta coluna, não preencha nenhuma outra coluna de mídia (`link`, `imageUrls`, `videoUrls`).
+
+### Vídeos
+
+Cabeçalho: `videoUrls`
+
+URLs dos vídeos, separadas por vírgulas. Máximo de 10 vídeos por publicação. Se usar esta coluna, não preencha outras colunas de mídia.
+
+### Miniatura
+
+Cabeçalho: `thumbnailUrl`
+
+Miniatura personalizada para publicações com vídeo. É aplicada automaticamente ao primeiro vídeo da publicação. Não há suporte a miniaturas para vários vídeos e o resultado pode variar conforme a rede.
+
+<Tip>
+Suba suas imagens e vídeos para a biblioteca de Mídia da Chateea e use esses links no arquivo. Links do Google Drive não podem mais ser processados nas importações.
+</Tip>
+
+## Colunas do formato avançado
+
+| Coluna | Cabeçalho | Valores e uso |
+| --- | --- | --- |
+| Otimização de mídia | `mediaOptimization (true/false)` | `true` corrige automaticamente erros de formato ou dimensões. Por exemplo, converte um MP4 para o formato exigido por um story do Instagram |
+| Marca d'água | `applyWatermark (true/false)` | `true` aplica sua marca d'água a imagens e vídeos |
+| Tags | `tags (comma-separated)` | Várias tags separadas por vírgulas. Se não existirem, são criadas |
+| Categoria | `Category` | Uma categoria. Se não existir, é criada |
+| Primeiro comentário | `followUpComment` | Comentário publicado logo depois do post. Disponível para páginas do Facebook, Instagram comercial, perfis e páginas do LinkedIn, vídeos e shorts do YouTube e Comunidades |
+| Tipo no Facebook | `type (post/story/reel)` | Publicação, story ou reel |
+| Tipo no Instagram | `type (post/story/reel)` | Publicação, story ou reel |
+| PDF no LinkedIn | `pdfTitle` e `postAsPdf (true/false)` | Título do documento e se é publicado como PDF em vez de imagens |
+
+### Perfil da Empresa no Google
+
+Cabeçalhos: `eventType (call_to_action/event/offer)`, `actionType (none/order/book/shop/learn_more/call/sign_up)`, `title`, `offerTitle`, `startDate (YYYY-MM-DD HH:mm:ss)`, `endDate (YYYY-MM-DD HH:mm:ss)`, `termsConditions`, `couponCode`, `redeemOnlineUrl`, `actionUrl`.
+
+Conforme o tipo de publicação, você precisa preencher umas colunas ou outras:
+
+| Campo | Chamada para ação | Evento | Oferta |
+| --- | --- | --- | --- |
+| `actionType` (botão) | Sim | Sim | Não |
+| `actionUrl` | Sim | Sim | Não |
+| `title` | Não | Sim | Não |
+| `offerTitle` | Não | Não | Sim |
+| `startDate` | Não | Sim | Sim |
+| `endDate` | Não | Sim | Sim |
+| `termsConditions` | Não | Não | Sim |
+| `couponCode` | Não | Não | Sim |
+| `redeemOnlineUrl` | Não | Não | Sim |
+
+### YouTube
+
+Cabeçalhos: `title`, `privacyLevel (private/public/unlisted)` e `type (video/short)`.
+
+### TikTok
+
+Cabeçalhos: `privacyLevel(everyone/friends/only_me)`, `promoteOtherBrand(true/false)`, `enableComment(true/false)`, `enableDuet(true/false)`, `enableStitch(true/false)`, `videoDisclosure(true/false)` e `promoteYourBrand (true/false)`.
+
+### Comunidades
+
+Cabeçalhos: `title` e `notifyAllGroupMembers (true/false)` para avisar todos os membros do grupo.
+
+### Pinterest
+
+Cabeçalhos: `title` e `link`.
+
+<Note>
+O painel do Pinterest não é indicado no arquivo. Defina um painel padrão nas configurações do Planejador social.
+</Note>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Agendamento em massa com CSV avançado" icon="file-csv" href="/marketing/programacion-masiva-con-csv-avanzado">
+Passo a passo para subir o arquivo e agendar.
+</Card>
+<Card title="Requisitos de imagem, vídeo e texto" icon="photo-film" href="/marketing/limitaciones-de-imagen-video-contenido-y-api">
+Limites de arquivos por rede social.
+</Card>
+</CardGroup>

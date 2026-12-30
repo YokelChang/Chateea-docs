@@ -1,0 +1,104 @@
+---
+title: "Track funnel and website visits in Google Analytics 4"
+description: "Create a property in GA4 and install the Google tag on your funnels and sites to measure page views."
+icon: "chart-line"
+---
+
+If you want to measure visits to your Chateea funnels and websites in Google Analytics 4 (GA4), you need to create a property and a web data stream in GA4 and install the Google tag (gtag.js) on your funnel or site. Once installed, GA4 automatically records every page view.
+
+This guide assumes you know the basics of Google Analytics. If it’s your first time, first check [Google’s GA4 getting started guide](https://support.google.com/analytics/answer/10089681).
+
+## Step 1: create the property and data stream in GA4
+
+<Steps>
+  <Step title="Sign in to Google Analytics">
+    Go to your Google Analytics account.
+  </Step>
+  <Step title="Open Admin">
+    Click **Admin** (the gear icon).
+  </Step>
+  <Step title="Create a property">
+    Click **Create property** and type the property name, for example your business or funnel name.
+  </Step>
+  <Step title="Open data streams">
+    In the property’s left menu, go to **Data streams**.
+  </Step>
+  <Step title="Create a web stream">
+    Choose **Web**, type the URL of the funnel or site you want to measure, name the stream, and click **Create stream**.
+  </Step>
+  <Step title="Copy the Google tag">
+    In the stream details, open the manual installation instructions and copy the Google tag (gtag.js) code snippet. It looks like this, with your own measurement ID:
+
+    ```html
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    ```
+  </Step>
+</Steps>
+
+## Step 2: install the tag on your funnel or site
+
+<Steps>
+  <Step title="Open the funnel or site">
+    In Chateea, go to **Sites**, choose **Funnels** or **Websites**, and open the one you want to measure.
+  </Step>
+  <Step title="Go to Settings">
+    Click the **Settings** tab.
+  </Step>
+  <Step title="Paste the code in the head">
+    Paste the gtag.js snippet into **Head tracking code** and save.
+  </Step>
+  <Step title="Publish and verify">
+    Make sure the pages are published, visit your funnel or site, and check in the GA4 **Realtime** report that your visit appears.
+  </Step>
+</Steps>
+
+When you install it at the funnel or site level, the tag loads on all its pages. More details in [Tracking codes and pixels](/en/sitios/codigos-de-seguimiento-y-pixeles).
+
+## Alternative: Google Tag Manager
+
+If you already manage your tags with Google Tag Manager:
+
+1. Install the Tag Manager container on your funnel or site: the main snippet in **Head tracking code** and the `noscript` snippet in **Body tracking code**.
+2. In Tag Manager, create a Google tag with your GA4 measurement ID that fires on all pages.
+3. Publish the container and verify the visits in the GA4 **Realtime** report.
+
+<Warning>
+  Use only one of the two methods. If you install gtag.js directly and also the GA4 tag in Tag Manager, every visit will be counted twice.
+</Warning>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="I don’t see visits in GA4">
+    Confirm that you published the pages, that the measurement ID is correct, and test in an incognito window without ad blockers. Standard GA4 reports can take a while to show data; use the **Realtime** report to check the installation.
+  </Accordion>
+  <Accordion title="Visits appear duplicated">
+    Check that the tag isn’t installed both at the funnel level and on a specific page, or twice via gtag.js and Tag Manager.
+  </Accordion>
+  <Accordion title="Do I have to ask for cookie consent?">
+    It depends on the laws that apply to your visitors. If you need it, turn on a consent banner on your funnel or site. See [Cookie consent banner](/en/sitios/como-utilizar-el-banner-de-consentimiento-de-cookies-en).
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Tracking codes and pixels" icon="code" href="/en/sitios/codigos-de-seguimiento-y-pixeles">
+    Where to install each script.
+  </Card>
+  <Card title="Send events to Google Analytics 4" icon="bolt" href="/en/informes/enviar-eventos-a-google-analytics-4">
+    Send events from your automations.
+  </Card>
+  <Card title="Google Analytics widgets" icon="chart-line" href="/en/informes/widgets-de-google-analytics">
+    Bring GA4 data to your dashboard.
+  </Card>
+  <Card title="Chat widget with GA4" icon="comments" href="/sitios/widget-de-chat-con-google-analytics-4">
+    Measure chat interactions.
+  </Card>
+</CardGroup>

@@ -1,0 +1,103 @@
+---
+title: "Tracking codes and pixels"
+description: "Install tracking scripts and pixels across a whole funnel or website, or on just one specific page."
+icon: "chart-line"
+---
+
+Tracking codes (scripts) and pixels let you measure what happens in your funnels and websites: visits, opt-ins, purchases, or any event you want to send to tools such as Google Analytics, Google Tag Manager, or the Meta pixel. In Chateea you can install them on all pages at once or only on a specific page.
+
+## Where to install each code
+
+| Scope | When to use it | Where it’s set up |
+| --- | --- | --- |
+| **Whole funnel or site** | Scripts that should load on every page, such as the Google Analytics or Meta pixel base code | In the funnel or website **Settings** tab, in the **Head tracking code** and **Body tracking code** fields |
+| **A single page** | Events that should only fire on a specific step, such as a conversion on the thank-you page | Inside the page editor, in the **Tracking code** icon (header or footer) |
+
+<Tip>
+A good setup: the pixel or Analytics base code at the funnel or site level, and conversion events (for example, `Purchase` or `Lead`) only on the page where they happen.
+</Tip>
+
+## Install a code on the whole funnel or site
+
+<Steps>
+<Step title="Open the funnel or site">
+Go to **Sites**, choose **Funnels** or **Websites**, and open the one you want to set up.
+</Step>
+<Step title="Go to Settings">
+Click the funnel or site’s **Settings** tab.
+</Step>
+<Step title="Paste the code">
+Paste the script into **Head tracking code** or **Body tracking code**, as your tool provider indicates.
+</Step>
+<Step title="Save and verify">
+Save your changes and check that the script works on the published pages.
+</Step>
+</Steps>
+
+## Install a code on a specific page
+
+<Steps>
+<Step title="Open the page in the editor">
+Open the funnel or site, select the step or page, and click **Edit**.
+</Step>
+<Step title="Open the tracking code">
+In the editor’s top bar, click the **Tracking code** icon (the code icon).
+</Step>
+<Step title="Paste the code">
+Paste the script into the page’s header or footer, as your provider indicates.
+</Step>
+<Step title="Save and publish">
+Save the page and publish it so the code becomes active.
+</Step>
+</Steps>
+
+## How to check that it works
+
+- Use each provider’s testing tool, such as Meta Pixel Helper or the Google Tag Manager debug view.
+- Check network activity in your browser’s developer tools if you need more detail.
+- Don’t rely only on **View source**: head and body codes can be inserted dynamically in the browser and not appear in the static code.
+
+## Meta pixel and California users (CCPA)
+
+Under the California Consumer Privacy Act (CCPA), if you track California visitors with the Meta pixel, you may need to turn on the Limited Data Use option. You do this by adding a line before the pixel initialization, for example:
+
+```html
+<script>
+  fbq('dataProcessingOptions', ['LDU'], 0, 0);
+  fbq('init', 'TU_PIXEL_ID');
+  fbq('track', 'PageView');
+</script>
+```
+
+The exact values depend on how you want to apply the option. See [Meta’s documentation on data processing options](https://developers.facebook.com/docs/marketing-apis/data-processing-options/) before setting it up.
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Head or body?">
+Always follow your provider’s instructions. Most base codes (Analytics, Meta pixel) go in the head. Some add-ons, such as the Google Tag Manager `noscript` snippet, go in the body.
+</Accordion>
+<Accordion title="Is the event duplicated if I put the same code on the funnel and on the page?">
+Yes. If the same script is at the funnel level and also on a page, it loads twice on that page. Install each code in only one place.
+</Accordion>
+<Accordion title="I saved the code but don’t see any data">
+Make sure you published the page, test in an incognito window without ad blockers, and check with your provider’s testing tool.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Pixel ID for event tracking" icon="chart-line" href="/en/sitios/comprender-el-pixel-id-para-el-seguimiento-de-eventos-en-tu">
+How the Pixel ID works in your funnels and sites.
+</Card>
+<Card title="Meta Conversions API token" icon="bolt" href="/en/sitios/configurar-el-token-de-acceso-a-la-api-de-meta-conversions">
+Send server events to Meta.
+</Card>
+<Card title="SEO metadata and meta tags" icon="magnifying-glass" href="/sitios/metadatos-seo-y-etiquetas-meta">
+Control how your pages appear in search engines.
+</Card>
+<Card title="Cookie consent banner" icon="shield-check" href="/en/sitios/como-utilizar-el-banner-de-consentimiento-de-cookies-en">
+Comply with privacy regulations.
+</Card>
+</CardGroup>

@@ -1,0 +1,123 @@
+---
+title: "Crie uma integração de dropshipping com a API"
+description: "Guia para desenvolvedores: sincronize produtos, receba pedidos por webhook e registre despachos com rastreamento na Chateea."
+icon: "code"
+---
+
+Este guia é para desenvolvedores que querem conectar um fornecedor de dropshipping, logística ou despacho às lojas virtuais da Chateea. Ele resume o percurso completo: criar o app, autorizá-lo, sincronizar o catálogo, receber os pedidos e devolver as informações de despacho com o número de rastreamento.
+
+<Info>
+Todo o fluxo usa a API da Chateea. Para obter as credenciais de desenvolvedor, a URL base e a documentação de referência de cada endpoint, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+</Info>
+
+## Como o fluxo funciona
+
+| Passo | Direção | O que acontece |
+| --- | --- | --- |
+| 1. App | Sua integração | Você cria o app, define permissões e obtém as credenciais. |
+| 2. Autorização | Da Chateea para a sua integração | O negócio instala o app e você recebe os tokens de acesso. |
+| 3. Catálogo | Do fornecedor para a Chateea | Você cria produtos e preços na loja. |
+| 4. Pedidos | Da Chateea para o fornecedor | Você recebe os pedidos por webhook e os cria no fornecedor. |
+| 5. Despacho | Do fornecedor para a Chateea | Você registra o despacho e o rastreamento no pedido. |
+| 6. Páginas próprias (opcional) | Dentro da Chateea | Você mostra telas de configuração da sua integração. |
+
+## 1. Crie o app
+
+Crie seu app no Marketplace de aplicativos para desenvolvedores: preencha o perfil, adicione as permissões (scopes) de OAuth de que precisa e gere as credenciais de cliente (Client ID e Client Secret). Isso define a identidade do app e o que ele pode fazer.
+
+Adicione as permissões de acordo com as APIs que vai usar: produtos, preços, pedidos, despachos e webhooks.
+
+## 2. Gerencie a autorização
+
+1. Configure a URL de redirecionamento do OAuth nos ajustes do app.
+2. Crie um endpoint GET de retorno que receba o código de autorização.
+3. Troque esse código pelos tokens de acesso e de atualização e guarde-os com segurança.
+4. Crie um endpoint POST para webhooks e registre a URL dele nos ajustes do app.
+5. Instale o app na conta do negócio e verifique a conexão.
+
+## 3. Sincronize produtos do fornecedor com a Chateea
+
+Primeiro você cria o **produto** e depois um ou vários **preços** para ele. Um produto simples tem um único preço. Um produto com variantes leva um preço para cada combinação.
+
+**Criar o produto.** Inclua os campos principais:
+
+- `name`, `locationId` (o identificador da conta), `description`
+- `productType` (`PHYSICAL` ou `DIGITAL`)
+- `availableInStore`, `image` e `medias`
+- Para produtos com variantes: `variants` com suas opções (por exemplo, cor e tamanho). Guarde os IDs das opções, porque você vai precisar deles ao criar os preços.
+
+**Criar os preços.** Cada preço faz referência ao `_id` do produto e inclui:
+
+- `locationId`, `type` (`one_time` ou `recurring`), `currency`, `amount` e `sku`
+- Opções de estoque, se for o caso
+- Para variantes: `variantOptionIds` com a combinação exata (por exemplo, cor vermelha e tamanho pequeno)
+- Para produtos físicos: `shippingOptions` com o peso (`value`, `unit`) e as dimensões (`length`, `width`, `height`, `unit`)
+
+**Opcional:** depois de criar os preços, atualize as `medias` do produto com os `priceIds` para que a loja mostre a imagem correta de cada variante.
+
+## 4. Receba os pedidos da Chateea
+
+Inscreva-se em dois webhooks:
+
+| Webhook | O que contém | Como usar |
+| --- | --- | --- |
+| `OrderCreate` | Cabeçalho do pedido (ID, datas), dados do cliente, endereços de entrega e de cobrança, itens com preço e SKU, moeda, valores e metadados opcionais. | Crie ou atualize o pedido no fornecedor. Associe cada item ao SKU ou à variante do fornecedor antes de enviar. |
+| `OrderStatusUpdate` | Mudanças de status do pedido (por exemplo, de pendente para concluído ou cancelado) com as respectivas datas. | Crie o pedido no fornecedor apenas quando o status for válido (por exemplo, concluído), ou cancele-o ou retenha-o se necessário. |
+
+Com esses dados, monte o pedido no formato do fornecedor: itens associados aos SKUs dele, endereços e totais.
+
+## 5. Envie o despacho de volta à Chateea
+
+Inscreva-se nos webhooks de envio ou despacho do seu fornecedor. Quando um envio for criado ou atualizado, registre o despacho do pedido correspondente com a API de despachos de pedidos da Chateea:
+
+- **Pedido:** o ID interno do pedido na Chateea.
+- **Itens:** os identificadores de preço ou variante e as quantidades despachadas.
+- **Rastreamento:** `trackingNumber`, `shippingCarrier` e `trackingUrl`.
+- **Aviso ao cliente:** opcional, com `notifyCustomer`.
+
+Exemplo do corpo da requisição:
+
+```json
+{
+  "items": [{ "priceId": "66b6021be68f7a98102ba272", "qty": 2 }],
+  "trackings": [
+    {
+      "trackingNumber": "1Z999AA10123456784",
+      "shippingCarrier": "UPS",
+      "trackingUrl": "https://wwwapps.ups.com/WebTracking/track?trackNums=1Z999AA10123456784"
+    }
+  ],
+  "notifyCustomer": true
+}
+```
+
+## 6. Adicione páginas próprias (opcional)
+
+Se sua integração precisar de telas dentro da Chateea, use as páginas personalizadas do app. Elas servem para assistentes de conexão, etapas de verificação, preferências de entrega, associação de serviços de transportadora ou páginas de ajuda.
+
+Para identificar com segurança o usuário e a conta que instalou o app, receba e valide o contexto de usuário que a Chateea envia ao carregar sua página.
+
+## Resumo
+
+1. Crie o app com as permissões e conclua a autorização com OAuth.
+2. Sincronize o catálogo com as APIs de produtos e preços.
+3. Escute os webhooks de pedidos para enviá-los ao fornecedor.
+4. Escute os envios do fornecedor e registre os despachos na Chateea.
+5. Se precisar, adicione páginas próprias com o contexto do usuário.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Crie um produto com preço pela API" icon="code" href="/pt/tienda/crear-producto-con-precio-por-api">
+    Exemplos para criar produtos e preços.
+  </Card>
+  <Card title="Transportadora personalizada pela API" icon="truck" href="/pt/tienda/transportista-personalizado-por-api">
+    Ofereça tarifas de entrega a partir do seu próprio sistema.
+  </Card>
+  <Card title="Integrações privadas" icon="plug" href="/pt/integraciones/integraciones-privadas">
+    Conecte seus sistemas à sua conta.
+  </Card>
+  <Card title="Integração com o Printify" icon="shirt" href="/pt/tienda/integracion-printify">
+    Um exemplo de fornecedor já integrado.
+  </Card>
+</CardGroup>

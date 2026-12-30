@@ -1,0 +1,119 @@
+---
+title: "Save quiz results in contact fields"
+description: "Sync your quiz scores, tiers, and categories with contact custom fields to segment and automate."
+icon: "database"
+---
+
+When someone answers one of your quizzes, Chateea can save their results directly in contact custom fields: overall score, tier reached, score by category, and the highest or lowest category. That way every submission becomes organized data in your CRM that you can use to segment, personalize messages, and trigger automations, without tagging by hand or keeping separate spreadsheets.
+
+## What it's for
+
+- **Fields created automatically:** you don't have to create the score, tier, and category fields one by one.
+- **Always the latest result:** if the person answers the same quiz again, the values are overwritten instead of duplicated.
+- **Ready to automate:** the fields can be used in workflows, conditional branches, and personalized content.
+- **Cleaner segmentation:** create smart lists by score, tier, or winning category.
+- **Tailored follow-up:** send different emails, SMS, or pages based on each person's result.
+
+## Which fields are generated
+
+Chateea reviews the quiz structure and creates contact fields with a predictable naming pattern, so they're easy to find:
+
+| Sample field name | What it stores | Data type |
+| --- | --- | --- |
+| `{{quiz_name}} - Overall Score` | Overall score | Number |
+| `{{quiz_name}} - Overall Score - Tier` | Tier based on the overall score | Text |
+| `{{quiz_name}} - {{category_name}} - Score` | Score for each category | Number |
+| `{{quiz_name}} - {{category_name}} - Tier` | Tier for each category | Text |
+| `{{quiz_name}} - Highest Category - Score` | Data for the highest-scoring category | Number or text |
+
+In short, **scores** are saved as number fields and **tiers and category names** as text fields. That makes them compatible with all CRM filters, workflow conditions, and personalization tools.
+
+<Note>
+  These are **contact** custom fields (not opportunity fields), so you can use them in forms, smart lists, and contact-based workflows.
+</Note>
+
+## How to turn it on
+
+<Steps>
+  <Step title="Open the quiz">
+    Go to **Sites → Quizzes**. Open an existing quiz or click **Add quiz** to create a new one.
+  </Step>
+  <Step title="Edit the results template">
+    Scroll to the end of the quiz, to the **Results Template**, and click **Edit template**.
+  </Step>
+  <Step title="Turn on the fields you want to sync">
+    Click **Settings** in the upper-right corner and expand the **Custom fields** section. There you'll see the automatically generated fields. Turn on the toggles for the ones you want to save, for example:
+    - Overall score
+    - Overall score tier
+    - Scores and tiers by category
+    - Highest and lowest scoring categories
+
+    The system assigns a **field name** and a **unique key** to each field you turn on. Click **Save**.
+  </Step>
+  <Step title="Receive submissions">
+    When someone completes the quiz, their scores and tiers are captured automatically.
+  </Step>
+  <Step title="Check the contact record">
+    After submission, the selected fields are created (if they didn't exist yet) and updated on the contact record.
+  </Step>
+</Steps>
+
+## Ideas for using the results
+
+### Segment contacts
+
+- Create a smart list of those with **Overall score greater than or equal to 80**.
+- Group people by tier, for example **Fitness level = Beginner**, to send them specific messages.
+
+### Personalize automations
+
+- Send a different email sequence depending on the highest or lowest category.
+- Trigger actions when a category score passes a threshold.
+
+### Create conditional paths
+
+In your workflows or campaigns, use conditions on these fields:
+
+- If the Nutrition category tier is **Advanced**, send the advanced guide.
+- If the Fitness category score is below 50, enroll the contact in the beginner plan.
+
+<Tip>
+  Because values are overwritten on each new submission, your automations always work with the latest result. You don't need extra cleanup rules.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I rename or delete the generated fields?">
+    You can rename them or move them to field groups. If you delete a field, the quiz's historical data is erased from every contact that had it.
+  </Accordion>
+  <Accordion title="Does it work with quizzes I had already created?">
+    Yes, as long as you turn on the fields in the results template settings. When a contact submits the quiz, new or old, Chateea creates the fields at that moment.
+  </Accordion>
+  <Accordion title="Are they contact or opportunity fields?">
+    They're contact custom fields, so they can be used in forms, smart lists, and contact workflows.
+  </Accordion>
+  <Accordion title="Can I export the results to CSV?">
+    Yes. When you export contacts, all custom fields are included, including quiz scores and tiers.
+  </Accordion>
+  <Accordion title="What if someone answers the quiz twice?">
+    The values for the same quiz are overwritten with those from the latest submission. No duplicate fields are created.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Custom results by category" icon="list-check" href="/en/sitios/cuestionarios-resultados-por-categoria">
+    Show different content based on the winning category.
+  </Card>
+  <Card title="Smart lists" icon="filter" href="/en/contactos/listas-inteligentes">
+    Segment contacts using the saved results.
+  </Card>
+  <Card title="Objects in forms, surveys, and quizzes" icon="cubes" href="/en/crm/objetos-en-formularios-encuestas-y-cuestionarios">
+    Send answers to CRM objects.
+  </Card>
+  <Card title="Form and survey submissions" icon="inbox" href="/sitios/envios-de-formularios-y-encuestas">
+    Review and manage the responses received.
+  </Card>
+</CardGroup>

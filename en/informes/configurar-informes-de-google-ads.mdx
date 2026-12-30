@@ -1,0 +1,103 @@
+---
+title: "Set up the Google Ads report"
+description: "Connect Google Ads, choose the right MCC and account, and add the UTM template to attribute your leads."
+icon: "gear"
+---
+
+Chateea’s Google Ads report shows your campaign performance in real time and connects it to the leads, sales, and revenue they generate in your CRM. For data to arrive complete and correctly attributed, you need to connect the right account, choose the right IDs, and add the UTM tracking template in Google Ads.
+
+## Before you start
+
+- Have access to your Google Ads account at hand.
+- The Google account you connect must have the highest permission level in Google Ads: the administrator role or [access through a manager account](https://support.google.com/google-ads/answer/6139186).
+
+## Step 1: connect the right Google Ads account
+
+<Steps>
+  <Step title="Open the integrations">
+    Go to **Settings → Integrations** and find **Google Ads**.
+  </Step>
+  <Step title="Connect your Google account">
+    Sign in with the Google account that has administrator permissions on your Google Ads account.
+  </Step>
+</Steps>
+
+## Step 2: choose the MCC ID and the client account ID
+
+The **MCC** (My Client Center) is the Google Ads manager account, used to manage several ad accounts. When you connect, choose:
+
+- **MCC ID:** it appears in the top-right corner of Google Ads.
+- **Client account ID:** the specific ad account. You’ll find it in the Google Ads help section.
+
+If you don’t use a manager account, choose your ad account directly.
+
+## Step 3: add the UTM tracking template
+
+The tracking template makes every click reach your page with the parameters Chateea needs to attribute the lead to the right campaign, ad group, and ad.
+
+You can add it at the account, campaign, or ad group level. We recommend doing it **at the account level**.
+
+<Steps>
+  <Step title="Copy the template">
+    ```text
+    {lpurl}?utm_source=adwords&utm_medium={adname}&utm_campaign={campaignname}&utm_content={adgroupname}&utm_keyword={keyword}&utm_matchtype={matchtype}&campaign_id={campaignid}&ad_group_id={adgroupid}&ad_id={creative}
+    ```
+  </Step>
+  <Step title="Open the tracking settings">
+    In Google Ads, go to **Account settings → Tracking**.
+  </Step>
+  <Step title="Paste the template">
+    Paste the text in the **Tracking template** field and save.
+  </Step>
+  <Step title="Run a test">
+    Use the Google Ads test option. Most campaigns should show that the landing page was found. If any active campaign returns an error, fix it.
+  </Step>
+</Steps>
+
+### How the template works
+
+Tracking templates must include a [ValueTrack parameter](https://support.google.com/google-ads/answer/6305348) that inserts your final URL, such as `{lpurl}`. If you don’t include it, **your landing page will stop working**.
+
+Google Ads fills in the other parameters in braces at the moment of the click. If you wanted to add more ValueTrack parameters, you chain them with `&`, for example `{lpurl}?matchtype={matchtype}&device={device}`. Even so, for attribution in Chateea, use the template as is.
+
+### Example
+
+- **Final URL:** `https://ejemplo.com`
+- **Tracking template:** the one from the previous step.
+- **Destination URL after the click:**
+
+```text
+https://ejemplo.com?utm_source=adwords&utm_medium=black_friday&utm_campaign=blackday10&utm_content=marketingbanner&utm_keyword=getdiscounteddeal&utm_matchtype=e&campaign_id=12345&ad_group_id=2394984903&ad_id=93844980940&gclid=84843ewhfb834nedhj4u49
+```
+
+<Warning>
+  `utm_source=google` used to be the value, but it’s no longer valid: many ad blockers recognize it and strip the UTM parameters. Always use `utm_source=adwords`.
+</Warning>
+
+## Step 4: add the preventive script (recommended)
+
+The preventive tracking script works as a backup in case the UTM template fails to capture the attribution data. Follow the steps in [Preventive tracking script for Google Ads](/en/informes/script-preventivo-de-seguimiento-google-ads).
+
+## Best practices
+
+1. **Unique names:** every campaign, ad group, and ad must have a different name.
+2. **Don’t change names during the campaign’s lifetime.** If you need to change a name, create a new campaign, ad group, or ad.
+3. **If you change a name without creating a new one**, the CRM data will stay linked to the original name, because Google Ads keeps sending the old name in the parameters and the report gets distorted.
+4. **Use the objectives menu** in the report (top left) to show what goal the campaign had when you created it.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Google Ads report terms" icon="book" href="/en/informes/terminos-de-informes-de-google-ads">
+    What each metric means.
+  </Card>
+  <Card title="Troubleshoot Google Ads" icon="wrench" href="/en/informes/solucionar-problemas-informes-de-google-ads">
+    What to check if data is missing.
+  </Card>
+  <Card title="Attribution sources" icon="route" href="/en/informes/fuentes-de-atribucion">
+    How each contact’s source is classified.
+  </Card>
+  <Card title="Offline conversions in Google Ads" icon="arrow-right-arrow-left" href="/en/informes/acciones-de-conversion-offline-en-google-ads">
+    Send your sales back to Google Ads.
+  </Card>
+</CardGroup>

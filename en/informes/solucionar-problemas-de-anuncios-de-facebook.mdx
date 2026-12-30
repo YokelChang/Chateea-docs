@@ -1,0 +1,92 @@
+---
+title: "Troubleshoot the Facebook ads report"
+description: "Check the integration, UTMs, unique names, and form mapping when the Facebook report doesn’t add up."
+icon: "circle-question"
+---
+
+If the Facebook ads report shows duplicate leads, zero sales, or missing campaigns, the problem is almost always in the setup, not the data. Check these five points in order: they solve the vast majority of cases.
+
+## 1. The integration with your ad account must be active
+
+Confirm that the Facebook ad account connected under **Settings → Integrations** is active and that the person who connected it has administrator permissions.
+
+- To advertise with a Facebook Page or an Instagram account in Ads Manager, you need to be a Page admin, or an admin has to give you an admin (recommended), editor, moderator, advertiser, or jobs manager role. See [Meta’s guide to Page roles](https://www.facebook.com/help/187316341316631).
+- If you use the new Pages experience with task access, you can manage ads from Ads Manager or Meta Business Suite.
+- If your Page doesn’t appear in the integrations section, check that your user has leads access and that Chateea has permission to access the Page in your Meta business portfolio settings. See [Meta’s help article on CRM access to leads](https://www.facebook.com/business/help/1588743581429919).
+
+<Tip>
+Ad accounts have different roles with different permissions. If someone on your team manages the ads, make sure their role lets them view performance and manage campaigns.
+</Tip>
+
+## 2. The UTM template goes under Tracking, not in the destination
+
+UTM parameters must be added in the ad’s **Tracking** section, not in the destination URL. That way every click or visit is recorded with its own identifier. See the step-by-step in [Set up the Facebook ads report](/en/informes/configurar-informes-de-anuncios-de-facebook).
+
+## 3. Campaign, ad set, and ad names must be unique
+
+If two ads or two ad sets have the same name, the report will show the same contact in several places at once.
+
+**Not like this:**
+
+| Level | Name |
+| --- | --- |
+| Campaign | New restaurant in town (ID 12345) |
+| Ad set 1 | Dish 1 |
+| Ad in ad set 1 | Fresh red pasta |
+| Ad set 2 | Dish 2 |
+| Ad in ad set 2 | Fresh red pasta |
+
+Here, a customer who arrives through the “Fresh red pasta” ad appears in the leads column of both ad sets, because the URL Chateea receives doesn’t tell them apart:
+
+```text
+https://ejemplo.com?utm_source=fb_ad&utm_medium=platillo1&utm_campaign=nuevorestauranteenlaciudad&utm_content=pastarojafresca&campaign_id=12345
+```
+
+**Like this:**
+
+| Level | Name |
+| --- | --- |
+| Campaign | New restaurant in town (ID 12345) |
+| Ad set 1 | Dish 1 Appetizer |
+| Ad in ad set 1 | 1.1 Fresh red pasta with extra sauce |
+| Ad set 2 | Dish 2 Main course |
+| Ad in ad set 2 | 2.1 Fresh red pasta without sauce |
+
+## 4. Renaming doesn’t change UTMs already sent
+
+If you rename a campaign, ad set, or ad on Facebook, the report’s list view in Chateea will show the new name, but leads, sales, and ROI will stop being attributed, because the UTMs are still tied to the old name.
+
+- Don’t change names during the life of the campaign, ad set, or ad.
+- If you need a different name, create a new campaign, ad set, or ad.
+- If you change the name without creating a new one, the data will keep pointing to the original.
+
+## 5. Choose the right Page when mapping lead forms
+
+When you connect field mapping for Facebook lead forms, select the correct Facebook Page and leave the mapping active to receive leads.
+
+<Note>
+- You can map text fields and custom fields without any problem.
+- Radio button custom fields can’t be mapped with Facebook lead forms.
+- You can’t map a time zone field.
+</Note>
+
+## Still not adding up?
+
+If you checked all five points and the report still shows strange data, email Chateea support at **soporte@mail.chateea.com** with the campaign name, a sample contact, and the date range you’re reviewing.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Set up the Facebook ads report" icon="facebook" href="/en/informes/configurar-informes-de-anuncios-de-facebook">
+    UTMs, names, and entry points.
+  </Card>
+  <Card title="Facebook report terms" icon="book" href="/en/informes/terminos-de-informes-de-anuncios-de-facebook">
+    What each column measures.
+  </Card>
+  <Card title="Connect Facebook Pages" icon="link" href="/en/marketing/conectar-paginas-de-facebook">
+    Link your Pages to Chateea.
+  </Card>
+  <Card title="Reports FAQ" icon="circle-question" href="/en/informes/preguntas-frecuentes-de-informes">
+    Zero sales, repeated contacts, and more.
+  </Card>
+</CardGroup>

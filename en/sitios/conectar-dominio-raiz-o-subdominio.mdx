@@ -1,0 +1,207 @@
+---
+title: "Connect a root domain or subdomain to your sites"
+description: "Connect your domain or subdomain to funnels, sites, stores, blogs, and webinars, set the default page, and fix errors."
+icon: "globe"
+---
+
+Connecting your own domain makes your funnels, websites, stores, blogs, and webinars appear at a branded address, such as `minegocio.com` or `ofertas.minegocio.com`. This guide explains how to choose between a root domain and a subdomain, how to connect it automatically or manually, and what to check if something fails.
+
+## Root domain or subdomain
+
+- **Root domain:** the main address, for example `minegocio.com`.
+- **Subdomain:** a prefix on the root domain, for example `www.minegocio.com`, `ofertas.minegocio.com`, or `go.minegocio.com`.
+
+<Warning>
+If your root domain already shows another website or service you want to keep, **don’t point it to Chateea**. Use a free subdomain (for example, `ofertas.minegocio.com`). A single host name can’t point to two platforms at once.
+</Warning>
+
+## What you get by connecting it
+
+- **Your brand in the URL** of all your pages.
+- **Automatic or manual connection**, depending on your DNS provider.
+- **Free, automatic SSL** as soon as the domain is connected.
+- **Default page:** you choose which funnel step or page opens when someone visits the domain without a path.
+- **Your own 404 error page** for addresses that don’t exist.
+- **Setup reminder** if you still need to set the default or error page.
+
+## Before you start
+
+- You need to own the domain or have access to the dashboard where its DNS is managed.
+- Identify which provider controls DNS (check the domain’s name servers). Sometimes you bought the domain on one site but DNS is on another, such as Cloudflare.
+- Decide which address you’ll use: root or subdomain.
+
+## Step 1: Start the connection in Chateea
+
+<Steps>
+  <Step title="Open Domains">
+    Go to **Settings → Domains** (Domains & URL Redirects).
+  </Step>
+  <Step title="Add the domain">
+    Click **+ Connect a domain**. Under **Funnel / Website / Store / Blog / Webinar**, click **Connect**.
+  </Step>
+  <Step title="Enter the address">
+    Enter the root domain or subdomain in the **Domain URL** field.
+  </Step>
+  <Step title="Choose the method">
+    **Continue** tries the automatic connection. **Add record manually** shows you the records so you can create them yourself.
+  </Step>
+</Steps>
+
+<Tip>
+If you connect a root domain, Chateea can also add the `www` version and create a 301 redirect so that anyone typing `www.minegocio.com` lands on `minegocio.com`.
+</Tip>
+
+## Step 2: Set up DNS
+
+### Automatic connection
+
+If your provider supports automatic connection (Domain Connect):
+
+<Steps>
+  <Step title="Authorize">
+    After clicking **Continue**, click **Authorize**.
+  </Step>
+  <Step title="Sign in to your provider">
+    Sign in with your domain provider account and approve the connection.
+  </Step>
+  <Step title="Return to Chateea">
+    Close the provider tab and wait for Chateea to verify the records.
+  </Step>
+</Steps>
+
+More details in [Connect your domain automatically](/en/sitios/conectar-dominio-automaticamente).
+
+### Manual connection
+
+Click **Add record manually** and create **one** of these records at your DNS provider, copying the exact values Chateea shows on screen:
+
+| Case | Record type | Name (host) | Value |
+| --- | --- | --- | --- |
+| Root domain | **A** | `@` | The IP address Chateea shows |
+| Subdomain | **CNAME** | The prefix only, for example `www` or `ofertas` | The target Chateea shows |
+| Subdomain (alternative) | **A** | The prefix only | The IP address Chateea shows |
+
+<Warning>
+- Don’t create an A record and a CNAME for the same host name. Use only one.
+- If you use **Cloudflare**, leave the record on **DNS only**, with the gray cloud, not in proxy mode.
+- Copy and paste the values. An extra space is a common cause of errors.
+</Warning>
+
+DNS changes can take up to 24 hours to propagate.
+
+## Step 3: Link the domain to your content
+
+<Steps>
+  <Step title="Wait for verification">
+    Chateea checks that the record exists.
+  </Step>
+  <Step title="Choose the funnel or site">
+    On the association screen, select the **funnel** or **website** that will show on that domain.
+  </Step>
+  <Step title="Choose the default page">
+    Select the funnel step or site page that will open when visiting the domain.
+  </Step>
+  <Step title="Link">
+    Click **Link Domain**. The SSL certificate is generated on its own within a few minutes.
+  </Step>
+</Steps>
+
+## Step 4: Default page and error page
+
+<Steps>
+  <Step title="Open the domain">
+    In **Settings → Domains**, find the domain and click **Manage**.
+  </Step>
+  <Step title="Check the connected products">
+    If you see the **Action required** notice, click it.
+  </Step>
+  <Step title="Choose the pages">
+    Select a page under **Default page** and another under **Default 404 error page**.
+  </Step>
+</Steps>
+
+You can also change them later: under **Manage**, open the three-dot menu of the connected domain or product, choose **Edit**, update the default page or the 404 error page, and click **Save**.
+
+<Note>
+The **Edit** button and the **Action required** notice only appear in the Chateea account where the domain was first added. If you use the same domain in several accounts, make these changes from that original account: the default page can have only one value.
+</Note>
+
+## Check your DNS records
+
+Use a public DNS lookup tool (for example, MXToolbox or dnschecker.org):
+
+1. Choose the lookup type (A or CNAME).
+2. Enter the domain or subdomain you connected.
+3. Confirm that the result matches the value Chateea showed you.
+
+If you changed the record recently, it may not show yet. Wait up to 24 hours before assuming something failed.
+
+## Delete a domain
+
+In **Settings → Domains**, click **Manage** on the domain, open the three-dot menu, choose **Delete**, and confirm. Before that, make sure no active page depends on that address.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Chateea can’t find the A or CNAME record">
+    1. Check the name servers to find out which provider controls DNS and add the record there.
+    2. Look for whether the host name already has another A or CNAME record pointing to another site and delete it.
+    3. Use only one record per host name.
+    4. In the name field, enter only the prefix (`www`, `ofertas`) if your provider asks for it that way.
+    5. Save, wait for propagation, and verify again.
+  </Accordion>
+  <Accordion title="The domain shows an SSL or privacy error">
+    It’s usually due to conflicting records. Delete duplicate A or CNAME records, confirm the Chateea record exists, set Cloudflare to **DNS only**, and wait for SSL to complete.
+  </Accordion>
+  <Accordion title="My Cloudflare domain won’t connect">
+    In Cloudflare, open the domain, go to **DNS**, find the Chateea A or CNAME record, change the proxy status to **DNS only**, and save. Then try the connection again.
+  </Accordion>
+  <Accordion title="A 404 page sometimes appears">
+    Check whether visitors use both the version with `www` and the version without `www`. Create a 301 redirect so one sends to the other, confirm the default page, and set up a 404 error page.
+  </Accordion>
+</AccordionGroup>
+
+For specific record errors (multiple A, AAAA, or CAA records), see [Fix domain connection errors](/en/configuracion/errores-de-conexion).
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I have to buy an SSL certificate?">
+    No. Chateea generates SSL automatically when the domain is connected.
+  </Accordion>
+  <Accordion title="How many domains can I connect?">
+    There’s no set limit.
+  </Accordion>
+  <Accordion title="Can several funnels or sites use the same domain?">
+    Yes. Set each page’s paths and the default page correctly so each URL leads where it should.
+  </Accordion>
+  <Accordion title="Can I use the same domain in several Chateea accounts?">
+    Yes. Keep in mind that the default page can only be edited from the account where you added the domain first.
+  </Accordion>
+  <Accordion title="Why don’t I see the Edit button on my domain?">
+    Because the domain was originally added in another account. The button only appears in that account, since the default page can have only one value.
+  </Accordion>
+  <Accordion title="Can I buy a domain in Chateea?">
+    Yes, eligible accounts can buy and manage domains from **Settings → Domains**.
+  </Accordion>
+  <Accordion title="Can I set up DNS by hand even if my provider supports automatic connection?">
+    Yes. Manual setup is always available.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Domain types" icon="globe" href="/sitios/tipos-de-dominios">
+    Which domain you need for each product.
+  </Card>
+  <Card title="Connect your domain automatically" icon="plug" href="/en/sitios/conectar-dominio-automaticamente">
+    One-click connection with Domain Connect.
+  </Card>
+  <Card title="301 redirects" icon="arrow-right" href="/sitios/redirecciones-301">
+    Send traffic from one URL to another.
+  </Card>
+  <Card title="Custom 404 error page" icon="triangle-exclamation" href="/en/sitios/como-configurar-tu-propia-pagina-de-error-404-personalizable">
+    Create your own error page.
+  </Card>
+</CardGroup>

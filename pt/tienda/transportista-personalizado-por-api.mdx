@@ -1,0 +1,280 @@
+---
+title: "Integre uma transportadora personalizada por API"
+description: "Guia para desenvolvedores: mostre tarifas de entrega em tempo real e sincronize pedidos e rastreamento com sua transportadora."
+icon: "truck-fast"
+---
+
+Se você trabalha com uma empresa de entregas que não está entre as integrações disponíveis, um desenvolvedor pode conectá-la à sua loja online pela API da Chateea. Com uma integração de transportadora personalizada, você pode mostrar tarifas de entrega em tempo real durante o pagamento, enviar os pedidos à transportadora automaticamente e devolver à Chateea o código e a URL de rastreamento para que seus clientes os vejam.
+
+Este guia é técnico e foi pensado para o desenvolvedor que vai construir a integração.
+
+## Vantagens
+
+- **Flexibilidade:** você conecta qualquer transportadora que tenha API, além das opções integradas.
+- **Tarifas exatas:** o cliente vê no pagamento o custo real de entrega conforme a sua conta na transportadora.
+- **Expedição automatizada:** os pedidos pagos são enviados à transportadora sem trabalho manual.
+- **Rastreamento sincronizado:** o código e a URL de rastreamento voltam para o pedido na Chateea.
+
+## Como funciona
+
+1. Seu serviço registra a transportadora na conta da Chateea com uma URL de retorno (callback).
+2. Durante o pagamento, a Chateea chama essa URL com o carrinho e o endereço de destino, e seu serviço responde com as tarifas da transportadora.
+3. Quando um pedido entra, a Chateea envia um webhook ao seu serviço, que cria o envio na transportadora.
+4. Quando a transportadora gera o rastreamento, seu serviço cria o despacho (fulfillment) do pedido na Chateea.
+5. Se a integração for desinstalada, seu serviço exclui a transportadora registrada.
+
+## Requisitos
+
+### Conhecimentos
+
+- Desenvolvimento backend (por exemplo, Node.js ou Python).
+- API REST, webhooks e o fluxo de autorização OAuth 2.0.
+
+### Serviço backend
+
+Seu serviço precisa conseguir:
+
+- Receber o redirecionamento OAuth da Chateea.
+- Receber webhooks da Chateea (eventos de pedidos) e da transportadora (atualizações de entrega).
+- Fazer chamadas à API da Chateea e à API da transportadora.
+- Servir a interface de configuração, se você não a hospedar separadamente.
+
+### Banco de dados
+
+Para guardar com segurança:
+
+- Os tokens OAuth da Chateea (de acesso e de atualização) associados ao ID de cada conta.
+- As credenciais da transportadora (chaves e segredos) informadas pelo usuário, associadas à conta.
+- A relação entre os pedidos da Chateea e os envios da transportadora.
+
+### Endpoints que você precisa implementar
+
+| Endpoint | Para que serve |
+| --- | --- |
+| Redirecionamento OAuth | Recebe a resposta da Chateea depois de autorizar o aplicativo. |
+| Receptor de webhooks da Chateea | Recebe eventos como `OrderCreate` e `OrderStatusUpdate`. |
+| Gestão de credenciais | Salva, atualiza e exclui as credenciais da transportadora. |
+| Receptor de webhooks da transportadora | Recebe as atualizações de entrega. |
+| Tarifas em tempo real | A Chateea o chama durante o pagamento para obter as tarifas. |
+
+## Passo 1: Configuração inicial
+
+### Crie o aplicativo
+
+Para criar um aplicativo com acesso OAuth à API da Chateea, obter as credenciais e saber a URL base da API, escreva ao suporte da Chateea em **soporte@mail.chateea.com**. Configure-o assim:
+
+- **Tipo de aplicativo:** no nível de conta, para ser instalado em contas específicas.
+- **URL de redirecionamento:** o endpoint do seu serviço que recebe a resposta do OAuth, por exemplo `https://tu-backend.com/oauth/callback`.
+- **URL de webhooks:** o endpoint que recebe os webhooks da Chateea, por exemplo `https://tu-backend.com/webhooks/chateea`. Ative os webhooks `OrderCreate` e `OrderStatusUpdate`.
+
+### Permissões necessárias
+
+- `orders.readonly`
+- `orders.write`
+- `shipping.readonly`
+- `shipping.write`
+
+### Interface de configuração
+
+Crie uma página em que o usuário informe as credenciais da transportadora (chave de API, segredo, ID da conta etc.) e insira-a na Chateea como um link de menu personalizado que aponte para a sua página.
+
+### Identifique a conta do usuário
+
+Sua página e seu backend precisam saber em qual conta o usuário está trabalhando. Ao carregar sua página, solicite o contexto à janela principal com uma mensagem `REQUEST_USER_DATA` e aguarde a resposta `REQUEST_USER_DATA_RESPONSE`. A resposta traz os dados do usuário criptografados: envie-os ao seu backend e descriptografe-os lá com o segredo compartilhado do seu aplicativo para obter o ID da conta.
+
+```javascript
+function getUserContext() {
+  return new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => reject(new Error('Sem resposta de contexto')), 5000)
+    function handler(event) {
+      if (event.data && event.data.message === 'REQUEST_USER_DATA_RESPONSE') {
+        clearTimeout(timeout)
+        window.removeEventListener('message', handler)
+        resolve(event.data.payload) // dados criptografados: descriptografe no seu backend
+      }
+    }
+    window.addEventListener('message', handler)
+    window.parent.postMessage({ message: 'REQUEST_USER_DATA' }, '*') // use uma origem específica em produção
+  })
+}
+```
+
+<Warning>
+  Descriptografe sempre o contexto no seu backend, nunca no navegador, e não exponha o segredo compartilhado do seu aplicativo.
+</Warning>
+
+### Gerencie as credenciais da transportadora
+
+1. Receba as credenciais pela sua interface.
+2. Guarde-as com segurança no seu banco de dados, associadas ao ID da conta.
+3. Valide-as com uma chamada de teste à API da transportadora e informe o resultado ao usuário.
+4. Com as credenciais validadas, registre na transportadora a URL do seu receptor de webhooks, por exemplo `https://tu-backend.com/webhooks/transportista`, para ser avisado de mudanças nas entregas.
+
+## Passo 2: Tarifas de entrega em tempo real
+
+### Registre a transportadora
+
+Faça uma solicitação `POST /shipping-carrier` à API da Chateea com o contexto da conta e os dados da sua integração:
+
+```http
+POST /shipping-carrier
+Authorization: Bearer <token_de_acesso_da_conta>
+Content-Type: application/json
+
+{
+  "altId": "<id_da_conta>",
+  "altType": "location",
+  "name": "Minha Transportadora",
+  "callbackUrl": "https://tu-backend.com/rates"
+}
+```
+
+- `name`: o nome que o usuário verá nas configurações de entrega.
+- `callbackUrl`: a URL do seu endpoint de tarifas em tempo real. Faça um pagamento de teste e confira nos seus registros se as chamadas chegam à rota esperada.
+
+A resposta inclui o `_id` da transportadora criada. Guarde-o como `shippingCarrierId`, associado à conta e às credenciais dela.
+
+### Implemente o endpoint de tarifas
+
+Durante o pagamento, a Chateea envia um `POST` para sua `callbackUrl` com a origem, o destino, os itens do carrinho e a moeda:
+
+```json
+{
+  "rate": {
+    "altId": "<id_da_conta>",
+    "altType": "location",
+    "origin": {
+      "name": "Nome do dono", "companyName": "Minha Loja",
+      "address1": "Rua de Origem 123", "city": "Cidade", "state": "CA",
+      "zip": "90210", "country": "US", "phone": "5551112222", "email": "tienda@ejemplo.com"
+    },
+    "destination": {
+      "name": "Nome do cliente", "address1": "Avenida de Destino 456",
+      "city": "Cidade", "state": "NY", "zip": "10001", "country": "US",
+      "phone": "5553334444", "email": "cliente@ejemplo.com"
+    },
+    "items": [
+      {
+        "name": "Produto A", "sku": "SKU123", "quantity": 2, "grams": 500,
+        "unitPrice": 25.0, "totalPrice": 50.0,
+        "productId": "<id_do_produto>", "priceId": "<id_do_preco>"
+      }
+    ],
+    "currency": "USD"
+  }
+}
+```
+
+`grams` é o peso por unidade e `totalPrice` é a quantidade vezes o preço unitário.
+
+Seu endpoint deve:
+
+1. Ler a solicitação.
+2. Buscar as credenciais da transportadora associadas ao `altId`.
+3. Converter os dados para o formato da API da transportadora e pedir as tarifas.
+4. Responder com as tarifas neste formato:
+
+```json
+{
+  "rates": [
+    { "serviceName": "Padrão terrestre", "amount": 15.5, "currency": "USD", "estimatedDays": 5 },
+    { "serviceName": "Expressa no dia seguinte", "amount": 45.0, "currency": "USD", "estimatedDays": 1 }
+  ]
+}
+```
+
+`estimatedDays` é opcional.
+
+### Adicione a tarifa às zonas de entrega
+
+Depois de registrar a transportadora, é preciso adicionar uma tarifa baseada nela em cada zona de entrega onde quiser oferecê-la. Isso pode ser feito pelo usuário nas configurações de entrega da loja ou pela sua integração de forma automática:
+
+1. Liste as zonas de entrega da conta com `GET /shipping-zone?altId=<id_da_conta>&altType=location`.
+2. Em cada zona, crie uma tarifa com `isCarrierRate` em `true`, o `shippingCarrierId` que você guardou e um `amount` de 0 como referência, porque o custo real é obtido em tempo real.
+
+```json
+{
+  "altId": "<id_da_conta>",
+  "altType": "location",
+  "name": "Minha Transportadora - Tarifas em tempo real",
+  "currency": "USD",
+  "amount": 0,
+  "conditionType": "NONE",
+  "isCarrierRate": true,
+  "shippingCarrierId": "<shippingCarrierId>"
+}
+```
+
+## Passo 3: Sincronizar pedidos e despachos
+
+### Quando um pedido entra
+
+Com os webhooks `OrderCreate` e `OrderStatusUpdate` ativos, seu receptor recebe os eventos de pedidos. Para cada evento:
+
+1. Verifique a autenticidade do webhook.
+2. Confira se o pedido está em um status pronto para envio, por exemplo concluído ou pago, e se tem produtos físicos.
+3. Obtenha o detalhe completo com `GET /orders/{orderId}`.
+4. Busque as credenciais da transportadora dessa conta.
+5. Crie o envio na API da transportadora.
+6. Guarde a relação entre o `orderId` da Chateea e o ID do envio da transportadora.
+
+<Tip>
+  Responda rápido aos webhooks com um código 200 e processe o envio em segundo plano, com novas tentativas e alertas de erro. Assim você evita duplicidades e pedidos perdidos.
+</Tip>
+
+### Quando a transportadora atualiza o envio
+
+Quando a transportadora avisar que gerou a etiqueta, o código de rastreamento ou que enviou o pacote:
+
+1. Verifique a autenticidade do webhook conforme o mecanismo da transportadora.
+2. Extraia o ID do envio, o código e a URL de rastreamento e o status.
+3. Encontre o `orderId` e a conta correspondentes no seu banco de dados.
+4. Se já houver código de rastreamento, crie o despacho do pedido na Chateea com `POST /orders/{orderId}/fulfillments`:
+
+```json
+{
+  "altId": "<id_da_conta>",
+  "altType": "location",
+  "items": [
+    { "priceId": "<id_do_preco>", "qty": 1 }
+  ],
+  "trackings": [
+    {
+      "trackingNumber": "<codigo_de_rastreamento>",
+      "shippingCarrier": "Minha Transportadora",
+      "trackingUrl": "<url_de_rastreamento>"
+    }
+  ],
+  "notifyCustomer": true
+}
+```
+
+Com `notifyCustomer` em `true`, o cliente recebe o aviso do despacho e vê o rastreamento na central de acesso do cliente.
+
+## Passo 4: Desinstalação
+
+Configure seu aplicativo para receber o webhook de desinstalação. Quando ele chegar para uma conta:
+
+1. Busque o `shippingCarrierId` dessa conta.
+2. Exclua a transportadora com `DELETE /shipping-carrier/{shippingCarrierId}?altId=<id_da_conta>&altType=location`.
+3. Limpe seus dados: apague as credenciais salvas e os webhooks registrados na transportadora.
+
+Assim você evita que o pagamento da loja tente chamar uma URL de tarifas que não funciona mais.
+
+## Boas práticas
+
+- Trate os erros com cuidado e registre o que acontece para facilitar a depuração.
+- Proteja as credenciais: criptografe-as em repouso e nunca as exponha no navegador.
+- Prepare seu serviço e seu banco de dados para crescer com o volume de pedidos.
+- Acompanhe periodicamente as mudanças na API da Chateea e na da sua transportadora.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Integrações privadas" icon="key" href="/pt/integraciones/integraciones-privadas">
+    Conecte seus próprios sistemas com permissões controladas.
+  </Card>
+  <Card title="Personalizar a página de pagamento" icon="cart-shopping" href="/pt/tienda/personalizar-pagina-de-pago">
+    Campos de endereço que afetam o cálculo das tarifas.
+  </Card>
+</CardGroup>

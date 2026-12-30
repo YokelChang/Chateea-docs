@@ -1,0 +1,126 @@
+---
+title: "Incluir automaticamente a data do agendamento em um contrato"
+description: "Automatize seus contratos para que saiam com a data do agendamento feito pelo cliente já preenchida."
+icon: "calendar-check"
+---
+
+Se o seu negócio trabalha com reservas (ensaios fotográficos, consultas, eventos, instalações) e o contrato precisa trazer a data exata que o cliente reservou, você pode automatizar para que ele saia com a data já preenchida assim que o horário for agendado. Este guia mostra como fazer isso, tanto em um processo simples quanto em um pipeline de oportunidades.
+
+## O desafio e a solução
+
+- **Objetivo:** que um fluxo de trabalho envie automaticamente um contrato com a data e a hora do agendamento assim que o cliente reservar.
+- **Desafio:** você não pode colocar a variável do agendamento (por exemplo, `{{appointment.start_time}}`) diretamente no modelo do contrato. A ação de envio de documentos busca os dados em campos do **contato** ou da **oportunidade**, não no gatilho do agendamento.
+- **Solução:** o fluxo primeiro **copia a data do agendamento** para um campo personalizado (do contato ou da oportunidade) e depois **envia o contrato**, que lê esse campo.
+
+## Antes de começar
+
+Você precisa de duas coisas prontas.
+
+### 1. Um campo personalizado para guardar a data
+
+<Steps>
+  <Step title="Crie o campo">
+    Acesse **Configurações → Campos personalizados** e clique em **Adicionar campo**.
+  </Step>
+  <Step title="Escolha onde guardar">
+    Selecione **Contato** (método simples) ou **Oportunidade** (método avançado).
+  </Step>
+  <Step title="Configure o campo">
+    Escolha o tipo **Texto** e dê um nome claro, como “Data da sessão”, “Data do evento” ou “Data da reserva”. Clique em **Salvar**.
+  </Step>
+</Steps>
+
+### 2. Um modelo de contrato atualizado
+
+<Steps>
+  <Step title="Abra seus modelos">
+    Acesse **Pagamentos → Documentos e contratos → Modelos**.
+  </Step>
+  <Step title="Clone ou crie o modelo">
+    **Clone** seu modelo atual (por exemplo, “Contrato de serviço com data”) ou crie um **Novo modelo**.
+  </Step>
+  <Step title="Insira o campo">
+    Adicione a variável do campo que você criou no local onde a data deve aparecer:
+    - Método pelo contato: `{{contact.session_date}}`
+    - Método pela oportunidade: `{{opportunity.session_date}}`
+
+    O nome exato da variável depende do nome do seu campo. O mais seguro é inseri-la pelo menu de campos de mesclagem. Salve o modelo.
+  </Step>
+</Steps>
+
+<Tip>
+Use campos de **oportunidade** se um mesmo cliente puder ter várias reservas. Assim, cada contrato pega a data da própria oportunidade e uma não sobrescreve a outra.
+</Tip>
+
+## Método 1: fluxo simples com o contato
+
+É o caminho mais direto. Ideal se você não usa pipelines para as reservas e só quer enviar o contrato no momento do agendamento.
+
+<Steps>
+  <Step title="Configure o gatilho">
+    Crie um fluxo com o gatilho **Agendamento feito pelo cliente** (Customer Booked Appointment). Se quiser, use os filtros para escolher um calendário específico.
+  </Step>
+  <Step title="Adicione a ação Atualizar campo do contato">
+    Clique em **+**, escolha **Atualizar campo do contato**, selecione seu campo (por exemplo, “Data da sessão”) e, no valor, clique no ícone de tags e escolha **Agendamento → Horário de início**. Isso copia a data da reserva para o contato.
+  </Step>
+  <Step title="Adicione a ação de envio do contrato">
+    Logo abaixo, clique em **+** e escolha **Enviar documentos e contratos**. Em **Modelo**, selecione o modelo atualizado.
+  </Step>
+  <Step title="Salve e publique">
+    Salve e publique o fluxo. O contrato sairá com a data da reserva já preenchida.
+  </Step>
+</Steps>
+
+## Método 2: fluxo avançado com a oportunidade
+
+Para negócios que já trabalham com pipelines. O fluxo procura uma oportunidade existente do contato e grava nela a data da reserva. Você também pode criar uma oportunidade nova depois da reserva e preencher as informações ali.
+
+<Steps>
+  <Step title="Configure o gatilho">
+    Use o gatilho **Agendamento feito pelo cliente** e filtre pelo calendário correspondente.
+  </Step>
+  <Step title="Adicione a ação Buscar oportunidade">
+    Clique em **+** e escolha **Buscar oportunidade**. Na oportunidade a buscar, selecione **Oportunidade criada mais recentemente**. Adicione um filtro por campo: escolha seu campo (por exemplo, “Data da sessão”) com a condição **Está vazio**, para atualizar apenas as oportunidades que ainda não têm data.
+  </Step>
+  <Step title="Adicione a ação Atualizar oportunidade">
+    No ramo **Oportunidade encontrada**, clique em **+** e escolha **Atualizar oportunidade**. Adicione seu campo de oportunidade e, no valor, escolha **Agendamento → Horário de início** pelo ícone de tags.
+  </Step>
+  <Step title="Adicione a ação de envio do contrato">
+    Logo abaixo, adicione **Enviar documentos e contratos** e selecione seu modelo baseado na oportunidade.
+  </Step>
+  <Step title="Salve e publique">
+    O contrato será enviado com a data da reserva já preenchida.
+  </Step>
+</Steps>
+
+## A lógica que sempre precisa ser seguida
+
+Seja qual for o método, a ordem do fluxo é:
+
+1. **Gatilho:** agendamento feito.
+2. **Atualizar campo:** do contato ou da oportunidade.
+3. **Enviar contrato:** com o modelo atualizado.
+
+## Solução de problemas
+
+<AccordionGroup>
+  <Accordion title="O contrato foi enviado, mas a data saiu em branco">
+    Verifique duas coisas:
+    1. A ordem do fluxo. A ação de **atualizar campo** (contato ou oportunidade) precisa vir **antes** da ação de enviar o contrato.
+    2. Se você atualiza uma oportunidade, ela precisa existir para o contato que fez a reserva. Se não existir, use a ação **Criar oportunidade** em vez de buscá-la.
+  </Accordion>
+  <Accordion title="Foi enviado o contrato antigo, sem o campo de data">
+    Abra a ação **Enviar documentos e contratos** e confirme que você escolheu o modelo novo (o clonado ou atualizado) e não o anterior.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Valores de oportunidade em modelos" icon="file-contract" href="/pt/documentos/valores-de-oportunidad-en-plantillas">
+    Preencha seus modelos com os dados de cada negociação.
+  </Card>
+  <Card title="Ação: Atualizar o campo de contato" icon="bolt" href="/pt/automatizaciones/accion-actualizar-el-campo-de-contacto">
+    Como essa ação funciona nos fluxos.
+  </Card>
+</CardGroup>

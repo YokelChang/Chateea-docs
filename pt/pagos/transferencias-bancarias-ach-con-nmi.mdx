@@ -1,0 +1,115 @@
+---
+title: "Cobre por transferência bancária ACH com NMI"
+description: "Aceite pagamentos de contas bancárias dos Estados Unidos e do Canadá em faturas e assinaturas com o NMI."
+icon: "building-columns"
+---
+
+Com o NMI, você pode cobrar por transferência bancária (ACH) de contas dos Estados Unidos e do Canadá. O cliente paga a fatura direto da conta bancária em vez de usar um cartão, o que é prático para valores altos e, em muitos casos, mais barato de processar.
+
+## O que permite
+
+| Aspecto | Detalhe |
+| --- | --- |
+| **Países das contas** | Estados Unidos e Canadá |
+| **Onde é usado** | Faturas avulsas, faturas recorrentes e assinaturas |
+| **Dados solicitados** | Número de roteamento ABA (Estados Unidos) ou números de trânsito e instituição (Canadá) |
+| **Prazo de confirmação** | Até 5 dias úteis, conforme o banco do cliente |
+| **Acompanhamento** | A transação mostra provedor, modo de pagamento, origem, conta mascarada e status |
+
+<Note>
+  Por enquanto, o pagamento com conta bancária do NMI está confirmado para faturas, faturas recorrentes e assinaturas. Não está confirmado para links de pagamento, formulários de pedido, links por mensagem de texto nem documentos.
+</Note>
+
+## Requisitos
+
+Antes de oferecer esse método de pagamento:
+
+1. Conecte a sua conta de comerciante do NMI em **Pagamentos → Integrações** (veja [como configurar o NMI](/pt/pagos/integracion-nmi)).
+2. Confirme se a sua conta do NMI tem o processamento de contas bancárias habilitado. Se não tiver, peça a ativação ao NMI.
+3. Configure no painel do NMI os webhooks de liquidações e de status de pagamento (consulte a [documentação do NMI sobre webhooks](https://docs.nmi.com/reference/overview#where-to-setup)). A URL de destino que você deve usar é fornecida pelo suporte da Chateea em **soporte@mail.chateea.com**.
+4. Verifique se a fatura usa o NMI como provedor de pagamento.
+
+## O que o cliente vê ao pagar
+
+Ao abrir a fatura, o cliente escolhe **US / CA Bank account** e preenche os dados. Os campos mudam conforme o país.
+
+### Conta dos Estados Unidos
+
+- Nome do titular da conta
+- Número de roteamento (ABA), com nove dígitos
+- Número da conta
+- Tipo de titular
+- Tipo de conta
+- Aceite da autorização
+- Código postal (ZIP)
+
+### Conta do Canadá
+
+- Nome do titular da conta
+- Número de trânsito, com cinco dígitos
+- Número da instituição, com três dígitos
+- Número da conta
+- Tipo de titular
+- Tipo de conta
+- Aceite da autorização
+- Código postal solicitado pelo formulário
+- País: é preciso selecionar **Canadá**
+
+## Como o pagamento é processado
+
+As transferências bancárias não são confirmadas na hora como muitos cartões. Quando o cliente envia o pagamento:
+
+- A fatura mostra uma mensagem de **pagamento em andamento**, com a data e a hora de início.
+- A transação aparece com o status **Processando**.
+- No detalhe da transação, você verá o NMI como provedor, **Bank Account** como modo de pagamento, o número da conta mascarado e a fatura de origem.
+
+O resultado final pode levar **até 5 dias úteis**, conforme o banco do cliente.
+
+<Warning>
+  Não entregue o produto nem preste o serviço até que a transação passe para **Bem-sucedida** (Success). Um pagamento em processamento ainda pode ser recusado pelo banco.
+</Warning>
+
+## Contas salvas para cobranças recorrentes
+
+As faturas recorrentes e as assinaturas só podem usar uma conta bancária **já salva**. Não é possível informar uma conta nova direto nesses fluxos. A ordem é:
+
+<Steps>
+  <Step title="Cobre primeiro uma fatura normal">
+    O cliente paga uma fatura escolhendo a opção de conta bancária.
+  </Step>
+  <Step title="O cliente autoriza a cobrança">
+    Ele aceita a autorização do formulário de pagamento.
+  </Step>
+  <Step title="A conta fica salva">
+    Com esse pagamento, a conta bancária é salva no perfil do cliente.
+  </Step>
+  <Step title="Use-a na cobrança recorrente">
+    Ao criar a fatura recorrente ou a assinatura, selecione a conta salva.
+  </Step>
+</Steps>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O meu cliente já pagou, mas a transação continua em Processando">
+    É normal. As transferências ACH podem levar até 5 dias úteis para ter um resultado final. Preste o serviço só quando o status mudar para Bem-sucedida.
+  </Accordion>
+  <Accordion title="A opção de conta bancária não aparece na fatura">
+    Verifique se o processamento de contas bancárias está habilitado na sua conta do NMI e se a fatura usa o NMI como provedor. Se continuar sem aparecer, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+  </Accordion>
+  <Accordion title="Não vejo a opção de adicionar uma conta bancária em faturas recorrentes ou assinaturas">
+    É o comportamento atual. Primeiro você precisa cobrar uma fatura com conta bancária para que ela fique salva; depois poderá usá-la em faturas recorrentes e assinaturas.
+  </Accordion>
+  <Accordion title="Preciso ativar mais alguma coisa no NMI?">
+    Sim. Além de habilitar o processamento bancário, ative no painel do NMI os webhooks de liquidações e de atualização do status de pagamento. Peça a URL de destino ao suporte da Chateea.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Integração com NMI" icon="credit-card" href="/pt/pagos/integracion-nmi">
+    Conecte a sua conta do NMI e ative o 3D Secure.
+  </Card>
+  <Card title="Como criar faturas recorrentes" icon="repeat" href="/pt/pagos/facturas-recurrentes">
+    Programe faturas que são emitidas sozinhas.
+  </Card>
+</CardGroup>

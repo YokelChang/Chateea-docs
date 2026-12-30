@@ -1,0 +1,188 @@
+---
+title: "How to add domains in the WordPress dashboard"
+description: "Add your primary domain and subdomains to your WordPress site: name, SSL certificate, DNS records, and management from the dashboard."
+icon: "gauge-high"
+---
+
+Connecting a domain to your WordPress site is what lets the public visit it at that address. The domain is your site’s address and what visitors type to reach it.
+
+In this guide we walk through the WordPress dashboard wizard step by step, both for the primary domain and for subdomains.
+
+## Process summary
+
+| What you want to do | Steps |
+| --- | --- |
+| **Add the primary domain** | 1. Add the name. 2. Set up the SSL certificate. 3. Update DNS. |
+| **Add a subdomain** | 1. Add the subdomain name. 2. Update the CNAME and A records. |
+| **Manage your domains** | Check SSL and DNS status, choose the primary domain, and adjust the `www` prefix. |
+
+## Add the primary domain
+
+Go to **Sites → WordPress** in your Chateea account. In the dashboard you’ll see the section for managing domains and subdomains. Click **Add Domain** to get started.
+
+### Step 1: Add your domain name
+
+<Steps>
+  <Step title="Enter the domain">
+    In the domain management section of the WordPress dashboard, enter the domain you want to connect and continue.
+  </Step>
+  <Step title="Wait for the automatic check">
+    The system checks whether the domain is already connected to another account or site. This prevents the same domain from pointing to two different installations.
+  </Step>
+  <Step title="Continue if the domain is available">
+    If the domain is free, move on to the next step of the wizard.
+  </Step>
+</Steps>
+
+<Warning>
+  If the domain is already in use on another account, you won’t be able to continue. First you’ll have to disconnect it from the site where it’s registered.
+</Warning>
+
+### Step 2: Set up the SSL certificate
+
+Once the domain is verified, its SSL certificate needs to be issued. To do this, you must create **two TXT records** at your DNS provider:
+
+| Step | Type | Name | Value | Recommended TTL |
+| --- | --- | --- | --- | --- |
+| 1 | **TXT** | `_acme-challenge` | The value shown in the dashboard | 600 seconds |
+| 2 | **TXT** | `_cf-custom-hostname` | The value shown in the dashboard | 600 seconds |
+
+<Steps>
+  <Step title="Create the two TXT records">
+    Copy each name and value from the dashboard and create them at your DNS provider. Save after each one.
+  </Step>
+  <Step title="Wait for verification">
+    Until the dashboard detects them, the records show a **Pending** status.
+  </Step>
+  <Step title="Move to the final step">
+    When the TXT records are verified, you can move on to updating DNS.
+  </Step>
+</Steps>
+
+<Note>
+  Most SSL records propagate in about an hour, but global updates can take **up to 48 hours**. Use a TTL of 600 seconds, or the lowest value your provider allows, so propagation is faster.
+</Note>
+
+### Step 3: Update DNS
+
+In this step you point the domain to your WordPress site in Chateea.
+
+| Type | Name | Value | What it’s for |
+| --- | --- | --- | --- |
+| **A** | `@` (or `tudominio.com`) | The IP address shown in the dashboard | Points the domain without `www` to your site |
+| **CNAME** | `www` | The target shown in the dashboard | Points the `www` version to your site |
+
+<Steps>
+  <Step title="Add the A and CNAME records">
+    Create them at your DNS provider with a TTL of 600 seconds and save the changes.
+  </Step>
+  <Step title="Verify from the dashboard">
+    Click **Verify DNS records**.
+  </Step>
+  <Step title="Mark it as primary">
+    Go back to the dashboard and set the domain as **primary**.
+  </Step>
+</Steps>
+
+<Warning>
+  - If your DNS provider is **Cloudflare, turn off the proxy** (leave the record in “DNS only” mode).
+  - Most DNS changes take effect within an hour, but global updates can take **up to 48 hours**.
+  - Use a TTL of 600 seconds or the lowest value possible.
+</Warning>
+
+## Add a subdomain
+
+Adding a subdomain is very similar, with one important simplification:
+
+<Tip>
+  For additional domains, the SSL certificate is verified within the DNS update step, so **you don’t need to create the TXT records**.
+</Tip>
+
+### Step 1: Add the subdomain name
+
+<Steps>
+  <Step title="Enter the subdomain">
+    In the domain management section of the WordPress dashboard, enter the subdomain you want to connect.
+  </Step>
+  <Step title="Wait for the check">
+    The system checks whether it’s already connected to another account. If it’s available, you go straight to updating the DNS records.
+  </Step>
+</Steps>
+
+### Step 2: Update the CNAME and A records at your DNS provider
+
+| Step | Type | Name | Value | Recommended TTL |
+| --- | --- | --- | --- | --- |
+| 1 | **CNAME** | `www` | The value shown in the dashboard | 600 seconds |
+| 2 | **A** | `@` (or `tudominio.com`) | The IP shown in the dashboard | 600 seconds |
+
+<Steps>
+  <Step title="Create both records">
+    Add the CNAME and A record shown in the dashboard at your DNS provider, and save.
+  </Step>
+  <Step title="Verify">
+    Click **Verify DNS records**.
+  </Step>
+</Steps>
+
+<Note>
+  If, when verifying, you see a notice that **the A record is still propagating**, it’s not an error. Give the changes time and check again later.
+</Note>
+
+## Manage your domains from the dashboard
+
+The dashboard brings together on one screen everything you need to manage your domains:
+
+| Feature | What it does | How it looks |
+| --- | --- | --- |
+| **SSL certificate status** | Shows whether the certificate was set up correctly | **SSL issued** or **SSL not issued** labels |
+| **DNS verification** | Confirms whether your records are set up correctly | **Verified** or **Not verified** labels |
+| **Domain management** | Lets you add **up to 5 domains or subdomains** and choose one as primary | List with the **Primary domain** badge |
+| **www prefix** | Switches between the version with and without `www` | **Change prefix to WWW** or **Remove WWW prefix** option |
+
+From each domain’s three-dot menu you can:
+
+| Action | What it’s for |
+| --- | --- |
+| **Set as primary domain** | Makes that domain the site’s official address |
+| **DNS settings** | Shows the exact records you need to create at your provider |
+| **Change prefix to WWW** | Toggles between `tudominio.com` and `www.tudominio.com` |
+| **Delete domain** | Disconnects the domain from the site |
+
+<Warning>
+  If you need to **delete and re-add** a domain, keep in mind that the process can take a while. Don’t do it on a live site without planning for that downtime.
+</Warning>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why does the primary domain ask for TXT records and the subdomain doesn’t?">
+    For the primary domain, SSL certificate validation is a separate step (the `_acme-challenge` and `_cf-custom-hostname` TXT records). For additional domains, that validation happens within the DNS step, so the CNAME and A record are enough.
+  </Accordion>
+
+  <Accordion title="Why is such a low TTL recommended?">
+    TTL tells servers how long to cache your DNS answer. With a high TTL, a mistake would take hours to fix. With 600 seconds (or the minimum your provider allows), changes and fixes show up much faster.
+  </Accordion>
+
+  <Accordion title="I set everything up and the site still doesn’t load. What do I check?">
+    Check in this order: that the Cloudflare proxy is off, that names and values have no extra spaces from copying, that the A record and CNAME are on the right name (`@` and `www`), and that the propagation time has passed. Global updates can take up to 48 hours.
+  </Accordion>
+
+  <Accordion title="How many domains can I manage from this dashboard?">
+    Up to **five** domains or subdomains, and one of them must be the primary.
+  </Accordion>
+</AccordionGroup>
+
+If you need help with setup, write to Chateea support at **soporte@mail.chateea.com**.
+
+## Continue with
+
+<CardGroup cols={2}>
+  <Card title="WordPress: add domains to your site" icon="globe" href="/sitios/wordpress-agregar-dominios-a-tu-sitio">
+    Primary domain, additional domains, and root domain.
+  </Card>
+
+  <Card title="SSH access and SSH key management" icon="terminal" href="/sitios/acceso-ssh-y-gestion-de-claves-ssh-en-tu-alojamiento">
+    Connect via terminal and manage your site with WP-CLI.
+  </Card>
+</CardGroup>

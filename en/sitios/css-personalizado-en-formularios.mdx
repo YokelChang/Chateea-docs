@@ -1,0 +1,170 @@
+---
+title: "Custom CSS in forms, surveys, and quizzes"
+description: "Where to add your own CSS, ready-to-copy examples, and how to fix styles that don't apply."
+icon: "paintbrush"
+---
+
+With custom CSS you can change the look of your forms, surveys, and quizzes beyond what styles and themes allow: borders, shadows, focus colors, buttons, labels, and phone-specific adjustments.
+
+<Note>
+  Before turning to CSS, check whether what you want already exists in **Styles and options**. For example, the space above the form is adjusted with the top margin in **Styles → Layout**. Leave CSS for adjustments the editor doesn't offer.
+</Note>
+
+## Where to add the CSS
+
+### Option 1: inside the form (recommended)
+
+This is the only way to change the look of the form's fields and buttons.
+
+<Steps>
+  <Step title="Open the editor">
+    Go to **Sites → Forms** (or **Surveys** or **Quizzes**) and open the one you want to customize.
+  </Step>
+  <Step title="Go to custom CSS">
+    Click **Styles and options**, open the **Advanced** tab, and find the **Custom CSS** section.
+  </Step>
+  <Step title="Paste your code">
+    Paste your CSS rules.
+  </Step>
+  <Step title="Save and publish">
+    Click **Save** and then **Publish**.
+  </Step>
+</Steps>
+
+### Option 2: on the funnel or website page
+
+If the form is inside a Chateea page, you can go to **Settings → Custom CSS** for that page or funnel. From there you only style the **container** around the form (margins, padding, background color).
+
+### Option 3: on an external site
+
+On sites like WordPress you can also style the form's container, but not the fields inside it.
+
+<Warning>
+  The form loads inside an iframe. That's why page CSS (in Chateea or on an external site) never reaches the fields or buttons. For that, always use the form's own custom CSS.
+</Warning>
+
+## Basic examples
+
+### Input fields
+
+```css
+input, textarea, select {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 16px;
+}
+
+input:focus, textarea:focus {
+  border-color: #7C3AED;
+  box-shadow: 0 0 4px rgba(124, 58, 237, 0.3);
+}
+```
+
+### Submit button
+
+```css
+button[type="submit"] {
+  background-color: #7C3AED;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #6931d4;
+}
+```
+
+### Labels
+
+```css
+label {
+  font-weight: 600;
+  color: #111827;
+}
+```
+
+### Phone adjustments
+
+```css
+@media (max-width: 480px) {
+  form {
+    padding: 0 10px;
+  }
+  button[type="submit"] {
+    width: 100%;
+  }
+}
+```
+
+Replace the color codes with your brand's.
+
+## Navigation buttons, error messages, and progress bar
+
+The **Previous**, **Next**, and **Submit** buttons in survey footers, error messages, and the progress bar use their own classes. To find them:
+
+1. Open the form or survey preview in your browser.
+2. Right-click the element and choose **Inspect**.
+3. Copy the class name and use it in your CSS rule.
+
+If a rule doesn't apply because the default style takes priority, you can add `!important`, but use it only when necessary.
+
+## Ready-to-copy template
+
+Paste this into your form's **custom CSS** and adjust the colors:
+
+```css
+input, textarea, select {
+  width: 100%;
+  border: 1px solid #D0D5DD;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+label {
+  font-weight: 600;
+  color: #111827;
+}
+
+button[type="submit"] {
+  background: #7C3AED;
+  color: #fff;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background: #6931d4;
+}
+```
+
+## If the CSS doesn't work
+
+- Check that you pasted it into the **form's custom CSS**, not the page's.
+- Click **Publish** and reload the page, or open it in an incognito window to avoid the cache.
+- If the form is embedded, remember that page CSS doesn't affect what's inside it.
+- Remember that custom CSS takes priority over styles and themes: if you change themes and something doesn't look as expected, check your CSS.
+
+## Best practices
+
+- Always save and publish after editing.
+- Use **Inspect** to find class names.
+- Avoid overusing `!important`.
+- Check the result on desktop and phone.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Form editor sidebar" icon="sliders" href="/en/sitios/barra-lateral-del-editor-de-formularios">
+    Styles, themes, and advanced options without code.
+  </Card>
+  <Card title="Primary color in forms" icon="palette" href="/en/sitios/color-primario-en-formularios">
+    Apply your brand color to interactions.
+  </Card>
+</CardGroup>

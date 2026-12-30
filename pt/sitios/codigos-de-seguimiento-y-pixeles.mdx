@@ -1,0 +1,103 @@
+---
+title: "Códigos de rastreamento e pixels"
+description: "Instale scripts de rastreamento e pixels em um funil ou site inteiro, ou só em uma página específica."
+icon: "chart-line"
+---
+
+Os códigos de rastreamento (scripts) e pixels permitem medir o que acontece nos seus funis e sites: visitas, cadastros, compras ou qualquer evento que você queira enviar a ferramentas como Google Analytics, Google Tag Manager ou o pixel da Meta. Na Chateea, você pode instalá-los em todas as páginas de uma vez ou só em uma página específica.
+
+## Onde instalar cada código?
+
+| Alcance | Quando usar | Onde se configura |
+| --- | --- | --- |
+| **Funil ou site inteiro** | Scripts que precisam carregar em todas as páginas, como o código base do Google Analytics ou do pixel da Meta | Na aba **Configurações** do funil ou site, campos **Código de rastreamento do head** e **Código de rastreamento do body** |
+| **Uma única página** | Eventos que só devem disparar em uma etapa específica, como uma conversão na página de agradecimento | Dentro do editor da página, no ícone de **Código de rastreamento** (cabeçalho ou rodapé) |
+
+<Tip>
+Um bom esquema: o código base do pixel ou do Analytics no nível do funil ou site, e os eventos de conversão (por exemplo, `Purchase` ou `Lead`) só na página onde acontecem.
+</Tip>
+
+## Instalar um código no funil ou site inteiro
+
+<Steps>
+<Step title="Abra o funil ou site">
+Vá em **Sites**, escolha **Funis** ou **Sites** e abra o que quer configurar.
+</Step>
+<Step title="Entre em Configurações">
+Clique na aba **Configurações** do funil ou site.
+</Step>
+<Step title="Cole o código">
+Cole o script em **Código de rastreamento do head** ou em **Código de rastreamento do body**, conforme a orientação do fornecedor da ferramenta.
+</Step>
+<Step title="Salve e verifique">
+Salve as alterações e confirme que o script funciona nas páginas publicadas.
+</Step>
+</Steps>
+
+## Instalar um código em uma página específica
+
+<Steps>
+<Step title="Abra a página no editor">
+Abra o funil ou site, selecione a etapa ou página e clique em **Editar**.
+</Step>
+<Step title="Abra o código de rastreamento">
+Na barra superior do editor, clique no ícone de **Código de rastreamento** (o ícone de código).
+</Step>
+<Step title="Cole o código">
+Cole o script no cabeçalho (header) ou no rodapé (footer) da página, conforme a orientação do fornecedor.
+</Step>
+<Step title="Salve e publique">
+Salve a página e publique para que o código fique ativo.
+</Step>
+</Steps>
+
+## Como confirmar que funciona
+
+- Use a ferramenta de teste de cada fornecedor, como o Meta Pixel Helper ou a visualização de depuração do Google Tag Manager.
+- Confira a atividade de rede nas ferramentas de desenvolvedor do navegador se precisar de mais detalhes.
+- Não confie só em **Ver código-fonte**: os códigos do head e do body podem ser inseridos de forma dinâmica no navegador e não aparecer no código estático.
+
+## Pixel da Meta e usuários da Califórnia (CCPA)
+
+Por causa da Lei de Privacidade do Consumidor da Califórnia (CCPA), se você rastreia visitantes da Califórnia com o pixel da Meta, pode ser necessário ativar a opção de uso limitado de dados (Limited Data Use). Isso é feito adicionando uma linha antes da inicialização do pixel, por exemplo:
+
+```html
+<script>
+  fbq('dataProcessingOptions', ['LDU'], 0, 0);
+  fbq('init', 'SEU_PIXEL_ID');
+  fbq('track', 'PageView');
+</script>
+```
+
+Os valores exatos dependem de como você quer aplicar a opção. Consulte a [documentação da Meta sobre opções de processamento de dados](https://developers.facebook.com/docs/marketing-apis/data-processing-options/) antes de configurar.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Head ou body?">
+Siga sempre a orientação do fornecedor. A maioria dos códigos base (Analytics, pixel da Meta) vai no head. Alguns complementos, como o trecho `noscript` do Google Tag Manager, vão no body.
+</Accordion>
+<Accordion title="O evento é duplicado se eu colocar o mesmo código no funil e na página?">
+Sim. Se o mesmo script estiver no nível do funil e também em uma página, ele será carregado duas vezes nessa página. Instale cada código em um só lugar.
+</Accordion>
+<Accordion title="Salvei o código, mas não vejo dados">
+Confira se você publicou a página, teste em uma janela anônima sem bloqueadores de anúncios e verifique com a ferramenta de teste do fornecedor.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Pixel ID para rastreamento de eventos" icon="chart-line" href="/pt/sitios/comprender-el-pixel-id-para-el-seguimiento-de-eventos-en-tu">
+Como o Pixel ID funciona nos seus funis e sites.
+</Card>
+<Card title="Token da API de Conversões da Meta" icon="bolt" href="/sitios/configurar-el-token-de-acceso-a-la-api-de-meta-conversions">
+Envie eventos do servidor para a Meta.
+</Card>
+<Card title="Metadados de SEO e meta tags" icon="magnifying-glass" href="/sitios/metadatos-seo-y-etiquetas-meta">
+Controle como suas páginas aparecem nos buscadores.
+</Card>
+<Card title="Banner de consentimento de cookies" icon="shield-check" href="/pt/sitios/como-utilizar-el-banner-de-consentimiento-de-cookies-en">
+Cumpra as normas de privacidade.
+</Card>
+</CardGroup>

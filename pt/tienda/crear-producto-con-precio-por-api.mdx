@@ -1,0 +1,226 @@
+---
+title: "Criar produtos com preço pela API"
+description: "Guia para desenvolvedores: crie produtos simples ou com variantes e seus preços usando a API da Chateea."
+icon: "code"
+---
+
+Se você tem um desenvolvedor ou um sistema próprio, pode criar produtos com seus preços pela API da Chateea em vez de fazer isso manualmente. É útil para carregar catálogos grandes ou manter seus produtos sincronizados com outro sistema. Os produtos criados assim podem ser vendidos na sua loja virtual, em faturas, em orçamentos e em outros canais de venda.
+
+Este guia é para desenvolvedores e explica a ordem das chamadas e os campos principais.
+
+## Tipos de produto
+
+| Tipo | Quando usar | Exemplo |
+| --- | --- | --- |
+| Produto com preço | Produtos simples, sem variantes ou com uma única classificação. | Um pôster, um curso, um serviço. |
+| Produto com variantes | Produtos com várias combinações de opções. | Uma camiseta com várias cores e tamanhos. |
+
+## Antes de começar
+
+- Você precisa de um token de acesso à API da Chateea. Pode gerá-lo a partir de uma [integração privada](/pt/integraciones/integraciones-privadas) com as permissões de produtos.
+- Para saber a URL base da API e a documentação de referência, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+- Siga a ordem deste guia: primeiro você cria o produto e depois os preços.
+
+## Passo 1: Criar o produto
+
+Use o endpoint **Criar produto** da API. Estes são os campos principais:
+
+| Campo | Descrição |
+| --- | --- |
+| `name` | Nome do produto. |
+| `locationId` | ID da sua conta da Chateea. |
+| `description` | Descrição curta exibida nos canais de venda. |
+| `productType` | Tipo de produto, por exemplo `PHYSICAL` ou `DIGITAL`. |
+| `image` | Imagem em destaque que o cliente vê por padrão. |
+| `availableInStore` | Indica se o produto está disponível nas suas lojas virtuais. |
+| `medias` | Lista de mídias: `id` (identificador único), `title`, `url`, `type` (por enquanto apenas `image`) e `isFeatured` (`true` para mostrá-la ao cliente). |
+| `variants` | Apenas para produtos com variantes: `id` e `name` da variante, e `options` com o `id` e `name` de cada opção. Os `id` das opções são necessários para criar os preços. |
+
+### Exemplo: produto com preço
+
+```json
+{
+  "name": "Memória de alta velocidade",
+  "description": "Memória de alta velocidade com os recursos de segurança mais recentes",
+  "locationId": "<id_da_sua_conta>",
+  "availableInStore": true,
+  "productType": "PHYSICAL",
+  "image": "https://ejemplo.com/memoria.png",
+  "medias": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "title": "Memória de alta velocidade",
+      "url": "https://ejemplo.com/memoria.png",
+      "type": "image",
+      "isFeatured": true
+    }
+  ]
+}
+```
+
+### Exemplo: produto com variantes
+
+```json
+{
+  "name": "Camiseta",
+  "description": "Camiseta com o design e a qualidade mais recentes",
+  "locationId": "<id_da_sua_conta>",
+  "availableInStore": true,
+  "productType": "PHYSICAL",
+  "image": "https://ejemplo.com/camiseta.png",
+  "medias": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "title": "Camiseta",
+      "url": "https://ejemplo.com/camiseta.png",
+      "type": "image",
+      "isFeatured": true
+    }
+  ],
+  "variants": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "name": "Cor",
+      "options": [
+        { "id": "550e8400-e29b-41d4-a716-446655440002", "name": "Vermelho" },
+        { "id": "550e8400-e29b-41d4-a716-446655440001", "name": "Azul" },
+        { "id": "550e8400-e29b-41d4-a716-446655440003", "name": "Verde" }
+      ]
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440111",
+      "name": "Tamanho",
+      "options": [
+        { "id": "550e8400-e29b-41d4-a716-446655440112", "name": "Pequena" },
+        { "id": "550e8400-e29b-41d4-a716-446655440113", "name": "Média" },
+        { "id": "550e8400-e29b-41d4-a716-446655440114", "name": "Grande" }
+      ]
+    }
+  ]
+}
+```
+
+<Note>
+  Em produtos com variantes, guarde o `id` de cada opção. Você vai precisar deles para criar os preços.
+</Note>
+
+A resposta inclui a propriedade `_id`, que é o ID do produto criado. Você vai usá-lo no próximo passo.
+
+## Passo 2: Criar o preço do produto
+
+Use o endpoint **Criar preço para um produto**. Campos principais:
+
+| Campo | Descrição |
+| --- | --- |
+| `product` | ID do produto (o `_id` do passo anterior). |
+| `locationId` | ID da sua conta da Chateea. |
+| `name` | Nome do preço. |
+| `type` | `one_time` (pagamento único) ou `recurring` (recorrente). |
+| `currency` | Moeda do preço. |
+| `amount` | Valor nessa moeda. |
+| `description` | Descrição do preço. |
+| `variantOptionIds` | Obrigatório em produtos com variantes. Lista com os `id` das opções que formam a combinação. |
+| `trackInventory` | `true` se quiser controlar o estoque. |
+| `availableQuantity` | Quantidade disponível. Vale se `trackInventory` for `true`. |
+| `allowOutOfStockPurchases` | Permite vender sem estoque. Vale se `trackInventory` for `true`. |
+| `sku` | SKU do preço ou da variante. |
+| `isDigitalProduct` | `true` se for um produto digital. |
+| `shippingOptions` | Dados de entrega para produtos físicos, úteis para as integrações de entrega. `weight` com `value` e `unit` (`kg`, `g`, `lb`, `oz`) e `dimensions` com `height`, `width`, `length` e `unit` (`cm`, `in`, `m`). |
+
+Por exemplo, para a combinação Vermelho / Pequena, `variantOptionIds` leva o ID da opção Vermelho e o ID da opção Pequena:
+
+```json
+["550e8400-e29b-41d4-a716-446655440002", "550e8400-e29b-41d4-a716-446655440112"]
+```
+
+<Warning>
+  Em produtos com variantes, se você não enviar `variantOptionIds`, as combinações aparecem de forma incorreta. Crie um preço para cada combinação que quiser vender.
+</Warning>
+
+### Exemplo: preço simples (sem variantes)
+
+```json
+{
+  "product": "66b6021be68f7a98102ba272",
+  "locationId": "<id_da_sua_conta>",
+  "name": "256 GB",
+  "type": "one_time",
+  "currency": "USD",
+  "amount": 100,
+  "description": "256 GB de armazenamento",
+  "sku": "PS-256GB",
+  "isDigitalProduct": false,
+  "shippingOptions": {
+    "weight": { "value": 100, "unit": "g" },
+    "dimensions": { "length": 10, "width": 10, "height": 10, "unit": "cm" }
+  }
+}
+```
+
+### Exemplo: preço de uma variante
+
+```json
+{
+  "product": "66b6021be68f7a98102ba272",
+  "locationId": "<id_da_sua_conta>",
+  "name": "Vermelho / Pequena",
+  "type": "one_time",
+  "currency": "USD",
+  "amount": 100,
+  "description": "Vermelho / Pequena",
+  "sku": "PS-ROJO-PEQUENA",
+  "isDigitalProduct": false,
+  "variantOptionIds": ["550e8400-e29b-41d4-a716-446655440002", "550e8400-e29b-41d4-a716-446655440112"],
+  "shippingOptions": {
+    "weight": { "value": 100, "unit": "g" },
+    "dimensions": { "length": 10, "width": 10, "height": 10, "unit": "cm" }
+  }
+}
+```
+
+## Passo 3 (opcional): Atribuir imagens a cada variante
+
+Esta opção só está disponível para produtos com variantes. Ao criar cada preço, a resposta inclui o ID interno dele. Com esses IDs, atualize o produto e adicione a propriedade `priceIds` a cada mídia da lista `medias`. Assim, cada imagem é atribuída automaticamente à sua variante.
+
+```text
+{
+  "name": "Camiseta",
+  "description": "Camiseta com o design e a qualidade mais recentes",
+  "locationId": "<id_da_sua_conta>",
+  "availableInStore": true,
+  "productType": "PHYSICAL",
+  "image": "https://ejemplo.com/camiseta.png",
+  "medias": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "title": "Camiseta vermelha",
+      "url": "https://ejemplo.com/camiseta-roja.png",
+      "type": "image",
+      "priceIds": ["<id_do_preco_criado>"],
+      "isFeatured": true
+    }
+  ],
+  "variants": [ ...as variantes que o produto já tem... ]
+}
+```
+
+Em `variants`, envie novamente os dados de variantes que o produto já tinha.
+
+<Warning>
+  Por enquanto, cada imagem aceita apenas um ID de preço. Atribuir vários IDs de preço à mesma imagem causa problemas na exibição do produto.
+</Warning>
+
+## Produtos recorrentes
+
+Com essas mesmas chamadas você pode criar produtos físicos de pagamento único, simples ou com variantes. A API também aceita produtos recorrentes: use `type` com o valor `recurring` e os campos específicos de preços recorrentes descritos na documentação da API.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Integrações privadas" icon="key" href="/pt/integraciones/integraciones-privadas">
+    Gere tokens com permissões controladas para a API.
+  </Card>
+  <Card title="Gestão de estoque" icon="boxes-stacked" href="/pt/tienda/gestion-de-inventario">
+    Confira e ajuste o estoque pela sua conta.
+  </Card>
+</CardGroup>

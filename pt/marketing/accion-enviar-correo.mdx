@@ -1,0 +1,177 @@
+---
+title: "Ação de enviar e-mail em fluxos de empresa e objetos personalizados"
+description: "Envie e-mails automáticos aos contatos associados sem criar fluxos separados."
+icon: "envelope"
+---
+
+<Note>
+  **Recurso disponível no Labs.** Você precisa ativá-lo antes que a ação apareça nos seus fluxos.
+</Note>
+
+Os fluxos de empresa e de objetos personalizados trabalham com registros que têm contatos relacionados. Até agora, para enviar um e-mail a eles era preciso criar fluxos adicionais baseados em contatos ou encadear etapas extras.
+
+A ação **Enviar e-mail** elimina esse desvio: o e-mail sai direto do fluxo de empresa ou objeto personalizado para os contatos associados, e você escolhe exatamente quais.
+
+## O que você economiza
+
+| Antes | Com esta ação |
+| --- | --- |
+| Um fluxo de empresa mais um fluxo de contatos encadeado | Um único fluxo |
+| Etapas intermediárias para passar do registro ao contato | Seleção direta do destinatário |
+| Risco de e-mails duplicados ao cruzar associações | Duplicidades evitadas automaticamente |
+
+Casos em que se encaixa bem:
+
+- E-mail de boas-vindas ao criar uma empresa nova
+- Lembrete de renovação antes de um contrato ou plano de membro vencer
+- Aviso às partes interessadas quando um projeto atinge um marco
+- Atualização quando um pedido ou serviço é concluído
+- Pedido de aprovação a alguém da equipe interna
+- Acompanhamento quando um registro chega a uma etapa específica
+
+## Configure
+
+<Steps>
+  <Step title="Ative o recurso no Labs">
+    Acesse **Configurações → Labs**, procure a ação de e-mail em fluxos de empresa e objetos personalizados e ative-a.
+
+    <Warning>
+      Sem esse passo, a ação simplesmente não aparece no construtor de fluxos. É a causa número um de "não encontro essa opção".
+    </Warning>
+  </Step>
+  <Step title="Abra ou crie seu fluxo">
+    Em **Automação → Fluxos de trabalho**, crie um fluxo de empresa ou objeto personalizado, ou abra um existente.
+  </Step>
+  <Step title="Adicione a ação">
+    Clique em **\+ Adicionar** e selecione **Enviar e-mail** nas ações de comunicação. Você também pode buscá-la pelo nome.
+  </Step>
+  <Step title="Escolha os destinatários">
+    No menu suspenso de destinatários. As opções disponíveis:
+
+    | Opção | Disponível em |
+    | --- | --- |
+    | Todos os contatos associados | Fluxos de empresa e de objetos personalizados |
+    | Contato associado mais recente | Somente objetos personalizados |
+    | Contato associado mais antigo | Somente objetos personalizados |
+  </Step>
+  <Step title="Filtre com tags de associação (opcional)">
+    As tags de associação permitem alcançar apenas certos tipos de contato relacionado, em vez de todos.
+
+    Por exemplo, em vez de escrever para cada contato da empresa, você limita o envio aos que têm o tipo de relação que interessa.
+
+    <Note>
+      Se você não selecionar nenhuma tag, o e-mail é enviado conforme a opção de destinatário do passo anterior, sem filtro adicional.
+    </Note>
+  </Step>
+  <Step title="Configure os dados do e-mail">
+    Nome do remetente, e-mail do remetente, assunto e cópia ou cópia oculta, se necessário.
+
+    <Tip>
+      Se você deixar em branco o nome ou o e-mail do remetente, o sistema usa os valores padrão da sua conta. É uma rede de segurança útil, mas vale a pena conferi-los: o valor padrão pode não ser o que você quer que aquele destinatário veja.
+    </Tip>
+  </Step>
+  <Step title="Escreva o e-mail">
+    Com o editor integrado, que oferece o mesmo que as demais ações de e-mail: texto formatado, tokens de personalização, campos personalizados e anexos quando disponíveis.
+  </Step>
+  <Step title="Salve e publique">
+    Clique em **Salvar ação** e depois **publique o fluxo**.
+
+    <Warning>
+      Um fluxo em rascunho nunca é executado.
+    </Warning>
+  </Step>
+</Steps>
+
+## Como se comporta na execução
+
+Entender isto evita surpresas:
+
+| Comportamento | Detalhe |
+| --- | --- |
+| **Domínio de envio** | É usado o domínio de e-mail em massa configurado na sua conta |
+| **Horário** | A entrega respeita o fuso horário da sua conta |
+| **Remetente vazio** | São aplicados os valores padrão da conta |
+| **Contato em várias tags** | Recebe **um único e-mail**; as duplicidades são evitadas automaticamente |
+| **Nenhum contato corresponde** | Nada é enviado e o fluxo segue para a próxima ação, sem erro |
+
+<Warning>
+  Este último ponto merece atenção. Se nenhum contato associado atender aos seus critérios, **o fluxo segue em frente em silêncio**. Não falha, não avisa, simplesmente não envia.
+
+  Se você esperava que um e-mail saísse e ele nunca chegou, verifique primeiro se havia contatos correspondentes.
+</Warning>
+
+## Antes de pedir ajuda
+
+Percorra esta lista, que resolve a maioria dos casos:
+
+<AccordionGroup>
+  <Accordion title="1. O recurso está ativado no Labs?">
+    Sem isso, a ação nem aparece.
+  </Accordion>
+
+  <Accordion title="2. O fluxo está publicado e ativo?">
+    Não pode estar em rascunho.
+  </Accordion>
+
+  <Accordion title="3. Existem contatos associados ao registro?">
+    Se o registro não tiver contatos relacionados, não há para quem escrever.
+  </Accordion>
+
+  <Accordion title="4. A opção de destinatário está correta?">
+    Confira se você escolheu todos os contatos ou um específico.
+  </Accordion>
+
+  <Accordion title="5. As tags de associação correspondem a contatos reais?">
+    Um filtro estreito demais zera o envio.
+  </Accordion>
+
+  <Accordion title="6. Seu domínio de envio em massa está configurado?">
+    Veja [Domínios e e-mail](/pt/configuracion/introduccion).
+  </Accordion>
+
+  <Accordion title="7. O nome e o e-mail do remetente são válidos?">
+    Ou os valores padrão da conta estão configurados corretamente.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  Se depois de conferir tudo isso o problema continuar, reúna capturas da configuração do fluxo, dos ajustes de destinatário, das tags de associação e da ação de e-mail. Com isso, o diagnóstico fica muito mais rápido.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Preciso ativar algo antes de usar?">
+    Sim. Está disponível pelo Labs e você precisa habilitá-lo para que apareça nos seus fluxos.
+  </Accordion>
+
+  <Accordion title="Onde encontro a ação?">
+    Dentro do fluxo, clique em **\+ Adicionar** e procure **Enviar e-mail** na categoria de comunicação.
+  </Accordion>
+
+  <Accordion title="Qual é a diferença entre “todos os contatos associados” e as tags?">
+    A primeira opção envia para todos os contatos relacionados ao registro. As tags funcionam como um filtro adicional sobre essa seleção.
+  </Accordion>
+
+  <Accordion title="O que acontece se um contato corresponder a várias tags?">
+    Ele recebe um único e-mail. As duplicidades são evitadas automaticamente.
+  </Accordion>
+
+  <Accordion title="Posso escolher qual contato associado recebe o e-mail?">
+    Em fluxos de objetos personalizados, você pode enviar a todos, ao contato associado mais antigo ou ao mais recente. Os fluxos de empresa enviam conforme a configuração de destinatários selecionada.
+  </Accordion>
+
+  <Accordion title="Posso personalizar esses e-mails?">
+    Sim. O editor aceita tokens de personalização, campos personalizados e os mesmos recursos de formatação das demais ações de e-mail.
+  </Accordion>
+
+  <Accordion title="Qual domínio de envio é usado?">
+    O domínio de e-mail em massa configurado na sua conta. Verifique se está bem configurado para garantir a entrega.
+  </Accordion>
+</AccordionGroup>
+
+## Próximo passo
+
+<Card title="Como funcionam os fluxos" icon="diagram-project" href="/pt/automatizaciones/introduccion">
+  Gatilhos, ações e condições.
+</Card>

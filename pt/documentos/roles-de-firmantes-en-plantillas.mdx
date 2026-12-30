@@ -1,0 +1,128 @@
+---
+title: "Vários signatários com funções em modelos"
+description: "Defina funções como comprador, vendedor ou testemunha nos seus modelos para enviar a vários signatários automaticamente."
+icon: "user-tag"
+---
+
+Com a assinatura por funções, você pode definir vários signatários (por exemplo, comprador, vendedor, testemunha, avalista ou qualquer função que precisar) diretamente nos seus modelos de documentos e contratos. Quando você envia o documento por um fluxo de trabalho, a Chateea preenche automaticamente os dados de cada função e envia o documento a cada signatário na ordem que você definiu. Assim, você não precisa mais digitar os dados de cada parte em cada acordo.
+
+## O que é a assinatura por funções
+
+Cada função representa uma parte do acordo. Você atribui a cada função elementos preenchíveis próprios: assinaturas, datas, iniciais ou campos de texto. Você pode configurar **até 6 funções por modelo** e reutilizá-las em todos os documentos que gerar a partir dele.
+
+## Vantagens
+
+- **Você economiza tempo:** não precisa redigitar os dados de cada signatário em acordos de comprador e vendedor, cliente e avalista ou inquilino e fiador.
+- **Menos erros:** os valores de cada função são preenchidos sozinhos no envio.
+- **Flexibilidade por fluxo:** você pode mudar o nome, e-mail ou telefone de qualquer função no fluxo, sem duplicar modelos.
+- **Acordos complexos em um único envio:** ideal para imobiliárias, empreiteiros e empresas de serviços que precisam de várias assinaturas (por exemplo, comprador, vendedor e testemunha).
+
+## Como funciona
+
+| Etapa | O que acontece |
+| --- | --- |
+| 1. Você define as funções no modelo | Cria as funções e atribui a elas elementos preenchíveis. Cada função pode ter valores fixos ou campos personalizados que são resolvidos no envio. |
+| 2. Seleciona o modelo em um fluxo | A ação de envio detecta todas as funções do modelo e as mostra na configuração. |
+| 3. Os dados são preenchidos (e você pode mudá-los) | Os valores do modelo aparecem na ação. Se precisar, substitua-os no fluxo. Os valores do fluxo sempre têm prioridade. |
+| 4. O documento é enviado a cada signatário | Cada signatário recebe o próprio link e preenche apenas os seus elementos. O contato que entra no fluxo é o destinatário principal. |
+
+## Configurar as funções no modelo
+
+<Steps>
+  <Step title="Abra o modelo">
+    Acesse **Pagamentos → Documentos e contratos → Modelos** e abra um modelo existente ou crie um novo.
+  </Step>
+  <Step title="Adicione um elemento preenchível">
+    No editor, adicione uma assinatura, uma data, um campo de texto ou outro elemento preenchível e clique nele. Cada função precisa de pelo menos um elemento preenchível atribuído.
+  </Step>
+  <Step title="Crie uma função">
+    Com o elemento selecionado, clique em **Adicionar função** para abrir o formulário da função.
+  </Step>
+  <Step title="Configure o nome e os dados da função">
+    Digite um **Nome da função** descritivo (por exemplo, “Testemunha”, “Comprador” ou “Avalista”). Esse nome aparece sobre o campo de assinatura que o signatário vai ver.
+
+    Para o **Nome**, **E-mail** e **Telefone** da função, você tem duas opções:
+    - **Valor fixo:** digite o dado diretamente. Use quando essa parte é sempre a mesma.
+    - **Campo personalizado:** escolha um campo do contato, por exemplo `{{contact.witness_name}}` ou `{{contact.buyer_email}}`. Use quando o dado muda a cada acordo; a Chateea o busca na ficha do contato no envio.
+  </Step>
+  <Step title="Atribua mais elementos às funções">
+    O elemento que estava selecionado fica atribuído à função que você criou. Para atribuir mais elementos à mesma função ou a outras, adicione o elemento e escolha a função no menu suspenso. Uma função pode ter vários elementos: por exemplo, o comprador assina, coloca as iniciais e escreve a data.
+  </Step>
+  <Step title="Salve o modelo">
+    Clique em **Salvar**. Qualquer fluxo que use este modelo vai detectar automaticamente as funções definidas.
+  </Step>
+</Steps>
+
+<Warning>
+Pelo menos um elemento preenchível precisa estar atribuído à função **Contato**. Essa função representa o destinatário principal: o contato que entra no fluxo e provoca o envio. Sem essa atribuição, a ação de envio de documentos do fluxo não funciona corretamente.
+</Warning>
+
+## Enviar o modelo por um fluxo de trabalho
+
+<Steps>
+  <Step title="Adicione a ação de envio">
+    Acesse **Automação → Fluxos de trabalho**, crie ou edite um fluxo e adicione a ação **Enviar documentos e contratos**. Selecione seu modelo com funções.
+  </Step>
+  <Step title="Confira a seção Atribuir funções">
+    Ao escolher o modelo, aparece a seção **Atribuir funções**, com todas as funções que têm pelo menos um elemento atribuído. Se você usou campos personalizados, verá as variáveis que serão resolvidas quando o fluxo for executado; se usou valores fixos, verá esses valores.
+  </Step>
+  <Step title="Mude os dados de uma função (opcional)">
+    Se um acordo precisar de dados diferentes, clique em **Editar** ao lado da função e digite outro nome, e-mail ou telefone. Esses valores têm prioridade sobre os do modelo e valem apenas para este fluxo.
+  </Step>
+  <Step title="Salve e publique">
+    Salve a ação e publique o fluxo. A partir daí, cada contato que entrar no fluxo receberá um documento com todas as funções preenchidas. Cada signatário recebe o link por e-mail se as notificações por e-mail estiverem ativadas na ação.
+  </Step>
+</Steps>
+
+<Tip>
+Use campos personalizados no modelo para as funções que quase não mudam (por exemplo, o seu próprio negócio como “Vendedor”) e substitua os dados no fluxo para as funções que mudam a cada negociação (compradores, avalistas ou testemunhas diferentes). Assim, você evita duplicar modelos.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Quantas funções posso definir em um modelo?">
+    Até 6 funções por modelo. Cada uma precisa ter pelo menos um elemento preenchível atribuído.
+  </Accordion>
+  <Accordion title="Preciso atribuir a função Contato a algum elemento?">
+    Sim. Pelo menos um elemento preenchível precisa estar atribuído à função **Contato** para que a ação de envio do fluxo funcione.
+  </Accordion>
+  <Accordion title="Posso usar campos personalizados nos dados de uma função?">
+    Sim, para o nome, o e-mail e o telefone. Eles são resolvidos com a ficha do contato no envio. Você também pode substituí-los por valores fixos no fluxo.
+  </Accordion>
+  <Accordion title="O que acontece se eu mudar os dados de uma função no fluxo?">
+    Os valores do fluxo têm prioridade e são usados naquele envio. O modelo não muda.
+  </Accordion>
+  <Accordion title="Posso reutilizar o mesmo modelo em negociações diferentes?">
+    Sim. Use campos personalizados para as funções estáveis e substitua no fluxo os dados das funções que mudam.
+  </Accordion>
+  <Accordion title="Em que ordem eles assinam?">
+    O documento é enviado a cada signatário na ordem que você definiu ao configurar as funções no modelo. Cada um assina na sua vez e preenche os próprios elementos.
+  </Accordion>
+  <Accordion title="Todas as funções precisam de uma assinatura?">
+    Não. Uma função pode ter qualquer combinação de elementos: assinaturas, datas, campos de texto ou outros.
+  </Accordion>
+  <Accordion title="Funciona com propostas e orçamentos?">
+    Sim. A assinatura por funções também funciona com modelos de propostas e orçamentos dentro de Documentos e contratos.
+  </Accordion>
+  <Accordion title="Onde vejo as funções de um documento enviado?">
+    Abra o documento em **Documentos e contratos**. Você verá cada função com o nome e o e-mail do signatário e se ele já assinou.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Valores de oportunidade em modelos" icon="file-contract" href="/pt/documentos/valores-de-oportunidad-en-plantillas">
+    Preencha seus modelos com os dados de cada negociação.
+  </Card>
+  <Card title="Tipos de assinatura" icon="signature" href="/pt/documentos/tipos-de-firma">
+    Decida se seus clientes desenham ou digitam a assinatura.
+  </Card>
+  <Card title="Ordem de assinatura" icon="list-ol" href="/pt/documentos/orden-de-firma">
+    Defina quem assina primeiro em um documento.
+  </Card>
+  <Card title="Vários destinatários" icon="user-group" href="/pt/documentos/varios-destinatarios">
+    Envie um documento a várias pessoas.
+  </Card>
+</CardGroup>

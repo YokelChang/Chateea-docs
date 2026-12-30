@@ -1,0 +1,118 @@
+---
+title: "API do Gerenciador de anúncios: campanhas e relatórios"
+description: "Automatize a criação de campanhas e o download de relatórios da Meta, do Google e do LinkedIn com a API da Chateea."
+icon: "code"
+---
+
+A API do Gerenciador de anúncios permite que seu próprio software se comunique direto com o Gerenciador de anúncios da Chateea. Em vez de configurar cada campanha à mão, sua equipe técnica pode escrever código que cria campanhas, define orçamentos e públicos, publica anúncios e baixa relatórios de desempenho do **Facebook e Instagram**, do **Google Ads** e do **LinkedIn Ads**, tudo de forma automática.
+
+Você não precisa ser desenvolvedor para entender o que ela permite. Este artigo explica o que você pode automatizar para planejar com sua equipe técnica ou com quem desenvolve suas integrações.
+
+## Para que serve
+
+- **Controle unificado:** gerencie Meta, Google e LinkedIn em um mesmo sistema, sem pular entre três painéis diferentes.
+- **Campanhas em escala:** crie, atualize, pause, retome e duplique campanhas, conjuntos ou grupos de anúncios e anúncios por código. Transforme suas estruturas vencedoras em modelos e lance-as em segundos.
+- **Conexão de contas automatizada:** vincule páginas, contas de anúncios e recursos sem passos manuais.
+- **Relatórios centralizados:** extraia impressões, cliques, gasto e conversões em um formato uniforme para seus próprios painéis ou seu data warehouse.
+- **Lançamentos mais rápidos:** publique campanhas complexas em várias plataformas a partir dos seus scripts ou aplicativos.
+- **Automação de ponta a ponta:** combine a API com seu CRM, faturamento ou onboarding para criar campanhas automaticamente quando abrir uma filial, lançar um produto ou entrar em um novo mercado.
+
+## Autenticação e acesso
+
+A API do Gerenciador de anúncios faz parte da API da Chateea. Cada solicitação usa **autenticação Bearer** com um token de acesso (JWT): é a chave que comprova que seu software tem permissão para operar nas suas contas de anúncios. Para usá-la com sua conta, o habitual é um **token de integração privada** da sua conta.
+
+Para obter suas credenciais, a URL base e a documentação completa dos endpoints, escreva ao suporte da Chateea em **soporte@mail.chateea.com**.
+
+<Warning>
+  Guarde o token em um local seguro do seu servidor, como variáveis de ambiente ou um gerenciador de segredos. Nunca o publique no código do seu site nem o compartilhe por chat ou e-mail.
+</Warning>
+
+## O que você pode fazer por plataforma
+
+### Criação de campanhas e anúncios
+
+| Plataforma | Recursos |
+| --- | --- |
+| **Facebook e Instagram** | Buscar opções de segmentação (localizações, interesses). Criar ou atualizar campanhas, conjuntos de anúncios e anúncios. Pausar, retomar, duplicar e excluir campanhas. Gerenciar pixels de conversão e públicos personalizados, incluindo atualizações em massa de membros. Publicar campanhas. |
+| **Google Ads** | Publicar campanhas e anúncios. Gerenciar conversões e metas de conversão, recursos criativos, campanhas, grupos de anúncios e anúncios. Buscar localizações, ideias de palavras-chave e interesses (afinidade e no mercado). Gerenciar públicos: listas de usuários offline, segmentos e públicos combinados. |
+| **LinkedIn Ads** | Criar ou atualizar grupos de campanhas (com suas campanhas e anúncios) e publicá-los. Buscar segmentação por localização, setor ou cargo. Obter ou criar formulários de clientes potenciais. Pausar ou retomar anúncios, campanhas ou grupos de anúncios. |
+
+### Integração de contas
+
+- **Facebook:** obter o usuário do Facebook conectado à sua conta; listar páginas, contas do Instagram vinculadas, contas de anúncios, formulários de clientes potenciais e formulários de conversa; criar, consultar ou excluir a integração de anúncios do Facebook; definir a página padrão e remover páginas conectadas.
+- **Google:** consultar e gerenciar conversões, recursos, públicos e campanhas do Google Ads.
+- **LinkedIn:** trabalhar com contas de anúncios por meio de grupos de campanhas e formulários de clientes potenciais e aplicar critérios de segmentação.
+
+Essas opções complementam as conexões que você já pode fazer pela interface do Gerenciador de anúncios.
+
+### Relatórios
+
+A API de relatórios fornece métricas de desempenho das três plataformas por meio do Gerenciador de anúncios, sem precisar chamar cada rede de anúncios separadamente:
+
+- Impressões, cliques e gasto.
+- Conversões e métricas relacionadas.
+- Outros indicadores conforme a plataforma, como custo por clique, custo por aquisição, taxa de conversão ou retorno sobre o investimento.
+
+Por exemplo, para o Google há três consultas principais: dados agregados da conta, lista de campanhas e grupos de anúncios com seus totais e relatório detalhado de uma campanha. Facebook e LinkedIn seguem um esquema parecido. Os campos exatos variam conforme a plataforma, então seu aplicativo pode normalizá-los em um modelo próprio de "desempenho de campanha".
+
+## Fluxo típico de criação
+
+```text
+Integração → Segmentação → Campanha → Conjunto ou grupo de anúncios → Anúncio → Publicação
+```
+
+1. Confirme com as chamadas de integração que a conta da plataforma está conectada.
+2. Use as buscas de segmentação, palavras-chave ou interesses para definir o público.
+3. Crie ou atualize a campanha com objetivo, orçamento e status.
+4. Crie ou atualize os conjuntos ou grupos de anúncios com segmentação, posicionamentos e programação.
+5. Crie ou atualize os anúncios com os criativos e a URL de destino.
+6. Publique a campanha com a chamada de publicação correspondente.
+
+## Como começar
+
+<Steps>
+  <Step title="Confirme que você tem o Gerenciador de anúncios">
+    Verifique se na sua conta aparece **Marketing → Gerenciador de anúncios**. Se não estiver ativo, consulte as opções em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios).
+  </Step>
+  <Step title="Obtenha acesso à API">
+    Escreva ao suporte da Chateea em **soporte@mail.chateea.com** para receber as credenciais, a URL base e a documentação da API. Guarde o token com segurança no seu servidor e configure seu cliente para enviar o cabeçalho `Authorization: Bearer` em cada solicitação.
+  </Step>
+  <Step title="Conecte suas contas de anúncios">
+    Conecte Facebook, Google e LinkedIn pelo Gerenciador de anúncios ou pelas chamadas de integração. Depois, verifique a conexão com uma consulta simples, como obter suas páginas do Facebook, suas contas de anúncios ou suas conversões do Google.
+  </Step>
+  <Step title="Faça sua primeira chamada de teste">
+    Comece com uma consulta somente de leitura usando Postman, curl ou o cliente HTTP da sua linguagem. Confirme que recebe os dados esperados antes de passar a criar campanhas ou baixar relatórios.
+  </Step>
+  <Step title="Construa suas automações">
+    Com a autenticação e a integração funcionando, sua equipe pode criar campanhas automaticamente, programar downloads de relatórios, fazer mudanças em massa (pausar, retomar, ajustar orçamentos) ou montar painéis com o desempenho consolidado.
+  </Step>
+</Steps>
+
+<Note>
+  Consulte na documentação da API os detalhes de cada endpoint, os esquemas de solicitação e resposta, os limites de uso e o tratamento de erros.
+</Note>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Preciso ser desenvolvedor para usar a API?">
+    É preciso alguém que escreva código para conectar seus sistemas. Não precisa ser você: pode trabalhar com sua equipe técnica ou contratar um desenvolvedor para construir a integração.
+  </Accordion>
+  <Accordion title="Quais plataformas de anúncios são compatíveis?">
+    Facebook e Instagram (Meta), Google Ads e LinkedIn Ads.
+  </Accordion>
+  <Accordion title="Posso continuar usando a interface se automatizar com a API?">
+    Sim. A API complementa a interface, então você pode combinar a configuração manual com a automatizada conforme o que for melhor em cada caso.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Anúncios de clientes potenciais no Facebook e Instagram" icon="bullhorn" href="/pt/marketing/anuncios-facebook-instagram">
+    Crie campanhas para captar clientes potenciais na Meta.
+  </Card>
+  <Card title="Ask AI no Gerenciador de anúncios" icon="robot" href="/pt/marketing/ask-ai-en-el-administrador-de-anuncios">
+    Crie e gerencie campanhas conversando com a IA.
+  </Card>
+</CardGroup>

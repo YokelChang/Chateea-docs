@@ -1,0 +1,159 @@
+---
+title: "Script preventivo de rastreamento para o Google Ads"
+description: "Instale um script no Google Ads que aplica o modelo de rastreamento como backup da sua atribuição."
+icon: "code"
+---
+
+O script preventivo de rastreamento é um backup para a sua atribuição do Google Ads. Se o modelo de rastreamento UTM não conseguir capturar os dados, o script aplica automaticamente um modelo de rastreamento a cada grupo de anúncios ativo, com os nomes reais da campanha, do grupo e do anúncio. Assim, os leads continuam chegando à Chateea com a origem correta.
+
+Você instala o script uma única vez dentro da sua conta do Google Ads, e ele é executado a cada hora.
+
+## Antes de começar
+
+- Primeiro, configure o relatório do Google Ads e o modelo UTM. Veja [Configurar relatórios do Google Ads](/informes/configurar-informes-de-google-ads).
+- Você precisa de acesso de administrador à conta do Google Ads.
+
+## Instalar o script
+
+<Steps>
+  <Step title="Abra sua conta do Google Ads">
+    Faça login no Google Ads.
+  </Step>
+  <Step title="Acesse Scripts">
+    Clique em **Ferramentas e configurações → Ações em massa → Scripts**. Se você não encontrar **Ferramentas e configurações**, mude para a visualização avançada.
+  </Step>
+  <Step title="Crie um script novo e cole o código">
+    Crie um script novo, apague o código que já vem preenchido e cole o seguinte:
+
+    ```javascript
+    function main() {
+        var TrackingTemplate = "{lpurl}?utm_source=adwords&utm_medium={AdName}&utm_campaign={CampaignName}&utm_content={AdGroupName}&utm_keyword={keyword}&utm_matchtype={matchtype}&campaign_id={campaignid}&ad_group_id={adgroupid}&ad_id={creative}";
+
+        var _CAMPAIGN_CONTAINS = "";
+        var _ADGROUP_CONTAINS = "";
+        var STATUS = "ENABLED";
+
+        if (TrackingTemplate.search(/{AdGroupName}|{CampaignName}|{AdName}/g) == -1) {
+            Logger.log("Enter at least one of the {CampaignName} or {AdGroupName} or {AdName} parameter in the tracking template");
+            return
+        }
+
+        if (TrackingTemplate.search("{AdGroupName}") > 0) {
+            var adgroupIterator = {
+                hasNext: function() {
+                    return false
+                }
+            }
+            if (_ADGROUP_CONTAINS == "" && _CAMPAIGN_CONTAINS == "") {
+                adgroupIterator = AdsApp.adGroups().withCondition("Status = " + STATUS).get();
+            } else if (_ADGROUP_CONTAINS == "" && _CAMPAIGN_CONTAINS !== "") {
+                adgroupIterator = AdsApp.adGroups().withCondition("CampaignName contains '" + _CAMPAIGN_CONTAINS + "'").withCondition("Status = " + STATUS).get();
+            } else if (_ADGROUP_CONTAINS !== "" && _CAMPAIGN_CONTAINS !== "") {
+                adgroupIterator = AdsApp.adGroups().withCondition("CampaignName contains '" + _CAMPAIGN_CONTAINS + "'").withCondition("Name contains '" + _ADGROUP_CONTAINS + "'").withCondition("Status = " + STATUS).get();
+            } else if (_ADGROUP_CONTAINS !== "" && _CAMPAIGN_CONTAINS == "") {
+                adgroupIterator = AdsApp.adGroups().withCondition("Name contains '" + _ADGROUP_CONTAINS + "'").withCondition("Status = " + STATUS).get();
+            }
+
+            if (!adgroupIterator.hasNext()) {
+                Logger.log("No Campaigns/Adgroups matched with this condition");
+                return
+            }
+            while (adgroupIterator.hasNext()) {
+                var adgroup = adgroupIterator.next();
+                var adgrouptemplate = TrackingTemplate.replace(/{AdGroupName}/g, adgroup.getName().replace(/\s/g, '%20'))
+                if (TrackingTemplate.search("{CampaignName}") > 0) {
+                    adgrouptemplate = adgrouptemplate.replace(/{CampaignName}/g, adgroup.getCampaign().getName().replace(/\s/g, '%20'))
+                }
+
+                if (TrackingTemplate.search("{AdName}") > 0) {
+                    var adsIterator = adgroup.ads().get();
+                    while (adsIterator.hasNext()) {
+                      var ad = adsIterator.next();
+                      var adType = ad.getType();
+                      var headline = "";
+
+                      if (ad.getHeadline()) {
+                        headline = ad.getHeadline();
+                      } else if(ad.isType().expandedTextAd()) {
+                        headline = ad.asType().expandedTextAd().getHeadlinePart1();
+                      } else if(ad.isType().gmailImageAd()) {
+                        headline = ad.asType().gmailImageAd().getName();
+                      } else if(ad.isType().gmailMultiProductAd()) {
+                        headline = ad.asType().gmailMultiProductAd().getHeadline();
+                      } else if(ad.isType().gmailSinglePromotionAd()) {
+                        headline = ad.asType().gmailSinglePromotionAd().getHeadline();
+                      } else if(ad.isType().html5Ad()) {
+                        headline = ad.asType().html5Ad().getName();
+                      } else if(ad.isType().imageAd()) {
+                        headline = ad.asType().imageAd().getName();
+                      } else if(ad.isType().responsiveDisplayAd()) {
+                        headline = ad.asType().responsiveDisplayAd().getShortHeadline();
+                      } else if(ad.isType().responsiveSearchAd()) {
+                        var headlines = ad.asType().responsiveSearchAd().getHeadlines();
+                        if (headlines && headlines[0].text) {
+                          headline = headlines[0].text;
+                        }
+                      }
+
+                      Logger.log("Headline text : " + headline);
+
+                      if (headline) {
+                        adgrouptemplate = adgrouptemplate.replace(/{AdName}/g, headline.replace(/\s/g, '%20'))
+                      } else {
+                        adgrouptemplate = adgrouptemplate.replace(/{AdName}/g, ad.getId())
+                      }
+                    }
+                }
+                adgroup.urls().setTrackingTemplate(adgrouptemplate);
+                Logger.log(adgroup.getCampaign().getName() + " => " + adgroup.getName() + " => " + adgrouptemplate)
+            }
+        }
+    }
+    ```
+  </Step>
+  <Step title="Autorize e confira a prévia">
+    O Google Ads vai pedir que você autorize o script, porque ele modifica sua conta. Antes de executá-lo, use a **prévia**: a maioria das campanhas deve aparecer como correta e com a página de destino encontrada.
+  </Step>
+  <Step title="Dê um nome e programe a execução">
+    Feche o editor, troque o nome do script por um fácil de reconhecer e, em **Frequência**, escolha **A cada hora**.
+  </Step>
+</Steps>
+
+## Opções do script
+
+No início do código há três variáveis que você pode ajustar se não quiser aplicar o script à conta inteira:
+
+| Variável | Para que serve | Valor padrão |
+| --- | --- | --- |
+| `_CAMPAIGN_CONTAINS` | Aplicar o script somente a campanhas cujo nome contenha este texto | Vazio (todas) |
+| `_ADGROUP_CONTAINS` | Aplicar o script somente a grupos de anúncios cujo nome contenha este texto | Vazio (todos) |
+| `STATUS` | Status dos grupos de anúncios aos quais o script se aplica | `ENABLED` (ativos) |
+
+<Warning>
+  Não altere o modelo de rastreamento dentro do script. Ele precisa ser igual ao modelo UTM que a Chateea usa para atribuir os leads.
+</Warning>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Se eu já tiver outro script, ele será afetado?">
+    Pode ser. Se outro script também modificar os modelos de rastreamento ou os parâmetros UTM, um pode sobrescrever o outro. Confira o que cada script faz antes de ativá-los juntos.
+  </Accordion>
+  <Accordion title="Por que preciso autorizar o script?">
+    Porque o script é executado dentro da sua conta do Google Ads e altera o modelo de rastreamento dos seus grupos de anúncios. Sempre confira a prévia antes de executá-lo.
+  </Accordion>
+  <Accordion title="Ele substitui o modelo UTM da conta?">
+    Não. É um backup. Mantenha o modelo UTM configurado conforme explicado em [Configurar relatórios do Google Ads](/informes/configurar-informes-de-google-ads).
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Configurar relatórios do Google Ads" icon="gear" href="/informes/configurar-informes-de-google-ads">
+    Conecte sua conta e adicione o modelo UTM.
+  </Card>
+  <Card title="Resolver problemas do Google Ads" icon="wrench" href="/pt/informes/solucionar-problemas-informes-de-google-ads">
+    O que verificar se faltarem dados.
+  </Card>
+</CardGroup>

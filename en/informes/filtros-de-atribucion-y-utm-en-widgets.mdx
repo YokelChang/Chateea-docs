@@ -1,0 +1,201 @@
+---
+title: "Attribution and UTM filters in widgets"
+description: "Filter and group your contact and opportunity widgets by source, medium, and your campaigns’ UTM parameters."
+icon: "bullseye"
+---
+
+Attribution and UTM filters let you analyze your contacts and opportunities based on how they found you or how they interacted with you again. In compatible widgets you can filter by source, group charts by channel or medium, show UTM values as table columns, and export the details. That way you answer questions like “how many opportunities did my summer campaign on Google bring?” without leaving the dashboard.
+
+<Info>
+  Attribution and UTM filters are available in **Contacts** and **Opportunities** widgets. They don’t appear in every widget type.
+</Info>
+
+## What you need to know before you start
+
+- Use a **Contacts** or **Opportunities** widget.
+- Records need saved attribution data. If your links don’t carry UTM parameters, there’ll be nothing to filter. Check [Reports and attribution](/en/informes/introduccion) to tag the source properly.
+- Decide whether you’ll work with **First attribution** or **Last attribution**.
+- Always add the attribution type in the widget’s **Conditions** **before** looking for the UTM fields. Without that step, they don’t appear.
+
+<Note>
+  Some default contact widgets already use last attribution. Create your own conditions when you need different logic, want to filter a specific campaign, or segment further.
+</Note>
+
+## First attribution or last attribution
+
+The same contact can have different data at their first and last touchpoints.
+
+| Type | What it evaluates |
+| --- | --- |
+| **First attribution** | The first recorded touchpoint. It answers “which channel brought me this customer?” |
+| **Last attribution** | The most recent touchpoint. It answers “what made them come back or convert?” |
+
+**Example:** a contact finds you through a Google Ads ad and weeks later comes back through an email campaign. With **First attribution**, the widget assigns them to Google Ads. With **Last attribution**, it assigns them to the email campaign.
+
+## Available fields
+
+| Field | What it represents | Operators |
+| --- | --- | --- |
+| **Medium** | Type of interaction recorded in Chateea | Is, Is not, Is one of, Is none of |
+| **Session Source** | Traffic channel classification | Is one of, Is none of |
+| **UTM Medium** | Captured `utm_medium` value | Contains |
+| **UTM Source** | Captured `utm_source` value | Contains |
+| **UTM Campaign** | Captured `utm_campaign` value | Contains |
+| **UTM Campaign ID** | Campaign identifier | Is, Is not |
+| **UTM Keyword** | Captured keyword | Contains |
+| **UTM Content** | Captured content | Contains |
+| **UTM Matchtype** | Captured match type | Contains |
+| **UTM Ad ID** | Ad identifier | Is, Is not |
+| **UTM Ad Group ID** | Ad group identifier | Is, Is not |
+
+### Medium, Session Source, and UTM Source aren’t the same
+
+- **Medium:** the type of interaction Chateea recorded, for example a form, a survey, a calendar, the API, or a social network.
+- **Session Source:** the traffic channel category, for example direct traffic, organic search, paid search, social media, or referral.
+- **UTM Source:** the exact `utm_source` value the link carried.
+
+Choose the field based on the level of detail you need.
+
+## Filter a widget by attribution or UTM
+
+<Steps>
+  <Step title="Open the widget">
+    Under **Dashboard**, open the dashboard, enter edit mode, and add or edit a **Contacts** or **Opportunities** widget.
+  </Step>
+  <Step title="Add attribution">
+    In the **Conditions** tab, click **Add filter**, choose **Attribution**, and select **First attribution** or **Last attribution**.
+  </Step>
+  <Step title="Add the UTM field">
+    Within the same filter group, click **+AND** and choose the field you want to use (Medium, Session Source, UTM Source, UTM Campaign, etc.).
+  </Step>
+  <Step title="Define the condition">
+    Choose the available operator and type or select the value.
+  </Step>
+  <Step title="Add more conditions if needed">
+    Add more conditions with **+AND** when all of them must be met at once.
+  </Step>
+  <Step title="Review and save">
+    Check the widget result and save your changes.
+  </Step>
+</Steps>
+
+### How AND and OR work
+
+Conditions within the same group use **AND**: the record must meet all of them.
+
+```text
+First attribution
+AND UTM Source contains "google"
+AND UTM Campaign contains "summer"
+```
+
+If you create another filter group, groups are combined with **OR**:
+
+```text
+Group 1: First attribution AND UTM Source contains "google"
+OR
+Group 2: Last attribution AND UTM Source contains "facebook"
+```
+
+<Warning>
+  Using several filter groups turns off grouping by **Session Source** and **Medium**. If you want to group by those fields, keep everything in a single group.
+</Warning>
+
+## Group a widget by Session Source or Medium
+
+Grouping lets you compare results across channels instead of seeing a single total. For the options to appear:
+
+- The chart must support grouping.
+- The widget must have **Attribution = First attribution** or **Last attribution**.
+- All conditions must be in **a single filter group**.
+
+<Steps>
+  <Step title="Edit the widget">
+    Open the contacts or opportunities widget in edit mode and go to **Conditions**.
+  </Step>
+  <Step title="Add attribution">
+    Add **Attribution** with first or last attribution, in the same group as the other conditions.
+  </Step>
+  <Step title="Choose the grouping">
+    Open the **Group By** or **View By** control and select **Session Source** or **Medium**.
+  </Step>
+  <Step title="Save">
+    Check the chart and save the widget.
+  </Step>
+</Steps>
+
+## Show attribution and UTM columns in a table
+
+<Steps>
+  <Step title="Add attribution">
+    Edit a **Contacts** or **Opportunities** widget, open **Conditions**, and add **Attribution** with first or last attribution.
+  </Step>
+  <Step title="Switch to table">
+    Change the chart type to **Table**.
+  </Step>
+  <Step title="Choose the columns">
+    Open **Select columns**, check the attribution and UTM fields you want to see, and put them in order.
+  </Step>
+  <Step title="Save">
+    Save the widget.
+  </Step>
+</Steps>
+
+If you don’t see the attribution fields under **Select columns**, go back to **Conditions** and confirm that you added attribution. More about tables in [Widgets in table format](/en/informes/widgets-en-formato-de-tabla).
+
+## View and export the details
+
+1. Save the widget and go back to the dashboard’s normal view.
+2. Click the widget to open the record details.
+3. Review the available attribution and UTM information.
+4. Use **Export** if you want to analyze the data outside the dashboard.
+
+The fields you see in the details depend on how you set up the widget and the data each record has.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The UTM fields don’t appear under Conditions">
+    Confirm you’re editing a contacts or opportunities widget, that you added **Attribution** first, and that you chose first or last attribution.
+  </Accordion>
+  <Accordion title="I can’t group by Session Source or Medium">
+    Check that the attribution type is in the filter group, that you’re using a single group, and that you haven’t added extra OR groups.
+  </Accordion>
+  <Accordion title="The widget is empty after adding a UTM filter">
+    Check that your records have that UTM value, that the attribution type is the one you want, and that the value matches what was captured. Remember that text fields (UTM Source, UTM Campaign) use **Contains**, and identifier fields (UTM Campaign ID, UTM Ad ID) use **Is / Is not**.
+  </Accordion>
+  <Accordion title="The report shows a different source than I expected">
+    Check whether the widget uses first or last attribution. The same contact can have a different source at their first and last interactions.
+  </Accordion>
+</AccordionGroup>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Which widgets support attribution and UTM filters?">
+    **Contacts** and **Opportunities** widgets.
+  </Accordion>
+  <Accordion title="Can I export the attribution data?">
+    Yes. From the widget details you can use **Export**. The fields included depend on the widget’s settings and each record’s data.
+  </Accordion>
+  <Accordion title="Which one should I use to measure my ads?">
+    If you want to know which channel generates new customers, use **First attribution**. If you want to know which action triggers the final conversion, use **Last attribution**. It’s often worth having both widgets side by side.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Reports and attribution" icon="chart-line" href="/en/informes/introduccion">
+    How to tag your contacts’ source and read your reports.
+  </Card>
+  <Card title="Widgets in table format" icon="table" href="/en/informes/widgets-en-formato-de-tabla">
+    Show records with the columns you choose.
+  </Card>
+  <Card title="Create and add widgets" icon="plus" href="/en/informes/crear-y-agregar-widgets">
+    Build your own widgets step by step.
+  </Card>
+  <Card title="Quick filters on dashboards" icon="filter" href="/en/informes/filtros-rapidos-en-paneles">
+    Filter all the widgets on the dashboard at once.
+  </Card>
+</CardGroup>

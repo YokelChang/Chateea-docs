@@ -1,0 +1,129 @@
+---
+title: "Why tracking code isn’t copied when you duplicate a page"
+description: "Understand why the copy doesn’t include the page code and how to set it up again without duplicating events."
+icon: "code"
+---
+
+When you copy a funnel step or a website page, the tracking code that was added directly to that page **isn’t copied**. This is intentional: it prevents old pixels, analytics scripts, or conversion events from ending up running on the wrong page. Here we explain why it happens, what the difference is between page-level tracking and tracking for the whole funnel or site, and how to set it up again safely.
+
+## What happens when you copy a page
+
+The page’s design and content are duplicated, but the copy starts with an empty **Tracking code** area. If you open the tracking code of the copied page, you won’t see the script the original had.
+
+<Warning>
+Before adding code to the copied page, check whether the same script is already set up at the funnel or website level. If you install it at both levels, you’ll get duplicate visits, events, or conversions.
+</Warning>
+
+## Why it isn’t copied
+
+A page’s scripts are usually tied to something specific: a campaign, a conversion event, an analytics property, or an ad account. If they were copied automatically, you could:
+
+- **Duplicate events:** the same visit or conversion would be recorded more than once.
+- **Run scripts where they shouldn’t:** an event meant for one page would run on another.
+- **Misattribute results:** ad and analytics data would no longer match the right page.
+- **Share identifiers without meaning to:** pixels or tracking IDs could end up on pages reused for another purpose.
+
+By starting from scratch, you can calmly decide what the new page should measure and at which level it makes sense to install the code.
+
+## Tracking per page or for the whole funnel or site
+
+| Type | Use it for | Where it’s added |
+| --- | --- | --- |
+| **Per page** | Scripts or events that should only run on a specific step or page, such as a conversion on the thank-you page. | In the builder, with the **Tracking code** icon: **Header tracking** or **Footer tracking**. |
+| **Whole funnel or site** | Scripts that should run on every page, such as the Google Analytics or Meta pixel base code. | In the funnel or website **Settings**, in the **Head** or **Body** tracking code fields. |
+
+## How to add the code after copying a page
+
+### On one page only
+
+<Steps>
+<Step title="Open the copied page">
+Go to **Sites → Funnels** or **Sites → Websites**, open the funnel or site, and enter the builder for the copied page.
+</Step>
+<Step title="Open the tracking code">
+Click the **Tracking code** icon in the builder.
+</Step>
+<Step title="Paste the script">
+Paste that page’s own script into **Header tracking** or **Footer tracking**, as your provider indicates.
+</Step>
+<Step title="Save and test">
+Click **Save** and test the page before sending it real traffic.
+</Step>
+</Steps>
+
+### On the whole funnel or website
+
+<Steps>
+<Step title="Open the settings">
+Go into the funnel or website and open its **Settings**.
+</Step>
+<Step title="Paste the script">
+Find the **Head** or **Body** tracking code fields and paste the script where your provider indicates.
+</Step>
+<Step title="Save and verify">
+Save your changes and check the script on the published pages that should use it.
+</Step>
+</Steps>
+
+<Tip>
+If the base script is already in the funnel or site settings, don’t repeat it on the page. Add only the specific event code the page needs, if any.
+</Tip>
+
+## How to check that tracking works
+
+1. Save and publish the copied page when it’s ready to test.
+2. Open the published page in a new browser window.
+3. Perform the action you want to measure: view the page, submit a form, or reach the confirmation.
+4. Use your analytics or ad provider’s testing tool, if it has one, to confirm it received the event.
+5. Check that the event is tied to the right page or URL.
+6. Verify that the event is recorded only as many times as it should be.
+7. If you need to dig deeper, use your browser’s developer tools and network activity.
+
+<Note>
+Tracking code can be injected dynamically in the browser, so you may not see it in **View source**. To validate it, use your provider’s testing tools or the browser’s network tab.
+</Note>
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| Tracking disappeared when you copied the page | That’s expected. Open the copied page and add the right script if you still need it. |
+| The copied page doesn’t record events | Check both the page tracking code and the funnel or site settings to confirm where it’s installed. |
+| Events are recorded twice | Check whether the same script is installed on the page and in the funnel or site settings. |
+| The wrong conversion fires on the copy | Verify that the page uses the right event code, tracking ID, analytics property, pixel, and destination URL. |
+| The code doesn’t appear in the source | It may be injected dynamically. Test with your browser’s or provider’s network tools. |
+| Custom code affects how the page looks | Temporarily remove the custom code, page tracking code, and custom CSS to isolate the script causing the problem. |
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Do I always have to add the script again?">
+No. If the script is set up at the funnel or website level, the copied page already gets the base tracking without needing another copy.
+</Accordion>
+<Accordion title="Can I use page-level tracking on a thank-you page?">
+Yes. That’s the ideal case: a conversion event that should only run on that page.
+</Accordion>
+<Accordion title="Can I set up Google Analytics or the Meta pixel for the whole site?">
+Yes. If the base script should run on every page, use the funnel or website tracking settings and add specific events only where needed.
+</Accordion>
+<Accordion title="When I copy a page, are its stats copied too?">
+No. The copy is an independent page or step. The original page’s historical stats aren’t transferred.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Tracking codes and pixels" icon="code" href="/en/sitios/codigos-de-seguimiento-y-pixeles">
+Install scripts and pixels in your funnels and sites.
+</Card>
+<Card title="Pixel ID for event tracking" icon="bullseye" href="/en/sitios/comprender-el-pixel-id-para-el-seguimiento-de-eventos-en-tu">
+Understand how your events are identified.
+</Card>
+<Card title="Meta Conversions API access token" icon="key" href="/en/sitios/configurar-el-token-de-acceso-a-la-api-de-meta-conversions">
+Send conversions to Meta from the server.
+</Card>
+<Card title="Import pages between funnels and sites" icon="file-import" href="/sitios/importar-paginas-entre-embudos-y-sitios">
+Reuse pages in other funnels or sites.
+</Card>
+</CardGroup>

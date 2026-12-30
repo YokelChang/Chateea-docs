@@ -1,0 +1,106 @@
+---
+title: "Send events to Google Analytics 4 from workflows"
+description: "Use the Add to Google Analytics action with your measurement ID and API secret to record events in GA4."
+icon: "chart-line"
+---
+
+With the **Add to Google Analytics** workflow action you can send Google Analytics 4 (GA4) events that go beyond a page view: a submitted form, a booked appointment, a support call, or a purchase. That way you see in GA4 the results that happen inside Chateea alongside the rest of your visitors’ behavior.
+
+The action uses the **measurement ID** and an **API secret** from your GA4 data stream (Measurement Protocol).
+
+<Note>
+After the workflow runs, the data can take 24 to 48 hours to appear in Google Analytics.
+</Note>
+
+## Before you start
+
+- A GA4 property with at least one web data stream. If you don’t have one yet, follow [Google’s guide to setting up Analytics](https://support.google.com/analytics/answer/9304153).
+- Editor or administrator access to that property so you can create the API secret.
+
+## Set up the action in your workflow
+
+<Steps>
+  <Step title="Add the action">
+    Create a new workflow or open an existing one in **Automation**. Choose the trigger you want (for example, **Form submitted**) and add the **Add to Google Analytics** action.
+  </Step>
+  <Step title="Choose Google Analytics 4">
+    Under **Action type**, select **Google Analytics 4**.
+  </Step>
+  <Step title="Copy the measurement ID">
+    In Google Analytics, go to **Admin → Data streams** and select your data stream. Copy the **measurement ID** (it starts with `G-`) and paste it in the action’s **Measurement ID** field.
+  </Step>
+  <Step title="Type the event name">
+    Type the name of the event you want to record, for example `cita_agendada`. It will appear in GA4 alongside the standard events. Follow [Google’s event naming rules](https://support.google.com/analytics/answer/13316687): use letters, numbers, and underscores, and start with a letter.
+  </Step>
+  <Step title="Add a value (optional)">
+    Use the **Event value** field to send a number with the event, for example an order total or a score. You can type a fixed number or use a dynamic value from the workflow. If you don’t need it, leave it empty.
+  </Step>
+  <Step title="Create the API secret">
+    In Google Analytics, within the same data stream, open **Measurement Protocol API secrets**. Accept Google’s data collection privacy terms if prompted, click **Create**, give it a name, and confirm. Google generates the **secret value** automatically.
+  </Step>
+  <Step title="Paste the secret">
+    Copy the secret value and paste it in the action’s **API secret** field.
+  </Step>
+  <Step title="Save and publish">
+    Click **Save action**, then save the workflow and publish it when it’s ready.
+  </Step>
+</Steps>
+
+<Warning>
+When you paste the API secret, make sure there are no spaces before or after it. An extra space makes the action fail.
+</Warning>
+
+## Check that it works
+
+In your GA4 property, go to **Reports → Realtime** to see recent events, or to **Reports → Acquisition** and add source and medium filters. Remember that standard reports can take 24 to 48 hours to show the data.
+
+## How Chateea classifies the traffic source
+
+When a contact reaches your pages, Chateea checks the full URL and the referring domain to assign a source. If the URL includes `utm_source` and `utm_medium`, those values are used. If either is missing, these rules apply:
+
+| Source | Rule | utm_medium | utm_source |
+| --- | --- | --- | --- |
+| Organic Google | The referring domain is the Google search engine | organic | google |
+| Paid search | `utm_source` is google and the referrer is google.com | cpc | google |
+| Facebook | Referrer facebook.com | referral | facebook |
+| Paid social | `utm_medium` contains cpc and the source is facebook.com | cpc | facebook |
+| Direct or bookmark | No referring domain or tracked URL | none | direct |
+| Referral | Another site, for example ejemplo.com | referral | the domain |
+| Social media | Referrer from networks like Instagram, YouTube, X, Pinterest | social | the social network |
+| Display | Banner or display traffic | cmp, banner, display | the domain |
+
+Chateea also saves the `gclid` (Google click identifier) to recognize each unique click.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Where are Category, Action, and Label in GA4?">
+    They don’t exist in GA4. Those fields belonged to Universal Analytics, which Google has stopped processing. In GA4 everything is an event with a name and parameters. Think about your events using the GA4 model instead of copying the old structure.
+  </Accordion>
+  <Accordion title="Can I send parameter and value pairs with the event?">
+    For now the action doesn’t let you send custom parameters with a name and value. You can send the event name and, optionally, a numeric value.
+  </Accordion>
+  <Accordion title="What is the event value?">
+    It’s a number you assign to the event to indicate its importance or monetary value, for example a purchase total. It lets you measure the impact of each interaction on your goals.
+  </Accordion>
+  <Accordion title="The action fails or I don’t see the events">
+    Check that the measurement ID belongs to the right data stream, that the API secret has no spaces, and that at least 24 hours have passed. For immediate testing, use GA4’s **Realtime** report.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Google Analytics widgets" icon="chart-line" href="/en/informes/widgets-de-google-analytics">
+    Show your GA4 data in Chateea dashboards.
+  </Card>
+  <Card title="Chat widget with Google Analytics 4" icon="comments" href="/sitios/widget-de-chat-con-google-analytics-4">
+    Measure chat interactions in GA4.
+  </Card>
+  <Card title="Tracking codes and pixels" icon="code" href="/en/sitios/codigos-de-seguimiento-y-pixeles">
+    Install GA4 and other pixels on your pages.
+  </Card>
+  <Card title="Reports and attribution" icon="chart-line" href="/en/informes/introduccion">
+    Find out where your customers come from.
+  </Card>
+</CardGroup>
