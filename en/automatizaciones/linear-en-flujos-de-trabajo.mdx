@@ -1,0 +1,150 @@
+---
+title: "Linear in workflows"
+description: "Connect Linear to your workflows to turn customer reports into issues and notify customers when they're resolved."
+icon: "list-check"
+---
+
+The **Linear** integration connects your Chateea workflows with Linear, the tool many product and development teams use to manage issues, projects and customer requests. With it you can create, update, search and react to Linear records from your automations, without setting up webhooks by hand.
+
+For example: when a customer reports a bug in a form, the workflow creates the issue in Linear with all the context; and when the team marks it as resolved, another workflow automatically notifies the customer.
+
+## What it's for
+
+- **Closed feedback loop:** customer bugs and requests become issues or customer needs in Linear, and the customer is notified when they're resolved.
+- **Prioritization by customer value:** linking needs to Linear customers helps your product team see what your most important customers are asking for.
+- **Real-time visibility:** changes to issues, projects, needs and initiatives can trigger internal alerts or customer messages.
+- **Context both ways:** attach a link to the contact, company, conversation or opportunity in Chateea to the issue.
+- **Secure connection:** it connects with OAuth, with no long-lived keys.
+
+## Linear triggers
+
+All triggers are instant: they fire as soon as the event happens in Linear.
+
+| Trigger | When it fires |
+| --- | --- |
+| **New Issue** | An issue is created. Can be filtered by team. |
+| **Updated Issue** | The status, priority, assignee, labels or other fields change. |
+| **New comment on issue** | A comment is added to an issue. |
+| **New project** | A project is created. |
+| **New project update** | A project update is posted. |
+| **Edited project update** | An existing project update is edited. |
+| **New customer** | A customer record is created in Linear. |
+| **Updated customer** | A customer record is edited. |
+| **New customer need** | A new need or feature request is recorded. |
+| **Updated customer need** | A need's status, priority or linked work changes. |
+| **New document comment** | A Linear document (a spec or a proposal, for example) receives a comment. |
+| **New initiative update** | An update is posted on an initiative. |
+
+## Linear actions
+
+| Action | What it does |
+| --- | --- |
+| **Create issue** | Creates an issue with title, description, team, project, priority, assignee, labels and due date. |
+| **Update issue** | Changes only the fields you set. Everything else stays the same. |
+| **Get issue** | Retrieves the latest state of an issue by ID. |
+| **Search issues** | Searches by team, project, label, status, assignee or text. |
+| **Create comment** | Adds a comment to an issue. Supports Markdown. |
+| **Create issue attachment** | Attaches a URL that links to the source record. |
+| **Add label to issue** | Adds a label. |
+| **Remove label from issue** | Removes a label. |
+| **Create project** | Creates a project with name, description, lead and target date. |
+| **Search project** | Finds a project by name or filter. |
+| **Create customer** | Creates a customer with name, domain, tier and revenue. |
+| **Search customer** | Finds a customer by name or domain. |
+| **Create customer need** | Creates a need linked to a customer, an issue or a project. |
+
+## How to connect Linear
+
+You can do it from the workflow builder or from Settings.
+
+### Option 1: from the workflow builder
+
+<Steps>
+  <Step title="Open a workflow">
+    Go to **Automation → Workflows** and open or create a workflow.
+  </Step>
+  <Step title="Add a Linear step">
+    Add a Linear trigger or action and choose the one you want to use.
+  </Step>
+  <Step title="Connect your account">
+    Click **Connect now** and sign in to Linear.
+  </Step>
+  <Step title="Authorize access">
+    Authorize the workspace and teams the integration will have access to. Click **Save** and continue setting up the step.
+  </Step>
+</Steps>
+
+### Option 2: from Settings
+
+<Steps>
+  <Step title="Open integrations">
+    Go to **Settings → Integrations**, find **Linear** and click **Connect**.
+  </Step>
+  <Step title="Sign in and authorize">
+    Sign in to Linear, authorize the workspace and save the connection.
+  </Step>
+  <Step title="Return to the workflow">
+    Go back to the workflow builder to set up Linear triggers or actions.
+  </Step>
+</Steps>
+
+After connecting, you set up each trigger or action by choosing the team, project, issue, label, customer or fields that apply.
+
+## Example workflows
+
+### Customer bug report to Linear issue
+
+1. The workflow starts when a customer submits a bug report or feature request form.
+2. **Search customer** finds the customer in Linear by name or domain.
+3. **Create issue** logs the report with the contact context, priority and labels.
+4. **Create issue attachment** adds the link to the contact record in Chateea.
+5. **Create customer need** links it to the customer and the issue.
+
+### Resolved issue to customer notification
+
+1. Use the **Updated Issue** trigger.
+2. Filter for issues whose status is **Done**.
+3. Add a label filter, for example the label you use for customer reports.
+4. **Get issue** retrieves the latest details.
+5. Send a personalized email or SMS to the person who reported the problem.
+
+<Tip>
+  If the customer doesn't exist in Linear yet, use **Search customer** and, if there's no result, create a branch with **Create customer** before **Create customer need**.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Are Linear triggers instant?">
+    Yes. They work with Linear webhooks, so the workflow fires as soon as the event happens.
+  </Accordion>
+  <Accordion title="Are they premium triggers and actions?">
+    Yes. Linear triggers and actions are premium, and each execution is deducted from your account wallet.
+  </Accordion>
+  <Accordion title="Why doesn't my Linear team appear in the drop-down?">
+    You probably didn't authorize that team when connecting. Reconnect or check the connection and confirm you authorized the correct workspace and teams.
+  </Accordion>
+  <Accordion title="Can I use the same connection in several workflows?">
+    Yes. Once connected, you can use it in all your workflows, as long as the authorized workspace and teams allow what you set up.
+  </Accordion>
+  <Accordion title="Why isn't my trigger firing?">
+    Check the selected team, filters, labels, project and status, and confirm the workflow is published. Test with a recent Linear record that matches the filters and review the execution logs.
+  </Accordion>
+  <Accordion title="Does Update issue erase the fields I don't set?">
+    No. It only sends the fields you define in the action. The other issue fields don't change.
+  </Accordion>
+  <Accordion title="Which Linear plan do I need for customer needs?">
+    Most triggers and actions work with Linear's standard plans, but customer and customer need features depend on Linear's customer requests feature and may require certain plans.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Test integration actions" icon="flask" href="/en/automatizaciones/probar-acciones-de-integraciones">
+    Verify your integration actions before publishing.
+  </Card>
+  <Card title="Premium actions" icon="bolt" href="/en/automatizaciones/acciones-premium-y-planes-de-ejecuciones">
+    How premium workflow actions are billed.
+  </Card>
+</CardGroup>

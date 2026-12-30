@@ -1,0 +1,145 @@
+---
+title: "Manus in workflows"
+description: "Create, continue and check Manus AI tasks from your workflows and automate proposals, research and prospecting."
+icon: "robot"
+---
+
+Manus is a task-based AI system: each task starts with a prompt, processes the logic and returns a result. You can also continue a task with new prompts to chain several steps. By integrating it with your Chateea workflows, you can create, check, continue and delete AI tasks from an automation, and also start workflows when a task is created or finishes.
+
+The integration works both ways:
+
+- **From Chateea to Manus (actions):** you create, update, continue, check or delete tasks.
+- **From Manus to Chateea (triggers):** a workflow starts when a task is created or stopped.
+
+## What it's for
+
+- **AI inside your processes:** create and manage Manus tasks without middleware.
+- **Instant triggers:** the workflow starts as soon as a task is created or stopped.
+- **Multi-step logic:** continue a task with follow-up prompts.
+- **Traceability:** save each task ID and review everything in the execution history.
+- **Scale:** build repeatable automations for prospecting, research or content creation.
+
+## Before you start
+
+- Access to **Automation → Workflows** in your account.
+- A valid Manus subscription. Processing and usage limits depend on your Manus plan.
+- A Manus API key: in the Manus API settings, click **Create New**, copy the key and paste it when Chateea asks for it.
+
+<Note>
+  Manus triggers and actions are **premium**: each execution is deducted from your account wallet. Check current rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios). Chateea doesn't include AI credits for Manus: Manus charges AI usage to your Manus account.
+</Note>
+
+## Connect your Manus account
+
+- **From the workflow:** in **Automation → Workflows**, add any Manus trigger or action. If it isn't connected, click **Connect now** and paste your API key. If it is, the fields load instantly.
+- **From Settings:** go to **Settings → Integrations**, find **Manus** and click **Connect**.
+
+## Triggers (from Manus to Chateea)
+
+| Trigger | When it fires |
+| --- | --- |
+| **New task created** | When a task is created in Manus. |
+| **Task stopped** | When a Manus task stops or finishes. |
+
+Triggers are instant, but **they only fire for tasks created from Chateea workflows**. Tasks you create directly in the Manus app don't start workflows.
+
+## Actions (from Chateea to Manus)
+
+| Action | What it does |
+| --- | --- |
+| **Create task** | Creates a new task in Manus with your prompt. |
+| **Get task** | Retrieves the details and result of a specific task. |
+| **Update task** | Changes a task's metadata or parameters. |
+| **Search tasks** | Retrieves a list of tasks. |
+| **Delete task** | Deletes a task. |
+| **Continue a task with a prompt** | Adds a follow-up prompt to an existing task. |
+
+## Always save the task ID
+
+Every time you use **Create task**, Manus returns a unique ID. Save it in a custom field on the contact or opportunity. You'll need it for **Get task**, **Continue a task with a prompt**, **Update task** and **Delete task**. Without it, later steps may fail or point to the wrong task.
+
+## Use Manus in a workflow
+
+<Steps>
+  <Step title="Create or open a workflow">
+    Go to **Automation → Workflows** and create a workflow or open an existing one.
+  </Step>
+  <Step title="Choose the trigger">
+    It can be a Manus trigger or any other Chateea trigger.
+  </Step>
+  <Step title="Add Create task">
+    Write the prompt using dynamic data such as `{{contact.first_name}}`, `{{contact.email}}`, `{{opportunity.name}}` or your custom values.
+  </Step>
+  <Step title="Save the task ID">
+    Use an action to save the returned ID in a custom field.
+  </Step>
+  <Step title="Wait and get the result">
+    Add a **Wait** step (for example, 1 to 2 minutes) and then **Get task** with the saved ID.
+  </Step>
+  <Step title="Test and publish">
+    Test the workflow and publish it when everything works.
+  </Step>
+</Steps>
+
+## Use cases
+
+### Proposal draft with a review task
+
+- **Trigger:** Pipeline stage changed to “Proposal requested”.
+- **Steps:** **Create task** with a prompt such as: “Generate a proposal for `{{contact.first_name}}` about `{{opportunity.name}}` with scope, deliverables, price and timeline”. Save the ID in a field such as `manus_proposal_task_id`, wait 1 or 2 minutes, use **Get task**, create an internal note with the draft, create a review task in your project tool and notify the assigned salesperson.
+
+### Lead research before calling
+
+- **Trigger:** Form submitted (contact form).
+- **Steps:** **Create task** with the prompt “Research `{{custom.company_name}}`. Summarize industry, size, competitors and possible pain points”. Save the ID, wait, **Get task**, create an internal note with the summary and notify the salesperson.
+
+### Website analysis and personalized email
+
+Save the prospect's website in an opportunity field (for example `{{opportunity.website}}`) and, when the opportunity enters “Prospecting”, create a task with a prompt like this:
+
+```text
+Analyze this website: {{opportunity.website}}
+
+Extract:
+- Positioning
+- Main services
+- Target audience
+- Differentiators
+
+Then write a personalized cold email that references their positioning and services.
+Keep it short and consultative.
+```
+
+Save the ID, wait, use **Get task** and use the result to create a note, update opportunity fields, send the email or create a follow-up task.
+
+### Competitor ad analysis
+
+Save competitor URLs in an opportunity field and ask Manus to extract hooks, value propositions, offers, calls to action and emotional triggers, and to summarize common themes and positioning gaps. With that result you can ask another AI action to generate ad variations and send everything to your marketing team for review.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Where do I see a task's full result?">
+    The prompt history and the full task lifecycle are in your Manus dashboard. Inside Chateea, use **Get task** with the saved ID.
+  </Accordion>
+  <Accordion title="Why might a task fail?">
+    Disconnected integration, invalid task ID, task already stopped, missing required prompt or API authorization error. Check the error in the workflow's execution history.
+  </Accordion>
+  <Accordion title="Do I need a paid Manus plan?">
+    The integration works with Manus accounts, but usage limits and advanced features depend on your subscription.
+  </Accordion>
+  <Accordion title="Is there a task limit?">
+    It depends on your Manus plan and its API usage limits.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Fathom in workflows" icon="video" href="/en/automatizaciones/fathom-en-flujos-de-trabajo">
+    Automate follow-up on your recorded meetings.
+  </Card>
+  <Card title="Apify in workflows" icon="spider" href="/en/automatizaciones/apify-en-flujos-de-trabajo">
+    Run web data extractions from your workflows.
+  </Card>
+</CardGroup>

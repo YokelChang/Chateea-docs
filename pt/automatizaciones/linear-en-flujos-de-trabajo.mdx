@@ -1,0 +1,150 @@
+---
+title: "Linear em fluxos de trabalho"
+description: "Conecte o Linear aos seus fluxos para transformar relatos de clientes em issues e avisá-los quando forem resolvidos."
+icon: "list-check"
+---
+
+A integração com o **Linear** conecta seus fluxos de trabalho da Chateea ao Linear, a ferramenta que muitas equipes de produto e desenvolvimento usam para gerenciar issues, projetos e solicitações de clientes. Com ela, você pode criar, atualizar, buscar e reagir a registros do Linear pelas suas automações, sem configurar webhooks manualmente.
+
+Por exemplo: quando um cliente relata um erro em um formulário, o fluxo cria a issue no Linear com todo o contexto; e quando a equipe a marca como resolvida, outro fluxo avisa o cliente automaticamente.
+
+## Para que serve
+
+- **Ciclo de feedback fechado:** os erros e solicitações de clientes viram issues ou necessidades de cliente no Linear, e o cliente recebe um aviso quando são resolvidos.
+- **Priorização pelo valor do cliente:** vincular necessidades a clientes do Linear ajuda sua equipe de produto a ver o que os clientes mais importantes pedem.
+- **Visibilidade em tempo real:** mudanças em issues, projetos, necessidades e iniciativas podem disparar avisos internos ou mensagens a clientes.
+- **Contexto nos dois sentidos:** anexe à issue o link para o contato, a empresa, a conversa ou a oportunidade na Chateea.
+- **Conexão segura:** a conexão usa OAuth, sem chaves de longa duração.
+
+## Gatilhos do Linear
+
+Todos os gatilhos são instantâneos: são acionados assim que o evento ocorre no Linear.
+
+| Gatilho | Quando é acionado |
+| --- | --- |
+| **Nova issue** (New Issue) | Uma issue é criada. É possível filtrar por equipe. |
+| **Issue atualizada** (Updated Issue) | Mudam o status, a prioridade, o responsável, as tags ou outros campos. |
+| **Novo comentário em issue** | Um comentário é adicionado a uma issue. |
+| **Novo projeto** | Um projeto é criado. |
+| **Nova atualização de projeto** | Uma atualização de projeto é publicada. |
+| **Atualização de projeto editada** | Uma atualização de projeto existente é editada. |
+| **Novo cliente** | Um registro de cliente é criado no Linear. |
+| **Cliente atualizado** | Um registro de cliente é editado. |
+| **Nova necessidade de cliente** | Uma nova necessidade ou solicitação de recurso é registrada. |
+| **Necessidade de cliente atualizada** | Mudam o status, a prioridade ou o trabalho vinculado de uma necessidade. |
+| **Novo comentário em documento** | Um documento do Linear (uma especificação ou uma proposta, por exemplo) recebe um comentário. |
+| **Nova atualização de iniciativa** | Uma atualização é publicada em uma iniciativa. |
+
+## Ações do Linear
+
+| Ação | O que faz |
+| --- | --- |
+| **Criar issue** | Cria uma issue com título, descrição, equipe, projeto, prioridade, responsável, tags e prazo. |
+| **Atualizar issue** | Altera só os campos que você configurar. O resto continua igual. |
+| **Obter issue** | Traz o status mais recente de uma issue pelo ID. |
+| **Buscar issues** | Busca por equipe, projeto, tag, status, responsável ou texto. |
+| **Criar comentário** | Adiciona um comentário a uma issue. Aceita Markdown. |
+| **Criar anexo em issue** | Anexa uma URL com link para o registro de origem. |
+| **Adicionar tag a issue** | Adiciona uma tag. |
+| **Remover tag de issue** | Remove uma tag. |
+| **Criar projeto** | Cria um projeto com nome, descrição, responsável e data-alvo. |
+| **Buscar projeto** | Localiza um projeto por nome ou filtro. |
+| **Criar cliente** | Cria um cliente com nome, domínio, nível e receita. |
+| **Buscar cliente** | Localiza um cliente por nome ou domínio. |
+| **Criar necessidade de cliente** | Cria uma necessidade vinculada a um cliente, uma issue ou um projeto. |
+
+## Como conectar o Linear
+
+Você pode fazer isso pelo construtor de fluxos ou pelas configurações.
+
+### Opção 1: pelo construtor de fluxos
+
+<Steps>
+  <Step title="Abra um fluxo">
+    Vá em **Automação → Fluxos de trabalho** e abra ou crie um fluxo.
+  </Step>
+  <Step title="Adicione um passo do Linear">
+    Adicione um gatilho ou uma ação do Linear e escolha o que quer usar.
+  </Step>
+  <Step title="Conecte sua conta">
+    Clique em **Conectar agora** e faça login no Linear.
+  </Step>
+  <Step title="Autorize o acesso">
+    Autorize o espaço de trabalho e as equipes a que a integração terá acesso. Clique em **Salvar** e continue configurando o passo.
+  </Step>
+</Steps>
+
+### Opção 2: pelas configurações
+
+<Steps>
+  <Step title="Abra as integrações">
+    Vá em **Configurações → Integrações**, procure **Linear** e clique em **Conectar**.
+  </Step>
+  <Step title="Faça login e autorize">
+    Faça login no Linear, autorize o espaço de trabalho e salve a conexão.
+  </Step>
+  <Step title="Volte ao fluxo">
+    Volte ao construtor de fluxos para configurar os gatilhos ou as ações do Linear.
+  </Step>
+</Steps>
+
+Depois de conectar, cada gatilho ou ação é configurado escolhendo a equipe, o projeto, a issue, a tag, o cliente ou os campos correspondentes.
+
+## Exemplos de fluxos
+
+### Erro relatado por um cliente vira issue no Linear
+
+1. O fluxo começa quando um cliente envia um formulário de relato de erro ou de solicitação de recurso.
+2. **Buscar cliente** localiza o cliente no Linear por nome ou domínio.
+3. **Criar issue** registra o relato com o contexto do contato, a prioridade e as tags.
+4. **Criar anexo em issue** adiciona o link para o registro do contato na Chateea.
+5. **Criar necessidade de cliente** a vincula ao cliente e à issue.
+
+### Issue resolvida vira aviso ao cliente
+
+1. Use o gatilho **Issue atualizada**.
+2. Filtre as issues com status **Done**.
+3. Adicione um filtro de tag, por exemplo a tag que você usa para relatos de clientes.
+4. **Obter issue** traz os detalhes mais recentes.
+5. Envie um e-mail ou SMS personalizado a quem relatou o problema.
+
+<Tip>
+  Se o cliente ainda não existir no Linear, use **Buscar cliente** e, se não houver resultado, crie uma ramificação com **Criar cliente** antes de **Criar necessidade de cliente**.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Os gatilhos do Linear são instantâneos?">
+    Sim. Funcionam com webhooks do Linear, então o fluxo é acionado assim que o evento ocorre.
+  </Accordion>
+  <Accordion title="Os gatilhos e as ações são premium?">
+    Sim. Os gatilhos e as ações do Linear são premium e cada execução é descontada da carteira da sua conta.
+  </Accordion>
+  <Accordion title="Por que minha equipe do Linear não aparece no menu suspenso?">
+    Provavelmente você não autorizou essa equipe ao conectar. Conecte novamente ou revise a conexão e confirme que autorizou o espaço de trabalho e as equipes corretos.
+  </Accordion>
+  <Accordion title="Posso usar a mesma conexão em vários fluxos?">
+    Sim. Uma vez conectada, você pode usá-la em todos os seus fluxos, desde que o espaço de trabalho e as equipes autorizados permitam o que você configurar.
+  </Accordion>
+  <Accordion title="Por que meu gatilho não é acionado?">
+    Revise a equipe, os filtros, as tags, o projeto e o status selecionados, e confirme que o fluxo está publicado. Teste com um registro recente do Linear que atenda aos filtros e revise os registros de execução.
+  </Accordion>
+  <Accordion title="Atualizar issue apaga os campos que não configuro?">
+    Não. Ele só envia os campos que você definir na ação. Os demais campos da issue não mudam.
+  </Accordion>
+  <Accordion title="Qual plano do Linear preciso para as necessidades de cliente?">
+    A maioria dos gatilhos e das ações funciona nos planos padrão do Linear, mas os recursos de clientes e necessidades de cliente dependem da função de solicitações de clientes do Linear e podem exigir determinados planos.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Testar ações de integrações" icon="flask" href="/pt/automatizaciones/probar-acciones-de-integraciones">
+    Verifique suas ações de integrações antes de publicar.
+  </Card>
+  <Card title="Ações premium" icon="bolt" href="/pt/automatizaciones/acciones-premium-y-planes-de-ejecuciones">
+    Como são cobradas as ações premium dos fluxos.
+  </Card>
+</CardGroup>

@@ -1,0 +1,116 @@
+---
+title: "Capture dados do usuário no Agent Studio"
+description: "Peça e-mail, telefone, uma opção ou um texto com as ferramentas de captura e use-os no seu agente."
+icon: "clipboard-list"
+---
+
+As ferramentas de captura de informações do Agent Studio permitem pedir ao usuário um dado específico (e-mail, telefone, uma opção de uma lista ou uma resposta escrita) e salvá-lo para usar depois no agente. Em vez de esperar que a IA extraia o dado de uma mensagem aberta, o agente faz uma pergunta direta e recebe a resposta em um formato organizado.
+
+## Quando usar
+
+Use quando o agente precisa de um dado claro antes de dar o próximo passo. Por exemplo:
+
+- Pedir o e-mail antes de enviar uma confirmação ou um acompanhamento.
+- Pedir o telefone antes de passar o prospect para vendas ou suporte.
+- Fazer o usuário escolher uma opção para levá-lo ao caminho certo.
+- Coletar um texto livre: um tema, um pedido, uma pergunta ou uma descrição.
+- Reunir os dados necessários antes que um nó Agente de IA gere conteúdo ou responda.
+
+São ideais quando o dado é previsível e não é preciso raciocínio de IA para obtê-lo.
+
+## Ferramentas disponíveis
+
+| Ferramenta | O que captura | Exemplo de pergunta |
+| --- | --- | --- |
+| **E-mail** | Um e-mail válido para confirmações, acompanhamentos ou dados do prospect. | "Deixe seu e-mail para enviarmos os detalhes." |
+| **Número de telefone** | Um telefone válido para retornar a ligação, qualificar ou fazer acompanhamento. Se o número não for válido, pede de novo. | "Para qual número podemos ligar?" |
+| **Opção única** | Uma opção de uma lista fixa: tipo de serviço, nível de interesse, tema de suporte. | "Como podemos ajudar? Preços, Agendar uma ligação, Suporte, Outro assunto." |
+| **Texto livre** | Uma resposta escrita: tema, pergunta, nome do negócio, objetivo ou pedido especial. | "Sobre qual tema você quer o conteúdo?" |
+
+## Como funcionam
+
+As ferramentas de captura são usadas dentro de um [nó sequencial](/ia/nodo-secuencial-agent-studio), que executa cada passo em ordem. Quando o fluxo chega a uma ferramenta de captura, o agente faz a pergunta, espera a resposta e a salva em uma variável. Depois segue para o próximo passo.
+
+Um esquema típico:
+
+1. Um gatilho, como **Mensagem de chat** ou **Tag do contato**.
+2. Um nó sequencial com uma ou várias ferramentas de captura.
+3. Um roteador ou um nó Agente de IA que usa os dados capturados para decidir o que vem depois.
+
+Por exemplo, o agente começa com uma mensagem de chat, passa a um nó sequencial com uma pergunta de **opção única** e, conforme a escolha do usuário, um roteador o envia para preços, para agendar uma ligação ou para o suporte.
+
+## Como configurar
+
+<Steps>
+  <Step title="Abra o agente">
+    Vá em **IA → Agent Studio** e abra o agente que quer editar.
+  </Step>
+  <Step title="Adicione ou abra um nó sequencial">
+    Adicione um nó **Sequencial** à tela ou abra um existente onde quer coletar as informações.
+  </Step>
+  <Step title="Escolha a ferramenta de captura">
+    No painel esquerdo, abra **Capturar informações** e arraste para o nó sequencial a ferramenta que precisar: **E-mail**, **Número de telefone**, **Opção única** ou **Texto livre**.
+  </Step>
+  <Step title="Escreva a pergunta">
+    Escreva a mensagem que o usuário verá, por exemplo: "Qual opção descreve melhor seu pedido?". Na opção única, adicione também as opções.
+  </Step>
+  <Step title="Salve a resposta em uma variável">
+    Dê um nome à variável, como `email`, `phone_number`, `selected_interest` ou `topic`, para poder usá-la depois.
+  </Step>
+  <Step title="Conecte o próximo passo">
+    Ligue o nó sequencial ao que vem depois: um roteador, um nó Agente de IA, uma mensagem de confirmação ou outra ação.
+  </Step>
+  <Step title="Teste o fluxo">
+    Execute uma conversa de teste e confirme que as perguntas aparecem em ordem, que o e-mail e o telefone são validados, que as opções são exibidas corretamente, que as respostas são salvas na variável certa e que o próximo nó as usa.
+  </Step>
+</Steps>
+
+## Usar os dados capturados depois
+
+As respostas ficam salvas como variáveis de execução e você pode inseri-las em prompts, mensagens ou ações seguintes. Por exemplo, se você capturar:
+
+| Dado | Valor |
+| --- | --- |
+| Tema | IA na beleza |
+| Público | Idosos |
+| E-mail | `usuario@ejemplo.com` |
+| Telefone | +1 555 123 4567 |
+
+Um nó Agente de IA posterior pode receber a instrução: "Escreva um artigo de blog sobre o tema capturado para o público escolhido e inclua o e-mail e o telefone como dados de contato". Assim você combina uma coleta de dados previsível com a geração por IA.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Onde encontro essas ferramentas?">
+    No painel esquerdo do Agent Studio, na seção **Capturar informações**.
+  </Accordion>
+  <Accordion title="Elas usam IA para capturar a resposta?">
+    Não. São projetadas para coletar dados estruturados sem precisar de IA.
+  </Accordion>
+  <Accordion title="Posso usá-las dentro de um nó Agente de IA?">
+    Não, elas são usadas dentro do nó sequencial. Se precisar de raciocínio, adicione um nó Agente de IA depois de capturar os dados.
+  </Accordion>
+  <Accordion title="A opção única pode enviar os usuários por caminhos diferentes?">
+    Sim. Use a opção escolhida em um roteador para direcionar cada usuário ao caminho certo.
+  </Accordion>
+  <Accordion title="O telefone é validado?">
+    Sim. Se o número não for válido, a ferramenta pede de novo antes de continuar.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Nó sequencial" icon="list-ol" href="/ia/nodo-secuencial-agent-studio">
+    Execute passos em uma ordem fixa.
+  </Card>
+  <Card title="Nó Agente de IA" icon="robot" href="/ia/nodo-agente-ia-agent-studio">
+    Use os dados capturados com IA.
+  </Card>
+  <Card title="Nó roteador" icon="route" href="/ia/nodo-enrutador-agent-studio">
+    Envie cada usuário pelo caminho certo.
+  </Card>
+  <Card title="Variáveis e valores personalizados" icon="code" href="/ia/variables-y-valores-personalizados-agent-studio">
+    Reutilize os dados em todo o agente.
+  </Card>
+</CardGroup>

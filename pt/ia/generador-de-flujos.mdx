@@ -1,0 +1,220 @@
+---
+title: "Construtor de fluxos da IA conversacional"
+description: "Desenhe a conversa do seu bot em uma tela visual com objetivos, ações de IA, ramificações e gatilhos personalizados."
+icon: "diagram-project"
+---
+
+O construtor baseado em fluxos (Flow Builder) é a forma visual de criar um bot de IA conversacional. Em vez de escrever um único texto que comanda a conversa inteira, você desenha o percurso: cada objetivo é um passo, cada decisão é uma ramificação. É ideal quando a conversa tem caminhos diferentes que um único conjunto de instruções acabaria misturando, por exemplo, qualificar leads de vários serviços ou filiais.
+
+Ele se parece com o construtor de fluxos de trabalho da automação, mas funciona de forma diferente. Você sabe que está no lugar certo porque verá **Voltar para IA conversacional** e **Testar bot** em vez de **Fluxo de trabalho**.
+
+<Note>
+  **Construtor de fluxos ou ação de fluxo de trabalho:** use o construtor de fluxos quando quiser que o bot siga um percurso estruturado dentro da IA conversacional. Use a ação de IA conversacional em um fluxo de trabalho quando quiser que a automação faça uma pergunta, espere a resposta, se ramifique conforme condições e continue a partir do construtor de fluxos de trabalho.
+</Note>
+
+## Como acessar
+
+Vá em **Agentes de IA → IA conversacional → Criar bot → Criar novo bot** e escolha o **construtor baseado em fluxos**.
+
+## Configuração do bot
+
+Na aba **Configuração do bot**:
+
+- Dê um nome ao bot.
+- Mude o status para **Piloto automático**.
+- Selecione os canais em que ele vai responder: SMS, Facebook, Instagram, WhatsApp e chat ao vivo, conforme os que você tiver conectados.
+- Aumente o **máximo de mensagens**, por exemplo para 100, porque esses fluxos costumam lidar com conversas longas.
+- Salve.
+
+## Objetivos do bot
+
+Os objetivos principais (tom, personalidade, intenção) funcionam como uma **instrução global** que faz parte de cada ação do fluxo.
+
+Na aba **Objetivos do bot**:
+
+- **Tom:** escolha uma ou várias palavras-chave, por exemplo amigável e confiante.
+- **Personalidade e estilo:** descreva-os com frases e campos de mesclagem, por exemplo `Você é o assistente de {{ai.business_name}}.`
+- **Intenção:** descreva o propósito da conversa, por exemplo `Seu objetivo é ajudar o usuário a escolher entre {{ai.goals}} e reservar um horário.`
+- **Informações adicionais e contexto:** adicione dados do negócio e exemplos concretos de como falar. Por exemplo, evite "Em que posso ajudá-lo hoje?" e use "Oi! Tudo bem?".
+
+Depois, defina as condições especiais:
+
+| Condição | O que faz |
+| --- | --- |
+| **Parar bot** | Se o contato usar linguagem ofensiva, escrever "stop" ou algo parecido, o fluxo para imediatamente, onde quer que esteja |
+| **Transferência para um humano** | Se o bot não souber a resposta ou o contato pedir para falar com uma pessoa, o bot para e avisa sua equipe |
+
+E as opções de agendamento: **permitir que o bot cancele o agendamento** e **permitir que o bot remarque o agendamento**. Salve os objetivos.
+
+## A tela do fluxo
+
+Na aba **Objetivos do bot**, clique em **Abrir construtor de fluxos**.
+
+O gatilho padrão é **Chat iniciado** e é a **única forma de iniciar o fluxo**.
+
+<Warning>
+  Os nós **[END]** marcam o fim dos **objetivos**, não do chat. A conversa continua sem um objetivo específico até que algo a encerre: o máximo de mensagens, o tempo de inatividade ou a ação **Encerrar conversa**.
+</Warning>
+
+## Ações de IA
+
+Clique no **+** para adicionar uma ação. Você tem as mesmas ações do construtor de fluxos de trabalho e, além disso, uma seção de **ações de IA**:
+
+| Ação | O que faz | Repete? |
+| --- | --- | --- |
+| **Capturar informações (qualificar)** | Pede um dado ou qualifica o contato | Sim, até conseguir ou sair |
+| **Reservar horário** | Tenta marcar um agendamento | Sim, até conseguir ou sair |
+| **Encerrar conversa** | Encerra a conversa de forma definitiva | Não |
+| **Divisor de IA** | Escolhe uma ramificação conforme o que já foi coletado | Não |
+| **Mensagem de IA** | A IA redige e envia uma mensagem | Não |
+| **Mensagem personalizada** | Envia um texto exato | Não |
+| **Transferir bot** | Passa o contato para outro bot | Não |
+| **Continuar conversa** | Indica como seguir conversando no final do fluxo | Não |
+
+<Info>
+  **Capturar informações** e **Reservar horário** insistem sozinhas, em várias mensagens, até cumprir o objetivo ou encontrar um critério de saída (por exemplo, o máximo de tentativas). As demais ações enviam uma única mensagem sem perseguir nenhum objetivo.
+</Info>
+
+### Capturar informações (qualificar)
+
+| Campo | Para que serve |
+| --- | --- |
+| **Descreva o objetivo** | A instrução deste objetivo, máximo de 500 caracteres. Exemplo: "descubra o nome do usuário" |
+| **Atualizar campo do contato** (opcional) | O campo onde o dado será salvo, por exemplo Nome |
+| **Instruções adicionais** | Orientações de apoio. Exemplo: "Se o orçamento for menor que o mínimo, diga que por enquanto não podemos avançar, sem revelar o valor mínimo" |
+| **Exemplo de resposta** | Um formato exato, por exemplo um valor com separador de milhar |
+| **Pular se o campo já tiver valor** | Se o campo do contato já estiver preenchido (por exemplo, porque veio de um formulário do Facebook), o objetivo é considerado cumprido |
+| **Máximo de tentativas** | Quantas mensagens o bot vai enviar tentando cumprir o objetivo antes de passar ao próximo |
+| **Não avançar se o critério não for cumprido** | Encerra a conversa com uma mensagem final, por exemplo "Obrigado, mas com esse orçamento não somos a melhor opção para você" |
+| **Adicionar tag** | Adiciona uma ou mais tags ao contato como último passo, por exemplo `qualificado-ia` |
+
+Exemplo de **máximo de tentativas** em 2:
+
+```text
+Bot: Qual é o seu e-mail?
+Usuário: Não.
+Bot: Caso a conversa caia, pode me passar seu e-mail para retomarmos?
+Usuário: Não se preocupe.
+Bot: (passa para o próximo objetivo)
+```
+
+### Reservar horário
+
+Insiste em agendar até conseguir, a menos que haja um critério de saída claro, como "não quero agendar".
+
+- **Instrução para o agendamento:** como incentivar o contato a agendar.
+- **Calendário:** o calendário que será usado.
+- **Horário reservado:** ramificação de sucesso.
+- **Horário não reservado:** ramificação para quando o agendamento não é criado.
+
+### Encerrar conversa
+
+Por padrão, ao chegar a um nó [END] o contato fica ali e qualquer mensagem nova segue nesse contexto. Esta ação **fecha a conversa de forma definitiva**.
+
+- **Mensagem de encerramento:** um texto literal que a IA não modifica.
+- **Reativar o bot depois de:** marque a caixa e defina o valor e a unidade de tempo (por exemplo, 24 horas) se quiser que o bot volte a ser ativado.
+
+### Divisor de IA
+
+Não envia mensagens nem pede dados: **apenas analisa** as informações já coletadas para escolher uma ramificação.
+
+- **Descrição:** a lógica da divisão, por exemplo "Que tipo de carro o contato tem?".
+- **Nenhuma condição atendida:** a ramificação padrão, caso nenhuma opção se encaixe.
+- **Ramificações:** as opções entre as quais a IA escolhe.
+
+### Mensagem de IA
+
+É executada uma única vez.
+
+- **Instrução da mensagem:** que tipo de mensagem a IA deve escrever usando o contexto da conversa. Exemplo: "Explique por que somos a melhor opção em seguros".
+- **Esperar resposta do contato:** se você marcar, o fluxo só avança quando o contato responder.
+
+### Mensagem personalizada
+
+É executada uma única vez.
+
+- **Mensagem:** o texto exato que o contato verá, sem alterações.
+- **Esperar resposta do contato:** igual à mensagem de IA.
+
+### Transferir bot
+
+Passa o contato para outro bot e **sai deste fluxo**. Ele não volta, a menos que outra ação de transferência o traga de volta.
+
+É útil quando você tem vários caminhos parecidos, mas com diferenças importantes (por exemplo, seguros de carro em regiões diferentes). Cada bot trabalha só com o contexto do seu caminho e não se confunde com os detalhes dos outros.
+
+- **Bot de destino:** escolha o bot no menu suspenso.
+
+### Continuar conversa
+
+Ao chegar a um nó [END], o contato continua conversando sem um objetivo específico. Com esta ação, você dá ao bot **instruções adicionais** sobre como seguir conversando, caso o contato queira.
+
+## Gatilhos personalizados
+
+O gatilho **Chat iniciado** é o único que inicia o fluxo. Os gatilhos personalizados **não podem iniciá-lo**: eles servem para levar o contato a outro ponto do fluxo quando ele já chegou a um nó [END] e sua mensagem atende a uma condição.
+
+Você pode ter **até 3** gatilhos personalizados.
+
+| Campo | O que faz |
+| --- | --- |
+| **Gatilho** | Escolha um predefinido (por exemplo, "Reservar outro horário") ou crie o seu |
+| **Condição** | Descreva em palavras quando ele é ativado, por exemplo "O usuário quer conhecer nossas políticas" |
+| **Prioridade** | De 1 a 10. Se vários gatilhos puderem ser ativados ao mesmo tempo, vence o de número mais alto |
+| **Sensibilidade** | Com que facilidade o gatilho interrompe o fluxo em andamento |
+
+| Sensibilidade | Comportamento |
+| --- | --- |
+| **Baixa** | É pouco provável que a IA interrompa o fluxo atual |
+| **Média** | A IA decide se interrompe o fluxo |
+| **Alta** | A IA quase sempre interrompe o fluxo e leva o contato ao gatilho |
+
+### Criar um roteador com gatilhos e condições
+
+Combine os gatilhos personalizados com uma condição **Se/Senão** para criar um roteador: conecte os gatilhos à condição e configure uma ramificação para cada um.
+
+- Ramificação **o gatilho é Chat iniciado**: o caminho do gatilho padrão.
+- Ramificação **o gatilho é Gatilho personalizado 1, 2 ou 3**: um caminho para cada gatilho.
+
+### Mudar a rota de um gatilho
+
+<Steps>
+  <Step title="Quebre o vínculo atual">
+    Clique no ícone de quebrar vínculo na parte inferior do gatilho personalizado.
+  </Step>
+  <Step title="Exclua a rota">
+    Na janela que aparecer, clique em **Excluir rota**.
+  </Step>
+  <Step title="Escolha o novo destino">
+    Clique na ação para a qual você quer levar o gatilho. As opções válidas aparecem destacadas em verde.
+  </Step>
+</Steps>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Um bot de fluxo pode começar com um gatilho diferente de Chat iniciado?">
+    Não. Os bots do construtor de fluxos sempre começam com **Chat iniciado**. Os gatilhos personalizados só redirecionam o contato quando sua condição é atendida.
+  </Accordion>
+  <Accordion title="Chegar a um nó [END] encerra a conversa?">
+    Não. Encerra apenas o percurso de objetivos. A conversa continua até que você use **Encerrar conversa** ou outra condição de encerramento seja atendida, como o máximo de mensagens ou o tempo de inatividade.
+  </Accordion>
+  <Accordion title="Quais ações continuam tentando até cumprir o objetivo?">
+    **Capturar informações (qualificar)** e **Reservar horário**, até conseguir ou atingir um critério de saída.
+  </Accordion>
+  <Accordion title="Qual é a diferença entre Mensagem de IA e Mensagem personalizada?">
+    A **mensagem de IA** é redigida pela IA a partir da sua instrução e do contexto. A **mensagem personalizada** envia exatamente o texto que você escreveu.
+  </Accordion>
+  <Accordion title="Posso passar um contato de um bot para outro dentro do fluxo?">
+    Sim, com **Transferir bot**. O contato sai do fluxo atual, a menos que outra transferência o devolva.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Transferência pela ação do bot" icon="right-left" href="/ia/transferir-accion-bot">
+    Como funciona a transferência entre bots.
+  </Card>
+  <Card title="Painel da IA conversacional" icon="chart-column" href="/ia/panel-ia-conversacional">
+    Meça os resultados dos seus bots.
+  </Card>
+</CardGroup>

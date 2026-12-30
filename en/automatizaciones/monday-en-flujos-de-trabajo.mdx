@@ -1,0 +1,148 @@
+---
+title: "Monday.com in workflows"
+description: "Create, update, archive and search Monday.com boards, groups and items from your automations."
+icon: "table-columns"
+---
+
+The Monday.com integration connects your Chateea workflows with your Monday boards. From an automation you can create boards, groups, columns, items and subitems, update them, archive them or search them by ID or column value. So when a deal moves forward in your CRM, delivery work starts in Monday without copying data by hand or using Zapier, Make or your own webhooks.
+
+## What it's for
+
+- **Faster delivery:** launch project tasks as soon as an opportunity changes stage.
+- **Fewer errors:** no copying and pasting between the CRM and boards.
+- **Lower integration costs:** replace external connectors with native steps.
+- **Reusable IDs:** capture the item ID once with **Test action** and use it in later steps.
+- **Standard processes:** repeat the same project template for every customer.
+
+## Before you start
+
+- Access to **Automation → Workflows** in your Chateea account.
+- A Monday.com account with permission to **view and edit** the workspace, boards, groups and items you'll use.
+- Your **Monday.com API key** handy to authenticate.
+- A clear idea of which columns you'll read or write (Status, Person or Owner, Date, Text, Number).
+
+## Connect your account
+
+- **From the workflow:** in **Automation → Workflows**, add any Monday.com action. If it isn't connected, click **Connect now** and authenticate your Monday account. If it is, the fields load instantly.
+- **From Settings:** go to **Settings → Integrations**, find **Monday.com** and click **Connect**.
+
+## Available actions
+
+| Action | What it's for |
+| --- | --- |
+| **Create board** | Creates a board and returns its ID for later steps. |
+| **Create group** | Creates a group inside a board and returns its ID. |
+| **Create column** | Adds a column (Status, Date, Person, etc.) to a board. |
+| **Create item** | Creates an item in a group and returns its ID. |
+| **Create subitem** | Creates a subitem inside an item and returns its ID. |
+| **Update item** | Updates an item's mapped columns (Status, Person, Date, Text, etc.). |
+| **Update subitem** | Updates a subitem's mapped columns. |
+| **Archive board** | Archives a finished board to keep the workspace tidy. |
+| **Archive group** | Archives a finished group on a board. |
+| **Delete item** | Permanently deletes an item. |
+| **Delete group** | Permanently deletes a group. |
+| **Get board items** | Retrieves a board's items (on large boards it can fetch them in pages). |
+| **Search items by column value** | Finds items by a column value (Status, Person or custom columns). |
+| **Search items by ID** | Retrieves a specific item when you already know its ID. |
+
+<Warning>
+  **Delete item** and **Delete group** can't be undone. Use them only when you're sure the workflow points to the right item.
+</Warning>
+
+<Note>
+  Monday.com actions are **premium**: each execution is deducted from your account wallet. Check current rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios).
+</Note>
+
+## Triggers (coming soon)
+
+Monday.com triggers have been announced as upcoming. Once available, they'll let a Monday event start or branch a workflow:
+
+| Trigger | When it will fire |
+| --- | --- |
+| **Column value change** | When a specific column (Status, Person, Date, etc.) of an item changes. |
+| **Item moved to a group** | When an item moves from one group to another. |
+| **New board** | When a board is created in the connected workspace. |
+| **New item on a board** | When an item is added to a selected board. |
+| **New subitem** | When a subitem is created. |
+| **New update on a board** | When an update or comment is added to an item. |
+| **New user** | When someone joins the Monday workspace. |
+
+In the meantime, start your workflows with another trigger. Later you can swap it for a Monday.com one without redoing the following steps.
+
+## Test the action
+
+Use **Test action** on any Monday.com step before publishing:
+
+- It validates the authentication and the chosen board, group or item.
+- It returns a real response and saves its structure (for example `item.id` or `column_values.status.label`).
+- It lets you use that data as values in later steps without mapping it again.
+- It catches common errors early, such as an invalid key, missing permissions or a mismatched column type.
+
+## Create a workflow with Monday.com
+
+<Steps>
+  <Step title="Create or open a workflow">
+    Go to **Automation → Workflows**, create a workflow or open an existing one. Name it and choose a folder if you like.
+  </Step>
+  <Step title="Choose the trigger">
+    Use a Chateea trigger, for example **Opportunity status changed**, **Form submitted** or a scheduled one, and set up the filters you need.
+  </Step>
+  <Step title="Add the Monday.com action">
+    Click the **+**, search for **Monday.com** and choose the action, for example **Create item**, **Update item** or **Search items by column value**. If prompted, click **Connect now**.
+  </Step>
+  <Step title="Choose workspace, board and group">
+    Select the workspace, the destination board and, if applicable, the group.
+  </Step>
+  <Step title="Map fields to columns">
+    Fill in the required ones, such as the item name, and map the columns you want to write (Status, Person, Date, Text). Each value must match the Monday column type. To update or delete, include the item, subitem, group or board ID.
+  </Step>
+  <Step title="Add the next steps (optional)">
+    Add conditions or branches for each outcome, chain other Monday.com actions and add internal tasks or CRM updates to keep the team informed.
+  </Step>
+  <Step title="Save, publish and test">
+    Click **Save** and then **Publish**. Run a controlled test, for example by moving a deal to the chosen stage, and check that the change appears on the correct board and group.
+  </Step>
+</Steps>
+
+## Use cases
+
+### New project when a sale closes
+
+- **Trigger:** Opportunity status changed to Won.
+- **Actions:** Create item on the “Customer onboarding” board, save the item ID in a contact custom field and send an internal notification to the account owner.
+
+### Customer notice when the project ends
+
+Once triggers are available, you'll be able to use **Column value change** (Status equals Completed) to email the customer, create a note in the CRM and archive the item in Monday.com.
+
+### Tasks synced across tools
+
+With **New item on a board** you'll be able to create the equivalent task in another tool (for example ClickUp), save the Monday item ID and update the item with the link to the task.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I sync data both ways?">
+    Yes, with two workflows: one from Monday to Chateea and another from Chateea to Monday. Pass the IDs between them to avoid conflicts.
+  </Accordion>
+  <Accordion title="Do I need a specific Monday plan?">
+    Most actions work with standard access. Some advanced board features may depend on your Monday workspace plan.
+  </Accordion>
+  <Accordion title="Can I update several columns at once?">
+    Yes. **Update item** and **Update subitem** let you map several supported columns in a single step.
+  </Accordion>
+  <Accordion title="How is it billed?">
+    Each Monday.com action execution is premium and is deducted from your account wallet.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Asana in workflows" icon="list-check" href="/en/automatizaciones/asana-en-flujos-de-trabajo">
+    Create and update Asana tasks and projects.
+  </Card>
+  <Card title="Test integration actions" icon="flask" href="/en/automatizaciones/probar-acciones-de-integraciones">
+    Validate each action with real data before publishing.
+  </Card>
+</CardGroup>

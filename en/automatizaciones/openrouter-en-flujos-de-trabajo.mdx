@@ -1,0 +1,117 @@
+---
+title: "OpenRouter in workflows: generate AI responses"
+description: "Use OpenRouter's Generate Response action to create text with different AI models inside your automations."
+icon: "robot"
+---
+
+OpenRouter's **Generate Response** action lets your workflows write text with artificial intelligence: customer replies, summaries, follow-up messages or personalized content. OpenRouter is a platform that gives access to many AI models from different providers with a single key, so you can choose the model that best fits each task.
+
+When the workflow reaches this action, it sends your instructions to the chosen model, receives the response and saves it as a variable you can use in later steps (an SMS, an email, an internal note or a contact field).
+
+## What it's for
+
+- **Access to several models:** choose between faster, cheaper or better-reasoning models depending on the automation.
+- **Personalized replies:** combine instructions with contact and workflow data so every message is unique.
+- **Flexible use of the result:** the generated text can be inserted into SMS, emails, internal notifications or CRM updates.
+- **Tone control:** with a system prompt you define the personality, style and format of responses.
+- **Scale without manual work:** the workflow generates text for hundreds of contacts without anyone having to write it.
+
+## Before you start: connect your OpenRouter account
+
+You need an OpenRouter account and an API key. Model usage is billed directly by OpenRouter according to your plan with them.
+
+<Steps>
+  <Step title="Open integrations">
+    Go to **Settings → Integrations**.
+  </Step>
+  <Step title="Find OpenRouter">
+    Locate **OpenRouter** in the integrations list and click **Connect**.
+  </Step>
+  <Step title="Paste your key">
+    Enter your **OpenRouter API key** and click **Save**.
+  </Step>
+</Steps>
+
+## System prompt and prompt: what's the difference
+
+The action has two instruction fields and it's worth using them well:
+
+| Field | What it defines | Example |
+| --- | --- | --- |
+| **System Prompt** | The AI's role, personality and rules. It stays the same in every execution. | “You are a friendly sales assistant who writes short, persuasive messages.” |
+| **Prompt** | The specific task to solve in this execution. It can include variables. | “Write a follow-up message for `{{contact.first_name}}`, who downloaded our pricing guide.” |
+
+Separating them lets you keep consistent behavior while the content changes for each contact.
+
+## How to set up the Generate Response action
+
+<Steps>
+  <Step title="Open your workflow">
+    Go to **Automation → Workflows** and open an existing workflow or create a new one.
+  </Step>
+  <Step title="Add a step">
+    In the builder, click **+** to add an action. The actions panel will open on the right.
+  </Step>
+  <Step title="Choose OpenRouter">
+    Go to the **Apps** tab, search for **OpenRouter** and click to see its actions.
+  </Step>
+  <Step title="Select Generate Response">
+    Choose **Generate Response**. The configuration panel will open.
+  </Step>
+  <Step title="Fill in the fields">
+    - **Action name:** a descriptive name, for example “Generate follow-up email”. It helps if the workflow has several AI actions.
+    - **System prompt:** defines the role and tone. For example: “You are a front desk assistant who replies clearly and professionally.”
+    - **Prompt:** describes the task. You can insert contact variables, custom fields or results from previous steps.
+    - **Model:** choose from the drop-down the model OpenRouter will use.
+  </Step>
+  <Step title="Test the action">
+    Click **Test action**. The system runs the prompt with the chosen model and shows the response in the results panel. Adjust the instructions until you're happy with the result.
+  </Step>
+  <Step title="Save">
+    Click **Save action**. Then publish the workflow when it's ready.
+  </Step>
+</Steps>
+
+<Tip>
+  When choosing a model, think about the balance of quality, speed and cost. For short, frequent replies a fast, inexpensive model is usually enough; for long text or tasks that need reasoning, choose a more advanced one.
+</Tip>
+
+## How to use the generated response
+
+The text the model returns is available as the action's output variable. You can use it in later steps such as:
+
+- **Send SMS** or **Send email**, to send the message to the contact.
+- **Add note**, to leave a summary on the contact record.
+- **Update contact field**, to save the result in a custom field.
+- **If/Else condition**, to make decisions based on what the AI replied.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What is OpenRouter?">
+    It's a platform that offers access to multiple AI models through a single API, so you can choose the most suitable one for each task.
+  </Accordion>
+  <Accordion title="Can I use workflow variables in prompts?">
+    Yes. You can include contact fields, custom fields or results from previous actions to personalize the response.
+  </Accordion>
+  <Accordion title="Where is the AI response saved?">
+    It's saved as the action's output variable and you can insert it in any later step of the same workflow.
+  </Accordion>
+  <Accordion title="What happens if the model fails or returns an error?">
+    The workflow continues according to the logic you set up. That's why it's important to test the action before turning on the workflow and check the execution logs if something doesn't turn out as expected.
+  </Accordion>
+  <Accordion title="Can I use the response in workflow conditions?">
+    Yes. You can evaluate the generated text in a condition to send the contact down one path or another.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="GPT models in workflows" icon="robot" href="/en/automatizaciones/modelos-gpt-en-flujos">
+    Generate content with OpenAI models inside your automations.
+  </Card>
+  <Card title="Mistral AI in workflows" icon="robot" href="/en/automatizaciones/mistral-ai-en-flujos-de-trabajo">
+    Use Mistral's text, embedding and vision models in your workflows.
+  </Card>
+</CardGroup>

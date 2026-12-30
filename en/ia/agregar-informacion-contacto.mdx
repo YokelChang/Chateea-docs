@@ -1,0 +1,90 @@
+---
+title: "Bot actions: add contact information"
+description: "Collect customer data during the AI conversation and save it automatically to their record."
+icon: "address-card"
+---
+
+This action lets your Conversation AI bot collect important data during the chat and save it automatically to the contact record: company name, address, date of birth, and more.
+
+That way you cut manual data entry and keep your records up to date without anyone on your team having to transcribe anything.
+
+<Warning>
+  **This action only fills empty fields.** It doesn’t overwrite existing values.
+
+  Email and phone are updated automatically another way, so you don’t need this action for them.
+</Warning>
+
+## Main benefits
+
+| Benefit | Detail |
+| --- | --- |
+| **Faster capture** | Collects address, company data, or date of birth within a natural conversation |
+| **Cleaner records** | Saves straight to the record, without your team retyping anything |
+| **Better personalization** | Use that data in replies, follow-ups, and appointment workflows |
+| **Flexible fields** | Updates standard fields and supported custom fields |
+
+## How to set it up
+
+<Steps>
+  <Step title="Open the agent">
+    Go to **AI → Conversation AI → Agent list** and open the one you want to edit.
+  </Step>
+  <Step title="Open Bot goals">
+    Select that tab inside the agent.
+  </Step>
+  <Step title="Select Contact information">
+    Scroll to the **Configure your actions** section and choose **Contact information**.
+  </Step>
+  <Step title="Configure the action">
+    | Field | What to enter |
+    | --- | --- |
+    | **Action name** | A name to identify it later. For example: “Update date of birth” |
+    | **Which field to update** | Choose from the drop-down: name, phone, email, company name, etc. |
+    | **What to update in the field** | A short description of the data. It helps the AI identify it accurately |
+    | **Output example** | Only for custom fields. Give at least two examples |
+
+    For example, if you choose **Date of birth**, write “This is the contact’s date of birth”. If you choose **Company name**, write “This is the contact’s company name”.
+
+    For a custom field such as “What is your favorite food?”, the examples could be “Tacos” and “Hamburgers”.
+
+    Click **Save**.
+  </Step>
+  <Step title="Update the prompt">
+    <Warning>
+      **This step is required and it’s the one most often forgotten.** If you don’t explicitly ask the bot to request that data, it won’t ask for it and the field will never be updated.
+
+      Setting up the action isn’t enough: you have to tell the bot to ask.
+    </Warning>
+
+    Add something like this to the additional information section of your prompt:
+
+    ```text
+    ### Mandatory instruction: before booking an appointment,
+    always start the conversation by asking these questions
+    one after another:
+    1. Ask the customer for their name.
+    2. Ask the customer for their email address.
+    3. Ask the customer for their phone number.
+    4. Ask the customer for their date of birth.
+    5. Ask the customer for their company name.
+    ```
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Is there a limit to the fields I can add?">
+    Yes, this action lets you assign a limited number of fields at a time.
+
+    If you need to collect more, have Conversation AI trigger a workflow and use the **update contact field** action inside the workflow. That way you can fill in as many fields as needed.
+  </Accordion>
+
+  <Accordion title="Can it overwrite an existing value?">
+    No. It only fills empty fields.
+  </Accordion>
+</AccordionGroup>
+
+<Card title="Collecting contact data with AI instructions" icon="list-ol" href="/ia/recopilacion-datos-contacto">
+  How to structure the prompt so the bot asks one at a time.
+</Card>

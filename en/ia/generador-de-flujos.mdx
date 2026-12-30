@@ -1,0 +1,220 @@
+---
+title: "Conversation AI flow builder"
+description: "Design your bot's conversation on a visual canvas with goals, AI actions, branches, and custom triggers."
+icon: "diagram-project"
+---
+
+The flow-based builder (Flow Builder) is the visual way to create a Conversation AI bot. Instead of writing a single text that governs the whole conversation, you draw the path: each goal is a step, each decision is a branch. It's ideal when the conversation has different paths that a single set of instructions would end up mixing, for example qualifying leads for several services or locations.
+
+It looks like the automation workflow builder, but it works differently. You'll know you're in the right one because you'll see **Back to Conversation AI** and **Test bot** instead of **Workflow**.
+
+<Note>
+  **Flow builder or workflow action:** use the flow builder when you want the bot to follow a structured path inside Conversation AI. Use the Conversation AI action in a workflow when you want the automation to ask a question, wait for the answer, branch based on conditions, and continue from the workflow builder.
+</Note>
+
+## How to access it
+
+Go to **AI Agents → Conversation AI → Create bot → Create new bot** and choose the **flow-based builder**.
+
+## Bot settings
+
+On the **Bot settings** tab:
+
+- Name the bot.
+- Change its status to **Auto-pilot**.
+- Select the channels where it will reply: SMS, Facebook, Instagram, WhatsApp, and live chat, depending on which ones you have connected.
+- Raise the **maximum messages**, for example to 100, because these flows usually handle long conversations.
+- Save.
+
+## Bot goals
+
+The main goals (tone, personality, intent) work as a **global instruction** that is part of every action in the flow.
+
+On the **Bot goals** tab:
+
+- **Tone:** choose one or more keywords, for example friendly and confident.
+- **Personality and style:** describe them with sentences and merge fields, for example `You are the assistant of {{ai.business_name}}.`
+- **Intent:** describe the purpose of the conversation, for example `Your goal is to help the user choose between {{ai.goals}} and book an appointment.`
+- **Additional information and context:** add business details and concrete examples of how to talk. For example, avoid "How may I assist you today?" and use "Hi! How's it going?".
+
+Then define the special conditions:
+
+| Condition | What it does |
+| --- | --- |
+| **Stop bot** | If the contact uses offensive language, types "stop" or something similar, the flow stops immediately, wherever it is |
+| **Human handoff** | If the bot doesn't know the answer or the contact asks to talk to a person, the bot stops and notifies your team |
+
+And the appointment options: **allow the bot to cancel the appointment** and **allow the bot to reschedule the appointment**. Save the goals.
+
+## The flow canvas
+
+From the **Bot goals** tab, click **Open flow builder**.
+
+The default trigger is **Chat initiated** and it's the **only way to start the flow**.
+
+<Warning>
+  **[END]** nodes mark the end of the **goals**, not of the chat. The conversation continues without a specific goal until something ends it: the maximum messages, the inactivity time, or the **End conversation** action.
+</Warning>
+
+## AI actions
+
+Click the **+** to add an action. You have the same actions as in the workflow builder plus a section of **AI actions**:
+
+| Action | What it does | Does it repeat? |
+| --- | --- | --- |
+| **Capture information (qualify)** | Asks for a piece of data or qualifies the contact | Yes, until it succeeds or exits |
+| **Book appointment** | Tries to schedule an appointment | Yes, until it succeeds or exits |
+| **End conversation** | Ends the conversation for good | No |
+| **AI splitter** | Chooses a branch based on what has been collected | No |
+| **AI message** | The AI writes and sends a message | No |
+| **Custom message** | Sends an exact text | No |
+| **Transfer bot** | Passes the contact to another bot | No |
+| **Continue conversation** | Says how to keep chatting at the end of the flow | No |
+
+<Info>
+  **Capture information** and **Book appointment** persist on their own, across several messages, until they meet their goal or hit an exit criterion (for example, the maximum attempts). The other actions send a single message without pursuing any goal.
+</Info>
+
+### Capture information (qualify)
+
+| Field | What it's for |
+| --- | --- |
+| **Describe the goal** | The instruction for this goal, 500 characters maximum. Example: "find out the user's name" |
+| **Update contact field** (optional) | The field where the data will be saved, for example Name |
+| **Additional instructions** | Supporting guidance. Example: "If the budget is below the minimum, tell them we can't move forward for now, without revealing the minimum figure" |
+| **Sample response** | An exact format, for example an amount with a thousands separator |
+| **Skip if the field already has a value** | If the contact field is already filled (for example, because it came from a Facebook form), the goal counts as met |
+| **Maximum attempts** | How many messages the bot will send trying to meet the goal before moving to the next one |
+| **Don't proceed if the criterion isn't met** | Ends the conversation with a closing message, for example "Thanks, but with that budget we're not the best option for you" |
+| **Add tag** | Adds one or more tags to the contact as a last step, for example `calificado-ia` |
+
+Example of **maximum attempts** set to 2:
+
+```text
+Bot: What's your email address?
+User: No.
+Bot: In case the conversation gets cut off, can you share your email so we can pick it up?
+User: Don't worry about it.
+Bot: (moves to the next goal)
+```
+
+### Book appointment
+
+It keeps trying to schedule until it succeeds, unless there's a clear exit criterion such as "I don't want to book".
+
+- **Booking instruction:** how to encourage the contact to schedule.
+- **Calendar:** the calendar it will use.
+- **Appointment booked:** the success branch.
+- **Appointment not booked:** the branch for when the appointment isn't created.
+
+### End conversation
+
+By default, when the contact reaches an [END] node they stay there and any new message continues in that context. This action **closes the conversation for good**.
+
+- **Closing message:** a literal text that the AI doesn't change.
+- **Reactivate the bot after:** check the box and set the value and time unit (for example, 24 hours) if you want the bot to turn back on.
+
+### AI splitter
+
+It doesn't send messages or ask for data: it **only analyzes** the information already collected to choose a branch.
+
+- **Description:** the logic of the split, for example "What type of car does the contact have?".
+- **No condition met:** the default branch, in case no option fits.
+- **Branches:** the options the AI chooses from.
+
+### AI message
+
+It runs only once.
+
+- **Message instruction:** what kind of message the AI should write using the conversation context. Example: "Explain why we're the best insurance option".
+- **Wait for contact reply:** if you check it, the flow only moves forward when the contact replies.
+
+### Custom message
+
+It runs only once.
+
+- **Message:** the exact text the contact will see, unchanged.
+- **Wait for contact reply:** same as in the AI message.
+
+### Transfer bot
+
+Passes the contact to another bot and **leaves this flow**. They don't come back unless another transfer action returns them.
+
+It's useful when you have several similar paths with important differences (for example, car insurance in different regions). Each bot works only with the context of its own path and doesn't get confused by the details of the others.
+
+- **Destination bot:** choose the bot from the drop-down.
+
+### Continue conversation
+
+When they reach an [END] node, the contact keeps chatting without a specific goal. With this action you give the bot **additional instructions** on how to keep the chat going if the contact wants to.
+
+## Custom triggers
+
+The **Chat initiated** trigger is the only one that starts the flow. Custom triggers **can't start it**: they're used to move the contact to another point in the flow when they've already reached an [END] node and their message meets a condition.
+
+You can have **up to 3** custom triggers.
+
+| Field | What it does |
+| --- | --- |
+| **Trigger** | Choose a predefined one (for example, "Book another appointment") or create your own |
+| **Condition** | Describe in words when it fires, for example "The user wants to know our policies" |
+| **Priority** | From 1 to 10. If several triggers could fire at once, the one with the highest number wins |
+| **Sensitivity** | How easily the trigger interrupts the current flow |
+
+| Sensitivity | Behavior |
+| --- | --- |
+| **Low** | The AI is unlikely to interrupt the current flow |
+| **Medium** | The AI decides whether to interrupt the flow |
+| **High** | The AI almost always interrupts the flow and takes the contact to the trigger |
+
+### Create a router with triggers and conditions
+
+Combine custom triggers with an **If/Else** condition to create a router: connect the triggers to the condition and set up a branch for each one.
+
+- **The trigger is Chat initiated** branch: the path for the default trigger.
+- **The trigger is Custom trigger 1, 2, or 3** branch: one path for each trigger.
+
+### Change a trigger's route
+
+<Steps>
+  <Step title="Break the current link">
+    Click the break link icon at the bottom of the custom trigger.
+  </Step>
+  <Step title="Delete the route">
+    In the window that appears, click **Delete route**.
+  </Step>
+  <Step title="Choose the new destination">
+    Click the action you want to send the trigger to. Valid options are highlighted in green.
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can a flow bot start with a trigger other than Chat initiated?">
+    No. Flow builder bots always start with **Chat initiated**. Custom triggers only redirect the contact when their condition is met.
+  </Accordion>
+  <Accordion title="Does reaching an [END] node end the conversation?">
+    No. It only ends the goal path. The conversation continues until you use **End conversation** or another closing condition is met, such as the maximum messages or the inactivity time.
+  </Accordion>
+  <Accordion title="Which actions keep trying until they meet their goal?">
+    **Capture information (qualify)** and **Book appointment**, until they succeed or reach an exit criterion.
+  </Accordion>
+  <Accordion title="What's the difference between AI message and Custom message?">
+    The **AI message** is written by the AI from your instruction and the context. The **custom message** sends exactly the text you wrote.
+  </Accordion>
+  <Accordion title="Can I pass a contact from one bot to another inside the flow?">
+    Yes, with **Transfer bot**. The contact leaves the current flow unless another transfer brings them back.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Bot action transfer" icon="right-left" href="/ia/transferir-accion-bot">
+    How transfers between bots work.
+  </Card>
+  <Card title="Conversation AI dashboard" icon="chart-column" href="/ia/panel-ia-conversacional">
+    Measure your bots' results.
+  </Card>
+</CardGroup>

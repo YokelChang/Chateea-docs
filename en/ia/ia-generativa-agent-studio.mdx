@@ -1,0 +1,150 @@
+---
+title: "Generate text, audio, images, and video in Agent Studio"
+description: "Set up Agent Studio's generative AI tools and reuse the content in your agent."
+icon: "robot"
+---
+
+With Agent Studio's generative AI tools, your agent can create text, audio, images, and videos while it runs. You add them as processing steps; they use your prompts, your brand voice and kit, and the flow variables, and save the result so you can use it in later steps.
+
+<Note>
+This article is about Agent Studio, which is different from AI Studio (the AI website builder).
+</Note>
+
+## What it's for
+
+- **Automatic content creation:** text, audio, image, and video inside the agent itself.
+- **Reusable results:** generated content is saved in variables.
+- **Brand consistency:** apply your brand voice and brand kit.
+- **Flexible flows:** you add a generation step wherever you need it.
+- **More personalization:** you use data from earlier steps to generate relevant content.
+
+## Available tools
+
+| Tool | What it generates | Where it saves the result |
+| --- | --- | --- |
+| **Text generation** | Replies, summaries, descriptions, social media copy, recommendations, or structured text. | Variable with the generated text. |
+| **Audio generation** | Spoken messages, voice replies, or narrations. | Variable with the audio link (URL). |
+| **Image generation** | Images for campaigns, social media, or products. | Variable with the image link (URL). |
+| **Video generation** | Short videos for campaigns or social media. | It has no variable name field; check the output behavior in your agent. |
+
+## How to add a generative AI tool
+
+<Steps>
+  <Step title="Open the agent">
+    Go to **AI → Agent Studio** and open the agent you want to configure.
+  </Step>
+  <Step title="Add a processing step">
+    In the node where you want to generate content, click **Add a processing node**.
+  </Step>
+  <Step title="Choose the tool">
+    In the **Add node** panel, open the **Generative AI** section and choose **Audio generation**, **Image generation**, **Text generation**, or **Video generation**.
+  </Step>
+  <Step title="Set it up and save">
+    Fill in the required fields in the side panel and click **Save**.
+  </Step>
+</Steps>
+
+In all prompt fields you can use the **variable picker** (with search) to insert data from global settings, input variables, runtime variables, your account, custom values, current date and time, or contact data. The **Improve prompt** button helps you polish the text, and the expand icon opens a larger area for long instructions.
+
+In the prompt you don't write the final result: you write the instructions for what the AI should create.
+
+## Text generation
+
+| Field | What it does |
+| --- | --- |
+| **Node name** | Identifies the step. The default is `text_generation`; change it to something like `generate_summary`. |
+| **Brand voice** | Applies a saved communication style. You can choose **None**, an existing voice, or **Add new**. |
+| **Text prompt** | Required. Describe the goal, audience, tone, and format. Avoid vague instructions like "write something". |
+| **Variable name** | Required. Stores the generated text, for example `generatedSummary`. |
+| **Model** | Required. Options such as gpt-4.1 or gpt-5-mini. Use the recommended one unless you need another. |
+| **Text length** | Required. **Small** for short replies, **Large** for more complete text, or **Custom** with a maximum of 5 to 20,000 characters. |
+
+## Audio generation
+
+| Field | What it does |
+| --- | --- |
+| **Node name** | Default `audio_generation`; for example, change it to `generate_voice_response`. |
+| **Brand voice** | Same as in text. |
+| **Prompt** | Required. It can be the exact text to be spoken or the description of the audio: message, tone, style, pace, and audience. |
+| **Variable name** | Required. Stores the audio link, for example `generatedAudioUrl`. |
+| **Model** | Text-to-speech model (gpt-4o-mini-tts). |
+| **Voice** | Required. Options: Alloy (balanced), Ash, Ballad (softer and expressive), Coral, Echo (conversational), Fable (narrative), and Nova (clear and polished). Choose the one that best fits your tone. |
+
+## Image generation
+
+| Field | What it does |
+| --- | --- |
+| **Node name** | Default `image_generation`; for example, `generate_product_image`. |
+| **Brand voice** | Useful if the image should follow a campaign's tone or creative direction. |
+| **Design kit** | Applies your visual identity (colors, fonts, logo). You can choose **None**, an existing kit, or **Add new**. |
+| **Image prompt** | Required. Describe the subject, setting, style, colors, composition, mood, and important details. |
+| **Variable name** | Required. Stores the image link, for example `generatedImageUrl`. |
+| **Model** | Required. Options such as GPT Image 1, DALL·E 3, or Gemini 2.5 Flash Image Preview. |
+| **Size** | 1024x1024 (square), 1024x1792 (vertical), or 1792x1024 (horizontal). |
+| **Quality** | **Standard** or **HD** for more polished pieces. |
+
+Example prompt: "Create a professional photography-style image of a modern restaurant table, with warm light, fresh food, and a cozy atmosphere."
+
+## Video generation
+
+| Field | What it does |
+| --- | --- |
+| **Node name** | Default `video_generation`; for example, `generate_promo_video`. |
+| **Brand voice** and **Design kit** | Same as in image. |
+| **Video prompt** | Required. Be specific about the subject, action, setting, camera angles, lighting, style, movement, and mood. |
+| **AI model** | Required. Veo3.1, or Veo3.1 Fast if you prioritize speed. |
+| **Aspect ratio** | 16:9 (horizontal, for web or presentations) or 9:16 (vertical, for social and mobile). |
+| **Resolution** | 720p. If the field is empty, choose one before saving. |
+| **Data usage notice** | You must check the box to accept it before saving. |
+
+Example prompt: "A golden retriever running through a sunny meadow, slow motion, cinematic lighting, warm colors."
+
+<Info>
+Video generation uses third-party AI models that may temporarily retain prompts and generated content for up to 30 days for safety monitoring and service delivery. Your data isn't used to train models, and handling may vary by provider.
+</Info>
+
+## Variables in generative AI
+
+Variables are used in two ways:
+
+- **As input in the prompt:** you insert existing data, such as `{{contact.first_name}}` or a previously captured answer, so the content is relevant.
+- **As node output:** text, audio, and image save their result in the **Variable name**, to use it in later steps.
+
+Use descriptive names, such as `generatedReply`, `generatedAudioUrl`, `generatedImageUrl`, `campaignCaption`, or `summaryText`. Avoid ambiguous names, especially if the agent has several generation steps.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I have to write the final content in the prompt?">
+    No. In the prompt you give instructions; the AI creates the text, audio, image, or video when the node runs.
+  </Accordion>
+  <Accordion title="Do all tools save the result in a variable?">
+    Text, audio, and image have the **Variable name** field. Video generation doesn't include it.
+  </Accordion>
+  <Accordion title="What are brand voice and design kit for?">
+    Brand voice adjusts the tone and communication style. The design kit aligns images and videos with your visual identity. More details in [Brand voice and brand kit in Agent Studio](/ia/voz-de-marca-agent-studio).
+  </Accordion>
+  <Accordion title="I don't see brand voice or design kit options. Why?">
+    You may not have created any yet. Use **Add new** in the drop-down to create one from the node itself.
+  </Accordion>
+  <Accordion title="Why can't I save the node?">
+    The **Save** button is disabled while required fields are missing. In video, also until you accept the data usage notice.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Brand voice and brand kit" icon="palette" href="/ia/voz-de-marca-agent-studio">
+    Apply your identity to everything the AI generates.
+  </Card>
+  <Card title="Sequential node" icon="list-ol" href="/ia/nodo-secuencial-agent-studio">
+    Chain generation with other steps.
+  </Card>
+  <Card title="Variables and custom values" icon="code" href="/ia/variables-y-valores-personalizados-agent-studio">
+    Personalize your prompts with real data.
+  </Card>
+  <Card title="AI Agent node" icon="robot" href="/ia/nodo-agente-ia-agent-studio">
+    Your agent's intelligence.
+  </Card>
+</CardGroup>

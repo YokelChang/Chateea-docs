@@ -1,0 +1,183 @@
+---
+title: "Jotform in workflows: triggers and actions"
+description: "Start workflows with Jotform submissions and signed documents, and create submissions from your automations."
+icon: "clipboard-list"
+---
+
+If you collect requests, sign-ups or signed documents with Jotform, you can connect it to your Chateea workflows so you don't have to copy data by hand. Each new response or signed document in Jotform can start an automation, and your workflows can also create submissions in a Jotform form with your contacts' data.
+
+## What it's for
+
+- **Respond instantly to new submissions:** start a workflow as soon as someone completes your Jotform form.
+- **Automate what happens after a signature:** start the follow-up when a document with an e-signature field is completed and signed.
+- **Record data in Jotform from Chateea:** write workflow values to a form with the **Create Submission** action.
+- **Less manual data entry:** map fields once and the data travels on its own.
+- **Internal or offline records:** create Jotform submissions with information you got some other way.
+- **Use the data later:** when you test the trigger, the responses become available to the following workflow steps.
+
+## Before you start
+
+- You need to connect your Jotform account to your Chateea account. The connection uses a **Jotform API key**.
+- **New Submission** is instant: Jotform notifies Chateea as soon as a response arrives.
+- **New Signed Document** checks Jotform about every 5 minutes, so a short delay is normal.
+- Always use **Test trigger** during setup so Chateea gets the fields and you can use them later.
+- **Create Submission** supports 15 standard Jotform field types. Unsupported ones don't appear for mapping and are saved empty.
+- **Create Submission** doesn't generate payments, amounts, products, signatures or appointment bookings.
+- Actions for assigning forms and prefilled forms aren't available for now.
+
+## Connect Jotform
+
+### From the workflow builder
+
+<Steps>
+  <Step title="Open a workflow">
+    Go to **Automation → Workflows** and create or open a workflow.
+  </Step>
+  <Step title="Add the Jotform step">
+    For a trigger, click **Add trigger**. For an action, click **+** where it should run. Search for **Jotform** and choose the trigger or action.
+  </Step>
+  <Step title="Connect your account">
+    If Jotform isn't connected yet, click **Connect your account**, paste your Jotform API key and complete the connection.
+  </Step>
+  <Step title="Set up the step">
+    Go back to the trigger or action and fill in the required fields.
+  </Step>
+</Steps>
+
+### From Settings
+
+If you'd rather have it ready before building the workflow, go to **Settings → Integrations**, find **Jotform**, start the connection, enter your API key and finish the process. Then go to **Automation → Workflows** and add the trigger or action.
+
+## Jotform triggers
+
+### New Submission
+
+Fires when someone submits a new response to the form you choose. It's instant.
+
+<Steps>
+  <Step title="Add the trigger">
+    In your workflow, click **Add trigger**, search for **Jotform** and choose **New Submission**. Connect the account if needed.
+  </Step>
+  <Step title="Configure it">
+    Give it a name and select the Jotform form.
+  </Step>
+  <Step title="Test it and save">
+    Click **Test trigger** and review the test data Jotform returns. Then click **Save trigger**, add the following actions and publish the workflow when it's ready.
+  </Step>
+</Steps>
+
+<Tip>
+  Testing matters: it's what makes the form fields appear as available values in later workflow steps.
+</Tip>
+
+### New Signed Document
+
+Fires when a Jotform document with an e-signature field is completed and signed. Instead of an instant notification, Chateea checks Jotform about every 5 minutes.
+
+<Steps>
+  <Step title="Add the trigger">
+    Click **Add trigger**, search for **Jotform** and choose **New Signed Document**. Connect the account if needed.
+  </Step>
+  <Step title="Configure it">
+    Give it a name and select the form or document the trigger shows you.
+  </Step>
+  <Step title="Test it and save">
+    Click **Test trigger** to get the available data, then **Save trigger**. Add the actions and publish the workflow.
+  </Step>
+</Steps>
+
+## Create Submission action
+
+**Create Submission** writes a new response directly to a Jotform form. It's useful when the information originates in Chateea but you also want it recorded in Jotform.
+
+<Steps>
+  <Step title="Add the action">
+    In your workflow, click **+** where it should run, search for **Jotform** and choose **Create Submission**. Connect the account if you haven't yet.
+  </Step>
+  <Step title="Choose the form">
+    Select the form that will receive the submission and wait for its supported fields to load.
+  </Step>
+  <Step title="Map the fields">
+    Fill in each field with fixed text or a workflow value (contact data, custom fields, etc.). For dates use the `YYYY-MM-DD` format and for times `HH:MM`.
+  </Step>
+  <Step title="Save and publish">
+    Review the mapping, save the action and publish the workflow when the complete automation is ready.
+  </Step>
+</Steps>
+
+## Fields supported by Create Submission
+
+| Jotform field | How it maps |
+| --- | --- |
+| Full name | First and last name separately |
+| Email | Supported |
+| Address | Street address, city, state, postal code and country separately |
+| Phone | Supported |
+| Short text | Supported |
+| Long text | Supported |
+| Number | Supported |
+| Drop-down list | Supported |
+| Single choice | Supported |
+| Multiple choice | Supported |
+| Yes / No | Appears as a drop-down in the action |
+| Star rating | Appears as a drop-down in the action |
+| Rating scale | Appears as a drop-down in the action |
+| Date picker | `YYYY-MM-DD` format |
+| Time | `HH:MM` format |
+
+### Unsupported fields
+
+These types don't appear in the mapping list and are left empty in the created submission:
+
+- File upload
+- Signature
+- Appointment
+- Payment
+- Product list
+- Input table
+- Fill in the blanks
+- Spinner
+- Emoji slider
+- Image choice
+- Captcha
+- Widgets, such as Terms and conditions, Checklist, Configurable list, Multiple text list, Dynamic textbox and Calculation
+
+If one of these fields is marked as required in Jotform, the submission is still created and stays active with that field empty. The workflow doesn't flag an error for it.
+
+<Warning>
+  **Create Submission** doesn't process payments, attach amounts or products, generate signatures or book time slots. If you use it with a form that normally charges, don't treat the submission as proof of payment unless you've confirmed the payment another way.
+</Warning>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why is there a delay after a document is signed?">
+    The **New Signed Document** trigger checks Jotform about every 5 minutes, so it's normal for the workflow to take a moment to start.
+  </Accordion>
+  <Accordion title="Why should I use Test trigger?">
+    Because that's how Chateea gets the structure of the Jotform data so you can use those responses in later workflow steps.
+  </Accordion>
+  <Accordion title="Why is a field from my form missing in Create Submission?">
+    Because it's an unsupported field type. Those fields don't appear for mapping and can't be filled from the workflow.
+  </Accordion>
+  <Accordion title="If the trigger detects signatures, why can't Create Submission fill in a signature?">
+    The trigger detects a document that a person already signed in Jotform. **Create Submission** only writes data to the form and can't generate anyone's signature.
+  </Accordion>
+  <Accordion title="Does Create Submission send the form to someone to complete?">
+    No. It writes the response directly to Jotform; it doesn't send the form to another person.
+  </Accordion>
+  <Accordion title="What format do I use for dates and times?">
+    `YYYY-MM-DD` for the date picker and `HH:MM` for the time.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="How workflows work" icon="diagram-project" href="/en/automatizaciones/introduccion">
+    Basic concepts of triggers and actions.
+  </Card>
+  <Card title="Workflow troubleshooting" icon="circle-question" href="/en/automatizaciones/solucion-de-problemas">
+    What to check when a workflow doesn't behave as expected.
+  </Card>
+</CardGroup>

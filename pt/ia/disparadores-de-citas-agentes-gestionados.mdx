@@ -1,0 +1,148 @@
+---
+title: "Gatilhos de agendamento para agentes gerenciados"
+description: "Inicie um agente gerenciado quando um cliente reserva, confirma, cancela ou falta a um agendamento."
+icon: "calendar-check"
+---
+
+Os gatilhos de agendamento iniciam um agente gerenciado no momento em que um cliente reserva, confirma, cancela ou não comparece a um agendamento nos seus calendários da Chateea. Assim a IA responde justamente quando o contato está mais interessado: depois de agendar, mudar ou perder um agendamento.
+
+O agente recebe o contexto do agendamento (calendário e status) como parte do evento, de modo que os prompts e a lógica dele podem usar esses dados para personalizar cada mensagem.
+
+## Tipos de gatilho
+
+| Gatilho | Quando é ativado | Ideal para |
+| --- | --- | --- |
+| **Cliente reservou um agendamento** (Customer Booked Appointment) | Quando um novo agendamento é reservado em um dos calendários selecionados | Enviar a confirmação, instruções prévias ou perguntas de pré-qualificação |
+| **Status do agendamento mudou** (Appointment Status Changed) | Quando o status de um agendamento existente muda: confirmado, cancelado, compareceu, não compareceu ou reagendado | Fluxos conforme o resultado: agradecer a presença, recuperar faltas, enviar orientações ao confirmar |
+
+Exemplos com a mudança de status:
+
+- Enviar um "obrigado por vir" quando o status muda para **Compareceu**.
+- Lançar uma oferta para reagendar quando muda para **Não compareceu** ou **Cancelado**.
+- Enviar lembretes ou como chegar quando muda para **Confirmado**.
+
+## Vantagens
+
+- **Resposta em tempo real** nos momentos-chave da agenda, sem esperar fluxos lentos nem acompanhamentos manuais.
+- **Melhores taxas de presença e resposta**, porque a mensagem chega quando o contato está mais atento.
+- **Precisão por calendário e status**, para não gastar uso de IA em eventos que não importam.
+- **Lógica reaproveitável**: o mesmo agente pode cuidar de confirmações, lembretes e recuperação em vários calendários.
+- **Menos trabalho manual** em confirmações, perguntas frequentes, instruções para reagendar e ofertas de acompanhamento.
+
+## Filtros do gatilho
+
+### Calendários (obrigatório)
+
+Você precisa escolher pelo menos um calendário antes de salvar. O agente só é executado com eventos desses calendários. Padrões comuns:
+
+- Ativá-lo apenas em calendários de **vendas** ou **consultas**, não em calendários internos.
+- Separar agentes por linha de serviço (por exemplo, coaching, limpeza dental, manutenção).
+
+### Status do agendamento (opcional)
+
+No gatilho **Status do agendamento mudou**, você pode limitar a execução a certos status: confirmado, cancelado, compareceu, não compareceu ou reagendado.
+
+<Warning>
+  Se você deixar o filtro de status vazio, o agente será executado com **qualquer** mudança de status nos calendários escolhidos. Use assim somente se quiser mesmo responder a todas as transições.
+</Warning>
+
+Casos de uso:
+
+- Só quando um prospect confirma uma ligação de vendas, para enviar material de preparação.
+- Quando um agendamento de serviço é cancelado ou fica como não compareceu, para oferecer uma nova data.
+- Com qualquer mudança de status em um calendário interno, para notificações ou relatórios.
+
+## Duas formas de configurar
+
+### No construtor visual
+
+1. Abra o agente gerenciado no construtor visual.
+2. Localize o nó de **início** (ou adicione um).
+3. Escolha **Cliente reservou um agendamento** ou **Status do agendamento mudou**.
+4. Selecione pelo menos um calendário.
+5. Opcional: selecione os status (somente no gatilho de mudança de status).
+6. Salve, teste e publique.
+
+A validação integrada não deixa salvar se faltar um campo obrigatório, como o calendário.
+
+### Pelo chat do construtor
+
+Descreva o que você quer em linguagem natural:
+
+```text
+Inicie este agente toda vez que alguém reservar uma consulta no meu calendário de Vendas.
+Execute este agente quando uma limpeza dental ficar como Não compareceu.
+```
+
+O construtor escolhe o tipo de gatilho, conecta-o ao agente e aplica os filtros de calendário e status. Depois abra o construtor visual para verificar o que ele configurou, ajustar prompts e nós e testar antes de publicar.
+
+## Passo a passo recomendado
+
+<Steps>
+  <Step title="Prepare seus calendários">
+    Confirme que os calendários existem e estão ativos na sua conta, com tipos de agendamento, fuso horário e disponibilidade corretos. Se precisar, crie calendários separados por caso de uso (demonstração de vendas, ligação de boas-vindas, consulta VIP) para direcionar com precisão.
+  </Step>
+  <Step title="Abra ou crie o agente">
+    Acesse **IA → Agent Studio** e abra o agente gerenciado. Se for novo, desenhe pelo menos o básico: mensagem de saudação ou confirmação, as perguntas que quer fazer e as ações de acompanhamento (notas, tags, avisos internos).
+  </Step>
+  <Step title="Adicione o gatilho de agendamento">
+    No nó de início, escolha **Cliente reservou um agendamento** para confirmações e nutrição após a reserva, ou **Status do agendamento mudou** para fluxos conforme o resultado.
+  </Step>
+  <Step title="Configure calendários e status">
+    Selecione os calendários e, se for o caso, apenas os status que devem iniciar o agente. Salve e confirme que a validação passa.
+  </Step>
+  <Step title="Use o contexto do agendamento">
+    Ajuste prompts e mensagens para mencionar a data e a hora, o tipo de serviço e o status. Adicione nós para colocar tags no contato (por exemplo, "Consulta reservada" ou "Recuperação de falta enviada"), enviar SMS ou e-mails e avisar sua equipe.
+  </Step>
+  <Step title="Teste sem afetar clientes reais">
+    Use as ferramentas de teste do Agent Studio. O ideal é criar um calendário e um contato de teste, reservar e alterar agendamentos de teste e conferir a atividade e os registros.
+  </Step>
+  <Step title="Publique e acompanhe">
+    Publique o agente para ativar os gatilhos. Nas primeiras execuções, confirme que só os calendários e status corretos o iniciam e vá melhorando prompts e filtros.
+  </Step>
+</Steps>
+
+<Tip>
+  Comece com um único calendário de alto valor (como demonstrações de vendas ou consultas de clientes novos). Quando comprovar que o agente se comporta bem, amplie para outros calendários e status.
+</Tip>
+
+## Como aparecem na atividade do agente
+
+As execuções iniciadas por um agendamento aparecem na [atividade do agente](/pt/ia/actividad-de-agentes-gestionados) com:
+
+- Um **ícone de calendário** que as distingue de outros eventos.
+- O rótulo de evento **Agendamento**.
+- Os **dados do evento**: a qual calendário o agendamento pertence e qual era o status quando o agente foi iniciado.
+
+Com isso, você entende por que um contato recebeu uma mensagem, comprova que seus filtros funcionam e vê com que frequência seus fluxos de recuperação rodam. Para mais detalhes, consulte os [registros de agentes](/ia/registros-de-agentes).
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Eles substituem os gatilhos de formulário, tag ou chat?">
+    Não, eles se somam. Você pode continuar usando os outros gatilhos e até combinar vários tipos no mesmo agente.
+  </Accordion>
+  <Accordion title="Um agente pode ter mais de um gatilho de agendamento?">
+    Sim. Por exemplo, um de **Cliente reservou um agendamento** no seu calendário de vendas e outro de **Status do agendamento mudou = Não compareceu** no seu calendário de serviços.
+  </Accordion>
+  <Accordion title="Como funcionam com agendamentos recorrentes ou reagendados?">
+    Uma nova ocorrência reservada ativa **Cliente reservou um agendamento** se o calendário estiver selecionado. Quando um agendamento é reagendado ou atualizado, **Status do agendamento mudou** pode ser ativado, conforme a forma como a mudança é registrada e os status que você escolheu.
+  </Accordion>
+  <Accordion title="Não vejo um calendário na configuração do gatilho">
+    Confirme que o calendário existe na mesma conta e que você tem permissão para vê-lo.
+  </Accordion>
+  <Accordion title="Eles afetam meus fluxos de trabalho de lembretes?">
+    Não os desativam nem os modificam. Se você já envia lembretes com fluxos de trabalho, revise-os para que o cliente não receba mensagens duplicadas quando o fluxo e o agente responderem ao mesmo evento.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Gatilhos programados" icon="clock" href="/pt/ia/disparadores-programados-agentes-gestionados">
+    Execute um agente em uma data ou horário recorrente.
+  </Card>
+  <Card title="Configure seu calendário de reservas" icon="calendar" href="/pt/primeros-pasos/configura-tu-calendario-de-reservas">
+    Prepare os calendários que seu agente vai usar.
+  </Card>
+</CardGroup>

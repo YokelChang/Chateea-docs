@@ -1,0 +1,157 @@
+---
+title: "Todoist in workflows: triggers and actions"
+description: "Create and manage Todoist tasks from your workflows and start automations when they’re completed."
+icon: "list-check"
+---
+
+Todoist is a task management tool that organizes work into projects, sections, and tasks, with labels, priorities, dates, and comments. By connecting it to your Chateea workflows, you can create tasks in Todoist based on what happens with your contacts (a form, an appointment, a sale) and, the other way around, start automations when someone completes a task or creates a project in Todoist.
+
+## How the integration works
+
+- **Triggers (from Todoist to Chateea):** three triggers (**New incomplete task**, **New completed task**, and **New project**). All of them check Todoist every 5 minutes and process, in order, the new records since the previous check.
+- **Actions (from Chateea to Todoist):** twelve actions to create, update, and complete tasks, comment on tasks and projects, create projects, move tasks between sections, search tasks, projects, or users, and manage collaborators.
+
+<Note>
+  All Todoist triggers and actions are **premium actions**: each run is deducted from your account’s wallet. See the rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios). Your Todoist plan (projects, collaborators, features) is billed by Todoist directly.
+</Note>
+
+## Connect your Todoist account
+
+<Steps>
+  <Step title="Open a workflow">
+    Go to **Automation → Workflows** and open or create a workflow.
+  </Step>
+  <Step title="Find Todoist">
+    Add a trigger or an action, switch to the **Apps** tab, search for **Todoist**, and choose the trigger or action you need.
+  </Step>
+  <Step title="Authorize the connection">
+    Click **Connect your account**. Todoist will ask you to approve the permissions. When you return to the builder, the panel shows **Connected**.
+  </Step>
+</Steps>
+
+You can also connect it before building the workflow from **Settings → Integrations**: search for **Todoist**, click **Connect**, and complete the authorization.
+
+## Available triggers
+
+| Trigger | When it fires |
+| --- | --- |
+| **New incomplete task** | A new task is added to a project. You can filter by project. Returns title, note, due date, deadline, priority, labels, project, and section |
+| **New completed task** | An existing task is marked as completed. Ideal for closing the loop and notifying someone |
+| **New project** | A project is created in the connected account. Useful for kicking off project start processes |
+
+## Available actions
+
+### Tasks
+
+| Action | What it’s for |
+| --- | --- |
+| **Create task** | Creates a task with optional project, section, labels, priority, and date. The title is required. If you don’t choose a project, it goes to the **Inbox** |
+| **Update task** | Changes the title, note, due date, deadline, priority, or labels of a task by its ID |
+| **Mark task as completed** | Completes a task. This also fires the **New completed task** trigger on the same account |
+| **Move task to section** | Moves a task to another section within its project |
+
+### Comments
+
+| Action | What it’s for |
+| --- | --- |
+| **Add comment to task** | Note progress or add context to an existing task |
+| **Add comment to project** | Comment at the project level, not on a specific task |
+
+### Projects, search, and collaboration
+
+| Action | What it’s for |
+| --- | --- |
+| **Create project** | Creates a new project, for example one for each client you start serving |
+| **Search tasks** | Searches tasks by name, project, label, or filter to decide what to do next |
+| **Search projects** | Lists projects or filters them by name and returns their ID. You need it before **Create task** if the project isn’t the Inbox |
+| **Search user** | Finds a Todoist user by name or email |
+| **Get project collaborators** | Lists the people who collaborate on a project |
+| **Invite user to project** | Invites someone by email to collaborate on a project |
+
+## Example: set up the “New incomplete task” trigger
+
+The **New completed task** and **New project** triggers are set up the same way; only the selection and the available filters change.
+
+<Steps>
+  <Step title="Add the trigger">
+    In the workflow, click **Add trigger**, open the **Apps** tab, search for **Todoist**, and choose **New incomplete task**.
+  </Step>
+  <Step title="Configure it">
+    - **Connected account:** the Todoist account you want to watch.
+    - **Trigger name:** for example “New support task”.
+    - **Project:** choose a project so the trigger only fires for tasks in that project. Leave it empty to listen to all of them.
+    - **Filters (optional):** add conditions by label, priority, or date range.
+  </Step>
+  <Step title="Test it">
+    Click **Find new records** in the test panel. If nothing appears, create a task in the chosen project, wait one check cycle (5 minutes), and search again. Select the record as a reference and click **Save trigger**.
+  </Step>
+</Steps>
+
+## Example: set up the “Create task” action
+
+<Steps>
+  <Step title="Add the action">
+    Click **+** where you want the action, open the **Apps** tab, choose **Todoist**, and then **Create task**.
+  </Step>
+  <Step title="Fill in the fields">
+    - **Connected account:** the account where the task will be created.
+    - **Action name:** for example “Task from form”.
+    - **Project:** choose it from the drop-down. If you don’t specify one, the Inbox is used. If you only know the project name at run time, use **Search projects** first to get its ID.
+    - **Title** (required): short and clear.
+    - **Note:** a detailed description if the title isn’t enough.
+    - **Due date:** use the human-readable format (Human Formatted) **or** the structured format (Raw Formatted), never both.
+    - **Deadline** (optional): in `YYYY-MM-DD` format. Todoist deadlines don’t support a time.
+    - **Priority:** from P1 (red, highest) to P4 (gray, lowest and the default).
+    - **Labels:** one or several. They must already exist in your Todoist account.
+  </Step>
+  <Step title="Test and save">
+    Click **Test action**. The test creates a real task in Todoist, so use an easy-to-spot title (for example “TEST, DELETE”) if you’re working in a real project. Save the action and test the whole workflow before publishing it.
+  </Step>
+</Steps>
+
+## How to test triggers and actions
+
+- **Triggers:** click **Find new records**. If there are no results, create or complete a task (or create a project) in Todoist, wait 5 minutes, and search again. Select the record as a reference for the next steps.
+- **Actions:** click **Test action**. It runs on your real Todoist account and creates real tasks, comments, or projects. Check it in Todoist and delete the test records when you’re done.
+
+## Ideas for use
+
+<AccordionGroup>
+  <Accordion title="Form submitted: task in the right project">
+    **Form submitted** trigger → condition based on the answers to choose the project or urgency → **Search projects** to get the ID → **Create task** with the form title, the full answers in the note, priority based on urgency, and labels for the team. For example, a request marked “urgent” creates a P1 task in the “Support” project within seconds.
+  </Accordion>
+  <Accordion title="Task completed: update the CRM">
+    **New completed task** trigger filtered by project → identify the related contact (for example, with a task ID saved in a custom field or a label with the contact reference) → update the contact, send a notification, or move the opportunity to another stage. Your team keeps working in Todoist and the CRM stays up to date on its own.
+  </Accordion>
+  <Accordion title="Team task with date and label">
+    Any event that needs follow-up → **Create task** in a shared project with P2 priority and a “review” label → **Add comment to task** with context, links, or instructions.
+  </Accordion>
+</AccordionGroup>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Are the triggers instant?">
+    No. All three triggers check Todoist every 5 minutes and process, in order, the new records since the last check, so there can be a delay of up to 5 minutes.
+  </Accordion>
+  <Accordion title="Why is my task created in the Inbox?">
+    Because you didn’t specify a project in **Create task**. Choose one from the drop-down or use **Search projects** first to get its ID.
+  </Accordion>
+  <Accordion title="Why aren’t my labels applied?">
+    Labels must already exist in your Todoist account. Create them there and test the action again.
+  </Accordion>
+  <Accordion title="Can I complete a task from Chateea and have it fire another workflow?">
+    Yes. The **Mark task as completed** action fires the **New completed task** trigger in the workflows that listen to that same account.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="How workflows work" icon="diagram-project" href="/en/automatizaciones/introduccion">
+    Basic concepts of triggers and actions.
+  </Card>
+  <Card title="Troubleshooting workflows" icon="circle-question" href="/en/automatizaciones/solucion-de-problemas">
+    What to check when a workflow doesn’t behave as you expect.
+  </Card>
+</CardGroup>

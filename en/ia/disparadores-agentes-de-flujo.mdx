@@ -1,0 +1,107 @@
+---
+title: "Triggers for flow agents"
+description: "Make your flow agent start on its own when a form is submitted, a tag changes, or a chat arrives."
+icon: "bolt"
+---
+
+Triggers make an Agent Studio flow agent start on its own the moment something happens in your account: a contact submits a form, gets or loses a tag, or writes by chat. That way you respond instantly, without manual processes or external integrations.
+
+<Note>
+Agent Studio now includes **Managed agents** (formerly Super Agents) and **Flow agents**. New agents are created as [managed agents](/en/ia/agentes-gestionados-agent-studio). Your existing flow agents keep working, and you can open them, edit them, and add triggers from the **Flow agents** page.
+</Note>
+
+## What a start trigger is
+
+A trigger is a “listener” placed on the agent's start node. When the event you chose happens, the agent starts from that trigger and runs through the flow you designed.
+
+You can choose from these events:
+
+| Trigger | When the agent starts | What data the agent receives |
+| --- | --- | --- |
+| **Form submitted** | When someone submits any of the forms you selected. | The form fields, available as variables. |
+| **Contact tag** | When a specific tag is added to or removed from a contact. | The contact context, including its tags and custom fields. |
+| **Chat message** | When a new message arrives through connected chat channels. | The message text, sender details, and conversation context. |
+| **Workflows** | When a workflow calls the agent with the corresponding action. | Whatever the workflow sends. |
+
+## What it's for
+
+- **Real-time response:** you serve the contact right when they act.
+- **No extra integrations:** you don't need webhooks or scripts; you set up the trigger and publish.
+- **Clear entry point:** all your agents start the same way, which makes testing and troubleshooting easier.
+- **Nothing breaks:** triggers are optional. Agents you already run via API keep working the same.
+
+Some common uses: qualify and follow up with a prospect who just filled out a form, start a VIP welcome when a tag is added, launch a reactivation campaign when a tag is removed, or answer frequently asked questions by chat.
+
+## How to set up a trigger
+
+<Steps>
+  <Step title="Open the agent">
+    Go to **AI → Agent Studio**, click **Flow agents**, and then the name of the agent you want to edit.
+  </Step>
+  <Step title="Add the start trigger">
+    On the canvas, use **Add node** (or find the start of your flow). In the node picker, under **Flow control**, choose **Start trigger**.
+  </Step>
+  <Step title="Choose the event">
+    In the **Select trigger** panel, choose **Form submitted**, **Contact tag**, **Chat message**, or **Workflows**. The next options depend on what you choose.
+  </Step>
+  <Step title="Configure the trigger">
+    - **Form submitted:** in the drop-down, choose one or more forms. If it doesn't exist yet, click **Add new**. The agent will start when any of them is submitted.
+    - **Contact tag:** under **Tag action**, choose **Tag added** or **Tag removed** and select the tag (or create it with **Add new**). The agent only listens for changes to those tags.
+    - **Chat message:** no setup required. The agent will start with every inbound message from your connected chat channels.
+    - **Workflows:** the agent will run when a workflow calls it with its action.
+  </Step>
+  <Step title="Connect the trigger to the first node">
+    Make sure the trigger is linked to the first node of the flow. If it isn't connected, the agent won't do anything.
+  </Step>
+  <Step title="Test">
+    Use **Test** to simulate the event. You'll see exactly which variables and data the agent receives, without affecting real contacts.
+  </Step>
+  <Step title="Save and publish">
+    **Save** stores your changes as a staging version (nothing goes live yet); it's a good idea to save after each step. **Publish** turns on the agent and its trigger in your account, so real events start running it.
+  </Step>
+</Steps>
+
+<Tip>
+If you test a tag trigger by adding tags in bulk, do it first with a small group of test contacts. That way you avoid the agent running hundreds of times at once.
+</Tip>
+
+<Info>
+If the agent is also used in other Chateea features (for example, Ask AI), it normally needs to be in production for you to select it.
+</Info>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I create a new flow agent to use triggers?">
+    No. New agents are created as managed agents. You can add triggers to your existing flow agents.
+  </Accordion>
+  <Accordion title="Will my current triggers keep working?">
+    Yes. Flow agents and their triggers remain active as usual.
+  </Accordion>
+  <Accordion title="Do triggers change how my API-called agents work?">
+    No. Triggers add to what you already have. They only run on agents where you added a start trigger.
+  </Accordion>
+  <Accordion title="Which chat channels are supported?">
+    The chat widgets and channels already connected in your Chateea account. No extra setup is needed.
+  </Accordion>
+  <Accordion title="I don't see my form or tag in the list. What do I do?">
+    Confirm that it exists in your account and refresh the builder after creating new forms or tags.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Flow agents in Agent Studio" icon="diagram-project" href="/en/ia/agentes-de-flujo-agent-studio">
+    Get to know the builder and its nodes.
+  </Card>
+  <Card title="Router node" icon="route" href="/ia/nodo-enrutador-agent-studio">
+    Split the conversation by intent or rules.
+  </Card>
+  <Card title="Variables and custom values" icon="code" href="/ia/variables-y-valores-personalizados-agent-studio">
+    Use form and contact data in your agent.
+  </Card>
+  <Card title="Agent Studio public API" icon="code" href="/en/ia/api-publica-agent-studio">
+    Run your agents from other systems.
+  </Card>
+</CardGroup>

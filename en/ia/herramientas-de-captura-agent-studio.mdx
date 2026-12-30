@@ -1,0 +1,116 @@
+---
+title: "Capture user data in Agent Studio"
+description: "Ask for an email, a phone number, an option, or text with the capture tools and use them in your agent."
+icon: "clipboard-list"
+---
+
+Agent Studio's information capture tools let you ask the user for a specific piece of data (their email, their phone number, an option from a list, or a written answer) and save it to use later in the agent. Instead of hoping the AI extracts the data from an open message, the agent asks a direct question and receives the answer in an organized format.
+
+## When to use them
+
+Use them when the agent needs a clear piece of data before taking the next step. For example:
+
+- Ask for the email before sending a confirmation or a follow-up.
+- Ask for the phone number before passing the prospect to sales or support.
+- Have the user choose an option to send them down the right path.
+- Collect free text: a topic, a request, a question, or a description.
+- Gather the required data before an AI Agent node generates content or replies.
+
+They're ideal when the data is predictable and no AI reasoning is needed to get it.
+
+## Available tools
+
+| Tool | What it captures | Sample question |
+| --- | --- | --- |
+| **Email** | A valid email for confirmations, follow-ups, or prospect data. | "Leave us your email so we can send you the details." |
+| **Phone number** | A valid phone number to call back, qualify, or follow up. If the number isn't valid, it asks again. | "What number can we call you at?" |
+| **Single choice** | One option from a fixed list: type of service, level of interest, support topic. | "How can we help you? Pricing, Schedule a call, Support, Other inquiry." |
+| **Free text** | A written answer: topic, question, business name, goal, or special request. | "What topic do you want the content about?" |
+
+## How they work
+
+Capture tools are used inside a [sequential node](/ia/nodo-secuencial-agent-studio), which runs each step in order. When the flow reaches a capture tool, the agent asks the question, waits for the answer, and saves it in a variable. Then it moves on to the next step.
+
+A typical setup:
+
+1. A trigger, such as **Chat message** or **Contact tag**.
+2. A sequential node with one or more capture tools.
+3. A router or an AI Agent node that uses the captured data to decide what comes next.
+
+For example, the agent starts with a chat message, moves to a sequential node with a **single choice** question and, depending on what the user chooses, a router sends them to pricing, to schedule a call, or to support.
+
+## How to set them up
+
+<Steps>
+  <Step title="Open the agent">
+    Go to **AI → Agent Studio** and open the agent you want to edit.
+  </Step>
+  <Step title="Add or open a sequential node">
+    Add a **Sequential** node to the canvas, or open an existing one where you want to collect the information.
+  </Step>
+  <Step title="Choose the capture tool">
+    In the left panel, open **Capture information** and drag the tool you need into the sequential node: **Email**, **Phone number**, **Single choice**, or **Free text**.
+  </Step>
+  <Step title="Write the question">
+    Write the message the user will see, for example: "Which option best describes your request?". For single choice, also add the options.
+  </Step>
+  <Step title="Save the answer in a variable">
+    Give the variable a name, such as `email`, `phone_number`, `selected_interest`, or `topic`, so you can use it later.
+  </Step>
+  <Step title="Connect the next step">
+    Link the sequential node with what follows: a router, an AI Agent node, a confirmation message, or another action.
+  </Step>
+  <Step title="Test the flow">
+    Run a test conversation and confirm that the questions appear in order, that email and phone are validated, that the options display properly, that the answers are saved in the right variable, and that the next node uses them.
+  </Step>
+</Steps>
+
+## Use the captured data later
+
+Answers are saved as runtime variables, and you can insert them into prompts, messages, or later actions. For example, if you capture:
+
+| Data | Value |
+| --- | --- |
+| Topic | AI in beauty |
+| Audience | Older adults |
+| Email | `usuario@ejemplo.com` |
+| Phone | +1 555 123 4567 |
+
+A later AI Agent node can receive the instruction: "Write a blog article about the captured topic for the chosen audience and include the email and phone number as contact details". That way you combine predictable data collection with AI generation.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Where do I find these tools?">
+    In Agent Studio's left panel, in the **Capture information** section.
+  </Accordion>
+  <Accordion title="Do they use AI to capture the answer?">
+    No. They're designed to collect structured data without needing AI.
+  </Accordion>
+  <Accordion title="Can I use them inside an AI Agent node?">
+    No, they're used inside the sequential node. If you need reasoning, add an AI Agent node after capturing the data.
+  </Accordion>
+  <Accordion title="Can single choice send users down different paths?">
+    Yes. Use the chosen option in a router to direct each user to the right path.
+  </Accordion>
+  <Accordion title="Is the phone number validated?">
+    Yes. If the number isn't valid, the tool asks for it again before continuing.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Sequential node" icon="list-ol" href="/ia/nodo-secuencial-agent-studio">
+    Run steps in a fixed order.
+  </Card>
+  <Card title="AI Agent node" icon="robot" href="/ia/nodo-agente-ia-agent-studio">
+    Use the captured data with AI.
+  </Card>
+  <Card title="Router node" icon="route" href="/ia/nodo-enrutador-agent-studio">
+    Send each user down the right path.
+  </Card>
+  <Card title="Variables and custom values" icon="code" href="/ia/variables-y-valores-personalizados-agent-studio">
+    Reuse the data across the whole agent.
+  </Card>
+</CardGroup>

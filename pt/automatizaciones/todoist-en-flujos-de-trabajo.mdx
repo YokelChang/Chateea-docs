@@ -1,0 +1,157 @@
+---
+title: "Todoist em fluxos de trabalho: gatilhos e ações"
+description: "Crie e gerencie tarefas do Todoist pelos seus fluxos e dispare automações quando elas forem concluídas."
+icon: "list-check"
+---
+
+O Todoist é uma ferramenta de gestão de tarefas que organiza o trabalho em projetos, seções e tarefas, com etiquetas, prioridades, datas e comentários. Ao conectá-lo aos seus fluxos de trabalho da Chateea, você pode criar tarefas no Todoist a partir do que acontece com seus contatos (um formulário, um agendamento, uma venda) e, no sentido inverso, disparar automações quando alguém conclui uma tarefa ou cria um projeto no Todoist.
+
+## Como funciona a integração
+
+- **Gatilhos (do Todoist para a Chateea):** três gatilhos (**Nova tarefa pendente**, **Nova tarefa concluída** e **Novo projeto**). Todos consultam o Todoist a cada 5 minutos e processam em ordem os registros novos desde a consulta anterior.
+- **Ações (da Chateea para o Todoist):** doze ações para criar, atualizar e concluir tarefas, comentar tarefas e projetos, criar projetos, mover tarefas entre seções, buscar tarefas, projetos ou usuários e gerenciar colaboradores.
+
+<Note>
+  Todos os gatilhos e ações do Todoist são **ações premium**: cada execução é descontada da carteira da sua conta. Consulte as tarifas em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios). Seu plano do Todoist (projetos, colaboradores, recursos) é cobrado diretamente pelo Todoist.
+</Note>
+
+## Conectar sua conta do Todoist
+
+<Steps>
+  <Step title="Abra um fluxo">
+    Vá em **Automação → Fluxos de trabalho** e abra ou crie um fluxo.
+  </Step>
+  <Step title="Busque o Todoist">
+    Adicione um gatilho ou uma ação, mude para a aba **Aplicativos** (Apps), busque **Todoist** e escolha o gatilho ou a ação de que precisa.
+  </Step>
+  <Step title="Autorize a conexão">
+    Clique em **Conectar sua conta** (Connect your account). O Todoist pedirá que você aprove as permissões. Ao voltar ao construtor, o painel mostrará **Conectado**.
+  </Step>
+</Steps>
+
+Você também pode conectar antes de montar o fluxo em **Configurações → Integrações**: busque **Todoist**, clique em **Conectar** e conclua a autorização.
+
+## Gatilhos disponíveis
+
+| Gatilho | Quando é ativado |
+| --- | --- |
+| **Nova tarefa pendente** (New incomplete task) | Uma tarefa nova é adicionada a um projeto. Você pode filtrar por projeto. Retorna título, nota, data de vencimento, prazo final, prioridade, etiquetas, projeto e seção |
+| **Nova tarefa concluída** (New completed task) | Uma tarefa existente é marcada como concluída. Ideal para fechar o ciclo e avisar alguém |
+| **Novo projeto** (New project) | Um projeto é criado na conta conectada. Útil para iniciar processos de começo de projeto |
+
+## Ações disponíveis
+
+### Tarefas
+
+| Ação | Para que serve |
+| --- | --- |
+| **Criar tarefa** | Cria uma tarefa com projeto, seção, etiquetas, prioridade e data opcionais. O título é obrigatório. Se você não indicar o projeto, ela vai para a **Caixa de entrada** (Inbox) |
+| **Atualizar tarefa** | Altera o título, a nota, a data de vencimento, o prazo final, a prioridade ou as etiquetas de uma tarefa pelo ID |
+| **Marcar tarefa como concluída** | Conclui uma tarefa. Isso também ativa o gatilho **Nova tarefa concluída** na mesma conta |
+| **Mover tarefa para seção** | Move uma tarefa para outra seção dentro do projeto dela |
+
+### Comentários
+
+| Ação | Para que serve |
+| --- | --- |
+| **Adicionar comentário à tarefa** | Registre avanços ou acrescente contexto a uma tarefa existente |
+| **Adicionar comentário ao projeto** | Comenta no nível do projeto, não de uma tarefa específica |
+
+### Projetos, busca e colaboração
+
+| Ação | Para que serve |
+| --- | --- |
+| **Criar projeto** | Cria um projeto novo, por exemplo um para cada cliente que você começa a atender |
+| **Buscar tarefas** | Busca tarefas por nome, projeto, etiqueta ou filtro para decidir o que fazer depois |
+| **Buscar projetos** | Lista os projetos ou os filtra por nome e retorna o ID. Você precisa dele antes de **Criar tarefa** se o projeto não for a Caixa de entrada |
+| **Buscar usuário** | Localiza um usuário do Todoist por nome ou e-mail |
+| **Obter colaboradores do projeto** | Lista as pessoas que colaboram em um projeto |
+| **Convidar usuário para o projeto** | Convida alguém por e-mail para colaborar em um projeto |
+
+## Exemplo: configurar o gatilho "Nova tarefa pendente"
+
+Os gatilhos **Nova tarefa concluída** e **Novo projeto** são configurados da mesma forma; só mudam a seleção e os filtros disponíveis.
+
+<Steps>
+  <Step title="Adicione o gatilho">
+    No fluxo, clique em **Adicionar gatilho**, abra a aba **Aplicativos**, busque **Todoist** e escolha **Nova tarefa pendente**.
+  </Step>
+  <Step title="Configure">
+    - **Conta conectada:** a conta do Todoist que você quer monitorar.
+    - **Nome do gatilho:** por exemplo "Nova tarefa de suporte".
+    - **Projeto:** escolha um projeto para que o gatilho só seja ativado com tarefas dele. Deixe vazio para acompanhar todos.
+    - **Filtros (opcional):** adicione condições por etiqueta, prioridade ou intervalo de datas.
+  </Step>
+  <Step title="Teste">
+    Clique em **Buscar novos registros** (Find new records) no painel de teste. Se não aparecer nada, crie uma tarefa no projeto escolhido, espere um ciclo de consulta (5 minutos) e busque de novo. Selecione o registro como referência e clique em **Salvar gatilho**.
+  </Step>
+</Steps>
+
+## Exemplo: configurar a ação "Criar tarefa"
+
+<Steps>
+  <Step title="Adicione a ação">
+    Clique em **+** onde quiser a ação, abra a aba **Aplicativos**, escolha **Todoist** e depois **Criar tarefa**.
+  </Step>
+  <Step title="Preencha os campos">
+    - **Conta conectada:** a conta onde a tarefa será criada.
+    - **Nome da ação:** por exemplo "Tarefa de formulário".
+    - **Projeto:** escolha no menu suspenso. Se não indicar, é usada a Caixa de entrada. Se você só souber o nome do projeto no momento da execução, use antes **Buscar projetos** para obter o ID.
+    - **Título** (obrigatório): curto e claro.
+    - **Nota:** descrição detalhada se o título não bastar.
+    - **Data de vencimento:** use o formato legível (Human Formatted) **ou** o formato estruturado (Raw Formatted), nunca os dois.
+    - **Prazo final** (opcional): no formato `YYYY-MM-DD`. Os prazos finais do Todoist não aceitam horário.
+    - **Prioridade:** de P1 (vermelha, a mais alta) a P4 (cinza, a mais baixa e a padrão).
+    - **Etiquetas:** uma ou várias. Elas precisam existir antes na sua conta do Todoist.
+  </Step>
+  <Step title="Teste e salve">
+    Clique em **Testar ação**. O teste cria uma tarefa real no Todoist, então use um título fácil de identificar (por exemplo "TESTE, APAGAR") se você trabalha em um projeto real. Salve a ação e teste o fluxo completo antes de publicar.
+  </Step>
+</Steps>
+
+## Como testar gatilhos e ações
+
+- **Gatilhos:** clique em **Buscar novos registros**. Se não houver resultados, crie ou conclua uma tarefa (ou crie um projeto) no Todoist, espere 5 minutos e busque de novo. Selecione o registro como referência para os próximos passos.
+- **Ações:** clique em **Testar ação**. Ela é executada na sua conta real do Todoist e cria tarefas, comentários ou projetos de verdade. Confira no Todoist e apague os registros de teste ao terminar.
+
+## Ideias de uso
+
+<AccordionGroup>
+  <Accordion title="Formulário enviado: tarefa no projeto certo">
+    Gatilho **Formulário enviado** → condição conforme as respostas para escolher o projeto ou a urgência → **Buscar projetos** para obter o ID → **Criar tarefa** com o título do formulário, as respostas completas na nota, prioridade conforme a urgência e etiquetas para a equipe. Por exemplo, um pedido marcado como "urgente" cria uma tarefa P1 no projeto "Suporte" em segundos.
+  </Accordion>
+  <Accordion title="Tarefa concluída: atualizar o CRM">
+    Gatilho **Nova tarefa concluída** filtrado por projeto → identificar o contato relacionado (por exemplo, com um ID de tarefa salvo em um campo personalizado ou uma etiqueta com a referência do contato) → atualizar o contato, enviar um aviso ou mover a oportunidade de etapa. Sua equipe continua trabalhando no Todoist e o CRM se mantém atualizado sozinho.
+  </Accordion>
+  <Accordion title="Tarefa de equipe com data e etiqueta">
+    Qualquer evento que exija acompanhamento → **Criar tarefa** em um projeto compartilhado com prioridade P2 e etiqueta "revisar" → **Adicionar comentário à tarefa** com contexto, links ou instruções.
+  </Accordion>
+</AccordionGroup>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Os gatilhos são instantâneos?">
+    Não. Os três gatilhos consultam o Todoist a cada 5 minutos e processam em ordem os registros novos desde a última consulta, então pode haver um atraso de até 5 minutos.
+  </Accordion>
+  <Accordion title="Por que minha tarefa é criada na Caixa de entrada?">
+    Porque você não indicou um projeto em **Criar tarefa**. Escolha um no menu suspenso ou use antes **Buscar projetos** para obter o ID.
+  </Accordion>
+  <Accordion title="Por que minhas etiquetas não são aplicadas?">
+    As etiquetas precisam existir previamente na sua conta do Todoist. Crie-as lá e teste a ação de novo.
+  </Accordion>
+  <Accordion title="Posso concluir uma tarefa pela Chateea e disparar outro fluxo?">
+    Sim. A ação **Marcar tarefa como concluída** faz com que o gatilho **Nova tarefa concluída** seja ativado nos fluxos que acompanham essa mesma conta.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Como funcionam os fluxos" icon="diagram-project" href="/pt/automatizaciones/introduccion">
+    Conceitos básicos de gatilhos e ações.
+  </Card>
+  <Card title="Solução de problemas de fluxos" icon="circle-question" href="/pt/automatizaciones/solucion-de-problemas">
+    O que revisar quando um fluxo não se comporta como você espera.
+  </Card>
+</CardGroup>

@@ -1,0 +1,130 @@
+---
+title: "Connect external MCP servers to the AI Agent in your workflows"
+description: "Give your AI Agent access to search engines, browsers, and external APIs through MCP inside your workflows."
+icon: "plug"
+---
+
+The **AI Agent** action in workflows can connect to external services through the **Model Context Protocol (MCP)**. This way your agent gets real-time information from compatible tools, such as web search engines, browser automation platforms, databases, or your own APIs. With it you can automate research, enrich records, and make smarter decisions inside the workflow.
+
+## What is MCP
+
+MCP is an open standard that lets AI applications communicate securely with external tools and services. An **MCP server** exposes a set of tools the agent can use.
+
+Without MCP, the agent works mostly with the information in your Chateea account. With an MCP connection it can look up current data, browse websites, run searches, and interact with other systems while the workflow runs.
+
+## Benefits
+
+- **Real-time data:** the agent gets current information while the workflow runs.
+- **Expandable capabilities:** connect any compatible MCP server, not just the built-in tools.
+- **Automatic discovery:** when you test the connection, Chateea detects the available tools.
+- **Per-tool permissions:** you choose exactly which tools each agent can use.
+- **Less repetitive work:** the agent does research and manual tasks for you.
+- **Flexible authentication:** supports different methods depending on the provider.
+
+## Compatible servers
+
+You can connect any MCP-compatible server. Some common examples:
+
+| Server | What it’s for |
+| --- | --- |
+| Exa | AI-powered web search about companies, people, and news. |
+| Tavily | Real-time web search and content extraction from pages. |
+| Browserbase | Browser automation: browse, click, take screenshots, and extract data. |
+| Your own servers | MCP servers hosted or built by your team that follow the MCP specification. |
+
+<Note>
+  Chateea doesn’t host or manage third-party MCP servers. Availability, pricing, authentication, and the tools they offer depend on each provider, which may require its own account or subscription.
+</Note>
+
+## Connection options
+
+**Authentication methods:**
+
+- None
+- API key
+- Bearer token
+- OAuth2
+- Custom header
+
+Some providers ask for the API key in an HTTP header and others as a URL parameter. Check your provider’s documentation to set it up correctly.
+
+**Transport types:**
+
+- **HTTP Streamable** (default and recommended).
+- **Server-Sent Events (SSE).**
+
+Use HTTP Streamable unless your provider says otherwise.
+
+## How to set up an MCP connection
+
+<Steps>
+  <Step title="Open the workflow and the agent">
+    Open the workflow and add or edit an **AI Agent** action.
+  </Step>
+  <Step title="Go to the MCP tools">
+    Click **Add tools** and open the **MCP** tab.
+  </Step>
+  <Step title="Create the connection">
+    Click **Add connection** and fill in:
+    - **Connection name:** a descriptive one.
+    - **Server URL:** the one your MCP provider gives you.
+    - **Transport type.**
+    - **Authentication type** and the required credentials.
+  </Step>
+  <Step title="Test the connection">
+    Click **Test connection**. Chateea checks communication with the server, validates the credentials, and shows all the tools it offers.
+  </Step>
+  <Step title="Choose the tools">
+    Review the discovered tools and turn on only the ones the agent should be able to use.
+  </Step>
+  <Step title="Save">
+    Save the connection.
+  </Step>
+</Steps>
+
+## Manage tool permissions
+
+An MCP server can offer many tools, and not every workflow needs them all. Limiting access improves security, simplifies the AI’s decisions, and ensures the agent only takes approved actions.
+
+Permissions apply **at the agent level**: two agents connected to the same server can have different sets of tools. Review the active tools whenever your workflow’s goal changes.
+
+## Best practices
+
+- Connect only MCP providers you trust.
+- Use descriptive names for each connection.
+- Turn on only the tools the workflow needs.
+- Test each connection before publishing the workflow.
+- Rotate API credentials according to your security policies.
+- Monitor the availability of third-party services.
+- Review permissions regularly as your workflows evolve.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I connect more than one MCP server to an agent?">
+    If the agent’s settings allow it, you can add several connections and the agent can use tools from different providers.
+  </Accordion>
+  <Accordion title="Does Chateea offer MCP servers?">
+    For this feature, no: Chateea lets you connect to compatible servers, but hosting and managing them is up to the provider or your team.
+  </Accordion>
+  <Accordion title="What do I do if the connection test fails?">
+    Check the server URL, authentication type, credentials, and transport type, and confirm the server is online and reachable.
+  </Accordion>
+  <Accordion title="Can I restrict which tools the agent uses?">
+    Yes. After discovery you can turn each tool on or off before saving.
+  </Accordion>
+  <Accordion title="Are third-party MCP services included in my Chateea plan?">
+    No. External providers may charge their own subscription or API usage.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Chateea MCP server" icon="server" href="/ia/servidor-mcp-de-chateea">
+    Connect external AI tools to your Chateea account.
+  </Card>
+  <Card title="MCP connectors for managed agents" icon="plug" href="/en/ia/conectores-mcp-agentes-gestionados">
+    Use MCP in Agent Studio agents too.
+  </Card>
+</CardGroup>

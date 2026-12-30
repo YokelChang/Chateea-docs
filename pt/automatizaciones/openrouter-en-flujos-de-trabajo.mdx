@@ -1,0 +1,117 @@
+---
+title: "OpenRouter em fluxos de trabalho: gerar respostas com IA"
+description: "Use a ação Gerar resposta do OpenRouter para criar textos com diferentes modelos de IA nas suas automações."
+icon: "robot"
+---
+
+A ação **Gerar resposta** (Generate Response) do OpenRouter permite que seus fluxos de trabalho escrevam textos com inteligência artificial: respostas a clientes, resumos, mensagens de acompanhamento ou conteúdo personalizado. O OpenRouter é uma plataforma que dá acesso a muitos modelos de IA de diferentes provedores com uma única chave, então você pode escolher o modelo que melhor se encaixa em cada tarefa.
+
+Quando o fluxo chega a essa ação, ele envia suas instruções ao modelo escolhido, recebe a resposta e a salva como uma variável que você pode usar nos passos seguintes (um SMS, um e-mail, uma nota interna ou um campo do contato).
+
+## Para que serve
+
+- **Acesso a vários modelos:** escolha entre modelos mais rápidos, mais econômicos ou com melhor raciocínio, conforme a automação.
+- **Respostas personalizadas:** combine instruções com dados do contato e do fluxo para que cada mensagem seja única.
+- **Uso flexível do resultado:** o texto gerado pode ser inserido em SMS, e-mails, notificações internas ou atualizações do CRM.
+- **Controle do tom:** com um prompt de sistema, você define a personalidade, o estilo e o formato das respostas.
+- **Escala sem trabalho manual:** o fluxo gera textos para centenas de contatos sem que ninguém precise redigi-los.
+
+## Antes de começar: conecte sua conta do OpenRouter
+
+Você precisa de uma conta no OpenRouter e de uma chave de API. O consumo dos modelos é faturado diretamente pelo OpenRouter conforme o seu plano com ele.
+
+<Steps>
+  <Step title="Abra as integrações">
+    Vá em **Configurações → Integrações**.
+  </Step>
+  <Step title="Procure o OpenRouter">
+    Localize **OpenRouter** na lista de integrações e clique em **Conectar**.
+  </Step>
+  <Step title="Cole sua chave">
+    Digite sua **chave de API do OpenRouter** e clique em **Salvar**.
+  </Step>
+</Steps>
+
+## Prompt de sistema e prompt: qual é a diferença
+
+A ação tem dois campos de instruções, e vale a pena usá-los bem:
+
+| Campo | O que define | Exemplo |
+| --- | --- | --- |
+| **Prompt de sistema** (System Prompt) | O papel, a personalidade e as regras da IA. Fica igual em cada execução. | “Você é um assistente de vendas gentil que escreve mensagens curtas e persuasivas.” |
+| **Prompt** | A tarefa específica a resolver nesta execução. Pode incluir variáveis. | “Escreva uma mensagem de acompanhamento para `{{contact.first_name}}`, que baixou nosso guia de preços.” |
+
+Separá-los permite manter um comportamento coerente enquanto o conteúdo muda para cada contato.
+
+## Como configurar a ação Gerar resposta
+
+<Steps>
+  <Step title="Abra seu fluxo">
+    Vá em **Automação → Fluxos de trabalho** e abra um fluxo existente ou crie um novo.
+  </Step>
+  <Step title="Adicione um passo">
+    No construtor, clique em **+** para adicionar uma ação. O painel de ações será aberto à direita.
+  </Step>
+  <Step title="Escolha o OpenRouter">
+    Entre na aba **Apps**, procure **OpenRouter** e clique para ver as ações dele.
+  </Step>
+  <Step title="Selecione Gerar resposta">
+    Escolha **Gerar resposta** (Generate Response). O painel de configuração será aberto.
+  </Step>
+  <Step title="Preencha os campos">
+    - **Nome da ação:** um nome descritivo, por exemplo “Gerar e-mail de acompanhamento”. Ajuda se o fluxo tiver várias ações de IA.
+    - **Prompt de sistema:** define o papel e o tom. Por exemplo: “Você é um assistente de recepção que responde de forma clara e profissional.”
+    - **Prompt:** descreve a tarefa. Você pode inserir variáveis do contato, campos personalizados ou resultados de passos anteriores.
+    - **Modelo:** escolha no menu suspenso o modelo que o OpenRouter vai usar.
+  </Step>
+  <Step title="Teste a ação">
+    Clique em **Testar ação**. O sistema executa o prompt com o modelo escolhido e mostra a resposta no painel de resultados. Ajuste as instruções até o resultado agradar.
+  </Step>
+  <Step title="Salve">
+    Clique em **Salvar ação**. Depois, publique o fluxo quando estiver pronto.
+  </Step>
+</Steps>
+
+<Tip>
+  Ao escolher o modelo, pense no equilíbrio entre qualidade, velocidade e custo. Para respostas curtas e frequentes, costuma bastar um modelo rápido e econômico; para textos longos ou que exigem raciocínio, escolha um mais avançado.
+</Tip>
+
+## Como usar a resposta gerada
+
+O texto que o modelo retorna fica disponível como variável de saída da ação. Você pode usá-la em passos posteriores como:
+
+- **Enviar SMS** ou **Enviar e-mail**, para mandar a mensagem ao contato.
+- **Adicionar nota**, para deixar um resumo na ficha do contato.
+- **Atualizar campo do contato**, para salvar o resultado em um campo personalizado.
+- **Condição Se/Senão**, para tomar decisões conforme a resposta da IA.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O que é o OpenRouter?">
+    É uma plataforma que oferece acesso a vários modelos de IA por uma única API, para você escolher o mais adequado a cada tarefa.
+  </Accordion>
+  <Accordion title="Posso usar variáveis do fluxo nos prompts?">
+    Sim. Você pode incluir campos do contato, campos personalizados ou resultados de ações anteriores para personalizar a resposta.
+  </Accordion>
+  <Accordion title="Onde a resposta da IA é salva?">
+    Ela é salva como variável de saída da ação e você pode inseri-la em qualquer passo posterior do mesmo fluxo.
+  </Accordion>
+  <Accordion title="O que acontece se o modelo falhar ou retornar um erro?">
+    O fluxo continua conforme a lógica que você configurou. Por isso é importante testar a ação antes de ativar o fluxo e revisar os registros de execução se algo não sair como esperado.
+  </Accordion>
+  <Accordion title="Posso usar a resposta em condições do fluxo?">
+    Sim. Você pode avaliar o texto gerado em uma condição para enviar o contato por um caminho ou outro.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Modelos GPT em fluxos" icon="robot" href="/pt/automatizaciones/modelos-gpt-en-flujos">
+    Gere conteúdo com os modelos da OpenAI nas suas automações.
+  </Card>
+  <Card title="Mistral AI em fluxos de trabalho" icon="robot" href="/pt/automatizaciones/mistral-ai-en-flujos-de-trabajo">
+    Use modelos de texto, embeddings e visão da Mistral nos seus fluxos.
+  </Card>
+</CardGroup>

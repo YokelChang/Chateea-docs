@@ -1,0 +1,145 @@
+---
+title: "Mistral AI in workflows"
+description: "Generate text, create embeddings and analyze images with Mistral AI models inside your automations."
+icon: "robot"
+---
+
+**Mistral AI** actions connect your workflows with Mistral's language, embedding and vision models, using your own API key. With them you can generate text, turn text into vectors for meaning-based search and analyze images, all inside an automation and without building a custom integration.
+
+When the workflow reaches a Mistral action, it sends the configured prompt, text or image and receives the result as an output variable. That variable can then be used in an SMS, an email, an internal notification, a field update or a condition.
+
+<Note>
+  Mistral AI actions are in beta. Available models, fields and behavior may change as the integration evolves. Test your workflows before using them with customers.
+</Note>
+
+## What it's for
+
+- **AI-generated replies:** answers, summaries, rewritten text and structured responses based on contact data.
+- **Multilingual automation:** reply in the contact's language while keeping your brand's tone with a system prompt.
+- **Image reading:** analyze receipts, IDs, screenshots, business cards or documents.
+- **Meaning-based matching:** turn text into embeddings to compare questions with your FAQs, even if they're worded differently.
+- **Model choice:** pick the model family based on quality, speed, reasoning or cost.
+
+## Connect your Mistral AI account
+
+You need your own Mistral account and an API key (from console.mistral.ai). You can connect the integration in two ways:
+
+- **From the workflow:** in **Automation → Workflows**, add any Mistral AI action. If it isn't connected, click **Connect now** and sign in to Mistral AI to approve access. If it's already connected, the fields load instantly.
+- **From Settings:** go to **Settings → Integrations → Mistral AI → Connect**.
+
+## Available actions
+
+| Action | What it does | Details |
+| --- | --- | --- |
+| **Create Chat Completion** | Generates text responses with Mistral's language models. | Supports prompt and system prompt, model selection and response tuning parameters. |
+| **Create Embeddings** | Turns text into a numeric vector with the `mistral-embed` model. | Useful for semantic search, RAG, classification and clustering. |
+| **Analyze Image (Vision)** | Analyzes one or more images with vision models. | Supports models such as Pixtral Large, Pixtral 12B and Mistral Large, Medium and Small. Returns the answer in natural language. |
+
+<Info>
+  Mistral AI doesn't include triggers. Start the workflow with a Chateea trigger (for example, Customer replied, Form submitted, Inbound webhook or Opportunity status changed) and then add the Mistral action.
+</Info>
+
+### Create Chat Completion
+
+Use it to draft a reply to a customer, summarize a message, rewrite content, classify a request or generate a structured response. Its main fields are:
+
+- **Action name:** a clear label, such as “Customer reply draft”.
+- **System prompt:** the role, tone, rules or expected format.
+- **Prompt:** the specific task. You can insert workflow variables.
+- **Model:** for example Large, Medium, Small or Ministral 8B and 3B.
+- **Tuning parameters:** control the style and length of the response.
+
+### Create Embeddings
+
+Turns text into a 1024-dimension vector that represents its meaning. Use it for:
+
+- **Semantic search:** finding matches by meaning rather than exact words.
+- **RAG:** retrieving relevant information before generating a response.
+- **Classification and clustering:** tagging or grouping similar text.
+
+The vector can be sent with a webhook to the vector database you use.
+
+### Analyze Image
+
+Useful when the information is in an image: receipts, IDs, photos of damage, business cards or form attachments. It accepts PNG and JPEG images via a direct URL, including ones stored in your account's **Media**.
+
+## How to set it up step by step
+
+<Steps>
+  <Step title="Open a workflow">
+    Go to **Automation → Workflows** and create a new workflow or open an existing one.
+  </Step>
+  <Step title="Connect Mistral AI">
+    Add a Mistral AI action and click **Connect now**, or connect it beforehand from **Settings → Integrations**.
+  </Step>
+  <Step title="Choose the action">
+    **Create Chat Completion** to generate text, **Create Embeddings** for vectors or **Analyze Image** for images.
+  </Step>
+  <Step title="Set up the fields">
+    Fill in prompts, input text, image URL, model and optional settings. Insert workflow variables where you need them.
+  </Step>
+  <Step title="Use the result">
+    Add the next step (Send SMS, Send email, Update contact field, Custom webhook or If/Else condition) and insert the Mistral output variable.
+  </Step>
+  <Step title="Test">
+    Run the workflow with a test contact and check the **execution logs** to see inputs and outputs. Fix any data mapping issues.
+  </Step>
+  <Step title="Publish">
+    Click **Publish** and watch the first executions.
+  </Step>
+</Steps>
+
+## Billing and limits
+
+- Mistral bills you directly for API and model usage according to your plan with them.
+- In Chateea, Mistral AI actions are **premium actions**: each execution is deducted from your account wallet, in addition to Mistral's charge.
+- Usage limits and quotas are managed in your Mistral workspace. Mistral's free plans usually have stricter limits.
+- Each API key belongs to a Mistral workspace. If you switch workspaces, generate a new key and reconnect the integration.
+
+## Use cases
+
+### Replies in multiple languages
+
+**Customer replied → Create Chat Completion → Send email or SMS.** Use a large model to reply with quality in the contact's language (French, English, Spanish, German, Italian, Portuguese and many others) and keep your brand's tone with the system prompt.
+
+### Automatic answers from your FAQs
+
+**Customer replied → Create Embeddings → search in your vector database → templated reply.** Turn the customer's question into a vector and compare it with your already indexed FAQs to reply with the closest one. Use the same action once to index your FAQs.
+
+### Extract data from receipts or documents
+
+**Form with image → Analyze Image → Update contact → Create opportunity.** Ask the model for a structured result (for example, “return JSON with vendor, date and total”) and fill custom fields without typing by hand.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Which models appear in the drop-down?">
+    Models from the Mistral Large, Medium, Small, Ministral and Magistral families. The list updates as Mistral retires older versions and releases new ones.
+  </Accordion>
+  <Accordion title="Do I need my own Mistral account?">
+    Yes. You use your own API key and Mistral bills you for usage directly according to your plan and the model you choose.
+  </Accordion>
+  <Accordion title="Can I use variables in prompts?">
+    Yes. Both the system prompt and the prompt accept contact fields, custom fields, trigger data and results from previous steps.
+  </Accordion>
+  <Accordion title="Where is the response saved?">
+    It stays as the action's output variable. It isn't saved as a separate record, so if you want to keep it, write it to a custom field or a note.
+  </Accordion>
+  <Accordion title="Which image formats does Analyze Image accept?">
+    PNG and JPEG via direct URL. Images are processed at their original resolution.
+  </Accordion>
+  <Accordion title="Can I use them in production workflows?">
+    Yes. Although they're in beta, they can be used in live workflows. Expect gradual changes, such as new models in the drop-down.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="OpenRouter in workflows" icon="robot" href="/en/automatizaciones/openrouter-en-flujos-de-trabajo">
+    Generate responses with models from different providers.
+  </Card>
+  <Card title="Premium actions" icon="bolt" href="/en/automatizaciones/acciones-premium-y-planes-de-ejecuciones">
+    How premium workflow actions are billed.
+  </Card>
+</CardGroup>

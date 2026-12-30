@@ -1,0 +1,180 @@
+---
+title: "Klaviyo in workflows"
+description: "Sync Klaviyo profiles, lists, segments and subscriptions and send draft campaigns from your workflows."
+icon: "envelope"
+---
+
+Klaviyo is an email and SMS marketing platform organized around **profiles** (customer records with their subscription status), **lists**, **segments** (dynamic groups based on conditions) and **metrics** (events such as “Placed Order” or “Viewed Product”). The integration brings all of that into your Chateea workflows: a new subscription in Klaviyo can instantly become a contact, joining a VIP segment can alert your team, and a workflow can create profiles, manage subscriptions or send a campaign prepared in Klaviyo.
+
+## How the integration works
+
+- **Triggers (from Klaviyo to Chateea):** four triggers that check Klaviyo every 5 minutes and process new records since the last check, in order.
+- **Actions (from Chateea to Klaviyo):** seventeen actions for the profile lifecycle, lists, segments, tags and campaigns.
+
+<Note>
+  All Klaviyo triggers and actions are **premium**: each execution is deducted from your account wallet. Check current rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios). Your Klaviyo plan usage (active profiles, SMS credits) is billed directly by Klaviyo.
+</Note>
+
+## What it's for
+
+- **Near real time:** triggers check Klaviyo every 5 minutes, with no webhooks to set up.
+- **Full profile lifecycle:** create, update, search, subscribe and unsubscribe as separate actions.
+- **Consent respected:** subscribing treats email and SMS separately, as required by Klaviyo and rules such as TCPA, GDPR or CASL.
+- **Runtime lookups:** find lists, segments and campaigns by name without typing fixed IDs.
+- **Organized tags:** manage list and segment tags from your workflows.
+- **Campaigns triggered by your workflow:** send a draft campaign at just the right moment.
+
+## Connect Klaviyo
+
+The connection uses OAuth.
+
+<Steps>
+  <Step title="Add a Klaviyo step">
+    Go to **Automation → Workflows**, open or create a workflow and search for **Klaviyo** in the **Apps** tab. Choose any trigger or action.
+  </Step>
+  <Step title="Connect your account">
+    Click **Connect your account**. On Klaviyo's authorization screen, review the permissions (accounts, campaigns, events, lists, metrics, profiles, segments, subscriptions and tags) and click **Allow**.
+  </Step>
+  <Step title="Return to the workflow">
+    You'll go back to the builder and the panel will show **Connected**.
+  </Step>
+</Steps>
+
+You can also connect it from **Settings → Integrations**: find **Klaviyo**, click **Connect** and complete the authorization.
+
+## Triggers
+
+| Trigger | When it fires |
+| --- | --- |
+| **New event** | When an event for any metric is recorded on a profile. You can filter by metric (for example Placed Order, Viewed Product or a custom event). |
+| **New profile** | When a profile is created in Klaviyo. Returns the full profile, with its email and SMS subscription status. |
+| **Profile added to a list** | When a profile joins a list. You can filter by list. |
+| **Profile added to a segment** | When a profile first meets a segment's conditions. You can filter by segment. |
+
+## Actions
+
+### Profiles
+
+| Action | What it's for |
+| --- | --- |
+| **Create profile** | Creates a profile with workflow data. It doesn't subscribe it: use **Subscribe profile** if you have explicit consent. |
+| **Update profile** | Updates a profile by ID or email. It doesn't change consent. |
+| **Search profile** | Searches for a profile by email or phone and returns it if it exists. |
+| **Subscribe profile** | Subscribes the profile to email, SMS or both with explicit consent. Each channel is handled separately. |
+| **Unsubscribe profile** | Unsubscribes the profile from email, SMS or both. |
+
+### Lists
+
+| Action | What it's for |
+| --- | --- |
+| **Create list** | Creates a list with the name you provide and returns its ID. |
+| **Search list** | Searches for a list by name. |
+| **Add profile to a list** | Adds an existing profile to a list (membership only, doesn't change consent). |
+| **Remove profile from a list** | Removes a profile from a list (membership only). |
+
+### Segments and tags
+
+| Action | What it's for |
+| --- | --- |
+| **Search segment** | Searches for a segment by name and returns its ID. |
+| **Search tags** | Lists the account's tags, with an optional name filter. |
+| **Add tag to a list** | Assigns one or more tags to a list. |
+| **Remove tag from a list** | Removes one or more tags from a list. |
+| **Add tag to a segment** | Assigns one or more tags to a segment. |
+| **Remove tag from a segment** | Removes one or more tags from a segment. |
+
+### Campaigns
+
+| Action | What it's for |
+| --- | --- |
+| **Search campaigns** | Lists the account's campaigns, useful for finding the draft you want to send. |
+| **Send campaign** | Sends a draft campaign immediately. Recipients, subject and content are set up in Klaviyo. |
+
+## Example: Profile added to a list trigger
+
+<Steps>
+  <Step title="Add the trigger">
+    In the workflow, click **Add trigger**, go to **Apps**, search for **Klaviyo** and choose **Profile added to a list**.
+  </Step>
+  <Step title="Configure it">
+    Choose the connected account (it's selected automatically if you only have one), give it a clear name such as “New VIP list member” and, under **Filters → List**, choose the list you want to watch. Add more filters if needed.
+  </Step>
+  <Step title="Test it">
+    Click **Fetch new records**, choose one under **Records: select mapping reference** to set the profile fields and click **Save trigger**.
+  </Step>
+</Steps>
+
+If no records appear, manually add a profile to the list in Klaviyo and search again.
+
+## Example: Send campaign action
+
+<Steps>
+  <Step title="Prepare the draft in Klaviyo">
+    **Send campaign** only triggers the send; it doesn't write the campaign. Create the campaign in Klaviyo with its recipients, subject and content, and leave it as an unsent draft.
+  </Step>
+  <Step title="Add the action">
+    In the workflow, click **Add**, go to **Apps**, choose **Klaviyo** and then **Send campaign**.
+  </Step>
+  <Step title="Configure it">
+    Choose the account that holds the draft, give it a name (for example “Launch day send”) and select the campaign. Only draft campaigns appear.
+  </Step>
+  <Step title="Test carefully">
+    When you click **Test action**, the campaign is really sent to its audience. Use a small test list in the draft before doing it in production. Then save the action and test the whole workflow before publishing it.
+  </Step>
+</Steps>
+
+<Warning>
+  Testing **Send campaign** sends the real campaign. Never test it with your full audience.
+</Warning>
+
+## Use cases
+
+### Bring every new Klaviyo subscription into Chateea
+
+- **Trigger:** New profile.
+- **Action:** Search contact by email.
+- **If it doesn't exist:** Create contact with the profile's email, phone, name, location and properties.
+- **If it exists:** Update contact and mark the source as Klaviyo.
+
+In under five minutes, someone who subscribed through a pop-up on your website is already a contact with an assigned owner.
+
+### Alert when a customer joins the VIP segment
+
+- **Trigger:** Profile added to a segment (filtered to the VIP segment, for example customers who spent more than a certain amount in 90 days).
+- **Actions:** Search contact by email, apply the “VIP” tag and send an internal notification to the owner.
+
+### Consent-respecting subscription
+
+- **Trigger:** Form submitted with email, phone and two separate consent checkboxes (email and SMS).
+- **Actions:** Search profile by email; if it doesn't exist, Create profile; then **Subscribe profile**, passing each consent separately. Optionally, **Add profile to a list** for a welcome list.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Are the triggers instant?">
+    No. They check Klaviyo every 5 minutes and return new records since the last check, in order.
+  </Accordion>
+  <Accordion title="Are email and SMS subscribed together?">
+    No. Klaviyo records each consent separately. **Subscribe profile** lets you subscribe to email only, SMS only or both. Always reflect what the person agreed to.
+  </Accordion>
+  <Accordion title="Can I update properties and subscribe in one step?">
+    No. Klaviyo requires separate operations. Use **Subscribe profile** first and then **Update profile**.
+  </Accordion>
+  <Accordion title="What does the New event trigger return?">
+    The metric name, event date, its properties and the associated profile (email, phone, ID and custom properties). Use the metric filter to keep only the event you care about.
+  </Accordion>
+  <Accordion title="How do tags differ from lists and segments?">
+    Tags are metadata for organizing lists and segments; they don't contain profiles. Use them to classify, for example, “welcome”, “reactivation” or “black-friday”.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="HubSpot in workflows" icon="address-book" href="/en/automatizaciones/hubspot-en-flujos-de-trabajo">
+    Create, search and associate HubSpot contacts.
+  </Card>
+  <Card title="Test integration actions" icon="flask" href="/en/automatizaciones/probar-acciones-de-integraciones">
+    Validate each action with real data before publishing.
+  </Card>
+</CardGroup>

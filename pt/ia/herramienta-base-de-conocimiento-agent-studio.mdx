@@ -1,0 +1,128 @@
+---
+title: "Responda com sua base de conhecimento no Agent Studio"
+description: "Conecte sua base de conhecimento a um agente para que ele responda com as informações do seu negócio."
+icon: "book-open"
+---
+
+A ferramenta **Buscar na base de conhecimento** permite que um agente do Agent Studio responda perguntas com as informações do seu negócio: páginas web, perguntas frequentes, tabelas, textos e documentos. Quando você a adiciona a um nó Agente de IA, o agente busca na base de conhecimento que você escolher e usa o que encontrar para responder durante a conversa, em vez de supor.
+
+## Para que serve
+
+É a ferramenta ideal quando seu agente precisa responder sobre:
+
+- Detalhes de produtos ou serviços.
+- Temas de suporte e passos para resolver problemas.
+- Políticas de devolução, reembolso ou outras regras.
+- Documentação interna ou externa.
+- Preços ou dados em tabelas.
+- Perguntas frequentes.
+
+Vantagens:
+
+- **Respostas com base:** o agente responde com o seu conteúdo, não com suposições.
+- **Suporte mais rápido:** seus clientes tiram dúvidas comuns sem esperar por uma pessoa.
+- **Reaproveita o que você já tem:** conecte perguntas frequentes, documentos, tabelas e seu site ao agente.
+- **Respostas coerentes:** todas as conversas usam a mesma fonte.
+
+## Fontes que uma base de conhecimento pode ter
+
+As bases de conhecimento são criadas e gerenciadas em **IA → Base de conhecimento**. Elas aceitam estas fontes:
+
+| Fonte | O que traz |
+| --- | --- |
+| **Rastreador web** | O conteúdo das páginas do seu site. |
+| **Perguntas frequentes** | Pares de pergunta e resposta. |
+| **Busca na web** | Informações de fontes da web. |
+| **Tabelas** | Dados estruturados: preços, listas de produtos, serviços. |
+| **Texto formatado** | Textos que você escreve à mão: documentação, políticas, instruções. |
+| **Arquivos** | Documentos que você envia. |
+
+## Como configurar a ferramenta
+
+<Steps>
+  <Step title="Crie ou escolha uma base de conhecimento">
+    Vá em **IA → Base de conhecimento**, crie uma base nova ou abra uma existente e adicione o conteúdo que o agente deve usar. Confirme que ela contém as informações necessárias para as perguntas que você espera.
+  </Step>
+  <Step title="Abra o agente">
+    Vá em **IA → Agent Studio** e abra o agente na tela.
+  </Step>
+  <Step title="Garanta que haja um gatilho">
+    A ferramenta não inicia o agente por si só; quem faz isso é um gatilho. Os mais comuns são **Mensagem de chat** (o uso mais frequente, porque é por ali que chegam as dúvidas de suporte e produto), **Formulário enviado** (para responder conforme o que o contato enviou) e **Tag do contato** (para enviar informações relacionadas a essa tag, como instruções de boas-vindas). Consulte [Gatilhos para agentes de fluxo](/pt/ia/disparadores-agentes-de-flujo).
+  </Step>
+  <Step title="Adicione um nó Agente de IA">
+    A ferramenta funciona dentro de um nó **Agente de IA**, porque é preciso raciocínio para buscar e montar a resposta. Adicione o nó e abra a configuração.
+  </Step>
+  <Step title="Adicione Buscar na base de conhecimento">
+    Há duas formas, e ambas abrem o mesmo painel: no nó, abra **Adicionar uma ferramenta** e escolha **Buscar na base de conhecimento**; ou arraste a ferramenta do painel **Adicionar nó** até o nó Agente de IA.
+  </Step>
+  <Step title="Escreva as instruções">
+    Em **Instruções** (obrigatório), explique quando o agente deve usar essa ferramenta: quais temas, que tipos de pergunta ou quais situações. Você pode usar **Melhorar instruções** para aprimorar o texto e o seletor de variáveis para inserir dados dinâmicos.
+  </Step>
+  <Step title="Escolha as bases de conhecimento">
+    Em **Seleção de base de conhecimento**, escolha uma ou várias bases com as informações mais relevantes para este agente. Clique em **Salvar**.
+  </Step>
+</Steps>
+
+Exemplo de instruções:
+
+```text
+Use esta ferramenta quando o cliente perguntar sobre preços, características dos produtos, garantias ou políticas de devolução. Não a use para saudações nem para marcar agendamentos.
+```
+
+## Como testar a ferramenta
+
+<Steps>
+  <Step title="Faça uma pergunta que a base deve responder">
+    Abra o agente, inicie uma conversa de teste e pergunte algo que esteja na sua base. Por exemplo, se você tem informações sobre geladeiras: "Qual é o preço da geladeira Samsung?".
+  </Step>
+  <Step title="Compare com seu conteúdo">
+    Confirme que a resposta coincide com as informações da base de conhecimento.
+  </Step>
+  <Step title="Faça uma pergunta sem relação">
+    Verifique se o agente não usa a base de conhecimento quando não é o caso.
+  </Step>
+  <Step title="Ajuste e repita">
+    Se o agente usar a ferramenta demais ou de menos, ajuste as instruções, salve e teste de novo.
+  </Step>
+</Steps>
+
+<Tip>
+Se a resposta não for a esperada, veja primeiro o que a base de conhecimento encontra com o [testador de recuperação](/ia/probador-de-recuperacion-base-conocimiento). Assim você saberá se o problema está no conteúdo ou nas instruções do agente.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Onde crio uma base de conhecimento?">
+    Em **IA → Base de conhecimento**.
+  </Accordion>
+  <Accordion title="A ferramenta faz o agente iniciar?">
+    Não. O agente inicia com um gatilho. A ferramenta é usada dentro da lógica do agente quando o nó Agente de IA precisa responder algo relevante.
+  </Accordion>
+  <Accordion title="O que escrevo nas instruções?">
+    Quando o agente deve usar a base de conhecimento: os temas, tipos de pergunta ou situações que ela cobre.
+  </Accordion>
+  <Accordion title="Ela pode responder perguntas que não estão na base?">
+    A ferramenta responde com o conteúdo das bases escolhidas. Se a informação não estiver lá, vale indicar ao agente no prompt o que fazer nesse caso, por exemplo oferecer falar com uma pessoa.
+  </Accordion>
+  <Accordion title="Como sei se está funcionando?">
+    Teste com perguntas que a base deveria responder e compare a resposta com seu conteúdo.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Nó Agente de IA" icon="robot" href="/ia/nodo-agente-ia-agent-studio">
+    Configure o prompt, o modelo e as ferramentas.
+  </Card>
+  <Card title="Testador de recuperação" icon="magnifying-glass" href="/ia/probador-de-recuperacion-base-conocimiento">
+    Confira quais informações a IA encontra.
+  </Card>
+  <Card title="Importe arquivos do Google Drive" icon="google-drive" href="/pt/ia/google-drive-base-de-conocimiento">
+    Adicione documentos à sua base de conhecimento.
+  </Card>
+  <Card title="Teste e depure agentes" icon="bug" href="/ia/probar-y-depurar-agentes-agent-studio">
+    Revise cada passo antes de colocar no ar.
+  </Card>
+</CardGroup>

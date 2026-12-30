@@ -1,0 +1,122 @@
+---
+title: "Voice AI custom actions with webhooks"
+description: "Connect your voice agent to other systems with POST webhooks to look up or send data during the call."
+icon: "code"
+---
+
+Custom actions let your Voice AI agent communicate with other systems in the middle of a call. The agent sends a POST request to a webhook with the data it collected from the conversation, and can use the response to keep talking with the person. That way it can check an order’s status, look up a customer in your system, or trigger an external process without putting anyone on hold.
+
+## What it’s for
+
+- Send POST requests in real time based on what the caller says or asks for.
+- Look up or record information during the call. For example, if someone asks “where’s my order?”, the agent checks your order system and gives the status right away.
+- Configure the webhook URL, headers, and authentication.
+- Send dynamic call data: phone, email, dates, order numbers.
+- Test the request and response before saving.
+- Resolve more requests in the same call and cut manual follow-ups.
+
+## How it works
+
+### Conversation triggers
+
+The trigger defines when the action runs. It can be based on what the person says, on data they give, or on the intent the agent detects. For example:
+
+- When the person says “I want to check my appointment”.
+- When the person gives their email.
+- When the person dictates a series of digits, such as an order, booking, or account number.
+
+### The webhook
+
+Each custom action is a POST request that can include:
+
+- The endpoint URL.
+- Headers, such as an API key or a token.
+- Authentication, for example Bearer token or Basic Auth.
+- A body with dynamic parameters collected during the call.
+
+For example, if you connect it to your external CRM, the URL could point to an endpoint such as `/api/v1/lookupContact` and send the caller’s email or phone.
+
+### Dynamic parameters
+
+The agent extracts and labels data from the conversation and assigns it to the parameters of the request body. Supported data types:
+
+| Type | Example |
+| --- | --- |
+| Text | Name, reason for the call |
+| Number | Order number, quantity |
+| Email | cliente@ejemplo.com |
+| Phone | Caller’s number |
+| Date | Appointment date |
+
+## How to create a custom action
+
+<Steps>
+  <Step title="Open the agent">
+    Go to **AI → Voice AI → Agents** and open the agent you want to configure.
+  </Step>
+  <Step title="Add the action">
+    In the **Build** tab, find the actions section and click **New action → Custom action 2.0**.
+  </Step>
+  <Step title="Configure it">
+    1. Enter a name for the action.
+    2. Define the trigger. For example, if someone asks to “check my account balance”, create a trigger for that request and a phone parameter that will be sent to your API.
+    3. Add the webhook URL.
+    4. Confirm the method is POST.
+    5. Add the headers your system needs.
+    6. If needed, fill in authentication (Bearer token or Basic Auth).
+    7. Define the dynamic parameters the agent should collect in the conversation.
+  </Step>
+  <Step title="Test the webhook">
+    Use **Test Webhook** before saving to validate the setup.
+  </Step>
+</Steps>
+
+## Real-time testing
+
+The **Test Webhook** tool lets you send test data and see what happens before using the action on real calls. With it you can:
+
+- Review the full request, with headers and body.
+- See the response as your system returns it (for example, 200 OK, 400 Bad Request, or 404 Not Found).
+- Confirm the agent will be able to use the returned data during the call.
+- Spot and fix setup errors.
+
+<Warning>
+  Never share your API keys in screenshots or messages. Keep them only in the action’s headers or authentication.
+</Warning>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I use GET or other methods?">
+    No. For now, custom actions only support POST requests.
+  </Accordion>
+  <Accordion title="Is authentication supported?">
+    Yes. You can use Bearer token, Basic Auth, or send keys in the headers.
+  </Accordion>
+  <Accordion title="What happens if the webhook fails during the call?">
+    The failure is logged. You can define what the agent should do if it receives no data, if the request fails, or if it times out.
+  </Accordion>
+  <Accordion title="Can I run several webhooks in the same call?">
+    Yes. Each custom action fires independently according to its own conditions.
+  </Accordion>
+  <Accordion title="Do I need a developer?">
+    Not always. If you have the external system’s API documentation, you can set up simple cases yourself. For complex authentication or custom bodies, it’s best to get help from a developer.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Actions during and after the call" icon="bolt" href="/en/ia/acciones-durante-y-despues-de-la-llamada">
+    Organize what the agent does at each moment.
+  </Card>
+  <Card title="Voice AI public API" icon="code" href="/en/ia/api-publica-ia-de-voz">
+    Manage agents and logs from your own systems.
+  </Card>
+  <Card title="Call logs" icon="list" href="/ia/registros-de-llamadas-ia-de-voz">
+    Check which actions ran on each call.
+  </Card>
+  <Card title="Voice AI" icon="phone" href="/ia/voz-ia">
+    What Voice AI is and what it can do.
+  </Card>
+</CardGroup>

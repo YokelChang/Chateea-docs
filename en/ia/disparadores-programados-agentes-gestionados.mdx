@@ -1,0 +1,160 @@
+---
+title: "Scheduled triggers for managed agents"
+description: "Make a managed agent run on its own once, at intervals, or with a cron expression."
+icon: "clock"
+---
+
+Scheduled triggers make a managed agent run on its own, on a specific date and time or on a recurring basis. You can schedule it once, repeat it at a set interval, or use a cron expression for more precise schedules. Once the agent is published, Chateea runs it in full (instructions, skills, and CRM actions) without anyone having to start it.
+
+They're useful for repetitive operational work: periodic reviews, reminders, weekly summaries, CRM cleanups, or reports before a meeting.
+
+## What you can schedule
+
+A scheduled trigger can start the agent:
+
+- **Once**, on a specific date and time.
+- **On a recurring basis**, at a set interval.
+- **According to a custom cron expression**.
+- **According to a schedule described in plain language** to the agent builder.
+
+Each scheduled run executes the whole agent, with its instructions, configured skills, and CRM actions.
+
+## Benefits
+
+- **Hands-off execution:** the agent works on its own, without anyone starting it.
+- **Flexible schedules:** once, by interval, or with advanced cron.
+- **Recurrence control:** limit runs to certain days of the week and define when it ends.
+- **Several schedules per agent:** one agent can have different cadences.
+- **Local time zone:** schedules use your account's time zone.
+- **Visibility:** every run is recorded in the agent's activity.
+
+## Scheduling modes
+
+### Once
+
+Use it when the agent should run only one time. For example: an end-of-month review, a one-off reminder, preparing a report before a meeting, or making a scheduled update in the CRM. It doesn't repeat after running.
+
+### Set interval
+
+Use it for a regular cadence. The available units are **minutes**, **hours**, **days**, **weeks**, and **months**. You can also:
+
+- Limit it to **specific days of the week**.
+- Define an **end condition** (see below).
+
+Example: run the agent Tuesday, Wednesday, and Thursday at 9:00 a.m. until the end of the month.
+
+### Cron expression
+
+For advanced schedules a standard interval doesn't cover. It's the best option if you already know cron syntax.
+
+```text
+0 9 * * 1-5   (every weekday at 9:00)
+```
+
+<Warning>
+  Review the cron expression carefully before publishing the agent to confirm it represents the schedule you want.
+</Warning>
+
+## End conditions for a recurring schedule
+
+| Condition | When to use it |
+| --- | --- |
+| **Never** | The schedule stays active until you change or delete it |
+| **On a specific date** | Initiatives with a deadline, such as a monthly campaign |
+| **After a number of runs** | When the agent should run a known number of times |
+
+## Several schedules on the same agent
+
+You don't need to duplicate an agent to have different cadences. A single agent can, for example:
+
+- Do a daily account review.
+- Generate a weekly summary.
+- Run an extra one-time review at the end of the month.
+
+Each schedule is set up separately in the agent's **Triggers** area.
+
+## Schedule in plain language
+
+You can also ask the agent builder for the schedule in a sentence, for example:
+
+```text
+Run this agent Tuesday, Wednesday, and Thursday at 9 a.m. until the end of the month.
+```
+
+The builder interprets the cadence and sets up the trigger. Before publishing, check that dates, times, days, and end condition match what you asked for.
+
+## Time zone
+
+Scheduled triggers use **your account's time zone**. Check it before publishing, especially if your team works across regions, you serve contacts in several time zones, the schedule must match your business hours, or there's a precise deadline.
+
+## Scheduled trigger or workflow scheduler
+
+Both automate based on time, but they start different things:
+
+- A **scheduled trigger** starts a **managed agent**, which reasons and runs its instructions, skills, and CRM actions.
+- The **Scheduler trigger** in **Automation** starts a **workflow** with fixed actions and logic.
+
+Use the agent when the task requires judgment; use the workflow when the process is always the same step by step.
+
+## Set up a scheduled trigger
+
+<Steps>
+  <Step title="Open the agent">
+    Go to **AI → Agent Studio**, open the managed agent you want to schedule, and click **Edit agent**.
+  </Step>
+  <Step title="Add the trigger">
+    Click **Add trigger** and choose **Schedule**.
+  </Step>
+  <Step title="Choose the mode">
+    Select **Once**, **Set interval**, or **Cron expression**.
+  </Step>
+  <Step title="Configure the schedule">
+    - **Once:** choose the date and time.
+    - **Interval:** enter the interval, choose the unit (minutes, hours, days, weeks, or months), check the days of the week if needed, and define the end condition.
+    - **Cron:** enter the expression that represents the schedule.
+  </Step>
+  <Step title="Check the time zone">
+    Confirm that the schedule makes sense for your account's time zone. If the agent needs another cadence, add another schedule.
+  </Step>
+  <Step title="Publish the agent">
+    The schedule turns on when you publish. From then on, there's no need to start it manually.
+  </Step>
+</Steps>
+
+## Tracking runs
+
+Every scheduled run is recorded in [agent activity](/en/ia/actividad-de-agentes-gestionados). Use it to confirm the agent ran and to investigate if an expected action didn't happen. For more detail on each step, check the [agent logs](/ia/registros-de-agentes).
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does a scheduled trigger run the whole agent?">
+    Yes. Each run executes the agent's instructions, skills, and CRM actions, just like a live run.
+  </Accordion>
+  <Accordion title="Does the agent need to be published?">
+    Yes. Publishing the agent is what turns on the schedule.
+  </Accordion>
+  <Accordion title="Which time zone does it use?">
+    The time zone set in your account.
+  </Accordion>
+  <Accordion title="Can an agent have more than one schedule?">
+    Yes. You can add several schedules with different cadences.
+  </Accordion>
+  <Accordion title="Can I limit a recurring schedule to certain days?">
+    Yes. Interval schedules can be limited to specific days of the week.
+  </Accordion>
+  <Accordion title="Can I stop a recurring schedule automatically?">
+    Yes. It can continue indefinitely, end on a date, or stop after a number of runs.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Appointment triggers" icon="calendar-check" href="/en/ia/disparadores-de-citas-agentes-gestionados">
+    Start an agent when an appointment is booked or changed.
+  </Card>
+  <Card title="Managed agent activity" icon="list-check" href="/en/ia/actividad-de-agentes-gestionados">
+    Monitor every run and debug problems.
+  </Card>
+</CardGroup>

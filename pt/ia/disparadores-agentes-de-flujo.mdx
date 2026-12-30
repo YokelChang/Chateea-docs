@@ -1,0 +1,107 @@
+---
+title: "Gatilhos para agentes de fluxo"
+description: "Faça seu agente de fluxo iniciar sozinho quando um formulário é enviado, uma tag muda ou chega um chat."
+icon: "bolt"
+---
+
+Os gatilhos fazem um agente de fluxo do Agent Studio iniciar sozinho no momento em que algo acontece na sua conta: um contato envia um formulário, recebe ou perde uma tag, ou escreve pelo chat. Assim você responde na hora, sem processos manuais nem integrações externas.
+
+<Note>
+O Agent Studio agora inclui **Agentes gerenciados** (antes Super Agents) e **Agentes de fluxo**. Os agentes novos são criados como [agentes gerenciados](/pt/ia/agentes-gestionados-agent-studio). Seus agentes de fluxo existentes continuam funcionando e você pode abri-los, editá-los e adicionar gatilhos a eles pela página **Agentes de fluxo**.
+</Note>
+
+## O que é um gatilho de início
+
+Um gatilho é um "ouvinte" colocado no nó inicial do agente. Quando o evento que você escolheu acontece, o agente começa a partir desse gatilho e percorre o fluxo que você desenhou.
+
+Você pode escolher entre estes eventos:
+
+| Gatilho | Quando o agente inicia | Quais dados o agente recebe |
+| --- | --- | --- |
+| **Formulário enviado** | Quando alguém envia qualquer um dos formulários selecionados. | Os campos do formulário, disponíveis como variáveis. |
+| **Tag do contato** | Quando uma tag específica é adicionada ou removida de um contato. | O contexto do contato, incluindo tags e campos personalizados. |
+| **Mensagem de chat** | Quando chega uma mensagem nova pelos canais de chat conectados. | O texto da mensagem, os dados do remetente e o contexto da conversa. |
+| **Fluxos de trabalho** | Quando um fluxo de trabalho chama o agente com a ação correspondente. | O que o fluxo de trabalho enviar. |
+
+## Para que serve
+
+- **Resposta em tempo real:** você atende o contato bem na hora em que ele age.
+- **Sem integrações extras:** não precisa de webhooks nem scripts; você configura o gatilho e publica.
+- **Ponto de entrada claro:** todos os seus agentes iniciam da mesma forma, o que facilita testar e resolver problemas.
+- **Não quebra nada:** os gatilhos são opcionais. Os agentes que você já executa por API continuam funcionando do mesmo jeito.
+
+Alguns usos comuns: qualificar e acompanhar um prospect que acabou de preencher um formulário, iniciar uma recepção VIP ao adicionar uma tag, lançar uma campanha de reativação quando uma tag é removida ou responder perguntas frequentes pelo chat.
+
+## Como configurar um gatilho
+
+<Steps>
+  <Step title="Abra o agente">
+    Acesse **IA → Agent Studio**, clique em **Agentes de fluxo** e depois no nome do agente que você quer editar.
+  </Step>
+  <Step title="Adicione o gatilho de início">
+    Na tela, use **Adicionar nó** (ou localize o início do seu fluxo). No seletor de nós, em **Controle do fluxo**, escolha **Gatilho de início** (Start trigger).
+  </Step>
+  <Step title="Escolha o evento">
+    No painel **Selecionar gatilho**, escolha **Formulário enviado**, **Tag do contato**, **Mensagem de chat** ou **Fluxos de trabalho**. As opções seguintes dependem da sua escolha.
+  </Step>
+  <Step title="Configure o gatilho">
+    - **Formulário enviado:** no menu suspenso, escolha um ou vários formulários. Se ainda não existir, clique em **Adicionar novo**. O agente vai iniciar quando qualquer um deles for enviado.
+    - **Tag do contato:** em **Ação de tag**, escolha **Tag adicionada** ou **Tag removida** e selecione a tag (ou crie-a com **Adicionar novo**). O agente só escuta mudanças nessas tags.
+    - **Mensagem de chat:** não requer configuração. O agente vai iniciar a cada mensagem recebida nos seus canais de chat conectados.
+    - **Fluxos de trabalho:** o agente será executado quando um fluxo de trabalho o chamar com a ação dele.
+  </Step>
+  <Step title="Conecte o gatilho ao primeiro nó">
+    Certifique-se de que o gatilho esteja ligado ao primeiro nó do fluxo. Se não estiver conectado, o agente não fará nada.
+  </Step>
+  <Step title="Teste">
+    Use **Testar** para simular o evento. Você verá exatamente quais variáveis e dados o agente recebe, sem afetar contatos reais.
+  </Step>
+  <Step title="Salve e publique">
+    **Salvar** guarda suas alterações como versão de staging (nada vai ao ar ainda); vale a pena salvar depois de cada passo. **Publicar** ativa o agente e o gatilho na sua conta, e os eventos reais começam a executá-lo.
+  </Step>
+</Steps>
+
+<Tip>
+Se for testar um gatilho de tag adicionando tags em massa, faça primeiro com um grupo pequeno de contatos de teste. Assim você evita que o agente seja executado centenas de vezes de uma só vez.
+</Tip>
+
+<Info>
+Se o agente também for usado em outras funções da Chateea (por exemplo, o Ask AI), normalmente ele precisa estar em produção para que você possa selecioná-lo.
+</Info>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso criar um agente de fluxo novo para usar gatilhos?">
+    Não. Os agentes novos são criados como agentes gerenciados. Você pode adicionar gatilhos aos seus agentes de fluxo existentes.
+  </Accordion>
+  <Accordion title="Meus gatilhos atuais continuarão funcionando?">
+    Sim. Os agentes de fluxo e os gatilhos deles continuam ativos normalmente.
+  </Accordion>
+  <Accordion title="Os gatilhos mudam o funcionamento dos meus agentes chamados por API?">
+    Não. Os gatilhos se somam ao que você já tem. Eles só são executados nos agentes em que você adicionou um gatilho de início.
+  </Accordion>
+  <Accordion title="Quais canais de chat são compatíveis?">
+    Os widgets e canais de chat que você já tem conectados na sua conta da Chateea. Não é preciso nenhuma configuração adicional.
+  </Accordion>
+  <Accordion title="Não vejo meu formulário ou minha tag na lista. O que faço?">
+    Confirme que ele existe na sua conta e atualize o construtor depois de criar formulários ou tags novos.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Agentes de fluxo no Agent Studio" icon="diagram-project" href="/pt/ia/agentes-de-flujo-agent-studio">
+    Conheça o construtor e seus nós.
+  </Card>
+  <Card title="Nó roteador" icon="route" href="/ia/nodo-enrutador-agent-studio">
+    Divida a conversa por intenção ou por regras.
+  </Card>
+  <Card title="Variáveis e valores personalizados" icon="code" href="/ia/variables-y-valores-personalizados-agent-studio">
+    Use os dados do formulário e do contato no seu agente.
+  </Card>
+  <Card title="API pública do Agent Studio" icon="code" href="/pt/ia/api-publica-agent-studio">
+    Execute seus agentes a partir de outros sistemas.
+  </Card>
+</CardGroup>

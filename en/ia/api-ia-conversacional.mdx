@@ -1,0 +1,118 @@
+---
+title: "Conversation AI API"
+description: "Create, adjust, and query your Conversation AI agents and their replies from your own systems through the API."
+icon: "code"
+---
+
+The Conversation AI API gives you programmatic control over your AI agents, their actions, and the replies they generate. It’s useful when you want to create or adjust agents from your own systems, keep the same setup across several bots, or export reply details for analysis and auditing.
+
+It exposes the same capabilities you see in **AI → Conversation AI**: create and manage agents, connect actions to them, and view the details of each generated reply.
+
+## What you can do with the API
+
+- Create, search, update, and delete Conversation AI agents.
+- Connect actions to an agent, edit them, or remove them.
+- Adjust an agent’s automatic follow-up settings.
+- View the details of each AI-generated reply (generations).
+- Integrate Conversation AI with your internal apps and build your own reports or compliance logs.
+
+## What it does for your business
+
+| Benefit | What it means in practice |
+| --- | --- |
+| **Faster setup** | Create agents and connect actions to them with a script, in minutes. |
+| **Consistent configuration** | Apply the same settings to several agents without repeating clicks. |
+| **Deeper analysis** | Extract generations for dashboards, quality control, or audits. |
+| **Flexible integration** | Connect the AI to your internal tools and log events outside Chateea. |
+| **Least-privilege security** | Grant only the read or write scopes your integration needs. |
+
+## Authentication
+
+You can authenticate in two ways:
+
+| Method | When to use it |
+| --- | --- |
+| **Private integration token** | Simple server-to-server integrations. Generated in minutes from your account. |
+| **JWT (OAuth flow)** | Apps that connect through OAuth authorization. |
+
+### Create a private integration token
+
+<Steps>
+  <Step title="Open private integrations">
+    In your Chateea account, go to **Settings → Private integrations**.
+  </Step>
+  <Step title="Create a new integration">
+    Give it a name and a description that help you recognize what it’s used for.
+  </Step>
+  <Step title="Choose the Conversation AI scopes">
+    Check only the permissions you need. If your integration will only read data, choose the read scopes.
+  </Step>
+  <Step title="Generate and copy the token">
+    Keep it somewhere safe, such as your server’s secrets manager.
+  </Step>
+</Steps>
+
+<Warning>
+  Treat the token like a password. Don’t publish it in browser-side code or repositories, and revoke it if you think it was exposed.
+</Warning>
+
+<Note>
+  To get the base URL and full documentation of the Chateea API endpoints, write to support at **soporte@mail.chateea.com**.
+</Note>
+
+## Available endpoints
+
+### Agents
+
+- Create an agent
+- Search agents
+- Get an agent
+- Update an agent
+- Delete an agent
+
+### Actions
+
+- Connect an action to an agent
+- List an agent’s actions
+- Get an action by its ID
+- Update an action
+- Remove an action from an agent
+- Update follow-up settings
+
+### Generations
+
+- Get the details of a generation (the AI reply at the message level)
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Which token should I use?">
+    Use a token generated from your own Chateea account, so calls act within it.
+  </Accordion>
+  <Accordion title="Can I manage agents only through the API?">
+    Yes. You can create, update, query, and delete Conversation AI agents without entering the interface.
+  </Accordion>
+  <Accordion title="Can I use both the private integration token and JWT?">
+    Yes. Choose the private integration token for server-to-server integrations and JWT for apps with an OAuth flow.
+  </Accordion>
+  <Accordion title="Where do I find an agent’s ID?">
+    Create or search agents with the Agents endpoints and use the `id` field returned in the response in subsequent calls.
+  </Accordion>
+  <Accordion title="How do I audit AI replies?">
+    Use the Generations endpoint to get the details of each reply and store it in your analytics or compliance system.
+  </Accordion>
+  <Accordion title="Why am I getting a 403 error?">
+    It’s usually because the token is missing scopes, permissions are wrong, or you’re trying to access resources from another account.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="The conversational agent" icon="robot" href="/en/ia/agente-conversacional">
+    How Conversation AI works in your account.
+  </Card>
+  <Card title="AI message details" icon="magnifying-glass" href="/en/ia/detalles-mensaje-ia">
+    Review and edit AI replies from the inbox.
+  </Card>
+</CardGroup>

@@ -1,0 +1,166 @@
+---
+title: "Housecall Pro em fluxos de trabalho"
+description: "Automatize confirmações, avaliações e clientes com os serviços, orçamentos e leads do Housecall Pro."
+icon: "screwdriver-wrench"
+---
+
+O Housecall Pro é uma plataforma de gestão de serviços em campo usada por negócios de serviços para casa (climatização, encanamento, elétrica, limpeza, jardinagem, controle de pragas etc.) para organizar serviços, clientes, agenda, orçamentos, faturas e pagamentos. Ao conectá-lo aos seus fluxos de trabalho da Chateea, cada serviço agendado pode enviar uma confirmação, cada serviço concluído pode pedir uma avaliação, cada mudança de horário pode avisar o cliente e a equipe, e os leads do seu site podem chegar ao Housecall Pro como clientes prontos para orçar.
+
+## Como funciona a integração
+
+- **Gatilhos (do Housecall Pro para a Chateea):** nove gatilhos para o ciclo de vida de serviços, orçamentos, leads e clientes.
+- **Ações (da Chateea para o Housecall Pro):** catorze ações para clientes, endereços, serviços, agendamentos, orçamentos e leads.
+
+<Note>
+  Os gatilhos e as ações do Housecall Pro são **premium**: cada execução é descontada da carteira da sua conta. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios). O uso do seu plano do Housecall Pro é cobrado diretamente pelo Housecall Pro.
+</Note>
+
+## Conectar o Housecall Pro
+
+A conexão é feita com uma chave de API. Para gerá-la, entre no Housecall Pro, clique no ícone **My Apps** no canto superior direito, escolha **Go to App Store**, abra o aplicativo **API Key Management**, clique em **Generate API Key**, dê um nome (por exemplo “Fluxos da Chateea”) e atribua permissões de **Full Access**. Copie o valor.
+
+<Steps>
+  <Step title="Adicione um passo do Housecall Pro">
+    Vá em **Automação → Fluxos de trabalho**, abra ou crie um fluxo e procure **Housecall Pro** na aba **Aplicativos**. Escolha um gatilho ou uma ação.
+  </Step>
+  <Step title="Conecte sua conta">
+    Clique em **Conectar sua conta**, cole a chave de API na janela de conexão e clique em **Salvar**. O painel mostrará **Conectado**.
+  </Step>
+</Steps>
+
+Você também pode conectá-lo em **Configurações → Integrações**: procure **Housecall Pro**, clique em **Conectar**, cole a chave e salve.
+
+## Gatilhos
+
+Os gatilhos consultam o Housecall Pro periodicamente e processam em ordem os registros novos desde a última consulta. Os de criação verificam a cada **5 minutos**; os de agendamento, conclusão e cancelamento, a cada **10 minutos**.
+
+### Serviços
+
+| Gatilho | Quando é acionado |
+| --- | --- |
+| **Serviço criado** (5 min) | Quando um serviço é criado. Retorna o serviço com os dados do cliente. |
+| **Serviço agendado** (10 min) | Quando um serviço é agendado ou muda de horário. |
+| **Serviço concluído** (10 min) | Quando um serviço é marcado como concluído. Ideal para avaliações, recibos, pesquisas e vendas adicionais. |
+| **Serviço cancelado** (10 min) | Quando um serviço é cancelado. Combine com mensagens para reagendar e avisos à equipe. |
+
+### Orçamentos
+
+| Gatilho | Quando é acionado |
+| --- | --- |
+| **Orçamento criado** (5 min) | Quando um orçamento é criado. |
+| **Orçamento agendado** (10 min) | Quando a visita do orçamento é agendada ou reagendada. |
+| **Orçamento concluído** (10 min) | Quando a visita do orçamento é concluída, útil para enviar a cotação final ao cliente. |
+
+### Leads e clientes
+
+| Gatilho | Quando é acionado |
+| --- | --- |
+| **Lead criado** (5 min) | Quando um lead novo é registrado. Ideal para qualificá-lo ou atribuí-lo. |
+| **Cliente criado** (5 min) | Quando um cliente é criado, seja manualmente, por importação ou por outra integração. |
+
+## Ações
+
+### Clientes
+
+| Ação | Para que serve |
+| --- | --- |
+| **Criar cliente** | Cria um cliente. Obrigatórios: nome e sobrenome. Opcionais: e-mail, empresa, celular e telefone fixo. Retorna o ID do cliente. |
+| **Obter detalhes do cliente** | Traz o registro completo de um cliente pelo ID. |
+| **Atualizar cliente** | Atualiza os dados de um cliente existente. |
+| **Buscar clientes** | Busca clientes por e-mail, telefone, nome ou outros dados. Use antes de criar para evitar duplicados. |
+| **Obter endereço do cliente** | Traz um endereço salvo de um cliente. |
+| **Criar endereço do cliente** | Adiciona um endereço a um cliente existente. |
+
+### Serviços
+
+| Ação | Para que serve |
+| --- | --- |
+| **Criar serviço** | Cria um serviço para um cliente existente. |
+| **Obter detalhes do serviço** | Traz o registro completo de um serviço pelo ID. |
+| **Criar agendamento do serviço** | Marca um agendamento em um serviço existente. |
+| **Atualizar agendamento do serviço** | Altera o horário, a atribuição ou os detalhes de um agendamento. |
+
+### Orçamentos e leads
+
+| Ação | Para que serve |
+| --- | --- |
+| **Criar orçamento** | Cria um orçamento para um cliente existente. |
+| **Obter orçamento** | Traz um orçamento pelo ID. |
+| **Criar lead** | Cria um lead com dados do fluxo. |
+| **Obter lead** | Traz um lead pelo ID. |
+
+## Exemplo: gatilho Serviço agendado
+
+<Steps>
+  <Step title="Adicione o gatilho">
+    No fluxo, clique em **Adicionar gatilho**, entre em **Aplicativos**, procure **Housecall Pro** e escolha **Serviço agendado**.
+  </Step>
+  <Step title="Configure">
+    Escolha a conta conectada (ela é selecionada automaticamente se você tiver só uma), dê um nome como “Serviço agendado ou reagendado” e adicione filtros se precisar, por exemplo por tipo de serviço, tag ou técnico atribuído.
+  </Step>
+  <Step title="Teste">
+    Clique em **Buscar registros novos**, escolha um em **Registros: selecionar referência de atribuição** e confirme que você vê os campos do serviço e do cliente (ID do serviço, número da fatura, descrição, nome, e-mail e telefones do cliente). Clique em **Salvar gatilho**.
+  </Step>
+</Steps>
+
+Se não aparecerem registros, agende um serviço (ou marque-o como concluído, conforme o gatilho) com um cliente de teste no Housecall Pro e busque novamente.
+
+## Exemplo: ação Criar cliente
+
+<Steps>
+  <Step title="Adicione a ação">
+    No fluxo, clique em **Adicionar**, entre em **Aplicativos**, escolha **Housecall Pro** e depois **Criar cliente**.
+  </Step>
+  <Step title="Preencha os campos">
+    - **Nome** e **Sobrenome** (obrigatórios): por exemplo `{{contact.first_name}}` e `{{contact.last_name}}`.
+    - **E-mail** e **Empresa** (opcionais).
+    - **Celular** e **Telefone fixo** (opcionais): exatamente 10 dígitos, só números (por exemplo `5125551234`). Valores em outro formato são rejeitados antes de a chamada ser enviada.
+  </Step>
+  <Step title="Teste">
+    Clique em **Testar ação**. É uma chamada real que cria um cliente no Housecall Pro, então use um nome claramente de teste e exclua depois. O ID do novo cliente aparece na resposta. Salve a ação e teste o fluxo completo antes de publicar.
+  </Step>
+</Steps>
+
+## Exemplos de uso
+
+### Confirmação de serviço agendado
+
+- **Gatilho:** Serviço agendado.
+- **Ações:** enviar a confirmação por SMS ou e-mail com o horário, buscar ou criar o contato (pelo e-mail), adicionar uma tag com o tipo de serviço e salvar o ID do serviço em um campo personalizado.
+
+### Aviso de mudança de horário
+
+**Serviço agendado** também é acionado quando há reagendamento. Adicione uma condição que verifique se o ID do serviço já estava salvo no contato: se estiver, é uma mudança de horário e você avisa o cliente e a equipe sobre o novo horário; se não, segue o fluxo de confirmação de serviço novo.
+
+### Avaliação e recibo na conclusão
+
+- **Gatilho:** Serviço concluído.
+- **Ações:** enviar uma mensagem de agradecimento com um link para deixar uma avaliação e ramificar conforme o pagamento: se estiver pago, enviar o recibo; se não, um lembrete gentil com link de pagamento. Opcionalmente, atualize a etapa do contato para campanhas futuras.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Serviço agendado é acionado com reservas novas e com mudanças de horário?">
+    Sim. É acionado sempre que a data ou a hora de um serviço é definida ou alterada. Use filtros ou uma condição para diferenciar os dois casos.
+  </Accordion>
+  <Accordion title="Qual é a diferença entre Serviço agendado e Serviço concluído?">
+    **Serviço agendado** marca o início do ciclo (reserva ou mudança de horário) e **Serviço concluído**, o final (quando o técnico o marca como concluído). Os dois retornam os mesmos dados do serviço e do cliente.
+  </Accordion>
+  <Accordion title="Preciso do plano MAX do Housecall Pro?">
+    Não. Os webhooks nativos do Housecall Pro são do plano MAX, mas esta integração usa uma chave de API e funciona nos planos pagos que permitem chaves com acesso total. Se tiver dúvidas, confirme com o suporte do Housecall Pro.
+  </Accordion>
+  <Accordion title="Por que Criar cliente falha com o telefone?">
+    O celular e o telefone fixo precisam ter exatamente 10 dígitos, só números. Revise o formato do campo que você mapeou.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Testar ações de integrações" icon="flask" href="/pt/automatizaciones/probar-acciones-de-integraciones">
+    Valide cada ação com dados reais antes de publicar.
+  </Card>
+  <Card title="Cal.com em fluxos de trabalho" icon="calendar-check" href="/pt/automatizaciones/cal-com-en-flujos-de-trabajo">
+    Automatize reservas, cancelamentos e remarcações.
+  </Card>
+</CardGroup>

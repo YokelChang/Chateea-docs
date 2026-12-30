@@ -1,0 +1,150 @@
+---
+title: "Gere texto, áudio, imagens e vídeo no Agent Studio"
+description: "Configure as ferramentas de IA generativa do Agent Studio e reutilize o conteúdo no seu agente."
+icon: "robot"
+---
+
+Com as ferramentas de IA generativa do Agent Studio, seu agente pode criar textos, áudios, imagens e vídeos enquanto é executado. Elas são adicionadas como passos de processamento, usam seus prompts, sua voz e kit de marca e as variáveis do fluxo, e salvam o resultado para que você o use nos passos seguintes.
+
+<Note>
+Este artigo trata do Agent Studio, que é diferente do AI Studio (o construtor de sites com IA).
+</Note>
+
+## Para que serve
+
+- **Criação automática de conteúdo:** texto, áudio, imagem e vídeo dentro do próprio agente.
+- **Resultados reutilizáveis:** o conteúdo gerado é salvo em variáveis.
+- **Coerência de marca:** aplica sua voz e seu kit de marca.
+- **Fluxos flexíveis:** adicione um passo de geração onde precisar.
+- **Mais personalização:** use dados de passos anteriores para gerar conteúdo relevante.
+
+## Ferramentas disponíveis
+
+| Ferramenta | O que gera | Onde salva o resultado |
+| --- | --- | --- |
+| **Geração de texto** | Respostas, resumos, descrições, textos para redes, recomendações ou texto estruturado. | Variável com o texto gerado. |
+| **Geração de áudio** | Mensagens faladas, respostas de voz ou narrações. | Variável com o link (URL) do áudio. |
+| **Geração de imagem** | Imagens para campanhas, redes sociais ou produtos. | Variável com o link (URL) da imagem. |
+| **Geração de vídeo** | Vídeos curtos para campanhas ou redes. | Não tem campo de nome de variável; confira o comportamento de saída no seu agente. |
+
+## Como adicionar uma ferramenta de IA generativa
+
+<Steps>
+  <Step title="Abra o agente">
+    Vá em **IA → Agent Studio** e abra o agente que quer configurar.
+  </Step>
+  <Step title="Adicione um passo de processamento">
+    No nó onde quer gerar conteúdo, clique em **Adicionar um nó de processamento**.
+  </Step>
+  <Step title="Escolha a ferramenta">
+    No painel **Adicionar nó**, abra a seção **IA generativa** e escolha **Geração de áudio**, **Geração de imagem**, **Geração de texto** ou **Geração de vídeo**.
+  </Step>
+  <Step title="Configure e salve">
+    Preencha os campos obrigatórios no painel lateral e clique em **Salvar**.
+  </Step>
+</Steps>
+
+Em todos os campos de prompt você pode usar o **seletor de variáveis** (com busca) para inserir dados da configuração global, variáveis de entrada, variáveis de execução, sua conta, valores personalizados, data e hora atual ou dados do contato. O botão **Melhorar prompt** ajuda a aprimorar o texto, e o ícone de expandir abre uma área maior para instruções longas.
+
+No prompt você não escreve o resultado final: escreve as instruções do que a IA deve criar.
+
+## Geração de texto
+
+| Campo | O que faz |
+| --- | --- |
+| **Nome do nó** | Identifica o passo. Por padrão é `text_generation`; troque por algo como `generate_summary`. |
+| **Voz da marca** | Aplica um estilo de comunicação salvo. Você pode escolher **Nenhuma**, uma voz existente ou **Adicionar nova**. |
+| **Prompt de texto** | Obrigatório. Descreva o objetivo, o público, o tom e o formato. Evite instruções vagas como "escreva algo". |
+| **Nome da variável** | Obrigatório. Salva o texto gerado, por exemplo `generatedSummary`. |
+| **Modelo** | Obrigatório. Opções como gpt-4.1 ou gpt-5-mini. Use o recomendado, a menos que precise de outro. |
+| **Tamanho do texto** | Obrigatório. **Pequeno** para respostas breves, **Grande** para textos mais completos ou **Personalizado** com um máximo de 5 a 20.000 caracteres. |
+
+## Geração de áudio
+
+| Campo | O que faz |
+| --- | --- |
+| **Nome do nó** | Por padrão `audio_generation`; por exemplo, troque para `generate_voice_response`. |
+| **Voz da marca** | Igual ao de texto. |
+| **Prompt** | Obrigatório. Pode ser o texto exato que será dito ou a descrição do áudio: mensagem, tom, estilo, ritmo e público. |
+| **Nome da variável** | Obrigatório. Salva o link do áudio, por exemplo `generatedAudioUrl`. |
+| **Modelo** | Modelo de texto para voz (gpt-4o-mini-tts). |
+| **Voz** | Obrigatória. Opções: Alloy (equilibrada), Ash, Ballad (mais suave e expressiva), Coral, Echo (conversacional), Fable (narrativa) e Nova (clara e refinada). Escolha a que melhor combina com seu tom. |
+
+## Geração de imagem
+
+| Campo | O que faz |
+| --- | --- |
+| **Nome do nó** | Por padrão `image_generation`; por exemplo, `generate_product_image`. |
+| **Voz da marca** | Útil se a imagem deve seguir o tom ou a direção criativa de uma campanha. |
+| **Kit de design** | Aplica sua identidade visual (cores, fontes, logotipo). Você pode escolher **Nenhum**, um kit existente ou **Adicionar novo**. |
+| **Prompt de imagem** | Obrigatório. Descreva tema, cenário, estilo, cores, composição, ambiente e detalhes importantes. |
+| **Nome da variável** | Obrigatório. Salva o link da imagem, por exemplo `generatedImageUrl`. |
+| **Modelo** | Obrigatório. Opções como GPT Image 1, DALL·E 3 ou Gemini 2.5 Flash Image Preview. |
+| **Tamanho** | 1024x1024 (quadrada), 1024x1792 (vertical) ou 1792x1024 (horizontal). |
+| **Qualidade** | **Padrão** ou **HD** para peças mais refinadas. |
+
+Exemplo de prompt: "Crie uma imagem no estilo de fotografia profissional de uma mesa de restaurante moderna, com luz quente, comida fresca e um ambiente acolhedor."
+
+## Geração de vídeo
+
+| Campo | O que faz |
+| --- | --- |
+| **Nome do nó** | Por padrão `video_generation`; por exemplo, `generate_promo_video`. |
+| **Voz da marca** e **Kit de design** | Igual ao de imagem. |
+| **Prompt de vídeo** | Obrigatório. Seja específico sobre o tema, a ação, o cenário, os ângulos de câmera, a iluminação, o estilo, o movimento e o ambiente. |
+| **Modelo de IA** | Obrigatório. Veo3.1 ou Veo3.1 Fast se priorizar a velocidade. |
+| **Proporção** | 16:9 (horizontal, para web ou apresentações) ou 9:16 (vertical, para redes e celular). |
+| **Resolução** | 720p. Se o campo estiver vazio, escolha uma antes de salvar. |
+| **Aviso de uso de dados** | Você precisa marcar a caixa para aceitar antes de salvar. |
+
+Exemplo de prompt: "Um golden retriever correndo por um campo ensolarado, câmera lenta, iluminação cinematográfica, cores quentes."
+
+<Info>
+A geração de vídeo usa modelos de IA de terceiros que podem guardar temporariamente os prompts e o conteúdo gerado por até 30 dias para monitoramento de segurança e prestação do serviço. Seus dados não são usados para treinar modelos, e o tratamento pode variar conforme o provedor.
+</Info>
+
+## Variáveis na IA generativa
+
+As variáveis são usadas de duas formas:
+
+- **Como entrada no prompt:** insira dados existentes, como `{{contact.first_name}}` ou uma resposta capturada antes, para que o conteúdo seja relevante.
+- **Como saída do nó:** texto, áudio e imagem salvam o resultado no **Nome da variável**, para uso em passos posteriores.
+
+Use nomes descritivos, como `generatedReply`, `generatedAudioUrl`, `generatedImageUrl`, `campaignCaption` ou `summaryText`. Evite nomes ambíguos, principalmente se o agente tiver vários passos de geração.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Preciso escrever o conteúdo final no prompt?">
+    Não. No prompt você dá instruções; a IA cria o texto, áudio, imagem ou vídeo quando o nó é executado.
+  </Accordion>
+  <Accordion title="Todas as ferramentas salvam o resultado em uma variável?">
+    Texto, áudio e imagem têm o campo **Nome da variável**. A geração de vídeo não o inclui.
+  </Accordion>
+  <Accordion title="Para que servem a voz da marca e o kit de design?">
+    A voz da marca ajusta o tom e o estilo de comunicação. O kit de design alinha imagens e vídeos à sua identidade visual. Mais detalhes em [Voz e kit de marca no Agent Studio](/ia/voz-de-marca-agent-studio).
+  </Accordion>
+  <Accordion title="Não vejo opções de voz da marca nem de kit de design. Por quê?">
+    Talvez você ainda não tenha criado nenhum. Use **Adicionar novo** no menu suspenso para criá-lo no próprio nó.
+  </Accordion>
+  <Accordion title="Por que não consigo salvar o nó?">
+    O botão **Salvar** fica desativado enquanto faltarem campos obrigatórios. Em vídeo, também até você aceitar o aviso de uso de dados.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Voz e kit de marca" icon="palette" href="/ia/voz-de-marca-agent-studio">
+    Aplique sua identidade a tudo o que a IA gera.
+  </Card>
+  <Card title="Nó sequencial" icon="list-ol" href="/ia/nodo-secuencial-agent-studio">
+    Encadeie a geração com outros passos.
+  </Card>
+  <Card title="Variáveis e valores personalizados" icon="code" href="/ia/variables-y-valores-personalizados-agent-studio">
+    Personalize seus prompts com dados reais.
+  </Card>
+  <Card title="Nó Agente de IA" icon="robot" href="/ia/nodo-agente-ia-agent-studio">
+    A inteligência do seu agente.
+  </Card>
+</CardGroup>

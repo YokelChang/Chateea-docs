@@ -1,0 +1,148 @@
+---
+title: "Appointment triggers for managed agents"
+description: "Start a managed agent when a customer books, confirms, cancels, or misses an appointment."
+icon: "calendar-check"
+---
+
+Appointment triggers start a managed agent the moment a customer books, confirms, cancels, or doesn't show up for an appointment on your Chateea calendars. That way AI responds right when the contact has the most intent: after booking, changing, or missing an appointment.
+
+The agent receives the appointment context (calendar and status) as part of the event, so its prompts and logic can use that data to personalize each message.
+
+## Trigger types
+
+| Trigger | When it fires | Best for |
+| --- | --- | --- |
+| **Customer Booked Appointment** | When a new appointment is booked on one of the selected calendars | Sending the confirmation, pre-visit instructions, or pre-qualification questions |
+| **Appointment Status Changed** | When the status of an existing appointment changes: confirmed, canceled, showed, no-show, or rescheduled | Flows based on the outcome: thank attendees, recover no-shows, send directions on confirmation |
+
+Examples with status changes:
+
+- Send a “thanks for coming” when the status changes to **Showed**.
+- Launch a reschedule offer when it changes to **No-show** or **Canceled**.
+- Send reminders or directions when it changes to **Confirmed**.
+
+## Benefits
+
+- **Real-time response** at key scheduling moments, without waiting for slow workflows or manual follow-ups.
+- **Better attendance and response rates**, because the message arrives when the contact is most attentive.
+- **Precision by calendar and status**, so you don't spend AI usage on events that don't matter.
+- **Reusable logic**: the same agent can handle confirmations, reminders, and recovery across several calendars.
+- **Less manual work** on confirmations, frequently asked questions, rescheduling instructions, and follow-up offers.
+
+## Trigger filters
+
+### Calendars (required)
+
+You must choose at least one calendar before saving. The agent only runs on events from those calendars. Common patterns:
+
+- Turn it on only for **sales** or **consultation** calendars, not internal ones.
+- Separate agents by line of service (for example, coaching, dental cleaning, maintenance).
+
+### Appointment statuses (optional)
+
+On the **Appointment Status Changed** trigger you can limit runs to certain statuses: confirmed, canceled, showed, no-show, or rescheduled.
+
+<Warning>
+  If you leave the status filter empty, the agent will run on **any** status change in the chosen calendars. Only use it that way if you really want to respond to every transition.
+</Warning>
+
+Use cases:
+
+- Only when a prospect confirms a sales call, to send them preparation material.
+- When a service appointment is canceled or marked as a no-show, to offer a new date.
+- On any status change in an internal calendar, for notifications or reports.
+
+## Two ways to set it up
+
+### In the visual builder
+
+1. Open the managed agent in the visual builder.
+2. Find the **start** node (or add one).
+3. Choose **Customer Booked Appointment** or **Appointment Status Changed**.
+4. Select at least one calendar.
+5. Optional: select the statuses (only on the status change trigger).
+6. Save, test, and publish.
+
+Built-in validation won't let you save if a required field, such as the calendar, is missing.
+
+### With the builder chat
+
+Describe what you want in plain language:
+
+```text
+Start this agent every time someone books a consultation on my Sales calendar.
+Run this agent when a dental cleaning is marked as No-show.
+```
+
+The builder picks the trigger type, connects it to the agent, and applies the calendar and status filters. Then open the visual builder to check what it configured, adjust prompts and nodes, and test before publishing.
+
+## Recommended step by step
+
+<Steps>
+  <Step title="Prepare your calendars">
+    Confirm that the calendars exist and are active in your account, with the correct appointment types, time zone, and availability. If needed, create separate calendars by use case (sales demo, onboarding call, VIP consultation) to target precisely.
+  </Step>
+  <Step title="Open or create the agent">
+    Go to **AI → Agent Studio** and open the managed agent. If it's new, design at least the basics: a greeting or confirmation message, the questions you want to ask, and the follow-up actions (notes, tags, internal notifications).
+  </Step>
+  <Step title="Add the appointment trigger">
+    On the start node, choose **Customer Booked Appointment** for confirmations and post-booking nurturing, or **Appointment Status Changed** for flows based on the outcome.
+  </Step>
+  <Step title="Set calendars and statuses">
+    Select the calendars and, if applicable, only the statuses that should start the agent. Save and confirm that validation passes.
+  </Step>
+  <Step title="Use the appointment context">
+    Adjust prompts and messages to mention the date and time, service type, and status. Add nodes to tag the contact (for example, “Consultation booked” or “No-show recovery sent”), send SMS or emails, and notify your team.
+  </Step>
+  <Step title="Test without affecting real customers">
+    Use Agent Studio's testing tools. Ideally, create a test calendar and contact, book and change test appointments, and check the activity and logs.
+  </Step>
+  <Step title="Publish and monitor">
+    Publish the agent to turn on the triggers. In the first runs, confirm that only the right calendars and statuses start it, and keep refining prompts and filters.
+  </Step>
+</Steps>
+
+<Tip>
+  Start with a single high-value calendar (such as sales demos or new client consultations). Once you verify that the agent behaves well, expand it to other calendars and statuses.
+</Tip>
+
+## How they look in agent activity
+
+Runs started by an appointment appear in [agent activity](/en/ia/actividad-de-agentes-gestionados) with:
+
+- A **calendar icon** that sets them apart from other events.
+- The **Appointment** event label.
+- The **event data**: which calendar the appointment belongs to and what status it had when the agent started.
+
+This lets you understand why a contact got a message, check that your filters work, and see how often your recovery flows run. For more detail, check the [agent logs](/ia/registros-de-agentes).
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do they replace form, tag, or chat triggers?">
+    No, they add to them. You can keep using the other triggers and even combine several types on the same agent.
+  </Accordion>
+  <Accordion title="Can an agent have more than one appointment trigger?">
+    Yes. For example, one for **Customer Booked Appointment** on your sales calendar and another for **Appointment Status Changed = No-show** on your services calendar.
+  </Accordion>
+  <Accordion title="How do they work with recurring or rescheduled appointments?">
+    A new booked occurrence fires **Customer Booked Appointment** if the calendar is selected. When an appointment is rescheduled or updated, **Appointment Status Changed** may fire, depending on how the change is recorded and which statuses you chose.
+  </Accordion>
+  <Accordion title="I don't see a calendar in the trigger setup">
+    Confirm that the calendar exists in the same account and that you have permission to view it.
+  </Accordion>
+  <Accordion title="Do they affect my reminder workflows?">
+    They don't turn them off or change them. If you already send reminders with workflows, review them so the customer doesn't get duplicate messages when the workflow and the agent respond to the same event.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Scheduled triggers" icon="clock" href="/en/ia/disparadores-programados-agentes-gestionados">
+    Run an agent on a date or recurring schedule.
+  </Card>
+  <Card title="Set up your booking calendar" icon="calendar" href="/en/primeros-pasos/configura-tu-calendario-de-reservas">
+    Prepare the calendars your agent will use.
+  </Card>
+</CardGroup>

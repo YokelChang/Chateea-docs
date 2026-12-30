@@ -1,0 +1,150 @@
+---
+title: "Conectar o Claude à Chateea com MCP"
+description: "Conecte o Claude.ai, o Claude Code ou o Claude Cowork à sua conta com OAuth e acesso a todo o catálogo de operações."
+icon: "plug"
+---
+
+A Chateea tem uma conexão MCP pensada especificamente para o Claude, o assistente de IA da Anthropic. Com ela, o Claude pode consultar, automatizar e coordenar quase qualquer tarefa da sua conta por instruções em linguagem natural, sem que você nem o modelo precisem conhecer os detalhes da API. Funciona com **Claude.ai**, **Claude Code** e **Claude Cowork**, e é autorizada com um login (OAuth) no qual você escolhe quais permissões conceder.
+
+## O que a diferencia do servidor MCP geral
+
+| | Conexão para o Claude | Servidor MCP geral |
+| --- | --- | --- |
+| **Clientes** | Claude.ai, Claude Code e Claude Cowork | Qualquer cliente MCP por HTTP |
+| **Autenticação** | OAuth (recomendado) ou token de integração privada | Token de integração privada |
+| **Operações** | Catálogo completo: cerca de 625 operações em 40 áreas do produto | Um conjunto mais reduzido de ferramentas principais |
+| **Ferramentas que o modelo vê** | Seis ferramentas unificadas | Uma ferramenta por operação |
+
+O servidor MCP geral continua funcionando e é a opção para outros clientes, como Cursor, Windsurf ou n8n. Se você usa o Claude, a conexão específica dá acesso a muito mais.
+
+## Para que serve
+
+- **Automação em linguagem natural:** você dá instruções complexas em português sem conhecer a API.
+- **Cobertura ampla:** contatos, conversas, oportunidades, calendários, pagamentos, produtos, faturas, planejador de redes sociais, blogs, e-mails, formulários e pesquisas.
+- **Controle de permissões:** você aprova exatamente quais permissões o Claude recebe na tela de consentimento.
+- **Permissões isoladas por cliente:** o que você autoriza ao Claude fica separado do que autorizar a outros assistentes de IA.
+- **Sem tokens para guardar:** com OAuth, você não precisa armazenar nem renovar tokens manualmente.
+
+## Antes de começar
+
+- Peça ao suporte em **soporte@mail.chateea.com** a **URL do servidor MCP da Chateea para o Claude**.
+- Tenha à mão seu usuário da Chateea com acesso à conta que você quer conectar.
+
+## Conectar o Claude
+
+<Tabs>
+  <Tab title="Claude.ai">
+    1. No Claude.ai, vá para **Settings → Connectors → Add custom connector**.
+    2. Cole a URL do servidor MCP da Chateea para o Claude.
+    3. Clique em **Connect** e conclua o login: entre com seu usuário da Chateea, escolha a conta e aprove as permissões.
+    4. Abra um novo chat. As ferramentas da Chateea já estarão disponíveis.
+    5. Teste a conexão com algo como: "Mostre os últimos 5 contatos que adicionei na Chateea".
+  </Tab>
+  <Tab title="Claude Code">
+    Execute no seu terminal:
+
+    ```text
+    claude mcp add --transport http chateea <URL-del-servidor-MCP-para-Claude>
+    ```
+
+    Ou adicione ao arquivo `.mcp.json` na raiz do seu projeto:
+
+    ```json
+    {
+      "mcpServers": {
+        "chateea": {
+          "type": "http",
+          "url": "<URL-del-servidor-MCP-para-Claude>"
+        }
+      }
+    }
+    ```
+
+    Na primeira vez que usar, o Claude Code vai abrir o navegador para você autorizar o acesso. Verifique a conexão com `claude mcp list`.
+  </Tab>
+  <Tab title="Claude Cowork">
+    1. No Claude Cowork, abra as configurações de conectores ou integrações.
+    2. Escolha **Add custom connector**.
+    3. Cole a URL do servidor MCP da Chateea para o Claude.
+    4. Conclua o login: entre, escolha a conta e aprove as permissões.
+
+    Seus agentes do Cowork já poderão usar as ferramentas da Chateea.
+  </Tab>
+</Tabs>
+
+<Note>
+  Se preferir não usar OAuth, você pode criar um token em **Configurações → Integrações privadas** com as permissões que quiser e enviá-lo no cabeçalho `Authorization` como `Bearer <tu-token>`. Lembre-se de que um token de integração privada oferece menos permissões que o OAuth, então o Claude poderá fazer menos operações.
+</Note>
+
+## Como o Claude trabalha com a sua conta
+
+Em vez de mostrar centenas de ferramentas ao modelo, a conexão expõe seis ferramentas unificadas. Assim, o Claude mantém o contexto leve e ainda pode usar todo o catálogo:
+
+| Ferramenta | O que faz |
+| --- | --- |
+| `search` | Busca registros por nome, e-mail, telefone, tag ou outros critérios. Costuma ser a primeira coisa que o Claude usa |
+| `fetch` | Obtém o detalhe completo dos registros encontrados |
+| `search_operations` | Descobre quais operações existem conforme a intenção (listar, criar, atualizar, excluir) |
+| `describe_operation` | Verifica quais dados uma operação precisa antes de executá-la |
+| `execute_operation` | Executa a operação, sempre dentro das suas permissões e com controles de segurança |
+| `list_locations` | Mostra a conta à qual a conexão tem acesso |
+
+Exemplo: se você pedir "Encontre o contato com o e-mail ana@ejemplo.com, adicione a tag cliente-vip e crie uma oportunidade de 5.000", o Claude usa `search` para encontrar a Ana, `search_operations` e `describe_operation` para preparar as ações e `execute_operation` para executá-las. Você recebe uma única confirmação.
+
+## O que ele pode fazer
+
+As operações disponíveis são filtradas conforme as permissões que você concedeu. O catálogo inclui:
+
+- **Contatos:** consultar, buscar, criar, atualizar, excluir, detectar duplicados, tags, notas, tarefas, seguidores e agendamentos.
+- **Conversas e mensagens:** criar, buscar e atualizar conversas, ler e enviar mensagens, status das mensagens.
+- **Oportunidades e pipelines:** pipelines, motivos de perda, busca, criação, atualização e mudanças de status.
+- **Calendários e agendamentos:** calendários, grupos, agendamentos, eventos, notas, horários livres e bloqueados, recursos, serviços e reservas.
+- **Pagamentos:** cupons, pedidos, processamento de pedidos, assinaturas e transações.
+- **Produtos e loja:** produtos, preços, coleções, estoque, avaliações e entregas.
+- **Faturas e orçamentos:** faturas, orçamentos, modelos, programações, envio e anulação.
+- **Planejador de redes sociais:** contas, publicações, categorias, tags e estatísticas.
+- **Blogs:** sites, autores, categorias, publicações e verificação de slugs.
+- **E-mails:** modelos, pastas, campanhas, programação e estatísticas.
+- **Formulários e pesquisas:** formulários, pesquisas e suas respostas.
+
+Você pode pedir ao Claude a qualquer momento que use `search_operations` para ver exatamente quais operações você tem disponíveis.
+
+## Segurança e permissões
+
+- **Uma conta por conexão:** cada conexão trabalha na conta que você escolheu ao autorizar. Se você administra várias contas da Chateea, crie uma conexão para cada uma.
+- **Permissões que você escolhe:** o Claude só pode fazer o que as permissões concedidas e a função do seu usuário permitem.
+- **Tokens temporários:** cada solicitação é executada com um token de curta duração.
+- **Confirmações em ações delicadas:** operações irreversíveis ou destrutivas têm controles e confirmações adicionais.
+- **Login seguro:** a autorização usa OAuth com PKCE e aceita tokens de atualização, para que você não precise autorizar de novo o tempo todo.
+- **Acesso revogável:** você pode revisar, mudar ou revogar o acesso a qualquer momento nas configurações da sua conta.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Uso OAuth ou um token de integração privada?">
+    OAuth. A autorização é feita com um clique, dá acesso a mais permissões e não exige guardar nem renovar tokens. O token de integração privada é útil se você preferir autenticação por cabeçalho, mas oferece menos operações.
+  </Accordion>
+  <Accordion title="Posso conectar várias contas da Chateea ao Claude?">
+    Sim, mas cada conexão trabalha com uma única conta. Crie uma conexão para cada conta que quiser usar.
+  </Accordion>
+  <Accordion title="O que acontece com as permissões que dou a outros assistentes de IA?">
+    Elas ficam separadas. O que você autoriza ao Claude não é compartilhado com outros clientes de IA, e vice-versa.
+  </Accordion>
+  <Accordion title="O servidor MCP geral vai deixar de funcionar?">
+    Não. Ele continua disponível para qualquer cliente MCP, embora com um conjunto de ferramentas mais reduzido.
+  </Accordion>
+  <Accordion title="O Claude pode apagar dados da minha conta?">
+    Só se as permissões concedidas permitirem, e as operações destrutivas passam por controles de segurança e confirmações adicionais. Se quiser evitar isso, não conceda permissões de exclusão.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Servidor MCP da Chateea" icon="server" href="/ia/servidor-mcp-de-chateea">
+    Conecte qualquer cliente MCP, como Cursor ou n8n.
+  </Card>
+  <Card title="Apps MCP para agentes gerenciados" icon="puzzle-piece" href="/pt/ia/apps-mcp-para-agentes-gestionados">
+    Conecte seus agentes ao HubSpot, Notion, Google e muito mais.
+  </Card>
+</CardGroup>

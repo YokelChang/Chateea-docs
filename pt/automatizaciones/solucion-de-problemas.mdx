@@ -1,0 +1,117 @@
+---
+title: "Solução de problemas de fluxos"
+description: "O que revisar quando uma automação não faz o que você esperava."
+icon: "wrench"
+---
+
+Antes de mexer em qualquer coisa, abra o **histórico de execução** do fluxo. Ele mostra quais contatos entraram, em que passo cada um está e onde pararam. Quase sempre a resposta está ali.
+
+## O fluxo não é executado
+
+Revise nesta ordem exata:
+
+<Steps>
+  <Step title="Está publicado?">
+    Se aparece **Rascunho**, ele não roda. É a causa número um.
+  </Step>
+  <Step title="O gatilho corresponde ao que realmente aconteceu?">
+    Um fluxo com o gatilho "formulário enviado" não é ativado se o contato escreveu pelo WhatsApp. Confirme que você está testando o evento certo.
+  </Step>
+  <Step title="O contato atende às condições de entrada?">
+    Se o fluxo exige uma tag e o contato não a tem, ele não entra.
+  </Step>
+  <Step title="Ele já tinha entrado antes?">
+    Se o reingresso está bloqueado e esse contato já passou pelo fluxo, ele não entra de novo. Teste com um contato novo.
+  </Step>
+</Steps>
+
+## É executado, mas a mensagem não chega
+
+| Causa | Como confirmar |
+| --- | --- |
+| A janela de 24 horas do WhatsApp expirou | Veja quando o cliente escreveu pela última vez |
+| O modelo não está aprovado | Confira no gerenciador de modelos |
+| Não há forma de pagamento ativa | Revise **Configurações → Faturamento** |
+| O domínio de e-mail não está verificado | Os e-mails vão para o spam ou não saem |
+| O contato cancelou a inscrição | Aparece marcado na ficha dele |
+| O cliente bloqueou seu número | Não há como ver, mas explica o silêncio total |
+
+## Quem já respondeu continua recebendo mensagens
+
+Falta a **condição de não resposta** nas esperas.
+
+Abra cada ação de espera do fluxo e ative a opção de continuar somente se o contato não tiver respondido. É o ajuste que mais protege a imagem do seu negócio.
+
+<Warning>
+  Se o seu agente de IA está ativo no mesmo canal, adicione também uma ação que tire o contato do fluxo quando a conversa for atribuída a uma pessoa. Caso contrário, o cliente recebe mensagens automáticas enquanto conversa com alguém de verdade.
+</Warning>
+
+## As mensagens saem em horários impróprios
+
+<AccordionGroup>
+  <Accordion title="Revise o fuso horário da conta">
+    Em **Configurações → Perfil da empresa**. Se estiver errado, todo o sistema calcula errado.
+  </Accordion>
+
+  <Accordion title="Adicione janelas de horário permitido">
+    Em cada ação de envio. A mensagem espera até o próximo horário útil em vez de sair de madrugada.
+  </Accordion>
+
+  <Accordion title="Cuidado com as esperas de dias exatos">
+    Uma espera de "3 dias" a partir de um gatilho das 11 da noite entrega às 11 da noite. Use janelas de horário para corrigir.
+  </Accordion>
+</AccordionGroup>
+
+## As variáveis saem vazias ou sem preencher
+
+<AccordionGroup>
+  <Accordion title="Em uma mensagem livre">
+    O contato não tem esse dado. Configure um valor alternativo na variável, por exemplo para usar "olá" quando não houver nome.
+  </Accordion>
+
+  <Accordion title="Em um modelo do WhatsApp">
+    Você está usando campos com nome em vez de variáveis numeradas. Veja [Modelos do WhatsApp](/pt/whatsapp/plantillas).
+  </Accordion>
+
+  <Accordion title="A variável está escrita errada">
+    Um espaço a mais ou uma chave faltando faz com que ela saia como texto literal. Copie do seletor em vez de digitar à mão.
+  </Accordion>
+</AccordionGroup>
+
+## Um contato entrou duas vezes
+
+Ajuste a configuração de **reingresso** do fluxo. Para acompanhamento de leads, quase sempre deve ficar bloqueado.
+
+Se o problema é que existem duas fichas da mesma pessoa, mescle os contatos pela ficha do contato.
+
+## O fluxo travou
+
+Se o histórico mostra contatos parados no mesmo passo há dias:
+
+- **Em uma espera:** veja se a condição de saída nunca se cumpre. Uma espera "até que pague" para um contato que nunca vai pagar fica ali para sempre. Defina um limite de tempo.
+- **Em uma condição:** verifique se os dois ramos têm continuação. Um ramo vazio deixa o contato parado.
+- **Em um envio:** revise o saldo, os modelos e a janela de 24 horas.
+
+## Boas práticas para evitar problemas
+
+<AccordionGroup>
+  <Accordion title="Uma mudança por vez">
+    Se você altera cinco coisas e algo piora, não sabe qual foi.
+  </Accordion>
+
+  <Accordion title="Teste sempre com seu próprio número">
+    Incluindo o teste de que o fluxo para quando o contato responde.
+  </Accordion>
+
+  <Accordion title="Revise o histórico uma vez por semana">
+    Os fluxos quebram em silêncio. Ninguém avisa que pararam de funcionar.
+  </Accordion>
+
+  <Accordion title="Documente o que cada fluxo faz">
+    Um nome descritivo e uma nota interna. Daqui a seis meses você não vai lembrar por que ele existe.
+  </Accordion>
+</AccordionGroup>
+
+## Ainda não funciona?
+
+Escreva para **soporte@mail.chateea.com** (um ticket é aberto) com o nome do fluxo, o que você esperava que acontecesse e uma captura do histórico de execução.

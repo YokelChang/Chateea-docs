@@ -1,0 +1,87 @@
+---
+title: "Test integration actions"
+description: "Run an external app action from the builder, review the response and pin it as a sample."
+icon: "flask"
+---
+
+**Test action** lets you run an external app action directly from the workflow builder, before publishing. The test makes a real call to the connected app, with your input data and your connected account, along the same path the workflow will use in production. So you no longer have to publish, enroll a test contact and review logs to know whether something works.
+
+## Where it's available
+
+- **On every external app action:** searching a contact, creating a card, sending a message, updating a record and any other action from installed integrations.
+- **Real execution:** the call is made to the app with the same connected account the workflow will use.
+- **Visible result:** a side panel shows what was sent, what the app replied and, if it went well, lets you pin that response as a sample.
+
+## Before testing
+
+The test only runs if all of this is true:
+
+- **Connected account:** the integration must be connected (via OAuth or API key) in the action's **Connected account** selector.
+- **Required fields complete:** all of them must have a fixed value or a workflow variable. The test button stays disabled until then.
+- **Data from previous steps available:** if the action uses the result of a previous step, that step must have a saved sample or have been tested. The builder will ask you for one if it's missing.
+- **Connection to the app:** if the app is down or is limiting your requests, the test will fail and you'll see the error code it returns.
+
+## How to run a test
+
+<Steps>
+  <Step title="Set up the action">
+    Open the workflow and click the action you want to test (or add one). Choose the integration and action in the **Apps** tab and fill in all required fields with fixed values, workflow variables or results from previous steps.
+  </Step>
+  <Step title="Click Test action">
+    The **Test action** button becomes active when the requirements are met. When you click it, the test panel opens on the right with a progress indicator.
+  </Step>
+  <Step title="Confirm if the action modifies data">
+    If the action creates or changes information in the app (creating a contact, creating a card, updating a record, sending a message), you'll see a notice saying the test is real and may create or modify data. Click **Yes, run test** to continue or **Cancel** to stop it. For safety, **Cancel** is selected by default, so pressing Enter by accident doesn't run the test.
+  </Step>
+  <Step title="Review the data sent and received">
+    If the call succeeds, the panel shows the **input data** and **output data**. Key fields are highlighted at the top and you can expand the full JSON below.
+  </Step>
+  <Step title="Pin the sample">
+    Click **Use as sample** to pin the response structure. All its fields, including lists and nested objects, become available to following steps and conditions.
+  </Step>
+  <Step title="Save and continue">
+    Save the action. If the test failed, fix the flagged field in the settings and test again: you can repeat the test as many times as you need.
+  </Step>
+</Steps>
+
+<Warning>
+  Tests are real calls. If you test actions that create records or send messages in your production account, use clearly labeled test data and delete it afterward in the external app.
+</Warning>
+
+## How to read the test panel
+
+| Area | What it shows |
+| --- | --- |
+| **Status header** | The result (success, error or in progress), the HTTP status code and the call duration. |
+| **Input data** | What was actually sent to the app, with variables already substituted. Use it to check that each variable took the expected value. |
+| **Output data** | The response as the app returned it, with key fields highlighted and the full JSON expandable. |
+
+If the test succeeds, **Use as sample** appears at the bottom of the panel. If it fails, you'll see a card with the error details so you know what to fix.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does the test make real changes in the external app?">
+    Yes. It's a real call, which is why actions that create or modify data ask for confirmation before running.
+  </Accordion>
+  <Accordion title="Why is the Test action button disabled?">
+    A requirement is missing: the account isn't connected, there are empty required fields or a previous step you depend on has no saved sample.
+  </Accordion>
+  <Accordion title="What is Use as sample for?">
+    It pins the response structure so you can use any of its fields in following steps and in workflow conditions.
+  </Accordion>
+  <Accordion title="How many times can I repeat the test?">
+    As many as you need. Fix the field with the error and test again.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="HubSpot in workflows" icon="address-book" href="/en/automatizaciones/hubspot-en-flujos-de-trabajo">
+    An example of an integration with actions you can test.
+  </Card>
+  <Card title="Workflow troubleshooting" icon="circle-question" href="/en/automatizaciones/solucion-de-problemas">
+    What to check when a workflow doesn't behave as expected.
+  </Card>
+</CardGroup>

@@ -1,0 +1,180 @@
+---
+title: "Klaviyo em fluxos de trabalho"
+description: "Sincronize perfis, listas, segmentos e inscrições do Klaviyo e envie campanhas em rascunho pelos seus fluxos."
+icon: "envelope"
+---
+
+O Klaviyo é uma plataforma de marketing por e-mail e SMS organizada em torno de **perfis** (fichas de cliente com o status de inscrição), **listas**, **segmentos** (grupos dinâmicos conforme condições) e **métricas** (eventos como “Placed Order” ou “Viewed Product”). A integração leva tudo isso para os seus fluxos de trabalho da Chateea: uma nova inscrição no Klaviyo pode virar um contato na hora, a entrada em um segmento VIP pode avisar sua equipe, e um fluxo pode criar perfis, gerenciar inscrições ou enviar uma campanha preparada no Klaviyo.
+
+## Como funciona a integração
+
+- **Gatilhos (do Klaviyo para a Chateea):** quatro gatilhos que consultam o Klaviyo a cada 5 minutos e processam em ordem os registros novos desde a última consulta.
+- **Ações (da Chateea para o Klaviyo):** dezessete ações para o ciclo de vida do perfil, listas, segmentos, tags e campanhas.
+
+<Note>
+  Todos os gatilhos e ações do Klaviyo são **premium**: cada execução é descontada da carteira da sua conta. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios). O uso do seu plano do Klaviyo (perfis ativos, créditos de SMS) é cobrado diretamente pelo Klaviyo.
+</Note>
+
+## Para que serve
+
+- **Quase em tempo real:** os gatilhos verificam o Klaviyo a cada 5 minutos, sem configurar webhooks.
+- **Ciclo completo do perfil:** criar, atualizar, buscar, inscrever e cancelar inscrição como ações separadas.
+- **Consentimento respeitado:** a inscrição trata o e-mail e o SMS separadamente, como exigem o Klaviyo e normas como TCPA, GDPR ou CASL.
+- **Buscas durante a execução:** encontre listas, segmentos e campanhas pelo nome sem digitar IDs fixos.
+- **Tags organizadas:** gerencie as tags de listas e segmentos pelos seus fluxos.
+- **Campanhas acionadas pelo seu fluxo:** envie uma campanha em rascunho no momento certo.
+
+## Conectar o Klaviyo
+
+A conexão é feita por OAuth.
+
+<Steps>
+  <Step title="Adicione um passo do Klaviyo">
+    Vá em **Automação → Fluxos de trabalho**, abra ou crie um fluxo e procure **Klaviyo** na aba **Aplicativos**. Escolha qualquer gatilho ou ação.
+  </Step>
+  <Step title="Conecte sua conta">
+    Clique em **Conectar sua conta**. Na tela de autorização do Klaviyo, revise as permissões (contas, campanhas, eventos, listas, métricas, perfis, segmentos, inscrições e tags) e clique em **Allow**.
+  </Step>
+  <Step title="Volte ao fluxo">
+    Você volta ao construtor e o painel mostrará **Conectado**.
+  </Step>
+</Steps>
+
+Você também pode conectá-lo em **Configurações → Integrações**: procure **Klaviyo**, clique em **Conectar** e conclua a autorização.
+
+## Gatilhos
+
+| Gatilho | Quando é acionado |
+| --- | --- |
+| **Novo evento** | Quando um evento de qualquer métrica é registrado em um perfil. Você pode filtrar por métrica (por exemplo Placed Order, Viewed Product ou um evento personalizado). |
+| **Novo perfil** | Quando um perfil é criado no Klaviyo. Retorna o perfil completo, com o status de inscrição em e-mail e SMS. |
+| **Perfil adicionado a uma lista** | Quando um perfil entra em uma lista. Você pode filtrar por lista. |
+| **Perfil adicionado a um segmento** | Quando um perfil atende pela primeira vez às condições de um segmento. Você pode filtrar por segmento. |
+
+## Ações
+
+### Perfis
+
+| Ação | Para que serve |
+| --- | --- |
+| **Criar perfil** | Cria um perfil com dados do fluxo. Não o inscreve: use **Inscrever perfil** se você tiver o consentimento explícito. |
+| **Atualizar perfil** | Atualiza um perfil por ID ou e-mail. Não altera o consentimento. |
+| **Buscar perfil** | Busca um perfil por e-mail ou telefone e o retorna se existir. |
+| **Inscrever perfil** | Inscreve o perfil em e-mail, SMS ou ambos com consentimento explícito. Cada canal é tratado separadamente. |
+| **Cancelar inscrição do perfil** | Cancela a inscrição do perfil no e-mail, no SMS ou em ambos. |
+
+### Listas
+
+| Ação | Para que serve |
+| --- | --- |
+| **Criar lista** | Cria uma lista com o nome indicado e retorna o ID. |
+| **Buscar lista** | Busca uma lista pelo nome. |
+| **Adicionar perfil a uma lista** | Adiciona um perfil existente a uma lista (só a participação, não altera o consentimento). |
+| **Remover perfil de uma lista** | Tira um perfil de uma lista (só a participação). |
+
+### Segmentos e tags
+
+| Ação | Para que serve |
+| --- | --- |
+| **Buscar segmento** | Busca um segmento pelo nome e retorna o ID. |
+| **Buscar tags** | Lista as tags da conta, com filtro opcional por nome. |
+| **Adicionar tag a uma lista** | Atribui uma ou várias tags a uma lista. |
+| **Remover tag de uma lista** | Remove uma ou várias tags de uma lista. |
+| **Adicionar tag a um segmento** | Atribui uma ou várias tags a um segmento. |
+| **Remover tag de um segmento** | Remove uma ou várias tags de um segmento. |
+
+### Campanhas
+
+| Ação | Para que serve |
+| --- | --- |
+| **Buscar campanhas** | Lista as campanhas da conta, útil para encontrar o rascunho que você quer enviar. |
+| **Enviar campanha** | Envia imediatamente uma campanha em rascunho. Os destinatários, o assunto e o conteúdo são configurados no Klaviyo. |
+
+## Exemplo: gatilho Perfil adicionado a uma lista
+
+<Steps>
+  <Step title="Adicione o gatilho">
+    No fluxo, clique em **Adicionar gatilho**, entre em **Aplicativos**, procure **Klaviyo** e escolha **Perfil adicionado a uma lista**.
+  </Step>
+  <Step title="Configure">
+    Escolha a conta conectada (ela é selecionada automaticamente se você tiver só uma), dê um nome claro como “Novo membro da lista VIP” e, em **Filtros → Lista**, escolha a lista que quer monitorar. Adicione mais filtros se precisar.
+  </Step>
+  <Step title="Teste">
+    Clique em **Buscar registros novos**, escolha um em **Registros: selecionar referência de atribuição** para definir os campos do perfil e clique em **Salvar gatilho**.
+  </Step>
+</Steps>
+
+Se não aparecerem registros, adicione manualmente um perfil à lista no Klaviyo e busque novamente.
+
+## Exemplo: ação Enviar campanha
+
+<Steps>
+  <Step title="Prepare o rascunho no Klaviyo">
+    **Enviar campanha** só dispara o envio, não redige a campanha. Crie a campanha no Klaviyo com destinatários, assunto e conteúdo, e deixe-a em rascunho sem enviar.
+  </Step>
+  <Step title="Adicione a ação">
+    No fluxo, clique em **Adicionar**, entre em **Aplicativos**, escolha **Klaviyo** e depois **Enviar campanha**.
+  </Step>
+  <Step title="Configure">
+    Escolha a conta onde está o rascunho, dê um nome (por exemplo “Envio do dia do lançamento”) e selecione a campanha. Só aparecem as campanhas em rascunho.
+  </Step>
+  <Step title="Teste com cuidado">
+    Ao clicar em **Testar ação**, a campanha é enviada de verdade ao público dela. Use uma lista de teste pequena no rascunho antes de fazer isso em produção. Depois, salve a ação e teste o fluxo completo antes de publicá-lo.
+  </Step>
+</Steps>
+
+<Warning>
+  Testar **Enviar campanha** envia a campanha real. Nunca teste com o público completo.
+</Warning>
+
+## Exemplos de uso
+
+### Levar para a Chateea cada nova inscrição do Klaviyo
+
+- **Gatilho:** Novo perfil.
+- **Ação:** Buscar contato por e-mail.
+- **Se não existir:** Criar contato com o e-mail, telefone, nome, localização e propriedades do perfil.
+- **Se existir:** Atualizar contato e marcar a origem como Klaviyo.
+
+Em menos de cinco minutos, quem se inscreveu em um pop-up do seu site já é um contato com um responsável atribuído.
+
+### Alerta quando um cliente entra no segmento VIP
+
+- **Gatilho:** Perfil adicionado a um segmento (filtrado para o segmento VIP, por exemplo clientes que gastaram mais de um certo valor em 90 dias).
+- **Ações:** Buscar contato por e-mail, aplicar a tag “VIP” e enviar uma notificação interna ao responsável.
+
+### Inscrição que respeita o consentimento
+
+- **Gatilho:** Formulário enviado com e-mail, telefone e duas caixas separadas de consentimento (e-mail e SMS).
+- **Ações:** Buscar perfil por e-mail; se não existir, Criar perfil; depois **Inscrever perfil**, passando cada consentimento separadamente. Opcionalmente, **Adicionar perfil a uma lista** de boas-vindas.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Os gatilhos são instantâneos?">
+    Não. Eles consultam o Klaviyo a cada 5 minutos e retornam em ordem os registros novos desde a última consulta.
+  </Accordion>
+  <Accordion title="O e-mail e o SMS são inscritos juntos?">
+    Não. O Klaviyo registra cada consentimento separadamente. **Inscrever perfil** permite inscrever só em e-mail, só em SMS ou em ambos. Reflita sempre o que a pessoa aceitou.
+  </Accordion>
+  <Accordion title="Posso atualizar propriedades e inscrever em um único passo?">
+    Não. O Klaviyo exige operações separadas. Use primeiro **Inscrever perfil** e depois **Atualizar perfil**.
+  </Accordion>
+  <Accordion title="O que o gatilho Novo evento retorna?">
+    O nome da métrica, a data do evento, as propriedades dele e o perfil associado (e-mail, telefone, ID e propriedades personalizadas). Use o filtro de métrica para ficar só com o evento que interessa.
+  </Accordion>
+  <Accordion title="Qual é a diferença entre as tags e as listas e segmentos?">
+    As tags são metadados para organizar listas e segmentos; não contêm perfis. Use-as para classificar, por exemplo, “boas-vindas”, “reativação” ou “black-friday”.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="HubSpot em fluxos de trabalho" icon="address-book" href="/pt/automatizaciones/hubspot-en-flujos-de-trabajo">
+    Crie, busque e associe contatos do HubSpot.
+  </Card>
+  <Card title="Testar ações de integrações" icon="flask" href="/pt/automatizaciones/probar-acciones-de-integraciones">
+    Valide cada ação com dados reais antes de publicar.
+  </Card>
+</CardGroup>

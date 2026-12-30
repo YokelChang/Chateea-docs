@@ -1,0 +1,160 @@
+---
+title: "Gatilhos programados para agentes gerenciados"
+description: "Faça um agente gerenciado ser executado sozinho uma vez, em intervalos ou com uma expressão cron."
+icon: "clock"
+---
+
+Os gatilhos programados fazem um agente gerenciado ser executado sozinho, em uma data e hora específicas ou de forma recorrente. Você pode programá-lo uma vez, repeti-lo a cada certo intervalo ou usar uma expressão cron para horários mais precisos. Depois que o agente é publicado, a Chateea o executa por completo (instruções, habilidades e ações do CRM) sem que ninguém precise iniciá-lo.
+
+São úteis para trabalho operacional repetitivo: revisões periódicas, lembretes, resumos semanais, limpezas do CRM ou relatórios antes de uma reunião.
+
+## O que você pode programar
+
+Um gatilho programado pode iniciar o agente:
+
+- **Uma vez**, em uma data e hora específicas.
+- **De forma recorrente**, a cada certo intervalo.
+- **Conforme uma expressão cron** personalizada.
+- **Conforme um horário descrito em linguagem natural** ao construtor do agente.
+
+Cada execução programada roda o agente completo, com suas instruções, habilidades configuradas e ações do CRM.
+
+## Vantagens
+
+- **Execução sem intervenção:** o agente trabalha sozinho, sem que ninguém o inicie.
+- **Horários flexíveis:** uma vez, por intervalo ou com cron avançado.
+- **Controle da recorrência:** limite as execuções a certos dias da semana e defina quando termina.
+- **Vários horários por agente:** o mesmo agente pode ter cadências diferentes.
+- **Fuso horário local:** os horários usam o fuso da sua conta.
+- **Visibilidade:** cada execução fica registrada na atividade do agente.
+
+## Modos de programação
+
+### Uma vez
+
+Use quando o agente deve ser executado uma única vez. Por exemplo: uma revisão de fim de mês, um lembrete pontual, preparar um relatório antes de uma reunião ou fazer uma atualização programada no CRM. Não se repete depois de executado.
+
+### Definir intervalo
+
+Use para uma cadência regular. As unidades disponíveis são **minutos**, **horas**, **dias**, **semanas** e **meses**. Além disso, você pode:
+
+- Limitá-lo a **dias específicos da semana**.
+- Definir uma **condição de término** (veja abaixo).
+
+Exemplo: executar o agente terça, quarta e quinta às 9:00 da manhã até o fim do mês.
+
+### Expressão cron
+
+Para horários avançados que um intervalo padrão não cobre. É a melhor opção se você já conhece a sintaxe cron.
+
+```text
+0 9 * * 1-5   (todos os dias úteis às 9:00)
+```
+
+<Warning>
+  Revise a expressão cron com cuidado antes de publicar o agente para confirmar que ela representa o horário que você quer.
+</Warning>
+
+## Condições de término de um horário recorrente
+
+| Condição | Quando usar |
+| --- | --- |
+| **Nunca** | O horário continua ativo até você alterá-lo ou excluí-lo |
+| **Em uma data específica** | Iniciativas com prazo, como uma campanha mensal |
+| **Depois de um número de execuções** | Quando o agente deve rodar uma quantidade conhecida de vezes |
+
+## Vários horários no mesmo agente
+
+Você não precisa duplicar um agente para ter cadências diferentes. Um único agente pode, por exemplo:
+
+- Fazer uma revisão diária de contas.
+- Gerar um resumo semanal.
+- Executar uma revisão extra, uma única vez, no fim do mês.
+
+Cada horário é configurado separadamente na área de **Gatilhos** do agente.
+
+## Programar em linguagem natural
+
+Você também pode pedir o horário ao construtor do agente com uma frase, por exemplo:
+
+```text
+Execute este agente terça, quarta e quinta às 9 da manhã até o fim do mês.
+```
+
+O construtor interpreta a cadência e configura o gatilho. Antes de publicar, confira se datas, horas, dias e condição de término correspondem ao que você pediu.
+
+## Fuso horário
+
+Os gatilhos programados usam o **fuso horário da sua conta**. Verifique-o antes de publicar, principalmente se sua equipe trabalha em regiões diferentes, se você atende contatos em vários fusos, se o horário precisa coincidir com seu horário comercial ou se há um prazo preciso.
+
+## Gatilho programado ou agendador de fluxos de trabalho
+
+Os dois servem para automatizar por tempo, mas iniciam coisas diferentes:
+
+- Um **gatilho programado** inicia um **agente gerenciado**, que raciocina e executa suas instruções, habilidades e ações do CRM.
+- O **gatilho Agendador** da **Automação** inicia um **fluxo de trabalho** com ações e lógica fixas.
+
+Use o agente quando a tarefa exige critério; use o fluxo de trabalho quando o processo é sempre o mesmo passo a passo.
+
+## Configurar um gatilho programado
+
+<Steps>
+  <Step title="Abra o agente">
+    Entre em **IA → Agent Studio**, abra o agente gerenciado que você quer programar e clique em **Editar agente**.
+  </Step>
+  <Step title="Adicione o gatilho">
+    Clique em **Adicionar gatilho** (Add trigger) e escolha **Programação** (Schedule).
+  </Step>
+  <Step title="Escolha o modo">
+    Selecione **Uma vez**, **Definir intervalo** ou **Expressão cron**.
+  </Step>
+  <Step title="Configure o horário">
+    - **Uma vez:** escolha a data e a hora.
+    - **Intervalo:** digite o intervalo, escolha a unidade (minutos, horas, dias, semanas ou meses), marque os dias da semana se precisar e defina a condição de término.
+    - **Cron:** digite a expressão que representa o horário.
+  </Step>
+  <Step title="Revise o fuso horário">
+    Confirme que o horário faz sentido conforme o fuso da sua conta. Se o agente precisar de outra cadência, adicione outro horário.
+  </Step>
+  <Step title="Publique o agente">
+    O horário é ativado ao publicar. A partir daí, não é preciso iniciá-lo manualmente.
+  </Step>
+</Steps>
+
+## Acompanhamento das execuções
+
+Cada execução programada fica registrada na [atividade do agente](/pt/ia/actividad-de-agentes-gestionados). Use-a para confirmar que o agente rodou e para investigar caso uma ação esperada não tenha acontecido. Para mais detalhes de cada passo, consulte os [registros de agentes](/ia/registros-de-agentes).
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Um gatilho programado executa o agente completo?">
+    Sim. Cada execução roda as instruções, habilidades e ações do CRM do agente, como em uma execução ao vivo.
+  </Accordion>
+  <Accordion title="O agente precisa estar publicado?">
+    Sim. Publicar o agente é o que ativa o horário.
+  </Accordion>
+  <Accordion title="Qual fuso horário é usado?">
+    O fuso horário configurado na sua conta.
+  </Accordion>
+  <Accordion title="Um agente pode ter mais de um horário?">
+    Sim. Você pode adicionar vários horários com cadências diferentes.
+  </Accordion>
+  <Accordion title="Posso limitar um horário recorrente a certos dias?">
+    Sim. Os horários por intervalo podem ser limitados a dias específicos da semana.
+  </Accordion>
+  <Accordion title="Posso parar um horário recorrente automaticamente?">
+    Sim. Ele pode continuar indefinidamente, terminar em uma data ou parar após um número de execuções.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Gatilhos de agendamento" icon="calendar-check" href="/pt/ia/disparadores-de-citas-agentes-gestionados">
+    Inicie um agente quando um agendamento for reservado ou alterado.
+  </Card>
+  <Card title="Atividade dos agentes gerenciados" icon="list-check" href="/pt/ia/actividad-de-agentes-gestionados">
+    Acompanhe cada execução e depure problemas.
+  </Card>
+</CardGroup>

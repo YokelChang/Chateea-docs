@@ -1,0 +1,130 @@
+---
+title: "Importe comandos cURL na chamada de API"
+description: "Transforme um comando cURL em uma chamada de API configurada dentro do seu agente do Agent Studio."
+icon: "terminal"
+---
+
+A opção **Importar cURL** da ferramenta de chamada de API no Agent Studio transforma um comando cURL em uma solicitação configurada com um único colar. Ela preenche automaticamente o método, a URL, os cabeçalhos e o corpo, então você não precisa copiar cada valor à mão da documentação da API ou dos seus testes.
+
+## Para que serve
+
+- **Configure APIs mais rápido:** cole o comando e os campos se preenchem sozinhos.
+- **Trabalhe como um desenvolvedor:** traga solicitações da documentação, do terminal ou da sua ferramenta de testes de API.
+- **Menos erros de cópia:** evite passar campo por campo o método, a URL, os cabeçalhos e o corpo.
+- **Revisão simples:** ao reabrir a janela de importação, você vê a configuração atual reconstruída como cURL.
+- **Aceita padrões comuns:** redirecionamentos, autenticação básica, corpos de várias linhas e quebras de linha com barra invertida.
+
+## Onde é usado
+
+Importar cURL fica no painel de configuração da ferramenta **Chamada de API**, que você pode usar em:
+
+- Um **nó Agente de IA**, onde a chamada de API é uma ferramenta que o agente usa quando precisa.
+- Um **nó Sequencial**, onde a chamada de API é um passo fixo do processo.
+
+## O que é preenchido automaticamente
+
+| É preenchido | Tipos de corpo detectados | Padrões de cURL compatíveis |
+| --- | --- | --- |
+| Método HTTP | JSON | `--location` (redirecionamentos) |
+| URL do endpoint | HTML | `-u` (autenticação básica) |
+| Cabeçalhos | XML | Corpos de várias linhas |
+| Corpo da solicitação | Texto e Form Data | Continuação de linha com `\` |
+
+Exemplo de comando que você pode colar:
+
+```bash
+curl --location 'https://api.ejemplo.com/v1/clientes' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer TU_TOKEN' \
+  --data '{"email": "cliente@ejemplo.com"}'
+```
+
+## Como importar um comando cURL
+
+<Steps>
+  <Step title="Abra o agente">
+    Vá em **IA → Agent Studio** e abra o agente (ou crie um novo, se sua conta permitir).
+  </Step>
+  <Step title="Confirme o gatilho">
+    O agente precisa ter um gatilho de início, como **Mensagem de chat**, **Formulário enviado**, **Tag do contato** ou **Fluxos de trabalho**.
+  </Step>
+  <Step title="Adicione a chamada de API">
+    Adicione um nó **Agente de IA** ou **Sequencial** e, dentro dele, a ferramenta ou o passo **Chamada de API**. Abra o painel de configuração.
+  </Step>
+  <Step title="Importe o cURL">
+    Clique em **Importar cURL**, cole o comando no campo **Comando cURL** e clique em **Importar**.
+  </Step>
+  <Step title="Revise os campos">
+    Confira o método, a URL, os cabeçalhos, o corpo, o tipo de corpo, o nome da variável e, se estiver em um nó Agente de IA, as instruções. Faça as mudanças necessárias.
+  </Step>
+  <Step title="Salve e teste">
+    Clique em **Salvar** e use **Testar** para verificar a chamada antes de publicar. O emulador de chat e a linha do tempo de execução mostram a resposta passo a passo.
+  </Step>
+  <Step title="Publique">
+    Quando tudo funcionar, clique em **Publicar**.
+  </Step>
+</Steps>
+
+## O que revisar depois de importar
+
+| Campo | O que conferir |
+| --- | --- |
+| **Instruções** | Que descrevam o que a chamada faz e quando o agente deve usá-la (em nós Agente de IA). |
+| **Nome da variável** | Onde a resposta da API será salva. |
+| **Endpoint** | Se o método e a URL estão corretos. |
+| **Cabeçalhos** | Se estão os necessários, como o tipo de conteúdo ou a autorização. |
+| **Corpo** | O conteúdo e o formato. |
+| **Credenciais** | Se há tokens, senhas ou chaves que você deve substituir, remover ou proteger. |
+| **Variáveis** | Se você precisa de dados dinâmicos do contato, da conversa ou de passos anteriores. |
+
+<Warning>
+Comandos cURL copiados de testes costumam incluir tokens ou chaves reais. Sempre revise esses valores antes de salvar e não compartilhe capturas de tela da configuração.
+</Warning>
+
+## Sincronização nos dois sentidos
+
+Se você reabrir **Importar cURL** depois de configurar a chamada, verá a configuração atual convertida em um comando cURL. Você pode editá-lo e importá-lo de novo. É útil para:
+
+- Verificar o formato da solicitação.
+- Compará-la com a documentação da API externa.
+- Editar rapidamente cabeçalhos ou o corpo.
+- Resolver problemas antes de publicar.
+
+## Chamada de API x API pública do Agent Studio
+
+- A **ferramenta Chamada de API** faz seu agente chamar um sistema externo enquanto é executado: consultar dados, enviar informações ou iniciar um processo fora da Chateea.
+- A **[API pública do Agent Studio](/pt/ia/api-publica-agent-studio)** faz o contrário: permite que um aplicativo externo liste, consulte e execute seus agentes em produção sem entrar na Chateea.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso editar a chamada depois de importar?">
+    Sim. Revise e ajuste os campos antes de salvar ou testar.
+  </Accordion>
+  <Accordion title="Aceita comandos de várias linhas?">
+    Sim. Aceita corpos de várias linhas e continuação de linha com barra invertida.
+  </Accordion>
+  <Accordion title="Posso usar variáveis depois de importar?">
+    Sim. Adicione variáveis do Agent Studio onde precisar de valores dinâmicos. Consulte [Variáveis e valores personalizados](/ia/variables-y-valores-personalizados-agent-studio).
+  </Accordion>
+  <Accordion title="A solicitação importada não funciona. O que verifico?">
+    A URL, o método, os cabeçalhos, os valores de autorização, o corpo, o tipo de corpo e as variáveis. Depois teste o agente de novo.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="API pública do Agent Studio" icon="code" href="/pt/ia/api-publica-agent-studio">
+    Execute seus agentes a partir de outros sistemas.
+  </Card>
+  <Card title="Nó sequencial" icon="list-ol" href="/ia/nodo-secuencial-agent-studio">
+    Use chamadas de API como passos fixos.
+  </Card>
+  <Card title="Nó Agente de IA" icon="robot" href="/ia/nodo-agente-ia-agent-studio">
+    Use chamadas de API como ferramenta.
+  </Card>
+  <Card title="Teste e depure agentes" icon="bug" href="/ia/probar-y-depurar-agentes-agent-studio">
+    Revise a resposta da API passo a passo.
+  </Card>
+</CardGroup>

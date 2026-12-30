@@ -1,0 +1,148 @@
+---
+title: "Vapi in workflows"
+description: "Launch Vapi AI calls and chats, upload knowledge files, and start workflows with Vapi events."
+icon: "phone"
+---
+
+Vapi is an AI voice and chat assistant platform. By connecting it to your Chateea workflows you can launch AI calls and chats, upload knowledge files to your assistants, and clean up call data, all from an automation and without webhooks or external connectors. You can also start workflows when something happens in Vapi, such as a new call.
+
+The integration works both ways:
+
+- **From Vapi to Chateea (triggers):** an event in Vapi, such as a new call, starts a workflow.
+- **From Chateea to Vapi (actions):** an event in your CRM, such as a form submission, launches a call, a chat, or a file upload in Vapi.
+
+## What it’s for
+
+- **Qualify leads instantly:** automatically call whoever just filled out a form.
+- **CRM and AI in sync:** move opportunities based on the outcome of the AI conversation.
+- **Fewer no-shows:** confirm appointments with reminder calls.
+- **Better-informed assistants:** upload documents to improve their answers.
+- **Less manual work:** no webhooks or Zapier in between.
+
+## Before you start
+
+- Access to **Automation → Workflows**.
+- An active Vapi account and its **private API key**.
+
+To get the key, go to [dashboard.vapi.ai](https://dashboard.vapi.ai), open the **Account** menu, click **API Keys**, generate a key if needed, and copy your **Private API Key**.
+
+<Note>
+  Vapi triggers and actions are **premium**: each run is deducted from your account’s wallet. See the current rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios). Vapi usage (minutes, assistants, etc.) is billed by Vapi in your Vapi account.
+</Note>
+
+## Connect your Vapi account
+
+- **From the workflow:** in **Automation → Workflows**, add any Vapi trigger or action, click **Connect now**, and authorize your account with the API key.
+- **From settings:** go to **Settings → Integrations**, select **Vapi**, click **Connect**, and complete authentication.
+
+Once connected, the Vapi steps load automatically in the builder.
+
+## Triggers (from Vapi to Chateea)
+
+| Trigger | When it fires |
+| --- | --- |
+| **New assistant** | When an AI assistant is created in Vapi. |
+| **New call** | When a call starts in Vapi. |
+| **New file** | When a knowledge file is uploaded to Vapi. |
+
+These triggers check Vapi every **5 minutes**. Use filters if you want to limit which events enroll contacts in the workflow.
+
+## Actions (from Chateea to Vapi)
+
+| Action | What it does |
+| --- | --- |
+| **Create call** | Starts an AI voice call. |
+| **Create chat** | Opens an AI chat session. |
+| **Upload file** | Uploads a knowledge file for your assistants. |
+| **Delete call data** | Deletes the data saved for a call. |
+| **Delete chat data** | Deletes the data of a chat session. |
+| **Delete file** | Deletes a knowledge file. |
+| **Update call name** | Changes a call’s metadata. |
+| **Search call** | Retrieves a call’s details by its ID. |
+
+### Files supported by Upload file
+
+Each **Upload file** step uploads **a single file**. If you need several, add several steps in a row. Supported formats:
+
+| Type | Extensions |
+| --- | --- |
+| Text and logs | .md, .txt, .log |
+| Documents | .pdf, .doc, .docx |
+| Data | .csv, .tsv, .json, .xml, .yaml, .yml |
+| Web and code | .html, .css, .js, .ts |
+
+## Concurrent call limits
+
+Each Vapi account includes **10 concurrent calls** by default. If more are launched, the extra ones are queued and retried when a slot opens up. For example, if 25 calls are launched at once, 10 start right away and 15 wait.
+
+You can raise this limit in your Vapi dashboard, under **Settings → Billing → Reserved Concurrency** (Vapi may charge for it separately). Vapi also applies request limits to its API depending on your plan.
+
+<Tip>
+  In high-volume campaigns, don’t launch hundreds of calls at once. Add **Wait** steps, stagger the sends, and check the execution history to catch API errors.
+</Tip>
+
+## Supported phone numbers
+
+For now, only **numbers bought directly in Vapi** work. Chateea numbers, numbers from other phone providers, and imported numbers aren’t supported. If you try to call with an unsupported number, the call will fail.
+
+## Set up Vapi in a workflow
+
+<Steps>
+  <Step title="Create or open a workflow">
+    Go to **Automation → Workflows** and create a workflow or open an existing one.
+  </Step>
+  <Step title="Choose the trigger">
+    For example **Form submitted**, **Appointment created**, or **Pipeline stage changed**.
+  </Step>
+  <Step title="Add the Vapi action">
+    For example **Create call**.
+  </Step>
+  <Step title="Map the dynamic data">
+    Use values such as `{{contact.first_name}}`, `{{contact.phone}}`, `{{opportunity.name}}`, or your custom values.
+  </Step>
+  <Step title="Add conditions or waits">
+    Add the conditions or **Wait** steps your process needs.
+  </Step>
+  <Step title="Test and publish">
+    Test the workflow in draft and, once everything works, click **Publish**.
+  </Step>
+</Steps>
+
+## Use examples
+
+- **Immediate qualification:** Form submitted, then **Create call**. If the AI qualifies the lead, move the opportunity to the sales stage; if not, add it to a nurture campaign.
+- **AI appointment reminder:** Appointment created, **Wait** until before the appointment, and **Create call**. If there’s no answer, send a reminder SMS.
+- **Welcome assistant:** Deal won, **Upload file** (the welcome PDF), **Create chat**, and an internal notification.
+- **Data cleanup:** Deal lost, **Search call**, **Delete call data**, and **Delete chat data**.
+
+## Where to see the call details
+
+Chateea confirms that the call started. The full detail is stored in your **Vapi dashboard**: transcript, duration, latency, logs of the AI interaction, recording (if enabled), call outcome and status, and assistant analytics.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="How many concurrent calls can I make?">
+    10 per Vapi account by default. You can raise it with **Reserved Concurrency** in Vapi billing or with their enterprise plan.
+  </Accordion>
+  <Accordion title="Can I upload several files in one step?">
+    No. Each **Upload file** step takes one file. Add several steps if you need more.
+  </Accordion>
+  <Accordion title="Can I use my own phone numbers?">
+    Not for now. Only numbers bought inside Vapi work.
+  </Accordion>
+  <Accordion title="What are the most common errors?">
+    Concurrent call limit reached, unsupported number, disconnected integration, misconfigured assistant, invalid phone format, or API request limit exceeded.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Manus in workflows" icon="robot" href="/en/automatizaciones/manus-en-flujos-de-trabajo">
+    Create and continue AI tasks from your workflows.
+  </Card>
+  <Card title="Test integration actions" icon="flask" href="/en/automatizaciones/probar-acciones-de-integraciones">
+    Validate each action with real data before publishing.
+  </Card>
+</CardGroup>

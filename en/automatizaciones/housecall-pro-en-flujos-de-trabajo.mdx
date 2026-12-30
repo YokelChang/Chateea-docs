@@ -1,0 +1,166 @@
+---
+title: "Housecall Pro in workflows"
+description: "Automate confirmations, reviews and customers with Housecall Pro jobs, estimates and leads."
+icon: "screwdriver-wrench"
+---
+
+Housecall Pro is a field service management platform that home service businesses (HVAC, plumbing, electrical, cleaning, landscaping, pest control and more) use to organize jobs, customers, scheduling, estimates, invoices and payments. When you connect it to your Chateea workflows, every scheduled job can send a confirmation, every finished job can ask for a review, every schedule change can notify the customer and your team, and leads from your website can reach Housecall Pro as customers ready to be quoted.
+
+## How the integration works
+
+- **Triggers (from Housecall Pro to Chateea):** nine triggers for the lifecycle of jobs, estimates, leads and customers.
+- **Actions (from Chateea to Housecall Pro):** fourteen actions for customers, addresses, jobs, appointments, estimates and leads.
+
+<Note>
+  Housecall Pro triggers and actions are **premium**: each execution is deducted from your account wallet. Check current rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios). Your Housecall Pro plan usage is billed directly by Housecall Pro.
+</Note>
+
+## Connect Housecall Pro
+
+The connection uses an API key. To generate it, sign in to Housecall Pro, click the **My Apps** icon at the top right, choose **Go to App Store**, open the **API Key Management** app, click **Generate API Key**, give it a name (for example “Chateea workflows”) and assign **Full Access** permissions. Copy the value.
+
+<Steps>
+  <Step title="Add a Housecall Pro step">
+    Go to **Automation → Workflows**, open or create a workflow and search for **Housecall Pro** in the **Apps** tab. Choose a trigger or an action.
+  </Step>
+  <Step title="Connect your account">
+    Click **Connect your account**, paste the API key into the connection window and click **Save**. The panel will show **Connected**.
+  </Step>
+</Steps>
+
+You can also connect it from **Settings → Integrations**: find **Housecall Pro**, click **Connect**, paste the key and save.
+
+## Triggers
+
+Triggers check Housecall Pro periodically and process new records since the last check, in order. Creation triggers check every **5 minutes**; scheduling, completion and cancellation triggers check every **10 minutes**.
+
+### Jobs
+
+| Trigger | When it fires |
+| --- | --- |
+| **Job created** (5 min) | When a job is created. Returns the job with the customer's data. |
+| **Job scheduled** (10 min) | When a job is scheduled or its time changes. |
+| **Job finished** (10 min) | When a job is marked as completed. Ideal for reviews, receipts, surveys and upsells. |
+| **Job canceled** (10 min) | When a job is canceled. Pair it with rescheduling messages and team alerts. |
+
+### Estimates
+
+| Trigger | When it fires |
+| --- | --- |
+| **Estimate created** (5 min) | When an estimate is created. |
+| **Estimate scheduled** (10 min) | When the estimate visit is scheduled or rescheduled. |
+| **Estimate finished** (10 min) | When the estimate visit is completed, useful for sending the final quote to the customer. |
+
+### Leads and customers
+
+| Trigger | When it fires |
+| --- | --- |
+| **Lead created** (5 min) | When a new lead is recorded. Ideal for qualifying or assigning it. |
+| **Customer created** (5 min) | When a customer is created, whether manually, by import or from another integration. |
+
+## Actions
+
+### Customers
+
+| Action | What it's for |
+| --- | --- |
+| **Create customer** | Creates a customer. Required: first and last name. Optional: email, company, mobile and landline. Returns the customer ID. |
+| **Get customer details** | Retrieves a customer's full record by ID. |
+| **Update customer** | Updates an existing customer's data. |
+| **Search customers** | Searches customers by email, phone, name or other data. Use it before creating to avoid duplicates. |
+| **Get customer address** | Retrieves a customer's saved address. |
+| **Create customer address** | Adds an address to an existing customer. |
+
+### Jobs
+
+| Action | What it's for |
+| --- | --- |
+| **Create job** | Creates a job for an existing customer. |
+| **Get job details** | Retrieves a job's full record by ID. |
+| **Create job appointment** | Schedules an appointment on an existing job. |
+| **Update job appointment** | Changes an appointment's time, assignment or details. |
+
+### Estimates and leads
+
+| Action | What it's for |
+| --- | --- |
+| **Create estimate** | Creates an estimate for an existing customer. |
+| **Get estimate** | Retrieves an estimate by ID. |
+| **Create lead** | Creates a lead with workflow data. |
+| **Get lead** | Retrieves a lead by ID. |
+
+## Example: Job scheduled trigger
+
+<Steps>
+  <Step title="Add the trigger">
+    In the workflow, click **Add trigger**, go to **Apps**, search for **Housecall Pro** and choose **Job scheduled**.
+  </Step>
+  <Step title="Configure it">
+    Choose the connected account (it's selected automatically if you only have one), name it something like “Job scheduled or rescheduled” and add filters if needed, for example by job type, tag or assigned technician.
+  </Step>
+  <Step title="Test it">
+    Click **Fetch new records**, choose one under **Records: select mapping reference** and confirm you see the job and customer fields (job ID, invoice number, description, customer name, email and phone numbers). Click **Save trigger**.
+  </Step>
+</Steps>
+
+If no records appear, schedule a job (or mark it as finished, depending on the trigger) with a test customer in Housecall Pro and search again.
+
+## Example: Create customer action
+
+<Steps>
+  <Step title="Add the action">
+    In the workflow, click **Add**, go to **Apps**, choose **Housecall Pro** and then **Create customer**.
+  </Step>
+  <Step title="Fill in the fields">
+    - **First name** and **Last name** (required): for example `{{contact.first_name}}` and `{{contact.last_name}}`.
+    - **Email** and **Company** (optional).
+    - **Mobile** and **Landline** (optional): exactly 10 digits, numbers only (for example `5125551234`). Values in any other format are rejected before the call is sent.
+  </Step>
+  <Step title="Test">
+    Click **Test action**. This is a real call that creates a customer in Housecall Pro, so use a clearly test name and delete it afterward. The new customer ID appears in the response. Save the action and test the whole workflow before publishing.
+  </Step>
+</Steps>
+
+## Use cases
+
+### Scheduled job confirmation
+
+- **Trigger:** Job scheduled.
+- **Actions:** send the confirmation by SMS or email with the time, find or create the contact (by email), tag it with the job type and save the job ID in a custom field.
+
+### Schedule change notice
+
+**Job scheduled** also fires when a job is rescheduled. Add a condition that checks whether the job ID was already saved on the contact: if it was, it's a schedule change and you notify the customer and the team of the new time; if not, you continue with the new job confirmation flow.
+
+### Review and receipt on completion
+
+- **Trigger:** Job finished.
+- **Actions:** send a thank-you message with a link to leave a review and branch by payment status: if paid, send the receipt; if not, send a friendly reminder with a payment link. Optionally, update the contact's stage for later campaigns.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does Job scheduled fire for new bookings and schedule changes?">
+    Yes. It fires whenever a job's date or time is set or changed. Use filters or a condition to tell the two cases apart.
+  </Accordion>
+  <Accordion title="What's the difference between Job scheduled and Job finished?">
+    **Job scheduled** marks the start of the cycle (booking or schedule change) and **Job finished** marks the end (when the technician marks it as completed). Both return the same job and customer data.
+  </Accordion>
+  <Accordion title="Do I need the Housecall Pro MAX plan?">
+    No. Housecall Pro's native webhooks are part of the MAX plan, but this integration uses an API key and works on paid plans that allow full-access keys. If you're unsure, check with Housecall Pro support.
+  </Accordion>
+  <Accordion title="Why does Create customer fail with the phone number?">
+    Mobile and landline must be exactly 10 digits, numbers only. Check the format of the field you mapped.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Test integration actions" icon="flask" href="/en/automatizaciones/probar-acciones-de-integraciones">
+    Validate each action with real data before publishing.
+  </Card>
+  <Card title="Cal.com in workflows" icon="calendar-check" href="/en/automatizaciones/cal-com-en-flujos-de-trabajo">
+    Automate bookings, cancellations and reschedules.
+  </Card>
+</CardGroup>

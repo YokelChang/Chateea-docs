@@ -1,0 +1,145 @@
+---
+title: "Mistral AI em fluxos de trabalho"
+description: "Gere textos, crie embeddings e analise imagens com os modelos da Mistral AI dentro das suas automações."
+icon: "robot"
+---
+
+As ações da **Mistral AI** conectam seus fluxos de trabalho aos modelos de linguagem, de embeddings e de visão da Mistral, usando sua própria chave de API. Com elas, você pode gerar textos, converter texto em vetores para buscas por significado e analisar imagens, tudo dentro de uma automação e sem criar uma integração sob medida.
+
+Quando o fluxo chega a uma ação da Mistral, ele envia o prompt, o texto ou a imagem configurados e recebe o resultado como uma variável de saída. Essa variável pode ser usada depois em um SMS, um e-mail, uma notificação interna, uma atualização de campo ou uma condição.
+
+<Note>
+  As ações da Mistral AI estão em fase beta. Os modelos disponíveis, os campos e o comportamento podem mudar enquanto a integração evolui. Teste seus fluxos antes de usá-los com clientes.
+</Note>
+
+## Para que serve
+
+- **Respostas geradas com IA:** respostas, resumos, textos reescritos e retornos estruturados a partir dos dados do contato.
+- **Automação multilíngue:** responda no idioma do contato mantendo o tom da sua marca com um prompt de sistema.
+- **Leitura de imagens:** analise recibos, documentos de identidade, capturas de tela, cartões de visita ou documentos.
+- **Correspondências por significado:** converta texto em embeddings para comparar perguntas com suas perguntas frequentes, mesmo que escritas de outra forma.
+- **Escolha de modelo:** selecione a família de modelos conforme qualidade, velocidade, raciocínio ou custo.
+
+## Conecte sua conta da Mistral AI
+
+Você precisa de uma conta própria na Mistral e de uma chave de API (obtida em console.mistral.ai). Há duas formas de conectar a integração:
+
+- **Pelo fluxo:** em **Automação → Fluxos de trabalho**, adicione qualquer ação da Mistral AI. Se não estiver conectada, clique em **Conectar agora** e faça login na Mistral AI para aprovar o acesso. Se já estiver, os campos carregam na hora.
+- **Pelas configurações:** vá em **Configurações → Integrações → Mistral AI → Conectar**.
+
+## Ações disponíveis
+
+| Ação | O que faz | Detalhes |
+| --- | --- | --- |
+| **Criar conclusão de chat** (Create Chat Completion) | Gera respostas de texto com os modelos de linguagem da Mistral. | Aceita prompt e prompt de sistema, seleção de modelo e parâmetros de ajuste da resposta. |
+| **Criar embeddings** (Create Embeddings) | Converte texto em um vetor numérico com o modelo `mistral-embed`. | Útil para busca semântica, RAG, classificação e agrupamento. |
+| **Analisar imagem** (Analyze Image, Vision) | Analisa uma ou várias imagens com modelos de visão. | Compatível com modelos como Pixtral Large, Pixtral 12B e Mistral Large, Medium e Small. Retorna a resposta em linguagem natural. |
+
+<Info>
+  A Mistral AI não inclui gatilhos. Inicie o fluxo com um gatilho da Chateea (por exemplo, Cliente respondeu, Formulário enviado, Webhook de entrada ou Mudança de status da oportunidade) e adicione depois a ação da Mistral.
+</Info>
+
+### Criar conclusão de chat
+
+Serve para redigir uma resposta ao cliente, resumir uma mensagem, reescrever conteúdo, classificar uma solicitação ou gerar uma resposta estruturada. Os principais campos são:
+
+- **Nome da ação:** um rótulo claro, como “Rascunho de resposta ao cliente”.
+- **Prompt de sistema:** o papel, o tom, as regras ou o formato esperado.
+- **Prompt:** a tarefa específica. Você pode inserir variáveis do fluxo.
+- **Modelo:** por exemplo Large, Medium, Small ou Ministral 8B e 3B.
+- **Parâmetros de ajuste:** controlam o estilo e o tamanho da resposta.
+
+### Criar embeddings
+
+Transforma um texto em um vetor de 1024 dimensões que representa o significado dele. Use para:
+
+- **Busca semântica:** encontrar correspondências por significado e não por palavras exatas.
+- **RAG:** recuperar informações relevantes antes de gerar uma resposta.
+- **Classificação e agrupamento:** aplicar tags ou agrupar textos parecidos.
+
+O vetor pode ser enviado por webhook ao banco de dados vetorial que você usa.
+
+### Analisar imagem
+
+Útil quando a informação está em uma imagem: recibos, documentos de identidade, fotos de danos, cartões de visita ou anexos de formulários. Aceita imagens PNG e JPEG por uma URL direta, incluindo as salvas em **Mídias** da sua conta.
+
+## Como configurar passo a passo
+
+<Steps>
+  <Step title="Abra um fluxo">
+    Vá em **Automação → Fluxos de trabalho** e crie um fluxo novo ou abra um existente.
+  </Step>
+  <Step title="Conecte a Mistral AI">
+    Adicione uma ação da Mistral AI e clique em **Conectar agora**, ou conecte antes em **Configurações → Integrações**.
+  </Step>
+  <Step title="Escolha a ação">
+    **Criar conclusão de chat** para gerar texto, **Criar embeddings** para vetores ou **Analisar imagem** para imagens.
+  </Step>
+  <Step title="Configure os campos">
+    Preencha os prompts, o texto de entrada, a URL da imagem, o modelo e os ajustes opcionais. Insira variáveis do fluxo onde precisar.
+  </Step>
+  <Step title="Use o resultado">
+    Adicione o próximo passo (Enviar SMS, Enviar e-mail, Atualizar campo do contato, Webhook personalizado ou Condição Se/Senão) e insira a variável de saída da Mistral.
+  </Step>
+  <Step title="Teste">
+    Execute o fluxo com um contato de teste e revise os **registros de execução** para ver entradas e saídas. Corrija qualquer problema de mapeamento de dados.
+  </Step>
+  <Step title="Publique">
+    Clique em **Publicar** e acompanhe as primeiras execuções.
+  </Step>
+</Steps>
+
+## Cobrança e limites
+
+- A Mistral cobra diretamente de você o uso da API e dos modelos conforme seu plano com ela.
+- Na Chateea, as ações da Mistral AI são **ações premium**: cada execução é descontada da carteira da sua conta, além da cobrança da Mistral.
+- Os limites de uso e as cotas são gerenciados no seu espaço de trabalho da Mistral. Os planos gratuitos da Mistral costumam ter limites mais rígidos.
+- Cada chave de API pertence a um espaço de trabalho da Mistral. Se mudar de espaço, gere uma nova chave e conecte a integração novamente.
+
+## Exemplos de uso
+
+### Respostas em vários idiomas
+
+**Cliente respondeu → Criar conclusão de chat → Enviar e-mail ou SMS.** Use um modelo grande para responder com qualidade no idioma do contato (francês, inglês, espanhol, alemão, italiano, português e muitos outros) e mantenha o tom da sua marca com o prompt de sistema.
+
+### Respostas automáticas a partir das suas perguntas frequentes
+
+**Cliente respondeu → Criar embeddings → busca na sua base vetorial → resposta com modelo.** Converta a pergunta do cliente em vetor e compare-a com suas perguntas frequentes já indexadas para responder com a mais parecida. Use a mesma ação uma vez para indexar suas perguntas frequentes.
+
+### Extrair dados de recibos ou documentos
+
+**Formulário com imagem → Analisar imagem → Atualizar contato → Criar oportunidade.** Peça ao modelo um resultado estruturado (por exemplo, “retorne um JSON com fornecedor, data e total”) e preencha campos personalizados sem digitar.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Quais modelos aparecem no menu suspenso?">
+    Modelos das famílias Mistral Large, Medium, Small, Ministral e Magistral. A lista é atualizada à medida que a Mistral retira versões antigas e lança novas.
+  </Accordion>
+  <Accordion title="Preciso de uma conta própria na Mistral?">
+    Sim. Você usa sua própria chave de API e a Mistral fatura o uso diretamente, conforme seu plano e o modelo escolhido.
+  </Accordion>
+  <Accordion title="Posso usar variáveis nos prompts?">
+    Sim. Tanto o prompt de sistema quanto o prompt aceitam campos do contato, campos personalizados, dados do gatilho e resultados de passos anteriores.
+  </Accordion>
+  <Accordion title="Onde a resposta é salva?">
+    Ela fica como variável de saída da ação. Não é salva como registro separado, então, se quiser guardá-la, grave-a em um campo personalizado ou em uma nota.
+  </Accordion>
+  <Accordion title="Quais formatos de imagem Analisar imagem aceita?">
+    PNG e JPEG por URL direta. As imagens são processadas na resolução original.
+  </Accordion>
+  <Accordion title="Posso usá-las em fluxos em produção?">
+    Sim. Mesmo em beta, podem ser usadas em fluxos ativos. Espere mudanças graduais, como novos modelos no menu suspenso.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="OpenRouter em fluxos de trabalho" icon="robot" href="/pt/automatizaciones/openrouter-en-flujos-de-trabajo">
+    Gere respostas com modelos de diferentes provedores.
+  </Card>
+  <Card title="Ações premium" icon="bolt" href="/pt/automatizaciones/acciones-premium-y-planes-de-ejecuciones">
+    Como são cobradas as ações premium dos fluxos.
+  </Card>
+</CardGroup>

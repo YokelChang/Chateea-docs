@@ -1,0 +1,123 @@
+---
+title: "Typeform em fluxos de trabalho"
+description: "Inicie automações com cada resposta do Typeform e crie, duplique ou consulte formulários pelos seus fluxos."
+icon: "file-lines"
+---
+
+A integração com o Typeform conecta seus formulários do Typeform aos fluxos de trabalho da Chateea. Sempre que alguém responde um formulário, você pode iniciar uma automação na hora: criar ou atualizar o contato, avisar sua equipe, criar tarefas ou enviar um e-mail de acompanhamento. Você também pode trabalhar com o Typeform pelo fluxo, por exemplo para duplicar um formulário ou buscar respostas anteriores.
+
+## Para que serve
+
+- **Resposta imediata:** o fluxo começa assim que chega uma resposta, sem esperas nem revisões manuais.
+- **Formulários por cliente ou projeto:** crie ou duplique formulários a partir de uma automação para que cada cliente tenha a própria cópia.
+- **Aproveite respostas anteriores:** busque respostas já enviadas para personalizar o acompanhamento ou completar a ficha do contato.
+- **Menos troca de ferramentas:** você faz as tarefas mais comuns do Typeform sem sair da Chateea.
+
+## Gatilho e ações disponíveis
+
+| Tipo | Nome | O que faz |
+| --- | --- | --- |
+| Gatilho | **Nova resposta** (New Entry, instantâneo) | É ativado no momento em que alguém envia uma resposta no Typeform e inscreve o registro no fluxo. |
+| Ação | **Criar formulário vazio** (Create Empty Form) | Cria um formulário em branco no espaço de trabalho conectado e retorna o ID e a URL do novo formulário. |
+| Ação | **Duplicar formulário existente** (Duplicate Existing Form) | Copia um formulário com estrutura, lógica, perguntas e design, e retorna o ID e a URL da cópia. |
+| Ação | **Buscar respostas em um formulário** (Search Responses In A Form) | Recupera respostas já enviadas em um formulário para usar em condições ou em passos posteriores. |
+
+O gatilho é instantâneo: o Typeform avisa a Chateea por um webhook assim que a resposta é enviada, então o fluxo começa em segundos.
+
+<Note>
+  O gatilho e as ações do Typeform são **premium**: cada execução é descontada da carteira da sua conta. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios).
+</Note>
+
+## Conectar sua conta do Typeform
+
+Você pode conectar o Typeform de duas maneiras:
+
+- **Pelo fluxo:** abra **Automação → Fluxos de trabalho**, adicione um gatilho ou uma ação do Typeform (busque pelo nome) e clique em **Conectar sua conta**. Conclua a autorização na janela pop-up e escolha a conta conectada.
+- **Pelas configurações:** vá em **Configurações → Integrações**, busque **Typeform** e conclua a autorização.
+
+Se a conta já estiver conectada, você verá os campos de configuração de imediato.
+
+<Tip>
+  Se você mudar a conta conectada em um passo, os campos que dependem do Typeform podem ser recarregados ou esvaziados. Revise o passo antes de salvar.
+</Tip>
+
+## Criar seu primeiro fluxo com o Typeform
+
+<Steps>
+  <Step title="Crie ou abra um fluxo">
+    Vá em **Automação → Fluxos de trabalho** e clique em **Criar fluxo de trabalho**, ou abra um que você já tenha.
+  </Step>
+  <Step title="Adicione o gatilho Nova resposta">
+    Escolha o gatilho **Nova resposta** do Typeform e selecione o formulário que você quer acompanhar.
+  </Step>
+  <Step title="Teste o gatilho">
+    Clique em **Testar gatilho** e depois em **Obter dados do gatilho**. O sistema fica aguardando uma resposta de amostra: envie o formulário uma vez e a resposta aparecerá como amostra. Selecione-a e salve o gatilho.
+  </Step>
+  <Step title="Associe as respostas aos dados do contato">
+    Com a amostra salva, você pode escolher cada pergunta pelo título e usar a resposta nos próximos passos. Adicione uma ação para criar ou atualizar o contato e associe o e-mail, o telefone e o nome que chegam do formulário.
+  </Step>
+  <Step title="Adicione o acompanhamento">
+    Acrescente as ações de que precisar: enviar um e-mail, notificar um usuário, criar uma oportunidade ou uma tarefa.
+  </Step>
+  <Step title="Publique e verifique">
+    Publique o fluxo, envie o formulário mais uma vez e confirme no **histórico de execução** que a resposta entrou e que cada passo foi executado.
+  </Step>
+</Steps>
+
+## Exemplos de uso
+
+### Cadastro de novos clientes
+
+- **Gatilho:** Typeform, Nova resposta, com o filtro Nome do formulário igual a "Cadastro de clientes".
+- **Ações:** criar uma tarefa na sua ferramenta de projetos (por exemplo ClickUp), atualizar os campos do contato e enviar uma notificação interna.
+
+Quando um cliente preenche o formulário, sua equipe recebe a tarefa com os dados dele, a ficha do contato fica atualizada e alguém começa o processo de cadastro imediatamente.
+
+### Acompanhamento conforme o conteúdo do pedido
+
+- **Gatilho:** Typeform, Nova resposta, com o filtro Nome do formulário igual a "Pedido".
+- **Ações:** criar um documento com os dados do pedido e adicionar uma condição que verifique um campo da resposta, por exemplo se `total_items` é igual a 3.
+- **Se for atendida:** atualizar o contato, avisar a equipe de operações e enviar um e-mail de confirmação.
+- **Se não for atendida:** encerrar o fluxo.
+
+### Cadastro conforme a etapa do pipeline
+
+- **Gatilho:** Etapa do pipeline alterada, com o filtro Pipeline igual a "Cadastro de clientes".
+- **Ação:** Buscar respostas em um formulário (Typeform).
+- **Se houver respostas:** criar o documento de cadastro, atualizar o contato, avisar a equipe e enviar um e-mail ao cliente.
+- **Se não houver respostas:** duplicar o formulário de cadastro para esse cliente, avisar a equipe e enviar a ele um e-mail pedindo que o preencha.
+
+## Solução de problemas
+
+Se um passo falhar, revise o **histórico de execução** do fluxo para ver o erro específico (por exemplo, um ID de formulário inválido ou permissões insuficientes). Se a autorização tiver expirado, reconecte o Typeform e repita o teste.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Preciso de um plano pago do Typeform?">
+    Não. A integração funciona com contas gratuitas e pagas. Os limites do seu plano do Typeform (quantidade de respostas, remoção de marca etc.) continuam valendo.
+  </Accordion>
+  <Accordion title="Está disponível para todas as contas?">
+    Sim, para qualquer conta que tenha acesso a fluxos de trabalho e integrações.
+  </Accordion>
+  <Accordion title="Onde ficam os formulários novos ou duplicados?">
+    No espaço de trabalho do Typeform associado à conta que você escolheu nesse passo.
+  </Accordion>
+  <Accordion title="Posso editar as perguntas de um formulário a partir de um fluxo?">
+    Por enquanto não. As ações disponíveis são criar um formulário vazio, duplicar um formulário existente e buscar respostas.
+  </Accordion>
+  <Accordion title="Qual é a velocidade de resposta do gatilho?">
+    É instantâneo: os dados chegam ao fluxo poucos segundos depois que a resposta é enviada no Typeform.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Como funcionam os fluxos" icon="diagram-project" href="/pt/automatizaciones/introduccion">
+    Conceitos básicos de gatilhos, ações e fluxos.
+  </Card>
+  <Card title="Testar ações de integrações" icon="flask" href="/pt/automatizaciones/probar-acciones-de-integraciones">
+    Valide cada ação com dados reais antes de publicar.
+  </Card>
+</CardGroup>

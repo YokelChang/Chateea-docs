@@ -1,0 +1,130 @@
+---
+title: "Conectar servidores MCP externos ao Agente de IA dos seus fluxos"
+description: "Dê ao seu Agente de IA acesso a buscadores, navegadores e APIs externas via MCP dentro dos fluxos."
+icon: "plug"
+---
+
+A ação **Agente de IA** dos fluxos de trabalho pode se conectar a serviços externos usando o **Model Context Protocol (MCP)**. Assim seu agente consulta informações em tempo real de ferramentas compatíveis, como buscadores na web, plataformas de automação de navegador, bancos de dados ou APIs próprias. Com isso você pode automatizar pesquisas, enriquecer registros e tomar decisões mais inteligentes dentro do fluxo.
+
+## O que é MCP
+
+MCP é um padrão aberto que permite que aplicativos de IA se comuniquem com segurança com ferramentas e serviços externos. Um **servidor MCP** expõe uma série de ferramentas que o agente pode usar.
+
+Sem MCP, o agente trabalha principalmente com as informações da sua conta da Chateea. Com uma conexão MCP, ele pode buscar dados atuais, navegar em sites, fazer buscas e interagir com outros sistemas enquanto o fluxo é executado.
+
+## Benefícios
+
+- **Dados em tempo real:** o agente obtém informações atuais enquanto o fluxo é executado.
+- **Recursos ampliáveis:** conecte qualquer servidor MCP compatível, não só as ferramentas integradas.
+- **Descoberta automática:** ao testar a conexão, a Chateea detecta as ferramentas disponíveis.
+- **Permissões por ferramenta:** você escolhe exatamente quais ferramentas cada agente pode usar.
+- **Menos trabalho repetitivo:** o agente faz pesquisas e tarefas manuais por você.
+- **Autenticação flexível:** aceita diferentes métodos conforme o provedor.
+
+## Servidores compatíveis
+
+Você pode conectar qualquer servidor compatível com MCP. Alguns exemplos comuns:
+
+| Servidor | Para que serve |
+| --- | --- |
+| Exa | Busca na web com IA sobre empresas, pessoas e notícias. |
+| Tavily | Busca na web em tempo real e extração de conteúdo de páginas. |
+| Browserbase | Automação de navegador: navegar, clicar, capturar telas e extrair dados. |
+| Servidores próprios | Servidores MCP hospedados ou desenvolvidos pela sua equipe que sigam a especificação MCP. |
+
+<Note>
+  A Chateea não hospeda nem administra servidores MCP de terceiros. A disponibilidade, os preços, a autenticação e as ferramentas oferecidas dependem de cada provedor, que pode exigir conta ou assinatura própria.
+</Note>
+
+## Opções de conexão
+
+**Métodos de autenticação:**
+
+- Nenhum
+- Chave de API
+- Token Bearer
+- OAuth2
+- Cabeçalho personalizado
+
+Alguns provedores pedem a chave de API em um cabeçalho HTTP e outros como parâmetro na URL. Consulte a documentação do seu provedor para configurar corretamente.
+
+**Tipos de transporte:**
+
+- **HTTP Streamable** (padrão e recomendado).
+- **Server-Sent Events (SSE).**
+
+Use HTTP Streamable, a menos que seu provedor indique o contrário.
+
+## Como configurar uma conexão MCP
+
+<Steps>
+  <Step title="Abra o fluxo e o agente">
+    Abra o fluxo de trabalho e adicione ou edite uma ação **Agente de IA**.
+  </Step>
+  <Step title="Vá às ferramentas MCP">
+    Clique em **Adicionar ferramentas** e abra a aba **MCP**.
+  </Step>
+  <Step title="Crie a conexão">
+    Clique em **Adicionar conexão** e preencha:
+    - **Nome da conexão:** um nome descritivo.
+    - **URL do servidor:** a que seu provedor MCP fornece.
+    - **Tipo de transporte.**
+    - **Tipo de autenticação** e as credenciais necessárias.
+  </Step>
+  <Step title="Teste a conexão">
+    Clique em **Testar conexão**. A Chateea verifica a comunicação com o servidor, valida as credenciais e mostra todas as ferramentas oferecidas.
+  </Step>
+  <Step title="Escolha as ferramentas">
+    Revise as ferramentas descobertas e ative apenas as que o agente deve poder usar.
+  </Step>
+  <Step title="Salve">
+    Salve a conexão.
+  </Step>
+</Steps>
+
+## Gerenciar as permissões de ferramentas
+
+Um servidor MCP pode oferecer muitas ferramentas, e nem todos os fluxos precisam delas. Limitar o acesso melhora a segurança, simplifica as decisões da IA e garante que o agente só faça ações aprovadas.
+
+As permissões valem **por agente**: dois agentes conectados ao mesmo servidor podem ter conjuntos de ferramentas diferentes. Revise as ferramentas ativas sempre que o objetivo do seu fluxo mudar.
+
+## Boas práticas
+
+- Conecte apenas provedores MCP de confiança.
+- Use nomes descritivos em cada conexão.
+- Ative somente as ferramentas de que o fluxo precisa.
+- Teste cada conexão antes de publicar o fluxo.
+- Renove as credenciais de API conforme suas políticas de segurança.
+- Acompanhe a disponibilidade dos serviços de terceiros.
+- Revise as permissões periodicamente à medida que seus fluxos evoluem.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso conectar mais de um servidor MCP a um agente?">
+    Se a configuração do agente permitir, você pode adicionar várias conexões e o agente poderá usar ferramentas de provedores diferentes.
+  </Accordion>
+  <Accordion title="A Chateea oferece servidores MCP?">
+    Para este recurso, não: a Chateea permite que você se conecte a servidores compatíveis, mas a hospedagem e a gestão deles cabem ao provedor ou à sua equipe.
+  </Accordion>
+  <Accordion title="O que faço se o teste de conexão falhar?">
+    Revise a URL do servidor, o tipo de autenticação, as credenciais e o tipo de transporte, e confirme que o servidor está online e acessível.
+  </Accordion>
+  <Accordion title="Posso restringir quais ferramentas o agente usa?">
+    Sim. Depois da descoberta, você pode ativar ou desativar cada ferramenta antes de salvar.
+  </Accordion>
+  <Accordion title="Os serviços MCP de terceiros estão incluídos no meu plano da Chateea?">
+    Não. Os provedores externos podem cobrar a própria assinatura ou o uso da API.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Servidor MCP da Chateea" icon="server" href="/ia/servidor-mcp-de-chateea">
+    Conecte ferramentas de IA externas à sua conta da Chateea.
+  </Card>
+  <Card title="Conectores MCP para agentes gerenciados" icon="plug" href="/pt/ia/conectores-mcp-agentes-gestionados">
+    Use MCP também nos agentes do Agent Studio.
+  </Card>
+</CardGroup>

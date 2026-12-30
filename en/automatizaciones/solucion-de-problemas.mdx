@@ -1,0 +1,117 @@
+---
+title: "Troubleshooting workflows"
+description: "What to check when an automation doesn’t do what you expected."
+icon: "wrench"
+---
+
+Before you change anything, open the workflow’s **execution history**. It tells you which contacts entered, which step each one is on, and where they stopped. The answer is almost always there.
+
+## The workflow doesn’t run
+
+Check in this exact order:
+
+<Steps>
+  <Step title="Is it published?">
+    If it says **Draft**, it doesn’t run. This is the number one cause.
+  </Step>
+  <Step title="Does the trigger match what actually happened?">
+    A workflow with a “form submitted” trigger won’t start if the contact wrote on WhatsApp. Make sure you’re testing the right event.
+  </Step>
+  <Step title="Does the contact meet the entry conditions?">
+    If the workflow requires a tag and the contact doesn’t have it, they don’t get in.
+  </Step>
+  <Step title="Had they already entered before?">
+    If re-entry is blocked and that contact already went through the workflow, they won’t enter again. Test with a new contact.
+  </Step>
+</Steps>
+
+## It runs but the message doesn’t arrive
+
+| Cause | How to confirm it |
+| --- | --- |
+| WhatsApp’s 24-hour window has passed | Check when the customer last wrote |
+| The template isn’t approved | Look in the template manager |
+| There’s no active payment method | Check **Settings → Billing** |
+| The email domain isn’t verified | Emails go to spam or don’t send |
+| The contact unsubscribed | It shows on their record |
+| The customer blocked your number | There’s no way to see it, but it explains total silence |
+
+## Messages reach people who already replied
+
+The **no-reply condition** is missing from your waits.
+
+Open each wait action in the workflow and turn on the option to continue only if the contact hasn’t replied. It’s the setting that does the most to protect how your business is perceived.
+
+<Warning>
+  If your AI agent is active on the same channel, also add an action that removes the contact from the workflow when the conversation is assigned to a human. Otherwise, the customer gets automated messages while talking with a real person.
+</Warning>
+
+## Messages go out at odd hours
+
+<AccordionGroup>
+  <Accordion title="Check the account’s time zone">
+    In **Settings → Business profile**. If it’s wrong, the whole system calculates wrong.
+  </Accordion>
+
+  <Accordion title="Add allowed time windows">
+    On each send action. The message waits until the next business hour instead of going out in the middle of the night.
+  </Accordion>
+
+  <Accordion title="Watch out for waits of exact days">
+    A “3 days” wait from a trigger at 11 p.m. delivers at 11 p.m. Use time windows to fix it.
+  </Accordion>
+</AccordionGroup>
+
+## Variables come out empty or raw
+
+<AccordionGroup>
+  <Accordion title="In a free-form message">
+    The contact doesn’t have that data. Set a fallback value on the variable, for example to use “hello” when there’s no name.
+  </Accordion>
+
+  <Accordion title="In a WhatsApp template">
+    You’re using named fields instead of numbered variables. See [WhatsApp templates](/en/whatsapp/plantillas).
+  </Accordion>
+
+  <Accordion title="The variable is misspelled">
+    An extra space or a missing brace makes it show up as literal text. Copy it from the picker instead of typing it by hand.
+  </Accordion>
+</AccordionGroup>
+
+## A contact entered twice
+
+Adjust the workflow’s **re-entry** setting. For lead follow-up it should almost always be blocked.
+
+If the problem is that there are two records for the same person, merge the contacts from the contact record.
+
+## The workflow got stuck
+
+If the history shows contacts stopped at the same step for days:
+
+- **At a wait:** check whether the exit condition is never met. A wait “until they pay” on a contact who will never pay stays there forever. Set a time limit.
+- **At a condition:** make sure both branches continue. An empty branch leaves the contact hanging.
+- **At a send:** check balance, templates, and the 24-hour window.
+
+## Best practices to avoid problems
+
+<AccordionGroup>
+  <Accordion title="One change at a time">
+    If you change five things and something gets worse, you don’t know which one did it.
+  </Accordion>
+
+  <Accordion title="Always test with your own number">
+    Including testing that the workflow stops when the contact replies.
+  </Accordion>
+
+  <Accordion title="Check the history once a week">
+    Workflows break silently. Nobody tells you they stopped working.
+  </Accordion>
+
+  <Accordion title="Document what each workflow does">
+    A descriptive name and an internal note. In six months you won’t remember why it exists.
+  </Accordion>
+</AccordionGroup>
+
+## Still not working?
+
+Write to us at **soporte@mail.chateea.com** (it opens a ticket) with the workflow name, what you expected to happen, and a screenshot of the execution history.

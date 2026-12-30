@@ -1,0 +1,87 @@
+---
+title: "Testar ações de integrações"
+description: "Execute uma ação de um aplicativo externo pelo construtor, revise a resposta e fixe-a como amostra."
+icon: "flask"
+---
+
+**Testar ação** permite executar uma ação de um aplicativo externo direto do construtor de fluxos, antes de publicar. O teste faz uma chamada real ao aplicativo conectado, com seus dados de entrada e sua conta conectada, pelo mesmo caminho que o fluxo vai usar em produção. Assim você não precisa mais publicar, inscrever um contato de teste e revisar registros para saber se algo funciona.
+
+## Onde está disponível
+
+- **Em cada ação de aplicativos externos:** buscar um contato, criar um cartão, enviar uma mensagem, atualizar um registro e qualquer outra ação das integrações instaladas.
+- **Execução real:** a chamada é feita ao aplicativo com a mesma conta conectada que o fluxo vai usar.
+- **Resultado visível:** um painel lateral mostra o que foi enviado, o que o aplicativo respondeu e, se deu certo, permite fixar essa resposta como amostra.
+
+## Antes de testar
+
+O teste só é executado se tudo isto for atendido:
+
+- **Conta conectada:** a integração precisa estar conectada (por OAuth ou chave de API) no seletor **Conta conectada** da ação.
+- **Campos obrigatórios preenchidos:** todos precisam ter um valor fixo ou uma variável do fluxo. O botão de teste fica desativado até então.
+- **Dados de passos anteriores disponíveis:** se a ação usa o resultado de um passo anterior, esse passo precisa ter uma amostra salva ou ter sido testado. O construtor vai pedir uma, se faltar.
+- **Conexão com o aplicativo:** se o aplicativo estiver fora do ar ou limitar suas requisições, o teste vai falhar e você verá o código de erro retornado.
+
+## Como fazer um teste
+
+<Steps>
+  <Step title="Configure a ação">
+    Abra o fluxo e clique na ação que quer testar (ou adicione uma). Escolha a integração e a ação na aba **Aplicativos** e preencha todos os campos obrigatórios com valores fixos, variáveis do fluxo ou resultados de passos anteriores.
+  </Step>
+  <Step title="Clique em Testar ação">
+    O botão **Testar ação** é ativado quando os requisitos são atendidos. Ao clicar, o painel de teste abre à direita com um indicador de progresso.
+  </Step>
+  <Step title="Confirme se a ação modifica dados">
+    Se a ação cria ou altera informações no aplicativo (criar um contato, criar um cartão, atualizar um registro, enviar uma mensagem), você verá um aviso de que o teste é real e pode criar ou modificar dados. Clique em **Sim, executar teste** para continuar ou em **Cancelar** para interromper. Por segurança, **Cancelar** é a opção selecionada por padrão, então apertar Enter sem querer não executa o teste.
+  </Step>
+  <Step title="Revise os dados enviados e recebidos">
+    Se a chamada der certo, o painel mostra os **dados de entrada** e os **dados de saída**. Os campos principais aparecem destacados no topo, e você pode expandir o JSON completo abaixo.
+  </Step>
+  <Step title="Fixe a amostra">
+    Clique em **Usar como amostra** para fixar a estrutura da resposta. Todos os campos dela, incluindo listas e objetos aninhados, ficam disponíveis para os passos seguintes e as condições.
+  </Step>
+  <Step title="Salve e continue">
+    Salve a ação. Se o teste falhar, corrija o campo marcado na configuração e teste de novo: você pode repetir o teste quantas vezes precisar.
+  </Step>
+</Steps>
+
+<Warning>
+  Os testes são chamadas reais. Se testar ações que criam registros ou enviam mensagens na sua conta de produção, use dados claramente marcados como teste e exclua-os depois no aplicativo externo.
+</Warning>
+
+## Como ler o painel de teste
+
+| Área | O que mostra |
+| --- | --- |
+| **Cabeçalho de status** | O resultado (sucesso, erro ou em andamento), o código de status HTTP e a duração da chamada. |
+| **Dados de entrada** | O que foi realmente enviado ao aplicativo, já com as variáveis substituídas. Use para verificar se cada variável recebeu o valor esperado. |
+| **Dados de saída** | A resposta como o aplicativo a retornou, com os campos principais destacados e o JSON completo expansível. |
+
+Se o teste der certo, no final do painel aparece **Usar como amostra**. Se falhar, você verá um cartão com o detalhe do erro para saber o que corrigir.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O teste faz alterações reais no aplicativo externo?">
+    Sim. É uma chamada real; por isso as ações que criam ou modificam dados pedem confirmação antes de executar.
+  </Accordion>
+  <Accordion title="Por que o botão Testar ação está desativado?">
+    Falta algum requisito: a conta não está conectada, há campos obrigatórios vazios ou um passo anterior do qual você depende não tem amostra salva.
+  </Accordion>
+  <Accordion title="Para que serve Usar como amostra?">
+    Fixa a estrutura da resposta para que você possa usar qualquer campo dela nos passos seguintes e nas condições do fluxo.
+  </Accordion>
+  <Accordion title="Quantas vezes posso repetir o teste?">
+    Quantas precisar. Corrija o campo com erro e teste de novo.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="HubSpot em fluxos de trabalho" icon="address-book" href="/pt/automatizaciones/hubspot-en-flujos-de-trabajo">
+    Um exemplo de integração com ações que você pode testar.
+  </Card>
+  <Card title="Solução de problemas de fluxos" icon="circle-question" href="/pt/automatizaciones/solucion-de-problemas">
+    O que verificar quando um fluxo não se comporta como você espera.
+  </Card>
+</CardGroup>

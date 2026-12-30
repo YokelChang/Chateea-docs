@@ -1,0 +1,165 @@
+---
+title: "API pública do Agent Studio"
+description: "Liste, administre e execute seus agentes de IA a partir do seu software com requisições HTTP seguras."
+icon: "code"
+---
+
+A API pública do Agent Studio permite listar, consultar, administrar e executar seus agentes de IA a partir do seu próprio software, sem entrar na Chateea. Seu aplicativo envia requisições HTTP seguras, a Chateea executa o agente escolhido e devolve a resposta em JSON estruturado.
+
+É útil se você quer levar um agente ao seu aplicativo móvel, ao seu sistema interno ou a uma automação externa (Zapier, Make ou similares).
+
+<Note>
+  Este é um recurso para desenvolvedores. Para obter a URL base da API da Chateea e confirmar suas credenciais, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+</Note>
+
+## Para que serve
+
+- **Integrar agentes** em apps móveis, plataformas próprias, assistentes de voz ou ferramentas internas.
+- **Disparar agentes** a partir de automações externas.
+- **Centralizar a segurança** com OAuth 2.0 e tokens com permissões limitadas.
+- **Receber JSON estruturado**, fácil de processar por outros sistemas sem trabalho extra.
+
+## Requisitos
+
+- Cada requisição é vinculada à **sua conta** pelo parâmetro `locationId` (o identificador da sua conta).
+- A requisição precisa ser autenticada com um token OAuth 2.0 ou com um **token de integração privada**.
+- Só é possível acessar agentes que estejam **ativos** na etapa de **produção**.
+
+## Ações disponíveis
+
+A API cobre o ciclo de vida completo do agente:
+
+| Ação | Tipo de acesso |
+| --- | --- |
+| Criar agente | Escrita |
+| Listar agentes | Leitura |
+| Consultar agente | Leitura |
+| Atualizar agente | Escrita |
+| Atualizar metadados do agente | Escrita |
+| Excluir agente | Escrita |
+| Passar para produção e publicar | Escrita |
+| Executar agente | Escrita |
+
+Os requisitos de permissões, contexto de conta e parâmetros podem variar conforme o endpoint. Alguns endpoints antigos continuam disponíveis, mas estão marcados como **obsoletos**: para novos desenvolvimentos, use sempre os atuais, porque os obsoletos podem ser removidos em versões futuras.
+
+## Endpoints principais
+
+### Listar agentes
+
+Retorna todos os agentes ativos da sua conta. Útil, por exemplo, para mostrar um menu suspenso de agentes no seu app.
+
+```text
+GET /agent-studio/public-api/agents
+Parâmetro obrigatório: locationId
+Paginação opcional: limit, offset
+```
+
+### Consultar um agente
+
+Retorna os metadados completos de um agente: nome, status, nós de ferramentas, variáveis, etapa do ciclo de vida e mais. Útil para revisar as variáveis antes de executá-lo.
+
+```text
+GET /agent-studio/public-api/agents/{agentId}
+Parâmetro obrigatório: locationId
+```
+
+### Executar um agente
+
+Executa o agente e retorna o resultado completo em um único JSON.
+
+```text
+POST /agent-studio/public-api/agents/{agentId}/execute
+Corpo: { locationId, input, executionId (opcional) }
+```
+
+Na primeira chamada, não envie `executionId`. A resposta devolve um: guarde-o e envie-o nas chamadas seguintes para continuar a mesma conversa.
+
+## Autenticação
+
+Você tem duas opções:
+
+| Método | Quando usar |
+| --- | --- |
+| **OAuth 2.0** | Aplicativos que se conectam a várias contas ou que precisam do fluxo padrão de autorização. Os tokens de acesso são JWT e são renovados com o fluxo padrão de `refresh_token` |
+| **Token de integração privada** | Chamadas de servidor para servidor para a sua própria conta. É mais simples que o OAuth e fica limitado à conta onde você o gerou |
+
+Nos dois casos, o token vai no cabeçalho de autorização:
+
+```text
+Authorization: Bearer {access_token}
+```
+
+## Como configurar
+
+<Steps>
+  <Step title="Tenha um agente em produção">
+    Em **Agentes de IA → Agent Studio**, confirme que o agente que você quer usar está ativo e na etapa de produção.
+  </Step>
+  <Step title="Crie sua credencial">
+    Vá em **Configurações → Integrações privadas** e crie uma integração privada com as permissões do Agent Studio de que você precisa. Copie o token gerado e guarde-o em um lugar seguro. Se for usar OAuth, peça ao suporte os dados do seu aplicativo.
+  </Step>
+  <Step title="Se usar OAuth, obtenha o token de acesso">
+    Troque o código de autorização por um token de acesso com `grant_type=authorization_code`. Guarde o token com segurança e renove-o quando expirar.
+  </Step>
+  <Step title="Teste a conexão listando seus agentes">
+    ```text
+    curl -H "Authorization: Bearer {token}" \
+      "https://{URL_BASE_API}/agent-studio/public-api/agents?locationId={locationId}"
+    ```
+
+    Revise a resposta e guarde o `agentId` dos agentes que você vai executar.
+  </Step>
+  <Step title="Execute o agente">
+    ```text
+    curl -X POST \
+      -H "Authorization: Bearer {token}" \
+      -H "Content-Type: application/json" \
+      -d '{ "locationId": "abc123", "input": { "prompt": "Escreva um anúncio de Facebook para encanadores" } }' \
+      "https://{URL_BASE_API}/agent-studio/public-api/agents/{agentId}/execute"
+    ```
+
+    Guarde o `executionId` recebido se você precisar de uma conversa em várias interações.
+  </Step>
+</Steps>
+
+<Warning>
+  Não chame a API a partir de JavaScript no navegador. Faça as requisições sempre pelo seu servidor para não expor o token.
+</Warning>
+
+## Limites e comportamento
+
+| Aspecto | Detalhe |
+| --- | --- |
+| Limite de requisições | 300 requisições por minuto por conta, somando todos os endpoints do Agent Studio |
+| Respostas parciais (streaming) | Não disponíveis: a execução retorna um único JSON ao terminar |
+| Validade do `executionId` | Expira após 30 minutos de inatividade. Depois disso, inicie uma nova sessão |
+| Falta o `locationId` | A API responde com erro HTTP 400 |
+| Alcance do token de integração privada | Somente a conta onde foi gerado |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O agente precisa estar em produção?">
+    Sim. Somente agentes ativos na etapa de produção são acessíveis pela API pública.
+  </Accordion>
+  <Accordion title="Posso receber a resposta enquanto ela é gerada?">
+    Ainda não. O endpoint de execução retorna um único objeto JSON quando o agente termina.
+  </Accordion>
+  <Accordion title="O OAuth aceita tokens de renovação?">
+    Sim. Use o fluxo padrão do OAuth 2.0 com `refresh_token` para renovar o acesso sem intervenção do usuário.
+  </Accordion>
+  <Accordion title="Quanto custa executar um agente via API?">
+    O mesmo que executá-lo pela Chateea: o Agent Studio é cobrado por uso na carteira da sua conta. Veja [como é cobrado o uso da IA](/pt/ia/como-se-cobra-la-ia).
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Agentes personalizados" icon="robot" href="/pt/ia/agentes-personalizados">
+    Crie agentes com suas instruções e sua base de conhecimento.
+  </Card>
+  <Card title="Integrações privadas" icon="key" href="/integraciones/integraciones-privadas">
+    Gere tokens para conectar seu software à Chateea.
+  </Card>
+</CardGroup>

@@ -1,0 +1,122 @@
+---
+title: "Ações personalizadas da IA de voz com webhooks"
+description: "Conecte seu agente de voz a outros sistemas com webhooks POST para consultar ou enviar dados durante a ligação."
+icon: "code"
+---
+
+As ações personalizadas permitem que seu agente de IA de voz se comunique com outros sistemas em plena ligação. O agente envia uma requisição POST a um webhook, com os dados que coletou na conversa, e pode usar a resposta para continuar falando com a pessoa. Assim ele pode consultar o status de um pedido, buscar um cliente no seu sistema ou disparar um processo externo sem deixar ninguém esperando.
+
+## Para que serve
+
+- Enviar requisições POST em tempo real conforme o que a pessoa que liga diz ou pede.
+- Consultar ou registrar informações durante a ligação. Por exemplo, se alguém perguntar "como está meu pedido?", o agente consulta seu sistema de pedidos e informa o status na hora.
+- Configurar a URL do webhook, os cabeçalhos e a autenticação.
+- Enviar dados dinâmicos da ligação: telefone, e-mail, datas, números de pedido.
+- Testar a requisição e a resposta antes de salvar.
+- Resolver mais solicitações na mesma ligação e reduzir os retornos manuais.
+
+## Como funciona
+
+### Gatilhos de conversa
+
+O gatilho define quando a ação é executada. Ele pode se basear no que a pessoa diz, em um dado que ela informa ou na intenção que o agente detecta. Por exemplo:
+
+- Quando a pessoa diz "quero verificar meu agendamento".
+- Quando a pessoa informa o e-mail.
+- Quando a pessoa dita uma sequência de dígitos, como um número de pedido, de reserva ou de conta.
+
+### O webhook
+
+Cada ação personalizada é uma requisição POST que pode incluir:
+
+- A URL do endpoint.
+- Cabeçalhos, como uma chave de API ou um token.
+- Autenticação, por exemplo Bearer token ou Basic Auth.
+- Um corpo com parâmetros dinâmicos coletados durante a ligação.
+
+Por exemplo, se você conectar ao seu CRM externo, a URL pode apontar para um endpoint como `/api/v1/lookupContact` e enviar o e-mail ou o telefone de quem está ligando.
+
+### Parâmetros dinâmicos
+
+O agente extrai e rotula dados da conversa e os associa aos parâmetros do corpo da requisição. Tipos de dados aceitos:
+
+| Tipo | Exemplo |
+| --- | --- |
+| Texto | Nome, motivo da ligação |
+| Número | Número do pedido, quantidade |
+| E-mail | cliente@ejemplo.com |
+| Telefone | Número de quem está ligando |
+| Data | Data do agendamento |
+
+## Como criar uma ação personalizada
+
+<Steps>
+  <Step title="Abra o agente">
+    Vá em **IA → IA de voz → Agentes** e abra o agente que você quer configurar.
+  </Step>
+  <Step title="Adicione a ação">
+    Na aba **Construir** (Build), encontre a seção de ações e clique em **Nova ação → Ação personalizada 2.0** (Custom action 2.0).
+  </Step>
+  <Step title="Configure">
+    1. Digite um nome para a ação.
+    2. Defina o gatilho. Por exemplo, se alguém pede para "consultar o saldo da minha conta", crie um gatilho para esse pedido e um parâmetro de telefone que será enviado à sua API.
+    3. Adicione a URL do webhook.
+    4. Confirme que o método é POST.
+    5. Adicione os cabeçalhos que seu sistema exigir.
+    6. Se necessário, preencha a autenticação (Bearer token ou Basic Auth).
+    7. Defina os parâmetros dinâmicos que o agente deve coletar na conversa.
+  </Step>
+  <Step title="Teste o webhook">
+    Use **Testar webhook** (Test Webhook) antes de salvar para validar a configuração.
+  </Step>
+</Steps>
+
+## Teste em tempo real
+
+A ferramenta **Testar webhook** permite enviar dados de teste e ver o que acontece antes de usar a ação em ligações reais. Com ela você pode:
+
+- Revisar a requisição completa, com cabeçalhos e corpo.
+- Ver a resposta exatamente como seu sistema a retorna (por exemplo, 200 OK, 400 Bad Request ou 404 Not Found).
+- Confirmar que o agente poderá usar os dados retornados durante a ligação.
+- Detectar e corrigir erros de configuração.
+
+<Warning>
+  Nunca compartilhe suas chaves de API em capturas de tela ou mensagens. Guarde-as somente nos cabeçalhos ou na autenticação da ação.
+</Warning>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso usar GET ou outros métodos?">
+    Não. Por enquanto, as ações personalizadas só aceitam requisições POST.
+  </Accordion>
+  <Accordion title="Há suporte a autenticação?">
+    Sim. Você pode usar Bearer token, Basic Auth ou enviar chaves nos cabeçalhos.
+  </Accordion>
+  <Accordion title="O que acontece se o webhook falhar durante a ligação?">
+    A falha fica registrada. Você pode definir o que o agente deve fazer se não receber dados, se a requisição falhar ou se o tempo de espera se esgotar.
+  </Accordion>
+  <Accordion title="Posso executar vários webhooks na mesma ligação?">
+    Sim. Cada ação personalizada é disparada de forma independente, conforme as próprias condições.
+  </Accordion>
+  <Accordion title="Preciso de um desenvolvedor?">
+    Nem sempre. Se você tiver a documentação da API do sistema externo, pode configurar casos simples por conta própria. Para autenticações complexas ou corpos personalizados, vale a pena ter a ajuda de um desenvolvedor.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Ações durante e depois da ligação" icon="bolt" href="/pt/ia/acciones-durante-y-despues-de-la-llamada">
+    Organize o que o agente faz em cada momento.
+  </Card>
+  <Card title="API pública da IA de voz" icon="code" href="/pt/ia/api-publica-ia-de-voz">
+    Gerencie agentes e registros a partir dos seus próprios sistemas.
+  </Card>
+  <Card title="Registros de ligações" icon="list" href="/ia/registros-de-llamadas-ia-de-voz">
+    Veja quais ações foram executadas em cada ligação.
+  </Card>
+  <Card title="IA de voz" icon="phone" href="/ia/voz-ia">
+    O que é a IA de voz e o que ela pode fazer.
+  </Card>
+</CardGroup>

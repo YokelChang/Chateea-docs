@@ -1,0 +1,165 @@
+---
+title: "Agent Studio public API"
+description: "List, manage, and run your AI agents from your own software through secure HTTP requests."
+icon: "code"
+---
+
+The Agent Studio public API lets you list, query, manage, and run your AI agents from your own software, without logging in to Chateea. Your application sends secure HTTP requests, Chateea runs the chosen agent, and returns the response as structured JSON.
+
+It’s useful if you want to bring an agent into your mobile app, your internal system, or an external automation (Zapier, Make, or similar).
+
+<Note>
+  This is a developer feature. To get the Chateea API base URL and confirm your credentials, write to Chateea support at **soporte@mail.chateea.com**.
+</Note>
+
+## What it’s for
+
+- **Embed agents** in mobile apps, your own platforms, voice assistants, or internal tools.
+- **Trigger agents** from external automations.
+- **Centralize security** with OAuth 2.0 and tokens with limited permissions.
+- **Receive structured JSON**, easy for other systems to process without extra work.
+
+## Requirements
+
+- Each request is tied to **your account** through the `locationId` parameter (your account’s identifier).
+- The request must be authenticated with an OAuth 2.0 token or a **private integration token**.
+- Only agents that are **active** in the **production** stage can be accessed.
+
+## Available actions
+
+The API covers the agent’s full lifecycle:
+
+| Action | Access type |
+| --- | --- |
+| Create agent | Write |
+| List agents | Read |
+| Get agent | Read |
+| Update agent | Write |
+| Update agent metadata | Write |
+| Delete agent | Write |
+| Promote to production and publish | Write |
+| Run agent | Write |
+
+Permission requirements, account context, and parameters may vary by endpoint. Some older endpoints are still available but marked as **deprecated**: for new development, always use the current ones, because deprecated ones may be removed in future versions.
+
+## Main endpoints
+
+### List agents
+
+Returns all active agents in your account. Useful, for example, to show an agent drop-down in your app.
+
+```text
+GET /agent-studio/public-api/agents
+Required parameter: locationId
+Optional pagination: limit, offset
+```
+
+### Get an agent
+
+Returns the complete metadata of an agent: name, status, tool nodes, variables, lifecycle stage, and more. Useful for checking its variables before running it.
+
+```text
+GET /agent-studio/public-api/agents/{agentId}
+Required parameter: locationId
+```
+
+### Run an agent
+
+Runs the agent and returns the full result in a single JSON.
+
+```text
+POST /agent-studio/public-api/agents/{agentId}/execute
+Body: { locationId, input, executionId (optional) }
+```
+
+On the first call, don’t send `executionId`. The response returns one: save it and send it in later calls to continue the same conversation.
+
+## Authentication
+
+You have two options:
+
+| Method | When to use it |
+| --- | --- |
+| **OAuth 2.0** | Apps that connect to several accounts or need the standard authorization flow. Access tokens are JWT and are renewed with the standard `refresh_token` flow |
+| **Private integration token** | Server-to-server calls for your own account. It’s simpler than OAuth and limited to the account where you generated it |
+
+In both cases, the token goes in the authorization header:
+
+```text
+Authorization: Bearer {access_token}
+```
+
+## How to set it up
+
+<Steps>
+  <Step title="Have an agent in production">
+    In **AI Agents → Agent Studio**, confirm that the agent you want to use is active and in the production stage.
+  </Step>
+  <Step title="Create your credential">
+    Go to **Settings → Private integrations** and create a private integration with the Agent Studio permissions you need. Copy the generated token and keep it somewhere safe. If you’re going to use OAuth, ask support for your app’s details.
+  </Step>
+  <Step title="If you use OAuth, get the access token">
+    Exchange the authorization code for an access token with `grant_type=authorization_code`. Store the token securely and renew it when it expires.
+  </Step>
+  <Step title="Test the connection by listing your agents">
+    ```text
+    curl -H "Authorization: Bearer {token}" \
+      "https://{URL_BASE_API}/agent-studio/public-api/agents?locationId={locationId}"
+    ```
+
+    Review the response and save the `agentId` of the agents you’re going to run.
+  </Step>
+  <Step title="Run the agent">
+    ```text
+    curl -X POST \
+      -H "Authorization: Bearer {token}" \
+      -H "Content-Type: application/json" \
+      -d '{ "locationId": "abc123", "input": { "prompt": "Write a Facebook ad for plumbers" } }' \
+      "https://{URL_BASE_API}/agent-studio/public-api/agents/{agentId}/execute"
+    ```
+
+    Save the `executionId` you receive if you need a multi-turn conversation.
+  </Step>
+</Steps>
+
+<Warning>
+  Don’t call the API from browser JavaScript. Always make requests from your server so you don’t expose the token.
+</Warning>
+
+## Limits and behavior
+
+| Aspect | Detail |
+| --- | --- |
+| Request limit | 300 requests per minute per account, across all Agent Studio endpoints |
+| Partial responses (streaming) | Not available: execution returns a single JSON when it finishes |
+| `executionId` validity | Expires after 30 minutes of inactivity. After that, start a new session |
+| Missing `locationId` | The API responds with an HTTP 400 error |
+| Private integration token scope | Only the account where it was generated |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does the agent have to be in production?">
+    Yes. Only agents active in the production stage are accessible through the public API.
+  </Accordion>
+  <Accordion title="Can I receive the response while it’s being generated?">
+    Not yet. The execution endpoint returns a single JSON object when the agent finishes.
+  </Accordion>
+  <Accordion title="Does OAuth support refresh tokens?">
+    Yes. Use the standard OAuth 2.0 flow with `refresh_token` to renew access without user intervention.
+  </Accordion>
+  <Accordion title="How much does it cost to run an agent through the API?">
+    The same as running it from Chateea: Agent Studio is billed by usage from your account’s wallet. See [how AI usage is billed](/en/ia/como-se-cobra-la-ia).
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Custom agents" icon="robot" href="/en/ia/agentes-personalizados">
+    Create agents with your instructions and your knowledge base.
+  </Card>
+  <Card title="Private integrations" icon="key" href="/integraciones/integraciones-privadas">
+    Generate tokens to connect your software to Chateea.
+  </Card>
+</CardGroup>

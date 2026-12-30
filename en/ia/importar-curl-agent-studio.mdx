@@ -1,0 +1,130 @@
+---
+title: "Import cURL commands into the API call"
+description: "Turn a cURL command into a configured API call inside your Agent Studio agent."
+icon: "terminal"
+---
+
+The **Import cURL** option of the API call tool in Agent Studio turns a cURL command into a configured request with a single paste. It automatically fills in the method, URL, headers, and body, so you don't have to copy each value by hand from the API documentation or your tests.
+
+## What it's for
+
+- **You set up APIs faster:** you paste the command and the fields fill in on their own.
+- **You work like a developer:** you bring requests from documentation, the terminal, or your API testing tool.
+- **Fewer copy errors:** you avoid moving the method, URL, headers, and body field by field.
+- **Simple review:** when you reopen the import window you see the current settings rebuilt as cURL.
+- **Supports common patterns:** redirects, basic authentication, multi-line bodies, and backslash line breaks.
+
+## Where it's used
+
+Import cURL is in the settings panel of the **API call** tool, which you can use in:
+
+- An **AI Agent node**, where the API call is a tool the agent uses when it needs it.
+- A **Sequential node**, where the API call is a fixed step in the process.
+
+## What gets filled in automatically
+
+| Filled in | Body types it detects | Supported cURL patterns |
+| --- | --- | --- |
+| HTTP method | JSON | `--location` (redirects) |
+| Endpoint URL | HTML | `-u` (basic authentication) |
+| Headers | XML | Multi-line bodies |
+| Request body | Text and Form Data | Line continuation with `\` |
+
+Example of a command you can paste:
+
+```bash
+curl --location 'https://api.ejemplo.com/v1/clientes' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer TU_TOKEN' \
+  --data '{"email": "cliente@ejemplo.com"}'
+```
+
+## How to import a cURL command
+
+<Steps>
+  <Step title="Open the agent">
+    Go to **AI → Agent Studio** and open the agent (or create a new one if your account allows it).
+  </Step>
+  <Step title="Confirm the trigger">
+    The agent must have a start trigger, such as **Chat message**, **Form submitted**, **Contact tag**, or **Workflows**.
+  </Step>
+  <Step title="Add the API call">
+    Add an **AI Agent** or **Sequential** node and inside it the **API call** tool or step. Open its settings panel.
+  </Step>
+  <Step title="Import the cURL">
+    Click **Import cURL**, paste the command into the **cURL command** field, and click **Import**.
+  </Step>
+  <Step title="Review the fields">
+    Check the method, URL, headers, body, body type, variable name and, if you're in an AI Agent node, the instructions. Make any necessary changes.
+  </Step>
+  <Step title="Save and test">
+    Click **Save** and use **Test** to verify the call before publishing. The chat emulator and execution timeline show you the response step by step.
+  </Step>
+  <Step title="Publish">
+    When everything works, click **Publish**.
+  </Step>
+</Steps>
+
+## What to check after importing
+
+| Field | What to check |
+| --- | --- |
+| **Instructions** | That they describe what the call does and when the agent should use it (in AI Agent nodes). |
+| **Variable name** | Where the API response will be stored. |
+| **Endpoint** | That the method and URL are correct. |
+| **Headers** | That the necessary ones are there, such as content type or authorization. |
+| **Body** | The content and format. |
+| **Credentials** | Whether there are tokens, passwords, or keys you should replace, remove, or protect. |
+| **Variables** | Whether you need dynamic data from the contact, the conversation, or earlier steps. |
+
+<Warning>
+cURL commands copied from tests often include real tokens or keys. Always check those values before saving, and don't share screenshots of the settings.
+</Warning>
+
+## Two-way sync
+
+If you reopen **Import cURL** after setting up the call, you'll see the current settings converted into a cURL command. You can edit it and import it again. It's useful to:
+
+- Verify the request format.
+- Compare it with the external API's documentation.
+- Quickly edit headers or the body.
+- Troubleshoot before publishing.
+
+## API call versus the Agent Studio public API
+
+- The **API call tool** makes your agent call an external system while it runs: look up data, send information, or start a process outside Chateea.
+- The **[Agent Studio public API](/en/ia/api-publica-agent-studio)** does the opposite: it lets an external application list, view, and run your production agents without logging in to Chateea.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I edit the call after importing?">
+    Yes. Review and adjust the fields before saving or testing.
+  </Accordion>
+  <Accordion title="Does it support multi-line commands?">
+    Yes. It supports multi-line bodies and backslash line continuation.
+  </Accordion>
+  <Accordion title="Can I use variables after importing?">
+    Yes. Add Agent Studio variables where you need dynamic values. See [Variables and custom values](/ia/variables-y-valores-personalizados-agent-studio).
+  </Accordion>
+  <Accordion title="The imported request doesn't work. What should I check?">
+    The URL, method, headers, authorization values, body, body type, and variables. Then test the agent again.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Agent Studio public API" icon="code" href="/en/ia/api-publica-agent-studio">
+    Run your agents from other systems.
+  </Card>
+  <Card title="Sequential node" icon="list-ol" href="/ia/nodo-secuencial-agent-studio">
+    Use API calls as fixed steps.
+  </Card>
+  <Card title="AI Agent node" icon="robot" href="/ia/nodo-agente-ia-agent-studio">
+    Use API calls as a tool.
+  </Card>
+  <Card title="Test and debug agents" icon="bug" href="/ia/probar-y-depurar-agentes-agent-studio">
+    Review the API response step by step.
+  </Card>
+</CardGroup>

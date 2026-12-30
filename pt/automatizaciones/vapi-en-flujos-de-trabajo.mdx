@@ -1,0 +1,148 @@
+---
+title: "Vapi em fluxos de trabalho"
+description: "Dispare ligações e chats com IA da Vapi, envie arquivos de conhecimento e inicie fluxos com eventos da Vapi."
+icon: "phone"
+---
+
+A Vapi é uma plataforma de assistentes de voz e chat com IA. Ao conectá-la aos seus fluxos de trabalho da Chateea, você pode disparar ligações e chats com IA, enviar arquivos de conhecimento para seus assistentes e limpar dados de ligações, tudo a partir de uma automação e sem webhooks nem conectores externos. Você também pode iniciar fluxos quando algo acontece na Vapi, como uma nova ligação.
+
+A integração funciona em dois sentidos:
+
+- **Da Vapi para a Chateea (gatilhos):** um evento na Vapi, como uma nova ligação, inicia um fluxo.
+- **Da Chateea para a Vapi (ações):** um evento do seu CRM, como um formulário enviado, dispara uma ligação, um chat ou o envio de um arquivo na Vapi.
+
+## Para que serve
+
+- **Qualificar leads na hora:** você liga automaticamente para quem acabou de preencher um formulário.
+- **CRM e IA sincronizados:** você move oportunidades conforme o resultado da conversa com a IA.
+- **Menos faltas:** você confirma agendamentos com ligações de lembrete.
+- **Assistentes mais bem informados:** você envia documentos para melhorar as respostas deles.
+- **Menos trabalho manual:** sem webhooks nem Zapier no meio.
+
+## Antes de começar
+
+- Acesso a **Automação → Fluxos de trabalho**.
+- Uma conta ativa da Vapi e a **chave de API privada** dela.
+
+Para obter a chave, entre em [dashboard.vapi.ai](https://dashboard.vapi.ai), abra o menu **Account**, clique em **API Keys**, gere uma chave se necessário e copie sua **Private API Key**.
+
+<Note>
+  Os gatilhos e as ações da Vapi são **premium**: cada execução é descontada da carteira da sua conta. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios). O uso da Vapi (minutos, assistentes etc.) é cobrado pela Vapi na sua conta da Vapi.
+</Note>
+
+## Conectar sua conta da Vapi
+
+- **Pelo fluxo:** em **Automação → Fluxos de trabalho**, adicione qualquer gatilho ou ação da Vapi, clique em **Conectar agora** e autorize sua conta com a chave de API.
+- **Pelas configurações:** vá em **Configurações → Integrações**, selecione **Vapi**, clique em **Conectar** e conclua a autenticação.
+
+Depois de conectada, os passos da Vapi são carregados automaticamente no construtor.
+
+## Gatilhos (da Vapi para a Chateea)
+
+| Gatilho | Quando é ativado |
+| --- | --- |
+| **Novo assistente** | Quando um assistente de IA é criado na Vapi. |
+| **Nova ligação** | Quando uma ligação é iniciada na Vapi. |
+| **Novo arquivo** | Quando um arquivo de conhecimento é enviado para a Vapi. |
+
+Esses gatilhos consultam a Vapi a cada **5 minutos**. Use filtros se quiser limitar quais eventos inscrevem contatos no fluxo.
+
+## Ações (da Chateea para a Vapi)
+
+| Ação | O que faz |
+| --- | --- |
+| **Criar ligação** | Inicia uma ligação de voz com IA. |
+| **Criar chat** | Abre uma sessão de chat com IA. |
+| **Enviar arquivo** | Envia um arquivo de conhecimento para seus assistentes. |
+| **Excluir dados de ligação** | Apaga os dados salvos de uma ligação. |
+| **Excluir dados de chat** | Apaga os dados de uma sessão de chat. |
+| **Excluir arquivo** | Apaga um arquivo de conhecimento. |
+| **Atualizar nome da ligação** | Altera os metadados de uma ligação. |
+| **Buscar ligação** | Recupera os detalhes de uma ligação pelo ID. |
+
+### Arquivos compatíveis com Enviar arquivo
+
+Cada passo **Enviar arquivo** carrega **um único arquivo**. Se precisar de vários, adicione vários passos em sequência. Formatos aceitos:
+
+| Tipo | Extensões |
+| --- | --- |
+| Texto e registros | .md, .txt, .log |
+| Documentos | .pdf, .doc, .docx |
+| Dados | .csv, .tsv, .json, .xml, .yaml, .yml |
+| Web e código | .html, .css, .js, .ts |
+
+## Limites de ligações simultâneas
+
+Cada conta da Vapi inclui por padrão **10 ligações simultâneas**. Se mais forem disparadas, as excedentes entram na fila e são tentadas novamente quando um espaço é liberado. Por exemplo, se 25 ligações forem disparadas de uma vez, 10 começam imediatamente e 15 esperam.
+
+Você pode ampliar esse limite no painel da Vapi, em **Settings → Billing → Reserved Concurrency** (a Vapi pode cobrar à parte). Além disso, a Vapi aplica limites de requisições à API conforme o seu plano.
+
+<Tip>
+  Em campanhas de alto volume, não dispare centenas de ligações de uma vez. Adicione passos de **Espera**, escalone os envios e revise o histórico de execução para detectar erros da API.
+</Tip>
+
+## Números de telefone compatíveis
+
+Por enquanto, só funcionam os **números comprados diretamente na Vapi**. Não são compatíveis os números da Chateea, os números de outros provedores de telefonia nem os números importados. Se você tentar ligar com um número incompatível, a ligação falhará.
+
+## Configurar a Vapi em um fluxo
+
+<Steps>
+  <Step title="Crie ou abra um fluxo">
+    Vá em **Automação → Fluxos de trabalho** e crie um fluxo ou abra um existente.
+  </Step>
+  <Step title="Escolha o gatilho">
+    Por exemplo **Formulário enviado**, **Agendamento criado** ou **Etapa do pipeline alterada**.
+  </Step>
+  <Step title="Adicione a ação da Vapi">
+    Por exemplo **Criar ligação**.
+  </Step>
+  <Step title="Associe os dados dinâmicos">
+    Use valores como `{{contact.first_name}}`, `{{contact.phone}}`, `{{opportunity.name}}` ou seus valores personalizados.
+  </Step>
+  <Step title="Adicione condições ou esperas">
+    Acrescente as condições ou os passos de **Espera** que seu processo exigir.
+  </Step>
+  <Step title="Teste e publique">
+    Teste o fluxo em rascunho e, quando tudo funcionar, clique em **Publicar**.
+  </Step>
+</Steps>
+
+## Exemplos de uso
+
+- **Qualificação imediata:** Formulário enviado, depois **Criar ligação**. Se a IA qualificar o lead, mova a oportunidade para a etapa de vendas; se não, adicione-o a uma campanha de nutrição.
+- **Lembrete de agendamento com IA:** Agendamento criado, **Espera** até antes do horário e **Criar ligação**. Se não atender, envie um SMS de lembrete.
+- **Assistente de boas-vindas:** Negócio ganho, **Enviar arquivo** (o PDF de boas-vindas), **Criar chat** e uma notificação interna.
+- **Limpeza de dados:** Negócio perdido, **Buscar ligação**, **Excluir dados de ligação** e **Excluir dados de chat**.
+
+## Onde ver os detalhes da ligação
+
+A Chateea confirma que a ligação foi iniciada. Os detalhes completos ficam no seu **painel da Vapi**: transcrição, duração, latência, registros da interação com a IA, gravação (se estiver ativada), resultado e status da ligação e análise do assistente.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Quantas ligações simultâneas posso fazer?">
+    10 por conta da Vapi por padrão. Você pode ampliar com **Reserved Concurrency** no faturamento da Vapi ou com o plano empresarial dela.
+  </Accordion>
+  <Accordion title="Posso enviar vários arquivos em um passo?">
+    Não. Cada passo **Enviar arquivo** aceita um arquivo. Adicione vários passos se precisar de mais.
+  </Accordion>
+  <Accordion title="Posso usar meus próprios números de telefone?">
+    Por enquanto não. Só funcionam os números comprados dentro da Vapi.
+  </Accordion>
+  <Accordion title="Quais são os erros mais comuns?">
+    Limite de ligações simultâneas atingido, número incompatível, integração desconectada, assistente mal configurado, formato de telefone inválido ou limite de requisições da API excedido.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Manus em fluxos de trabalho" icon="robot" href="/pt/automatizaciones/manus-en-flujos-de-trabajo">
+    Crie e continue tarefas de IA pelos seus fluxos.
+  </Card>
+  <Card title="Testar ações de integrações" icon="flask" href="/pt/automatizaciones/probar-acciones-de-integraciones">
+    Valide cada ação com dados reais antes de publicar.
+  </Card>
+</CardGroup>

@@ -1,0 +1,145 @@
+---
+title: "Manus em fluxos de trabalho"
+description: "Crie, continue e consulte tarefas de IA do Manus pelos seus fluxos e automatize propostas, pesquisa e prospecção."
+icon: "robot"
+---
+
+O Manus é um sistema de IA baseado em tarefas: cada tarefa começa com uma instrução (prompt), processa a lógica e devolve um resultado. Além disso, você pode continuar uma tarefa com novas instruções para encadear várias etapas. Ao integrá-lo aos seus fluxos de trabalho da Chateea, você pode criar, consultar, continuar e excluir tarefas de IA a partir de uma automação, e também iniciar fluxos quando uma tarefa é criada ou termina.
+
+A integração funciona nos dois sentidos:
+
+- **Da Chateea para o Manus (ações):** você cria, atualiza, continua, consulta ou exclui tarefas.
+- **Do Manus para a Chateea (gatilhos):** um fluxo começa quando uma tarefa é criada ou parada.
+
+## Para que serve
+
+- **IA dentro dos seus processos:** crie e gerencie tarefas do Manus sem ferramentas intermediárias.
+- **Gatilhos instantâneos:** o fluxo começa assim que uma tarefa é criada ou parada.
+- **Lógica de várias etapas:** continue uma tarefa com instruções de acompanhamento.
+- **Rastreabilidade:** salve o ID de cada tarefa e revise tudo no histórico de execução.
+- **Escala:** monte automações repetíveis para prospecção, pesquisa ou criação de conteúdo.
+
+## Antes de começar
+
+- Acesso a **Automação → Fluxos de trabalho** na sua conta.
+- Uma assinatura válida do Manus. O processamento e os limites de uso dependem do seu plano do Manus.
+- Uma chave de API do Manus: nas configurações de API do Manus, clique em **Create New**, copie a chave e cole quando a Chateea pedir.
+
+<Note>
+  Os gatilhos e as ações do Manus são **premium**: cada execução é descontada da carteira da sua conta. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios). A Chateea não inclui créditos de IA para o Manus: o uso de IA é cobrado pelo Manus na sua conta do Manus.
+</Note>
+
+## Conectar sua conta do Manus
+
+- **Pelo fluxo:** em **Automação → Fluxos de trabalho**, adicione qualquer gatilho ou ação do Manus. Se não estiver conectado, clique em **Conectar agora** e cole sua chave de API. Se já estiver, os campos carregam na hora.
+- **Pelas configurações:** vá em **Configurações → Integrações**, procure **Manus** e clique em **Conectar**.
+
+## Gatilhos (do Manus para a Chateea)
+
+| Gatilho | Quando é acionado |
+| --- | --- |
+| **Nova tarefa criada** | Quando uma tarefa é criada no Manus. |
+| **Tarefa parada** | Quando uma tarefa do Manus é parada ou termina. |
+
+Os gatilhos são instantâneos, mas **só são acionados com tarefas criadas a partir de fluxos da Chateea**. As tarefas que você cria diretamente no aplicativo do Manus não iniciam fluxos.
+
+## Ações (da Chateea para o Manus)
+
+| Ação | O que faz |
+| --- | --- |
+| **Criar tarefa** | Cria uma tarefa nova no Manus com a sua instrução. |
+| **Obter tarefa** | Recupera os detalhes e o resultado de uma tarefa específica. |
+| **Atualizar tarefa** | Altera os metadados ou parâmetros de uma tarefa. |
+| **Buscar tarefas** | Traz uma lista de tarefas. |
+| **Excluir tarefa** | Exclui uma tarefa. |
+| **Continuar uma tarefa com uma instrução** | Adiciona uma instrução de acompanhamento a uma tarefa existente. |
+
+## Sempre salve o ID da tarefa
+
+Cada vez que você usa **Criar tarefa**, o Manus retorna um ID único. Salve-o em um campo personalizado do contato ou da oportunidade. Você vai precisar dele para **Obter tarefa**, **Continuar uma tarefa com uma instrução**, **Atualizar tarefa** e **Excluir tarefa**. Sem ele, os passos seguintes podem falhar ou apontar para a tarefa errada.
+
+## Usar o Manus em um fluxo
+
+<Steps>
+  <Step title="Crie ou abra um fluxo">
+    Vá em **Automação → Fluxos de trabalho** e crie um fluxo ou abra um existente.
+  </Step>
+  <Step title="Escolha o gatilho">
+    Pode ser um gatilho do Manus ou qualquer outro gatilho da Chateea.
+  </Step>
+  <Step title="Adicione Criar tarefa">
+    Escreva a instrução usando dados dinâmicos como `{{contact.first_name}}`, `{{contact.email}}`, `{{opportunity.name}}` ou seus valores personalizados.
+  </Step>
+  <Step title="Salve o ID da tarefa">
+    Use uma ação para salvar o ID retornado em um campo personalizado.
+  </Step>
+  <Step title="Espere e recupere o resultado">
+    Adicione um passo de **Espera** (por exemplo, de 1 a 2 minutos) e depois **Obter tarefa** com o ID salvo.
+  </Step>
+  <Step title="Teste e publique">
+    Teste o fluxo e publique quando tudo funcionar.
+  </Step>
+</Steps>
+
+## Exemplos de uso
+
+### Rascunho de proposta com tarefa de revisão
+
+- **Gatilho:** Etapa do pipeline alterada para “Proposta solicitada”.
+- **Passos:** **Criar tarefa** com uma instrução como: “Gere uma proposta para `{{contact.first_name}}` sobre `{{opportunity.name}}` com escopo, entregas, preço e prazos”. Salve o ID em um campo como `manus_proposal_task_id`, espere 1 ou 2 minutos, use **Obter tarefa**, crie uma nota interna com o rascunho, crie uma tarefa de revisão na sua ferramenta de projetos e avise o vendedor responsável.
+
+### Pesquisa sobre o lead antes de ligar
+
+- **Gatilho:** Formulário enviado (formulário de contato).
+- **Passos:** **Criar tarefa** com a instrução “Pesquise a `{{custom.company_name}}`. Resuma setor, porte, concorrentes e possíveis problemas”. Salve o ID, espere, **Obter tarefa**, crie uma nota interna com o resumo e avise o vendedor.
+
+### Análise do site e e-mail personalizado
+
+Salve o site do prospect em um campo da oportunidade (por exemplo `{{opportunity.website}}`) e, quando a oportunidade entrar em “Prospecção”, crie uma tarefa com uma instrução como esta:
+
+```text
+Analise este site: {{opportunity.website}}
+
+Extraia:
+- Posicionamento
+- Principais serviços
+- Público-alvo
+- Diferenciais
+
+Depois, escreva um e-mail frio personalizado que mencione o posicionamento e os serviços.
+Seja breve e consultivo.
+```
+
+Salve o ID, espere, use **Obter tarefa** e aproveite o resultado para criar uma nota, atualizar campos da oportunidade, enviar o e-mail ou criar uma tarefa de acompanhamento.
+
+### Análise de anúncios da concorrência
+
+Salve as URLs da concorrência em um campo da oportunidade e peça ao Manus que extraia ganchos, propostas de valor, ofertas, chamadas para ação e gatilhos emocionais, e que resuma temas em comum e lacunas de posicionamento. Com esse resultado, você pode pedir a outra ação de IA que gere variações de anúncios e enviar tudo à sua equipe de marketing para revisão.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Onde vejo o resultado completo de uma tarefa?">
+    O histórico de instruções e o ciclo completo da tarefa ficam no seu painel do Manus. Dentro da Chateea, use **Obter tarefa** com o ID salvo.
+  </Accordion>
+  <Accordion title="Por que uma tarefa pode falhar?">
+    Integração desconectada, ID de tarefa inválido, tarefa já parada, falta da instrução obrigatória ou erro de autorização da API. Confira o erro no histórico de execução do fluxo.
+  </Accordion>
+  <Accordion title="Preciso de um plano pago do Manus?">
+    A integração funciona com contas do Manus, mas os limites de uso e os recursos avançados dependem da sua assinatura.
+  </Accordion>
+  <Accordion title="Há um limite de tarefas?">
+    Depende do seu plano do Manus e dos limites de uso da API.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Fathom em fluxos de trabalho" icon="video" href="/pt/automatizaciones/fathom-en-flujos-de-trabajo">
+    Automatize o acompanhamento das suas reuniões gravadas.
+  </Card>
+  <Card title="Apify em fluxos de trabalho" icon="spider" href="/pt/automatizaciones/apify-en-flujos-de-trabajo">
+    Execute extrações de dados da web pelos seus fluxos.
+  </Card>
+</CardGroup>

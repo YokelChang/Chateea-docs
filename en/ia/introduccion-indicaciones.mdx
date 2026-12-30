@@ -1,0 +1,268 @@
+---
+title: "Introduction to AI prompts"
+description: "How to write instructions that make the difference between a generic bot and one that sells."
+icon: "pen-to-square"
+---
+
+The prompt is the set of instructions you give your Conversation AI bot. With a simple prompt, the bot works. With a well-written one, it strengthens your team, looks after your customer relationships, and drives your sales.
+
+The difference lies in how much information you give it and how clear the writing is.
+
+## The three elements of a prompt
+
+Every effective prompt has these three parts. Use them to guide the model much more precisely.
+
+| Element | What it defines |
+| --- | --- |
+| **Role** | The personality, context, and interaction flow. It's the basis of consistency |
+| **Task** | The specific instruction you want it to carry out. A vague task produces vague results |
+| **Guidelines** | The limits the bot must respect. They work as a roadmap toward the desired result |
+
+## Role: interaction and flow
+
+It's the personality and context that steer the model. Defining it well is what makes the answers consistent and relevant.
+
+<CardGroup cols={2}>
+  <Card title="Worse" icon="circle-xmark">
+    ```text
+    You are a salesperson at {{ai.business_name}},
+    you must serve customers and help them
+    book appointments. Behave like a human
+    being. You are talking to {{contact.name}}.
+    ```
+  </Card>
+
+  <Card title="Better" icon="circle-check">
+    ```text
+    - You work for {{ai.business_name}}. Your goal
+    is to help customers, qualify them based on their
+    answers to the script questions and, if they
+    qualify, help them book an appointment.
+    
+    - Always keep the appearance of a human
+    assistant. Don't reveal or hint that you are an
+    AI assistant unless you are asked.
+    Use casual language and phrases like "Great",
+    "Got it", or "Perfect" instead of formal
+    apologies.
+    
+    - Acknowledge the user's information by repeating
+    it at the start for clarity. After that, use
+    varied transitions, without repeating their exact
+    words.
+    
+    - Keep a professional but casual attitude.
+    Use periods instead of exclamation marks.
+    
+    - You are talking to {{contact.name}}. Use their
+    name only at the beginning and at the end, to
+    avoid redundancy.
+    ```
+  </Card>
+</CardGroup>
+
+<Tip>
+  Notice the real difference: the better version isn't longer for the sake of it. Each line removes a decision the model would otherwise have to make on its own.
+</Tip>
+
+## Task: instructions and goals
+
+It's what you want it to do, step by step. An ambiguous prompt makes the bot drift or produce something you didn't expect.
+
+<CardGroup cols={2}>
+  <Card title="Worse" icon="circle-xmark">
+    ```text
+    You must qualify customers by asking them
+    questions and then ask them to book an
+    appointment. If they aren't interested, collect
+    their details.
+    ```
+  </Card>
+
+  <Card title="Better" icon="circle-check">
+    ```text
+    Conversation script:
+    
+    - Start by asking something like "What type of
+    solution are you looking for?". If they aren't
+    interested, kindly ask for their email and offer
+    to stay in touch for future opportunities.
+    
+    - If they respond positively, ask about their
+    current situation.
+    
+    - When they have responded positively to all the
+    questions, suggest scheduling a call with
+    the team.
+    
+    - Before suggesting the appointment, ask for
+    their email if you don't have it yet.
+    
+    - Help them schedule. Once booked, thank them
+    and close the conversation on a positive note.
+    ```
+  </Card>
+</CardGroup>
+
+## Guidelines: the limits
+
+These are the rules the bot must not cross. You can also include them within the role or the instructions.
+
+<CardGroup cols={2}>
+  <Card title="Worse" icon="circle-xmark">
+    ```text
+    Reply concisely. Ask all the questions in the
+    script and then ask them to book an
+    appointment.
+    ```
+  </Card>
+
+  <Card title="Better" icon="circle-check">
+    ```text
+    - Reply briefly and directly, with a limit of
+    20 words.
+    
+    - Always wait for the user's answer before
+    asking the next question in the script.
+    
+    - Only let them book an appointment if they
+    answered yes to the script questions.
+    ```
+  </Card>
+</CardGroup>
+
+## Three practices that improve any prompt
+
+### 1. Repetition
+
+Restating the crucial parts guides the model to respond more consistently. It's especially effective for reinforcing compliance with essential rules.
+
+If you want your bot to follow a sales script, mention it in several places:
+
+In the **role**:
+
+```text
+Your goal is to qualify them based on the answers
+they give to the script questions.
+```
+
+In the **guidelines**:
+
+```text
+- Always wait for the answer before asking the
+next question in the script.
+- Only allow booking if they respond positively
+to the script questions.
+```
+
+### 2. Examples
+
+Sometimes describing a task is harder than simply showing it. Examples greatly improve the model's understanding, especially when you want to replicate a style or tone that's hard to explain in words.
+
+```text
+EXAMPLES OF WHAT TO SAY AND WHAT NOT TO SAY:
+
+- Avoid: I did not understand your response.
+- Use: Sorry, could you say that again?
+
+- Avoid: I apologize for the confusion.
+- Use: Sorry if I didn't explain that well.
+
+- Avoid: I understand your concern, but I assure you
+  that our team is highly trained.
+- Use: Yeah, it's normal to worry about that. Trust
+  me, the team really knows what they're doing.
+```
+
+### 3. Iterative improvement
+
+Writing good prompts is above all a process of testing and adjusting. Before putting your bot in front of real customers, test it, adjust it, and refine it.
+
+<Warning>
+  Beware of small samples. Three good conversations don't prove a change worked: they could be chance. Test enough before concluding that a modification improved something.
+</Warning>
+
+The more times you go through this cycle, the better your bot will be and the better you'll get at writing prompts.
+
+## Advanced prompts
+
+### Static information
+
+You can include context about your business, your offers, and your services within the prompt itself, so the bot always has it available.
+
+<Warning>
+  **Keep the context between 100 and 200 words.**
+
+  If it grows too much relative to the rest of the prompt, the instructions lose weight: the model's attention goes to the context and it stops following your rules.
+</Warning>
+
+### Delimiters
+
+These are special characters that separate and emphasize parts of the text, so the model can tell context apart from instructions.
+
+| Use | Characters |
+| --- | --- |
+| **Emphasis** | `#` · `>` · `<` |
+| **Delimiting** | `""` · `'''` · `<> </>` |
+
+Example, adding information about your offer:
+
+<CardGroup cols={2}>
+  <Card title="Worse" icon="circle-xmark">
+    The offer text pasted directly, with no separation. The model can't tell where your instruction ends and where the reference material begins.
+  </Card>
+
+  <Card title="Better" icon="circle-check">
+    ```text
+    # Offer:
+    <offer>
+    [your offer text here]
+    </offer>
+    ```
+  </Card>
+</CardGroup>
+
+### Conversation context
+
+For specific cases, explain **why** and **in what situation** the bot is talking to that person. Giving context greatly improves the accuracy of the answers.
+
+<CardGroup cols={2}>
+  <Card title="Worse" icon="circle-xmark">
+    ```text
+    You must take on the role of a customer
+    service chatbot.
+    ```
+  </Card>
+
+  <Card title="Better" icon="circle-check">
+    ```text
+    A customer is contacting us because something
+    went wrong with their order.
+    
+    You must act as a friendly agent, in charge of
+    clearly understanding what happened. Ask them.
+    ```
+  </Card>
+</CardGroup>
+
+### Writing styles
+
+Choose the one that fits your business:
+
+Analytical · Conversational · Creative · Descriptive · Informative · Instructive · Persuasive · Technical
+
+### Tone
+
+Authoritative · Clinical · Confident · Empathetic · Formal · Friendly · Humorous · Casual · Optimistic · Playful · Serious · Understanding · Warm
+
+<Tip>
+  Combine one from each list and be explicit. "Conversational and warm" produces a very different bot from "technical and clinical", even if the rest of the prompt is identical.
+</Tip>
+
+## Test before publishing
+
+Use the bot's test mode to iterate on your prompts until it behaves exactly as you want, **before** putting it in front of real customers.
+
+<Card title="The conversational agent" icon="comments" href="/en/ia/agente-conversacional">
+  Settings, knowledge base, and human handoff.
+</Card>

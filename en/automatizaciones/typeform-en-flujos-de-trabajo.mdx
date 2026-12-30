@@ -1,0 +1,123 @@
+---
+title: "Typeform in workflows"
+description: "Start automations with every Typeform response and create, duplicate, or look up forms from your workflows."
+icon: "file-lines"
+---
+
+The Typeform integration connects your Typeform forms to Chateea workflows. Every time someone answers a form, you can start an automation instantly: create or update the contact, notify your team, create tasks, or send a follow-up email. You can also work with Typeform from the workflow, for example to duplicate a form or search previous responses.
+
+## What it’s for
+
+- **Immediate response:** the workflow starts as soon as a response arrives, with no waiting or manual checks.
+- **Forms per client or project:** create or duplicate forms from an automation so each client has their own copy.
+- **Use previous responses:** search responses already submitted to personalize follow-up or complete the contact record.
+- **Less tool switching:** manage the most common Typeform tasks without leaving Chateea.
+
+## Available trigger and actions
+
+| Type | Name | What it does |
+| --- | --- | --- |
+| Trigger | **New Entry** (instant) | Fires the moment someone submits a response in Typeform and enrolls the record in the workflow. |
+| Action | **Create Empty Form** | Creates a blank form in the connected workspace and returns the ID and URL of the new form. |
+| Action | **Duplicate Existing Form** | Copies a form with its structure, logic, questions, and design, and returns the ID and URL of the copy. |
+| Action | **Search Responses In A Form** | Retrieves responses already submitted to a form to use in conditions or later steps. |
+
+The trigger is instant: Typeform notifies Chateea through a webhook as soon as the response is submitted, so the workflow starts within seconds.
+
+<Note>
+  The Typeform trigger and actions are **premium**: each run is deducted from your account’s wallet. See the current rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios).
+</Note>
+
+## Connect your Typeform account
+
+You can connect Typeform in two ways:
+
+- **From the workflow:** open **Automation → Workflows**, add a Typeform trigger or action (search for it by name), and click **Connect your account**. Complete the authorization in the pop-up window and choose the connected account.
+- **From settings:** go to **Settings → Integrations**, search for **Typeform**, and complete the authorization.
+
+If the account is already connected, you’ll see the setup fields right away.
+
+<Tip>
+  If you change the connected account in a step, the fields that depend on Typeform may reload or clear. Check the step before saving it.
+</Tip>
+
+## Create your first workflow with Typeform
+
+<Steps>
+  <Step title="Create or open a workflow">
+    Go to **Automation → Workflows** and click **Create workflow**, or open one you already have.
+  </Step>
+  <Step title="Add the New Entry trigger">
+    Choose Typeform’s **New Entry** trigger and select the form you want to listen to.
+  </Step>
+  <Step title="Test the trigger">
+    Click **Test trigger** and then **Fetch trigger data**. The system waits for a sample response: submit the form once and the response will appear as a sample. Select it and save the trigger.
+  </Step>
+  <Step title="Map the responses to contact data">
+    With the sample saved, you can pick each question by its title and use its answer in the following steps. Add an action to create or update the contact and map the email, phone, and name coming from the form.
+  </Step>
+  <Step title="Add the follow-up">
+    Add the actions you need: send an email, notify a user, create an opportunity or a task.
+  </Step>
+  <Step title="Publish and verify">
+    Publish the workflow, submit the form once more, and confirm in the **execution history** that the response came in and every step ran.
+  </Step>
+</Steps>
+
+## Use examples
+
+### New client onboarding
+
+- **Trigger:** Typeform, New Entry, with the filter Form name equal to “Client onboarding”.
+- **Actions:** create a task in your project tool (for example ClickUp), update the contact’s fields, and send an internal notification.
+
+When a client completes the form, your team gets the task with their data, the contact record is up to date, and someone starts onboarding right away.
+
+### Follow-up based on the order content
+
+- **Trigger:** Typeform, New Entry, with the filter Form name equal to “Order”.
+- **Actions:** create a document with the order data and add a condition that checks a field in the response, for example whether `total_items` equals 3.
+- **If it’s met:** update the contact, notify the operations team, and send a confirmation email.
+- **If it isn’t met:** end the workflow.
+
+### Onboarding based on the pipeline stage
+
+- **Trigger:** Pipeline stage changed, with the filter Pipeline equal to “Client onboarding”.
+- **Action:** Search Responses In A Form (Typeform).
+- **If there are responses:** create the onboarding document, update the contact, notify the team, and email the client.
+- **If there are no responses:** duplicate the onboarding form for that client, notify the team, and email the client asking them to complete it.
+
+## Troubleshooting
+
+If a step fails, check the workflow’s **execution history** to see the specific error (for example, an invalid form ID or insufficient permissions). If the authorization expired, reconnect Typeform and repeat the test.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I need a paid Typeform plan?">
+    No. The integration works with free and paid accounts. Your Typeform plan’s own limits (number of responses, branding removal, etc.) still apply.
+  </Accordion>
+  <Accordion title="Is it available for all accounts?">
+    Yes, for any account that has access to workflows and integrations.
+  </Accordion>
+  <Accordion title="Where are new or duplicated forms saved?">
+    In the Typeform workspace linked to the account you chose in that step.
+  </Accordion>
+  <Accordion title="Can I edit a form’s questions from a workflow?">
+    Not for now. The available actions are creating an empty form, duplicating an existing form, and searching responses.
+  </Accordion>
+  <Accordion title="How fast does the trigger respond?">
+    It’s instant: the data reaches the workflow a few seconds after the response is submitted in Typeform.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="How workflows work" icon="diagram-project" href="/en/automatizaciones/introduccion">
+    Basic concepts of triggers, actions, and workflows.
+  </Card>
+  <Card title="Test integration actions" icon="flask" href="/en/automatizaciones/probar-acciones-de-integraciones">
+    Validate each action with real data before publishing.
+  </Card>
+</CardGroup>
