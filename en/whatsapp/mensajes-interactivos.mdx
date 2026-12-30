@@ -1,0 +1,202 @@
+---
+title: "WhatsApp interactive messages in workflows"
+description: "Send buttons, lists, locations, contact cards, and website buttons on WhatsApp from your automations."
+icon: "hand-pointer"
+---
+
+WhatsApp interactive messages let you send messages with **quick reply buttons, option lists, locations, contact cards, and buttons that open a website**, right from your workflows. Your customer replies with a tap instead of typing, and each option can take the automation down a different path. They're ideal for support menus, confirmations, quick surveys, or guiding the customer to book or pay.
+
+## What you can send
+
+| Type | What it's for |
+| --- | --- |
+| **Quick reply buttons** | Up to 3 buttons the customer taps to reply. |
+| **Location** | A card with a map based on latitude and longitude. |
+| **Contact** | A contact card with name, phone number, and email that the customer can save. |
+| **List** | A menu organized into sections and rows. |
+| **Visit website button** | A clean button that opens a URL, instead of pasting a long link. |
+
+## Benefits
+
+- **More replies:** replying takes a single tap.
+- **Cleaner data:** the options are predefined, so you avoid typos and your reports are more accurate.
+- **Lower cost:** when you send them inside the customer service window, you don't pay for additional conversations.
+- **More conversions:** you take the customer straight to booking, buying, or paying.
+
+## Requirement: the 24-hour customer service window
+
+Interactive messages are free-form messages, so you can only send them while the **24-hour customer service window** is open. That window opens when the customer messages you on WhatsApp. While it's open, you can send interactive messages at no cost and with no format restrictions.
+
+There are two ways to make sure the window is open:
+
+- **Customer Replied trigger:** set up the workflow with the **Customer Replied** trigger and the filter **Reply channel = WhatsApp**. That way, the workflow only starts when the customer writes, which opens the window.
+- **WhatsApp: Customer Service Window Check action:** before the interactive message, add this action, choose the WhatsApp number you send from, and create two branches: **Open** and **Closed**.
+
+<Warning>
+If the window is closed, you must first send an approved template (marketing or utility) to reopen the conversation.
+</Warning>
+
+## Add the interactive messages action
+
+<Steps>
+  <Step title="Open your workflow">
+    Go to **Automation** and open the workflow where you want to send the message.
+  </Step>
+  <Step title="Add the action">
+    Click **+** and choose **WhatsApp Interactive Messages**.
+  </Step>
+  <Step title="Give it a name">
+    Optionally, rename the action so it's easy to identify.
+  </Step>
+  <Step title="Choose the number and type">
+    In the message settings, select the **From number** and the **interactive message type**. Then fill in the fields for the type you chose, as explained below.
+  </Step>
+</Steps>
+
+## Quick reply buttons
+
+They show up to 3 predefined replies. The option the customer taps can create branches, add tags, or trigger other actions.
+
+| Field | Details |
+| --- | --- |
+| Number of buttons | Up to 3. Each one with unique text of up to 20 characters. |
+| Header type | Text, image, video, or document. |
+| Header | The text or the file URL. |
+| Body | Required. This is the main message. |
+| Footer | Optional. Short supporting text (60 characters maximum). |
+| Timeout | Unit (minutes, hours, or days) and value. |
+| Button titles | The text of each button. |
+
+<Tip>
+Keep the body short so the buttons are visible without scrolling.
+</Tip>
+
+## Location
+
+Sends a card with a map preview. Fill in:
+
+- **Place name**, for example `Downtown Branch`.
+- **Address**, for example `Av. Reforma 100, Ciudad de México`.
+- **Latitude**, for example `19.432608`.
+- **Longitude**, for example `-99.133209`.
+
+Check that the coordinates match your business's actual address. If they're wrong, the pin will show up somewhere else.
+
+## Contact
+
+Sends a contact card that the customer can save to their phone:
+
+- **First and last name** (required).
+- **Phone** (required, with country code, for example `+525512345678`) and type: work, mobile, or home.
+- **Email** (optional) and type: work or home.
+
+Each message supports a single card. To send several, use several actions.
+
+## List
+
+Presents a menu with sections and rows. Each row can take the workflow down a different branch.
+
+| Field | Details |
+| --- | --- |
+| Number of sections | How many groups the menu will have. |
+| Header | Optional. |
+| Body | The main message. |
+| Footer | Optional. |
+| List button text | The label that opens the menu, for example “View options”. |
+| Timeout | Between 5 minutes and 2 days. |
+
+In each section, set the **title** (for example “Plans” or “Services”), the **number of rows** and, in each row, a required **title** and an optional **description**.
+
+The workflow creates one branch per row (for example, *Section 1 Row 1*), plus the **Not delivered** and **Timed out** branches.
+
+<Tip>
+Group related options in the same section, for example “Plans” and “Add-ons”, to make the menu clearer.
+</Tip>
+
+## Visit website button
+
+Many people don't trust long links. This type turns the URL into a clean button that opens the customer's browser.
+
+| Field | Details |
+| --- | --- |
+| Header type | Text, image, video, or document. |
+| Body | 1,024 characters maximum. |
+| Footer | Optional, 60 characters maximum. |
+| URL | Where the button leads. |
+| Button text | 20 characters maximum. |
+| Timeout | Between 5 minutes and 2 days. |
+
+### Personalize the URL with variables
+
+You can include contact fields and custom values inside the URL to create unique booking, payment, or campaign links:
+
+```text
+https://tunegocio.com/reservar?nombre={{contact.name}}&calendario={{custom_values.agent_calendar}}
+```
+
+Example setup:
+
+- **Header:** Workshop details
+- **Body:** Tap below to reserve your spot.
+- **Footer:** Limited spots.
+- **URL:** `https://tunegocio.com/reservar?nombre={{contact.name}}`
+- **Button text:** Book now
+- **Timeout:** 30 minutes
+
+Each customer will see a button that takes them to their own personalized page.
+
+## Branches and behavior in the workflow
+
+Depending on what happens with the message, the workflow can continue down different branches:
+
+- **Link opened:** the customer tapped the website button.
+- **Not delivered:** the message didn't arrive.
+- **Timed out:** the timeout passed with no interaction. After that time, the interactive element is no longer active.
+
+Always save the workflow and test it with a test contact to confirm that the message looks right and that each option follows the correct branch.
+
+## Best practices
+
+- Use URLs from your own domain or a trusted one to get more clicks.
+- Use variables to save the customer steps (prefilled forms, assigned calendar).
+- Always combine the interactive message with the customer service window check.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do interactive messages cost extra?">
+    No, as long as the 24-hour customer service window is open. Meta doesn't charge for service conversations.
+  </Accordion>
+  <Accordion title="What happens if I try to send them when the window is closed?">
+    They can't be sent. First send an approved marketing or utility template to reopen the conversation.
+  </Accordion>
+  <Accordion title="How many buttons can a quick reply message have?">
+    Up to 3, each with unique text of up to 20 characters.
+  </Accordion>
+  <Accordion title="Can I use a header and a footer at the same time?">
+    Yes. The header supports text, image, video, or document. The footer only supports short text, up to 60 characters.
+  </Accordion>
+  <Accordion title="Can I combine a list and a website button in the same message?">
+    No. WhatsApp only allows one interactive type per message. You can send several actions in a row in the workflow.
+  </Accordion>
+  <Accordion title="What timeouts are allowed?">
+    The minimum is 5 minutes and the maximum is 2 days. When it expires, the element is deactivated and you can use the **Timed out** branch to follow up.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Check the customer service window" icon="clock" href="/en/whatsapp/verificar-ventana-de-atencion">
+    Check whether you can send free-form messages.
+  </Card>
+  <Card title="WhatsApp in workflows" icon="diagram-project" href="/en/whatsapp/whatsapp-en-flujos-de-trabajo">
+    All the WhatsApp actions for your automations.
+  </Card>
+  <Card title="WhatsApp Flows for booking appointments" icon="calendar" href="/en/whatsapp/whatsapp-flows-reserva-de-citas">
+    Bookings inside the WhatsApp chat.
+  </Card>
+  <Card title="Trigger links in templates" icon="link" href="/en/whatsapp/enlaces-de-disparo-en-plantillas">
+    Measure clicks on your template buttons.
+  </Card>
+</CardGroup>

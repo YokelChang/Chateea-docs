@@ -1,0 +1,127 @@
+---
+title: "Error 131026: message undeliverable"
+description: "What causes WhatsApp error 131026, how to diagnose it by process of elimination, and how to keep it from happening again."
+icon: "circle-exclamation"
+---
+
+Error **131026** (Message Undeliverable) means your message reached Meta's servers but couldn't be delivered to the recipient's phone. Meta uses it as a "catch-all" error: several different causes return the same code and, to protect the user's privacy, it doesn't always say which one it was. This guide helps you find the cause by process of elimination and keep it from happening again.
+
+```json
+"errors": [
+  {
+    "code": 131026,
+    "title": "Message Undeliverable"
+  }
+]
+```
+
+<Info>
+  Messages that fail with 131026 **aren't charged**: they weren't delivered and no conversation was opened.
+</Info>
+
+## Known causes
+
+| Cause | What happens |
+| --- | --- |
+| **The number isn't on WhatsApp** | The recipient doesn't have a WhatsApp account or the number no longer exists. This is the most common cause |
+| **The recipient blocked you** | Meta doesn't disclose the block; it only returns this error |
+| **They haven't accepted WhatsApp's terms** | If the user hasn't accepted the latest terms and privacy policy, some messages (especially templates) aren't delivered |
+| **Outdated WhatsApp version** | Messages with buttons, links, or media can fail. Minimum versions: Android 2.21.15.15, iOS 2.21.170.4, and KaiOS 2.2130.10 |
+| **Authentication template to a number in India (+91)** | Meta doesn't allow authentication templates to be sent to numbers with the +91 prefix. It's a fixed restriction |
+| **Marketing frequency limit** | If the user already received several marketing messages from different businesses in a short time, Meta may hold back the next ones. Sometimes it appears as error 131049 |
+| **Restricted or sanctioned country** | Messages aren't delivered to users in countries with legal restrictions |
+| **Messages between two API accounts** | The API is meant for a business to message consumers, not another WhatsApp Business API account |
+
+## How to diagnose the cause
+
+<Steps>
+  <Step title="Send a simple utility message">
+    Send the same number a text-only utility template, with no buttons, links, or media. If it's delivered, the customer most likely has an outdated version of WhatsApp: ask them to update it. If it also fails, the number probably isn't on WhatsApp or has blocked you.
+  </Step>
+  <Step title="Check whether the problem is isolated or widespread">
+    If it fails with only one number, the cause lies with that contact (they're not on WhatsApp, they blocked you, or they haven't accepted the terms). If many marketing messages fail at once, the most likely cause is the marketing frequency limit: try utility messages.
+  </Step>
+  <Step title="Check the number format">
+    Confirm that the numbers include the correct country code and have no extra characters.
+  </Step>
+  <Step title="Check the template category">
+    If you're messaging a number in India (+91), make sure you're not using an authentication template.
+  </Step>
+  <Step title="Check Meta's status">
+    Go to [metastatus.com/whatsapp-business-api](https://metastatus.com/whatsapp-business-api) to rule out a platform outage.
+  </Step>
+</Steps>
+
+## How to fix it based on the cause
+
+| Cause | What to do |
+| --- | --- |
+| The number isn't on WhatsApp | Remove the number from your WhatsApp sends. Validate numbers before you upload them |
+| They blocked you | Stop messaging them. Trying again won't work |
+| They haven't accepted the terms | There's nothing you can do on your end. The user has to open WhatsApp and accept them |
+| Outdated WhatsApp | Send a simple text first and ask them to update the app |
+| Authentication to +91 | Send the code by SMS, email, or another channel |
+| Marketing limit | Send a utility message if appropriate. Wait before retrying the marketing message and increase the time between attempts |
+| Restricted country | Remove those contacts from your WhatsApp lists |
+| Messages between API accounts | Not possible. The contact has to message you from the WhatsApp app to open the conversation |
+
+<Warning>
+  **Don't retry right away.** If the cause is the frequency limit, resending the same message immediately will return the same error. Wait, and retry at longer and longer intervals.
+</Warning>
+
+## How to prevent it
+
+- **Validate numbers** before you upload them to confirm that they exist and are on WhatsApp.
+- **Get explicit opt-in** from each contact to receive WhatsApp messages.
+- **Clean your lists** often: remove contacts who unsubscribed, blocked you, or fail over and over.
+- **Use the right category**: a utility template misclassified as marketing is more likely to run into the limits.
+- **Look after your templates' quality**: a low rating increases delivery failures.
+- **Don't use authentication templates for +91**: use SMS or email for those codes.
+
+## Other related codes
+
+| Code | Name | Description |
+| --- | --- | --- |
+| `131049` | Per-user marketing limit | Meta blocked a marketing message to avoid overwhelming the user. Don't retry right away |
+| `131051` | Unsupported message type | The message type isn't supported by the API |
+| `131021` | Same sender and recipient | The sending number and the destination number are the same |
+| `130497` | Restricted country | Your account isn't approved to message users in that country |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Am I charged for messages that fail with 131026?">
+    No. They aren't delivered and don't open a conversation, so there's no charge.
+  </Accordion>
+  <Accordion title="Can I find out exactly why it wasn't delivered?">
+    Not directly. Meta uses this code broadly to protect the recipient's privacy. The diagnostic steps help you narrow down the cause.
+  </Accordion>
+  <Accordion title="They used to be delivered fine and now they fail. What changed?">
+    A sudden increase in 131026 on marketing templates is usually due to Meta's marketing frequency limit, which has been expanding since 2024. Try utility messages to the same contacts: if they're delivered, the problem is the marketing limit.
+  </Accordion>
+  <Accordion title="What's the difference between 131026 and 131049?">
+    131049 is tied specifically to the marketing frequency limit. 131026 is broader: invalid number, block, outdated app, and other causes. Sometimes the marketing limit also shows up as 131026.
+  </Accordion>
+  <Accordion title="Can I message numbers in India (+91)?">
+    Yes. You can send marketing and utility templates. Only authentication templates are blocked for +91.
+  </Accordion>
+</AccordionGroup>
+
+If the problem continues after you've checked everything, email Chateea support at **soporte@mail.chateea.com**.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Why a message wasn't delivered" icon="circle-exclamation" href="/en/whatsapp/mensaje-no-entregado">
+    General guide to undelivered messages.
+  </Card>
+  <Card title="Per-user marketing limit" icon="gauge" href="/en/whatsapp/limite-de-marketing-por-usuario">
+    Everything about error 131049.
+  </Card>
+  <Card title="Quality and messaging limits" icon="chart-line" href="/en/whatsapp/calidad-y-limites-de-mensajes">
+    Keep your number's quality healthy.
+  </Card>
+  <Card title="Error 131051: unsupported message" icon="ban" href="/en/whatsapp/error-131051-tipo-de-mensaje-no-compatible">
+    Message types the API doesn't support.
+  </Card>
+</CardGroup>

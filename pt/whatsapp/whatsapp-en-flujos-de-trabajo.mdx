@@ -1,0 +1,150 @@
+---
+title: "WhatsApp em fluxos de trabalho"
+description: "Automatize o WhatsApp com fluxos que respondem, enviam modelos, esperam a resposta e reagem à entrega."
+icon: "diagram-project"
+---
+
+Com os fluxos de trabalho da Chateea, você pode automatizar o WhatsApp: responder quando um cliente escreve, enviar modelos na hora certa, esperar a resposta antes de continuar, reagir se uma mensagem não foi entregue e respeitar quem pede para não receber mais mensagens. Este guia reúne as configurações mais úteis.
+
+## Antes de começar
+
+- O WhatsApp precisa estar conectado à sua conta. Consulte [Conectar o WhatsApp à sua conta](/pt/whatsapp/conectar-whatsapp).
+- Para escrever a alguém fora da janela de 24 horas, você precisa de um [modelo aprovado](/pt/whatsapp/plantillas).
+
+## Responder automaticamente quando o cliente escreve pelo WhatsApp
+
+<Steps>
+  <Step title="Crie o fluxo">
+    Vá em **Automação → Criar fluxo de trabalho** e escolha **Começar do zero**.
+  </Step>
+  <Step title="Adicione o gatilho">
+    Clique em **Adicionar gatilho** e procure **Cliente respondeu** (Customer Replied).
+  </Step>
+  <Step title="Filtre por canal">
+    Adicione o filtro **Canal de resposta** e escolha **WhatsApp**, para que o fluxo só reaja a mensagens do WhatsApp.
+  </Step>
+  <Step title="Adicione a ação do WhatsApp">
+    Clique no botão **+** e escolha a ação **WhatsApp**. Escreva uma mensagem livre ou escolha um modelo aprovado.
+  </Step>
+  <Step title="Ative as ramificações (opcional)">
+    Se você usa modelos com botões ou fluxos do WhatsApp, pode ativar ramificações de acordo com o que acontecer:
+
+    - **Fluxo concluído:** o cliente terminou o fluxo do WhatsApp.
+    - **Não entregue:** a mensagem falhou, por exemplo porque o número não pode ser alcançado.
+    - **Tempo esgotado:** o cliente não respondeu a tempo.
+
+    Use-as para enviar uma mensagem alternativa, avisar sua equipe ou seguir para a próxima etapa.
+  </Step>
+  <Step title="Publique">
+    Clique em **Salvar ação**, ative **Publicar** e salve o fluxo.
+  </Step>
+</Steps>
+
+## Escolher o número que envia
+
+Se você tem mais de um número de WhatsApp, escolha em cada ação de qual deles a mensagem será enviada.
+
+<Steps>
+  <Step title="Adicione a ação">
+    Clique em **+** no fluxo, procure **WhatsApp** e selecione a ação.
+  </Step>
+  <Step title="Escolha o número">
+    No menu suspenso de número de envio, selecione o número que quer usar.
+  </Step>
+</Steps>
+
+<Note>
+  Só aparecem os números com status **Conectado**. Você precisa escolher o número em cada fluxo; se escolher o errado, as mensagens sairão desse número até você editar a ação.
+</Note>
+
+## Esperar a resposta do contato
+
+Envie um modelo e espere o cliente responder antes de seguir. Assim a conversa fica mais natural.
+
+<Steps>
+  <Step title="Crie o fluxo">
+    Vá em **Automação → Criar fluxo de trabalho → Começar do zero** e adicione um gatilho, por exemplo **Contato criado**.
+  </Step>
+  <Step title="Envie um modelo">
+    Adicione a ação **WhatsApp** e selecione o modelo que quer enviar.
+  </Step>
+  <Step title="Adicione uma espera">
+    Adicione a ação **Esperar**. Em **Esperar por**, escolha **Resposta do contato** e, em **Resposta a**, escolha **WhatsApp**. Salve a ação.
+  </Step>
+  <Step title="Responda com mensagem livre">
+    Adicione outra ação **WhatsApp** e, no modelo, escolha **Nenhum, texto manual** para escrever uma mensagem livre.
+  </Step>
+  <Step title="Publique">
+    Salve a ação, publique o fluxo e salve-o.
+  </Step>
+</Steps>
+
+<Tip>
+  Como o cliente já respondeu, a janela de atendimento foi aberta e você pode enviar mensagens livres sem precisar de outro modelo. Veja em [Preços e cobrança do WhatsApp](/pt/whatsapp/precios-y-cobro-de-whatsapp) quais mensagens têm custo.
+</Tip>
+
+## Reagir ao status de entrega
+
+Você pode fazer o fluxo esperar a Meta confirmar a entrega da mensagem e, se ela falhar, enviar a informação por outro canal. A Chateea inclui uma receita pronta chamada **Status de entrega do WhatsApp** em **Automação**, que você pode usar como ponto de partida.
+
+<Steps>
+  <Step title="Envie um modelo">
+    Em um fluxo novo, adicione um gatilho e depois a ação **WhatsApp** com o modelo que quer enviar.
+  </Step>
+  <Step title="Espere o status de entrega">
+    Na mesma ação, ative **Esperar o status de entrega da mensagem do WhatsApp** e salve. O contato fica nessa etapa até chegar a confirmação da Meta.
+  </Step>
+  <Step title="Adicione uma condição">
+    Adicione a ação **Se/Senão**. Nos dados do contato, escolha **WhatsApp válido** e crie as ramificações para verdadeiro e falso.
+  </Step>
+  <Step title="Configure a alternativa">
+    Nas ramificações **falso** e **nenhum**, adicione um SMS ou um e-mail para que a mensagem chegue por outro canal.
+  </Step>
+</Steps>
+
+O campo **WhatsApp válido** é explicado em [Campo WhatsApp válido e listas inteligentes](/pt/whatsapp/campo-whatsapp-valido).
+
+## Ativar Não perturbe quando o cliente escreve STOP
+
+Respeite quem não quer mais receber mensagens ativando o Não perturbe automaticamente.
+
+<Steps>
+  <Step title="Crie o fluxo">
+    Vá em **Automação → Criar fluxo de trabalho → Começar do zero**.
+  </Step>
+  <Step title="Configure o gatilho">
+    Adicione **Cliente respondeu** com os filtros **Canal de resposta: WhatsApp** e **Contém a frase: STOP** (ou SAIR). Salve o gatilho.
+  </Step>
+  <Step title="Adicione a ação de Não perturbe">
+    Clique em **+**, procure **Não perturbe** e escolha **Ativar/desativar Não perturbe**.
+  </Step>
+  <Step title="Escolha o alcance">
+    Selecione **Ativar Não perturbe para canais específicos** e marque **WhatsApp**. Se preferir bloquear todos os canais, escolha **Ativar Não perturbe para todos os canais**. Salve a ação.
+  </Step>
+</Steps>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Qual é a diferença entre texto manual e um modelo?">
+    O texto manual (mensagem livre) só pode ser enviado com a janela de 24 horas aberta. O modelo é aprovado pela Meta e serve para escrever fora dessa janela ou para mensagens de marketing e suporte com formato fixo. Para enviar texto livre só quando for possível, use [Verificar a janela de atendimento](/pt/whatsapp/verificar-ventana-de-atencion).
+  </Accordion>
+  <Accordion title="Posso combinar WhatsApp com SMS ou e-mail no mesmo fluxo?">
+    Sim. Os fluxos permitem misturar canais para criar sequências completas.
+  </Accordion>
+  <Accordion title="Posso enviar mensagens fora da janela de 24 horas?">
+    Sim, com modelos aprovados. Lembre-se de que esses envios têm custo.
+  </Accordion>
+  <Accordion title="O que é uma conversa de ponto de entrada gratuito?">
+    Ela é aberta quando o cliente escreve para você a partir de um anúncio que abre o WhatsApp, usando o app para Android ou iOS, e você responde dentro de 24 horas. Pode durar até 7 dias e, durante esse período, a Meta não cobra suas mensagens, sejam livres ou modelos. Fonte: [documentação de preços da Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#free-entry-point-window-fep).
+  </Accordion>
+  <Accordion title="O que acontece se o cliente responder algo diferente do que configurei na espera?">
+    O fluxo continua esperando uma resposta que corresponda. Para tratar respostas inesperadas, adicione ramificações com condições alternativas.
+  </Accordion>
+  <Accordion title="Não vejo meu número no menu suspenso">
+    Só aparecem os números com WhatsApp conectado. Verifique o status do número em **Configurações → WhatsApp**.
+  </Accordion>
+  <Accordion title="Para que serve esperar o status de entrega?">
+    Mantém o contato no fluxo até a Meta confirmar se a mensagem foi entregue. Assim você pode decidir a próxima etapa de acordo com o resultado.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,150 @@
+---
+title: "WhatsApp in workflows"
+description: "Automate WhatsApp with workflows that reply, send templates, wait for a reply, and react to delivery."
+icon: "diagram-project"
+---
+
+With Chateea workflows you can automate WhatsApp: reply when a customer writes, send templates at the right moment, wait for their reply before continuing, react if a message wasn't delivered, and respect people who ask not to receive more messages. This guide brings together the most useful setups.
+
+## Before you start
+
+- WhatsApp must be connected to your account. See [Connect WhatsApp to your account](/en/whatsapp/conectar-whatsapp).
+- To message someone outside the 24-hour window you need an [approved template](/en/whatsapp/plantillas).
+
+## Reply automatically when a customer writes on WhatsApp
+
+<Steps>
+  <Step title="Create the workflow">
+    Go to **Automation → Create workflow** and choose **Start from scratch**.
+  </Step>
+  <Step title="Add the trigger">
+    Click **Add trigger** and search for **Customer Replied**.
+  </Step>
+  <Step title="Filter by channel">
+    Add the **Reply channel** filter and choose **WhatsApp**, so the workflow only reacts to WhatsApp messages.
+  </Step>
+  <Step title="Add the WhatsApp action">
+    Click the **+** button and choose the **WhatsApp** action. Write a free-form message or choose an approved template.
+  </Step>
+  <Step title="Turn on branches (optional)">
+    If you use templates with buttons or WhatsApp Flows, you can turn on branches based on what happens:
+
+    - **Flow completed:** the customer finished the WhatsApp Flow.
+    - **Not delivered:** the message failed, for example because the number can't be reached.
+    - **Timed out:** the customer didn't reply in time.
+
+    Use them to send an alternative message, notify your team, or move on to the next step.
+  </Step>
+  <Step title="Publish">
+    Click **Save action**, turn on **Publish**, and save the workflow.
+  </Step>
+</Steps>
+
+## Choose the sending number
+
+If you have more than one WhatsApp number, choose in each action which one the message is sent from.
+
+<Steps>
+  <Step title="Add the action">
+    Click **+** in the workflow, search for **WhatsApp**, and select it.
+  </Step>
+  <Step title="Choose the number">
+    In the sending number drop-down, select the number you want to use.
+  </Step>
+</Steps>
+
+<Note>
+  Only numbers with the **Connected** status appear. You have to choose the number in each workflow; if you pick the wrong one, messages will go out from that number until you edit the action.
+</Note>
+
+## Wait for the contact's reply
+
+Send a template and wait for the customer to answer before moving on. The conversation feels more natural this way.
+
+<Steps>
+  <Step title="Create the workflow">
+    Go to **Automation → Create workflow → Start from scratch** and add a trigger, for example **Contact created**.
+  </Step>
+  <Step title="Send a template">
+    Add the **WhatsApp** action and select the template you want to send.
+  </Step>
+  <Step title="Add a wait">
+    Add the **Wait** action. Under **Wait for** choose **Contact reply**, and under **Reply to** choose **WhatsApp**. Save the action.
+  </Step>
+  <Step title="Reply with a free-form message">
+    Add another **WhatsApp** action and, for the template, choose **None, manual text** to write a free-form message.
+  </Step>
+  <Step title="Publish">
+    Save the action, publish the workflow, and save it.
+  </Step>
+</Steps>
+
+<Tip>
+  Because the customer has already replied, the customer service window is open and you can send them free-form messages without another template. Check [WhatsApp pricing and billing](/en/whatsapp/precios-y-cobro-de-whatsapp) to see which messages have a cost.
+</Tip>
+
+## React to the delivery status
+
+You can have the workflow wait for Meta to confirm that the message was delivered and, if it fails, send the information through another channel. Chateea includes a ready-made recipe called **WhatsApp delivery status** in **Automation** that you can use as a starting point.
+
+<Steps>
+  <Step title="Send a template">
+    In a new workflow, add a trigger and then the **WhatsApp** action with the template you want to send.
+  </Step>
+  <Step title="Wait for the delivery status">
+    In the same action, turn on **Wait for WhatsApp message delivery status** and save. The contact stays at that step until Meta's confirmation arrives.
+  </Step>
+  <Step title="Add a condition">
+    Add the **If/Else** action. In the contact details choose **Valid WhatsApp** and create the branches for true and false.
+  </Step>
+  <Step title="Set up the fallback">
+    In the **false** and **none** branches, add an SMS or an email so the message arrives through another channel.
+  </Step>
+</Steps>
+
+The **Valid WhatsApp** field is explained in [Valid WhatsApp field and smart lists](/en/whatsapp/campo-whatsapp-valido).
+
+## Turn on Do Not Disturb when the customer writes STOP
+
+Respect people who don't want more messages by turning on Do Not Disturb automatically.
+
+<Steps>
+  <Step title="Create the workflow">
+    Go to **Automation → Create workflow → Start from scratch**.
+  </Step>
+  <Step title="Set up the trigger">
+    Add **Customer Replied** with the filters **Reply channel: WhatsApp** and **Contains phrase: STOP** (or BAJA). Save the trigger.
+  </Step>
+  <Step title="Add the Do Not Disturb action">
+    Click **+**, search for **Do Not Disturb**, and choose **Enable/disable Do Not Disturb**.
+  </Step>
+  <Step title="Choose the scope">
+    Select **Enable Do Not Disturb for specific channels** and check **WhatsApp**. If you'd rather block every channel, choose **Enable Do Not Disturb for all channels**. Save the action.
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What's the difference between manual text and a template?">
+    Manual text (a free-form message) can only be sent while the 24-hour window is open. A template is approved by Meta and is used to write outside that window or for marketing and support messages with a fixed format. To send free-form text only when it's allowed, use [Check the customer service window](/en/whatsapp/verificar-ventana-de-atencion).
+  </Accordion>
+  <Accordion title="Can I combine WhatsApp with SMS or email in the same workflow?">
+    Yes. Workflows let you mix channels to build complete sequences.
+  </Accordion>
+  <Accordion title="Can I send messages outside the 24-hour window?">
+    Yes, with approved templates. Keep in mind that those sends have a cost.
+  </Accordion>
+  <Accordion title="What is a free entry point conversation?">
+    It opens when the customer writes to you from an ad that opens WhatsApp using the Android or iOS app and you reply within 24 hours. It can last up to 7 days, and during that time Meta doesn't charge for your messages, whether free-form or templates. Source: [Meta's pricing documentation](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#free-entry-point-window-fep).
+  </Accordion>
+  <Accordion title="What happens if the customer's reply doesn't match what I set in the wait step?">
+    The workflow keeps waiting for a reply that matches. To handle unexpected replies, add branches with alternative conditions.
+  </Accordion>
+  <Accordion title="I don't see my number in the drop-down">
+    Only numbers with WhatsApp connected appear. Check the number's status in **Settings → WhatsApp**.
+  </Accordion>
+  <Accordion title="What is waiting for the delivery status for?">
+    It keeps the contact in the workflow until Meta confirms whether the message was delivered. That way you can decide the next step based on the result.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,121 @@
+---
+title: "WhatsApp user permissions"
+description: "Control what each team member can change in WhatsApp: templates, Flows, numbers, profile, and disconnection."
+icon: "user-lock"
+---
+
+WhatsApp permissions let you decide what each member of your team can change in the WhatsApp settings. Instead of a single permission that opens everything, you can allow or restrict specific actions: creating templates, editing Flows, managing numbers, updating the business profile, or disconnecting the integration. This way you avoid accidental changes and each person has exactly the access they need.
+
+## Advantages
+
+- **Precise control:** each user performs only the settings actions their role requires.
+- **Fewer mistakes:** you limit changes to templates, Flows, numbers, profile, and disconnection to authorized people.
+- **Safe delegation:** you give access to certain admin tasks without opening up everything else.
+- **Consistent enforcement:** Chateea applies the same permissions in the interface and in API requests.
+- **Quick diagnosis:** if someone can't do something, you check their WhatsApp permissions before assuming something is broken.
+
+## The seven WhatsApp permissions
+
+| Permission | What it allows |
+| --- | --- |
+| **Create or edit WhatsApp templates** | Create new templates and modify existing ones. See [Create WhatsApp templates](/en/whatsapp/plantillas) |
+| **Delete WhatsApp templates** | Delete templates when allowed. It's independent of creating or editing |
+| **Create or edit WhatsApp Flows** | Create and modify WhatsApp Flows. See [WhatsApp Flows for booking appointments](/en/whatsapp/whatsapp-flows-reserva-de-citas) |
+| **Delete or deprecate WhatsApp Flows** | Delete or deprecate existing Flows. Protects published Flows from accidental removal |
+| **Update the WhatsApp business profile** | Change the profile information. See [Business profile](/en/whatsapp/perfil-de-empresa) |
+| **Add or manage WhatsApp numbers** | Add and manage the numbers connected to WhatsApp |
+| **Disconnect the WhatsApp integration** | Disconnect WhatsApp from Chateea. Best reserved for whoever manages the integration |
+
+<Note>
+  Disconnecting the integration and canceling the WhatsApp subscription are different actions. This permission only controls disconnection. To cancel, follow [Delete a number or cancel the subscription](/en/whatsapp/eliminar-numero-o-cancelar-suscripcion).
+</Note>
+
+## How they work
+
+- The seven permissions control **actions that change the settings**: create, edit, delete, manage, or disconnect.
+- **Viewing and previewing** still depends on general access to WhatsApp. Removing the create or edit permission doesn't mean the user stops seeing that resource.
+- Permissions are **per user**: they apply to that user within your account.
+
+### Default values
+
+So that nobody suddenly loses access, all seven permissions come **turned on** for existing users (admins and users). If you want to limit someone, you have to turn off the permissions they don't need.
+
+### What happens when a user doesn't have the permission
+
+- The corresponding button or action appears disabled in Chateea.
+- A message or tooltip explains that the permission is missing.
+- API requests for that action are rejected with a **403 Forbidden** error.
+
+For example, a user can open **Templates** but can't create or edit one if **Create or edit WhatsApp templates** is turned off for them.
+
+## How to set up permissions
+
+<Steps>
+  <Step title="Open user management">
+    In your Chateea account, go to **Settings → My Staff**.
+  </Step>
+  <Step title="Edit the user">
+    Find the team member and open their settings with the edit icon.
+  </Step>
+  <Step title="Go to roles and permissions">
+    Open the **Roles & Permissions** tab and find the **WhatsApp** section.
+  </Step>
+  <Step title="Turn each permission on or off">
+    Turn each of the seven permissions on or off based on that person's tasks. Also review the rest of their permissions so you don't interrupt their day-to-day work.
+  </Step>
+  <Step title="Save">
+    Save the changes. They apply to that user immediately.
+  </Step>
+</Steps>
+
+<Tip>
+  If someone suddenly can't perform a specific WhatsApp action, compare that action with the seven permissions before touching their general access to the module.
+</Tip>
+
+## Usage examples
+
+| Role on your team | Suggested setup |
+| --- | --- |
+| Support agent | All settings permissions turned off. Only handles conversations |
+| Marketing manager | Create or edit templates and Flows turned on. Delete and disconnect turned off |
+| WhatsApp administrator | All seven permissions turned on |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why can a user open the WhatsApp settings but not create a template?">
+    They have access to WhatsApp, but not the **Create or edit WhatsApp templates** permission. Turn it on in their roles and permissions.
+  </Accordion>
+  <Accordion title="Can I let someone edit templates without being able to delete them?">
+    Yes. Create or edit and delete are separate permissions.
+  </Accordion>
+  <Accordion title="Can I let someone create Flows without being able to delete them?">
+    Yes. **Create or edit Flows** and **Delete or deprecate Flows** are independent.
+  </Accordion>
+  <Accordion title="If I remove the edit permission, does the user stop seeing the resource?">
+    Not necessarily. These permissions control changes. Viewing depends on general access to WhatsApp.
+  </Accordion>
+  <Accordion title="What happens if an integration tries to perform an action without permission?">
+    The API request is rejected with a 403 Forbidden error.
+  </Accordion>
+  <Accordion title="Does the disconnect permission allow canceling the subscription?">
+    No. They're different actions. To cancel, follow the subscription cancellation process.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Create WhatsApp templates" icon="file-lines" href="/en/whatsapp/plantillas">
+    Create and edit your templates.
+  </Card>
+  <Card title="Business profile" icon="building" href="/en/whatsapp/perfil-de-empresa">
+    Photo, description, and details of your business.
+  </Card>
+  <Card title="WhatsApp Flows for booking appointments" icon="calendar" href="/en/whatsapp/whatsapp-flows-reserva-de-citas">
+    Forms inside WhatsApp.
+  </Card>
+  <Card title="Delete a number or cancel the subscription" icon="trash" href="/en/whatsapp/eliminar-numero-o-cancelar-suscripcion">
+    How to cancel WhatsApp.
+  </Card>
+</CardGroup>

@@ -1,0 +1,111 @@
+---
+title: "Erro 131051: tipo de mensagem não compatível"
+description: "Quais mensagens do WhatsApp a API não aceita, como aparecem na Chateea e o que fazer quando surge o erro 131051."
+icon: "ban"
+---
+
+O app do WhatsApp permite muitos tipos de mensagem: enquetes, GIFs, mensagens temporárias, cartões de contato e mais. Mas a plataforma empresarial do WhatsApp (a API da Meta que a Chateea usa) só aceita uma parte deles. Quando um cliente envia algo que a API não consegue processar, na Chateea você verá um aviso de **mensagem não compatível** no lugar do conteúdo. A Meta identifica esse caso com o código **131051**.
+
+<Info>
+  Não é uma falha da Chateea. É uma limitação da API do WhatsApp da Meta e vale igualmente para qualquer plataforma que se conecte a ela.
+</Info>
+
+## O que significa o erro 131051
+
+Pode aparecer em duas direções:
+
+| Direção | O que acontece |
+| --- | --- |
+| **Recebida** (o cliente escreve para você) | O cliente envia um tipo de mensagem que a API não processa, como uma enquete, um GIF ou uma mensagem apagada. A Chateea recebe o aviso sem o conteúdo |
+| **Enviada** (você escreve para o cliente) | Sua mensagem usa um tipo ou formato que a API não aceita, então não é entregue e o erro é retornado |
+
+## Tipos de mensagem compatíveis
+
+| Tipo | Direção | Detalhes |
+| --- | --- | --- |
+| Texto | Ambas | Texto com emojis e links |
+| Imagem | Ambas | JPEG e PNG, até 5 MB |
+| Vídeo | Ambas | MP4 e 3GPP, até 16 MB |
+| Áudio | Ambas | AAC, MP4, MPEG, AMR e OGG, até 16 MB |
+| Documento | Ambas | PDF, Word, Excel, PowerPoint e outros, até 100 MB |
+| Figurinha | Ambas | WebP estático ao enviar. WebP animado só ao receber |
+| Localização | Ambas | Um ponto no mapa com coordenadas |
+| Modelos | Enviada | Modelos aprovados de marketing, utilidade e autenticação |
+| Interativos | Enviada | Listas, botões de resposta e botões com link |
+| Contatos | Ambas | Cartões de contato estruturados enviados pela API |
+| Reações | Ambas | Reações com emoji às mensagens |
+
+## Tipos de mensagem não compatíveis
+
+Se um cliente enviar algum destes, você verá o aviso de mensagem não compatível e não poderá ler o conteúdo:
+
+- **Enquetes** criadas no WhatsApp.
+- **Mensagens temporárias** configuradas para desaparecer.
+- **Mensagens apagadas** pelo cliente. A API recebe o aviso, mas o conteúdo não pode ser recuperado.
+- **GIFs animados** enviados pelo app.
+- **Chamadas de voz e vídeo** normais do app. As chamadas do WhatsApp para empresas são uma função diferente.
+- **Mensagens de grupos** do WhatsApp.
+- **Cartões de contato** compartilhados da agenda do telefone do cliente.
+- **Mensagens entre duas contas da API** do WhatsApp Business. A Meta não permite que uma conta da API escreva para outra.
+
+## Como aparece na Chateea
+
+Dependendo do caso, na conversa você pode ver:
+
+- Um balão com o texto **“Mensagem não compatível”** ou **“Este tipo de mensagem não é compatível”**.
+- Um link no lugar do arquivo, se o tipo de arquivo ultrapassar os limites.
+- A opção **Ver mais** com os dados técnicos da mensagem, em alguns conteúdos personalizados.
+
+A mensagem aparece como recebida, então você sabe que o cliente enviou algo, mesmo sem poder ver. A conversa continua aberta e você pode responder normalmente.
+
+## Como resolver
+
+<Steps>
+  <Step title="Identifique o que o cliente tentou enviar">
+    Observe o contexto da conversa para deduzir se era uma enquete, um GIF, uma mensagem apagada ou outro tipo não compatível.
+  </Step>
+  <Step title="Peça que reenvie em outro formato">
+    Responda ao cliente pedindo que envie o conteúdo como texto, imagem, áudio ou documento.
+  </Step>
+  <Step title="Se o erro ocorre ao enviar, revise sua mensagem">
+    Confirme que o tipo de mensagem e o formato do arquivo estão na lista de compatíveis. Por exemplo, converta um GIF em vídeo MP4.
+  </Step>
+  <Step title="Se persistir, fale com o suporte">
+    Se o erro continuar nos seus envios e o formato estiver correto, escreva para o suporte da Chateea em **soporte@mail.chateea.com** com o horário do envio e o contato afetado.
+  </Step>
+</Steps>
+
+<Note>
+  Para as mensagens recebidas não compatíveis não existe solução técnica: não há como ler uma enquete, um GIF ou uma mensagem apagada por meio da API.
+</Note>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Um cliente me enviou uma enquete. Por que não consigo vê-la?">
+    A API do WhatsApp não aceita enquetes. Elas chegam como mensagem não compatível com o código 131051. Peça ao cliente que responda por texto.
+  </Accordion>
+  <Accordion title="Posso responder a um cliente que enviou uma mensagem não compatível?">
+    Sim. A conversa continua aberta e você pode responder com texto, imagem, áudio ou qualquer tipo compatível.
+  </Accordion>
+  <Accordion title="Posso recuperar uma mensagem que o cliente apagou?">
+    Não. Depois que o cliente a apaga, nem a Chateea nem a Meta guardam o conteúdo.
+  </Accordion>
+  <Accordion title="A Meta vai adicionar mais tipos no futuro?">
+    A Meta amplia a API com o tempo (por exemplo, as reações foram adicionadas em uma versão posterior). Você pode acompanhar as novidades na [documentação da plataforma do WhatsApp Business](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview/).
+  </Accordion>
+  <Accordion title="O erro 131051 aparece quando eu envio. O que devo verificar?">
+    Se o tipo de mensagem está na lista de compatíveis. As causas mais comuns são enviar um GIF animado ou tentar escrever para outra conta da API do WhatsApp Business.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Erro 131053 ao enviar mídia" icon="file-image" href="/pt/whatsapp/error-131053-error-al-subir-multimedia">
+    Formatos, codecs e tamanhos de arquivo.
+  </Card>
+  <Card title="Enviar mídia com texto" icon="paperclip" href="/pt/whatsapp/enviar-multimedia-con-texto-en-conversaciones">
+    Envie arquivos em Conversas.
+  </Card>
+</CardGroup>

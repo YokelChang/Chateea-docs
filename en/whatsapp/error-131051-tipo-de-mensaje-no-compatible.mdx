@@ -1,0 +1,111 @@
+---
+title: "Error 131051: unsupported message type"
+description: "Which WhatsApp messages the API doesn't support, how they look in Chateea, and what to do when error 131051 appears."
+icon: "ban"
+---
+
+The WhatsApp app allows many types of messages: polls, GIFs, disappearing messages, contact cards, and more. But the WhatsApp Business Platform (the Meta API that Chateea uses) only supports some of them. When a customer sends you something the API can't process, you'll see an **unsupported message** notice in Chateea instead of the content. Meta identifies this case with code **131051**.
+
+<Info>
+  This isn't a Chateea failure. It's a limitation of Meta's WhatsApp API, and it applies equally to any platform that connects to it.
+</Info>
+
+## What error 131051 means
+
+It can appear in two directions:
+
+| Direction | What happens |
+| --- | --- |
+| **Inbound** (the customer messages you) | The customer sends a message type the API doesn't process, such as a poll, a GIF, or a deleted message. Chateea receives the notice without the content |
+| **Outbound** (you message them) | Your message uses a type or format the API doesn't support, so it isn't delivered and the error is returned |
+
+## Supported message types
+
+| Type | Direction | Details |
+| --- | --- | --- |
+| Text | Both | Text with emojis and links |
+| Image | Both | JPEG and PNG, up to 5 MB |
+| Video | Both | MP4 and 3GPP, up to 16 MB |
+| Audio | Both | AAC, MP4, MPEG, AMR, and OGG, up to 16 MB |
+| Document | Both | PDF, Word, Excel, PowerPoint, and others, up to 100 MB |
+| Sticker | Both | Static WebP when sending. Animated WebP only when receiving |
+| Location | Both | A point on the map with coordinates |
+| Templates | Outbound | Approved marketing, utility, and authentication templates |
+| Interactive | Outbound | Lists, reply buttons, and buttons with a link |
+| Contacts | Both | Structured contact cards sent through the API |
+| Reactions | Both | Emoji reactions to messages |
+
+## Unsupported message types
+
+If a customer sends any of these, you'll see the unsupported message notice and won't be able to read the content:
+
+- **Polls** created in WhatsApp.
+- **Disappearing messages** set to vanish.
+- **Messages deleted** by the customer. The API receives the notice, but the content can't be recovered.
+- **Animated GIFs** sent from the app.
+- **Regular voice and video calls** from the app. WhatsApp calling for businesses is a separate feature.
+- **WhatsApp group messages**.
+- **Contact cards** shared from the customer's phone contacts.
+- **Messages between two WhatsApp Business API accounts**. Meta doesn't allow one API account to message another.
+
+## How it looks in Chateea
+
+Depending on the case, you may see the following in the conversation:
+
+- A bubble with the text **“Unsupported message”** or **“This message type is not supported”**.
+- A link instead of the file, if the file type exceeds the limits.
+- The **See more** option with the message's technical details, for some custom content.
+
+The message appears as received, so you know the customer sent something even if you can't see it. The conversation stays open and you can reply as usual.
+
+## How to fix it
+
+<Steps>
+  <Step title="Figure out what the customer tried to send">
+    Look at the context of the conversation to work out whether it was a poll, a GIF, a deleted message, or another unsupported type.
+  </Step>
+  <Step title="Ask them to resend it in another format">
+    Reply to the customer and ask them to send it as text, an image, audio, or a document.
+  </Step>
+  <Step title="If the error happens when sending, check your message">
+    Check that the message type and file format are on the supported list. For example, convert a GIF to an MP4 video.
+  </Step>
+  <Step title="If it persists, contact support">
+    If you keep getting the error on your messages and the format is correct, write to Chateea support at **soporte@mail.chateea.com** with the send time and the affected contact.
+  </Step>
+</Steps>
+
+<Note>
+  There's no technical solution for unsupported inbound messages: there's no way to read a poll, a GIF, or a deleted message through the API.
+</Note>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="A customer sent me a poll. Why can't I see it?">
+    The WhatsApp API doesn't support polls. They arrive as an unsupported message with code 131051. Ask the customer to give you their answer by text.
+  </Accordion>
+  <Accordion title="Can I reply to a customer who sent an unsupported message?">
+    Yes. The conversation stays open and you can reply with text, an image, audio, or any supported type.
+  </Accordion>
+  <Accordion title="Can I recover a message the customer deleted?">
+    No. Once the customer deletes it, neither Chateea nor Meta keeps its content.
+  </Accordion>
+  <Accordion title="Will Meta add more types in the future?">
+    Meta expands the API over time (for example, reactions were added in a later version). You can follow what's new in the [WhatsApp Business Platform documentation](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview/).
+  </Accordion>
+  <Accordion title="I get 131051 when sending. What should I check?">
+    That the message type is on the supported list. The most common causes are sending an animated GIF or trying to message another WhatsApp Business API account.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Error 131053 when uploading media" icon="file-image" href="/en/whatsapp/error-131053-error-al-subir-multimedia">
+    File formats, codecs, and sizes.
+  </Card>
+  <Card title="Send media with text" icon="paperclip" href="/en/whatsapp/enviar-multimedia-con-texto-en-conversaciones">
+    Send files from Conversations.
+  </Card>
+</CardGroup>

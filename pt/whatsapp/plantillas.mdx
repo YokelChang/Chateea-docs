@@ -1,0 +1,202 @@
+---
+title: "Criar modelos do WhatsApp"
+description: "Crie modelos do WhatsApp com variáveis, multimídia e botões e consiga a aprovação da Meta."
+icon: "file-lines"
+---
+
+Os modelos são mensagens com um formato aprovado previamente pela Meta. São a única forma de escrever para um cliente fora da [janela de 24 horas](/pt/whatsapp/introduccion) e de iniciar conversas de marketing, utilidade ou autenticação. Na Chateea, você os cria com texto, variáveis, arquivos multimídia e botões, e os envia para análise da Meta sem sair da sua conta.
+
+## Antes de criar um modelo
+
+- O WhatsApp precisa estar ativo e conectado na sua conta. Se ainda não estiver, siga [Conectar o WhatsApp à sua conta](/pt/whatsapp/conectar-whatsapp).
+- Tenha claro o objetivo da mensagem para escolher bem a **categoria** e o **idioma**.
+- Prepare exemplos realistas para cada variável que você vai usar.
+
+<Note>
+  Ao conectar sua conta do WhatsApp Business, a Chateea importa os modelos que você já tinha na Meta. Depois dessa primeira importação, crie e gerencie seus modelos pela Chateea para que fiquem disponíveis em conversas, automações e envios em massa.
+</Note>
+
+## Crie um modelo
+
+<Steps>
+  <Step title="Abra o gerenciador de modelos">
+    Vá em **Configurações → WhatsApp → Modelos** e clique em **Criar modelo**.
+  </Step>
+  <Step title="Preencha os dados básicos">
+    - **Nome:** só letras minúsculas e sublinhados, por exemplo `recordatorio_cita_24h`. É interno, seus clientes não veem.
+    - **Categoria:** marketing, utilidade ou autenticação, conforme o objetivo da mensagem.
+    - **Idioma:** o idioma em que a mensagem está escrita.
+    - **Cabeçalho (opcional):** texto, arquivo multimídia ou uma variável, onde estiver disponível.
+  </Step>
+  <Step title="Escreva o corpo e o rodapé">
+    Escreva a mensagem principal no **Corpo**. Use **Adicionar variável** para inserir marcadores como `{{1}}` e `{{2}}`. Se quiser, adicione um **Rodapé** curto, por exemplo o nome do negócio ou uma linha de descadastro.
+
+    Escreva um **valor de exemplo** realista para cada variável. A Meta usa esse valor para avaliar como ficará a mensagem final.
+  </Step>
+  <Step title="Adicione botões (opcional)">
+    Você pode adicionar **Resposta rápida**, **Visitar site**, **Ligar para um número**, **Copiar código da oferta** ou **Descadastro de marketing**. Os botões aumentam muito a taxa de resposta.
+  </Step>
+  <Step title="Revise e envie para aprovação">
+    Revise conteúdo, categoria, variáveis, exemplos e botões. Corrija qualquer erro marcado em vermelho e clique em **Criar**. A Meta costuma responder em minutos, às vezes em algumas horas.
+  </Step>
+  <Step title="Acompanhe o status">
+    Em **Configurações → WhatsApp → Modelos**, você vê se o modelo está em análise, aprovado ou rejeitado. O significado de cada status está em [Status dos modelos](/pt/whatsapp/estados-de-plantillas).
+  </Step>
+</Steps>
+
+## Regras das variáveis
+
+<Warning>
+  **Os modelos do WhatsApp usam variáveis numeradas, não campos com nome.** Escreva `{{1}}`, `{{2}}`, `{{3}}`. Se você usar campos com nome, a Meta rejeita o modelo ou o cliente recebe o texto da variável sem substituição.
+</Warning>
+
+<CodeGroup>
+
+```text Correto
+Olá, {{1}}! Lembramos do seu agendamento na {{2}} para {{3}} às {{4}}.
+Se precisar remarcar, responda a esta mensagem.
+```
+
+```text Incorreto
+Olá, {{contact.first_name}}! Lembramos do seu agendamento na {{business.name}}
+para {{appointment.date}}.
+```
+
+</CodeGroup>
+
+Ao usar o modelo em uma automação, um envio em massa ou uma conversa, você atribui cada número ao dado correspondente: `{{1}}` ao nome do contato, `{{2}}` ao nome do negócio, e assim por diante.
+
+O editor valida as variáveis enquanto você escreve. Se uma regra não for cumprida, ele marca o campo e não deixa salvar até você corrigir:
+
+| Regra | Válido | Não válido |
+| --- | --- | --- |
+| Marcador numerado | `{{1}}`, `{{2}}` | `{{1$}}` |
+| Chaves completas | `{{1}}` | `{{1` ou `{{1}}}` |
+| Texto ao redor no corpo | `Olá, {{1}}! Seu agendamento está confirmado.` | `{{1}} seu agendamento está confirmado.` |
+
+- O **corpo não pode começar nem terminar com uma variável**. Adicione texto antes e depois, por exemplo `Olá, {{1}}! Seu pedido está pronto.` em vez de `Seu pedido está pronto para {{1}}`.
+- As chaves mal fechadas e os caracteres não permitidos são validados tanto no **cabeçalho** quanto no **corpo**.
+- Numere em ordem, sem saltos: se você usar `{{1}}`, `{{2}}` e `{{4}}` sem `{{3}}`, a Meta pode rejeitar o modelo.
+
+<Note>
+  Dentro da janela de 24 horas, você pode usar campos com nome em mensagens livres, porque elas não passam pela Meta. A regra das variáveis numeradas vale só para os modelos.
+</Note>
+
+<Tip>
+  O modelo padrão para solicitar avaliações em **Reputação** já vem com um corpo que não termina em variável, então você não precisa corrigi-lo.
+</Tip>
+
+## Como conseguir a aprovação
+
+Passar pela validação do editor não garante a aprovação: a Meta também analisa a categoria, o conteúdo e suas políticas.
+
+<AccordionGroup>
+  <Accordion title="Escolha bem a categoria">
+    Se a mensagem vende algo, é marketing. Uma mensagem de utilidade com promoção é considerada marketing. Consulte [Categorias de modelos](/pt/whatsapp/categorias-de-plantillas).
+  </Accordion>
+  <Accordion title="Dê contexto de quem escreve">
+    A Meta rejeita mensagens que parecem surgir do nada. Mencione o nome do seu negócio no corpo.
+  </Accordion>
+  <Accordion title="Escreva com boa ortografia">
+    Erros e excesso de maiúsculas ou exclamações parecem spam.
+  </Accordion>
+  <Accordion title="Não prometa resultados">
+    Nada de “ganhe dinheiro”, “resultados garantidos” ou “oferta irrecusável”.
+  </Accordion>
+  <Accordion title="Não peça dados sensíveis">
+    Senhas, números completos de cartão ou documentos de identidade significam rejeição imediata.
+  </Accordion>
+  <Accordion title="Não duplique modelos">
+    Um modelo com o mesmo corpo e rodapé de outro existente pode ser rejeitado.
+  </Accordion>
+  <Accordion title="Inclua uma saída nos de marketing">
+    Uma linha de descadastro ou o [botão de descadastro de marketing](/pt/whatsapp/boton-de-baja-de-marketing) melhora a aprovação e protege a qualidade do seu número.
+  </Accordion>
+</AccordionGroup>
+
+## Modelos de que todo negócio precisa
+
+### Lembrete de agendamento (utilidade)
+
+```text
+Olá, {{1}}! Lembramos do seu agendamento na {{2}} amanhã, {{3}}, às {{4}}.
+Se precisar remarcar, responda a esta mensagem e ajudamos você.
+```
+
+### Confirmação de agendamento (utilidade)
+
+```text
+Olá, {{1}}! Seu agendamento na {{2}} está confirmado para {{3}} às {{4}}.
+Esperamos você. Se surgir algum imprevisto, escreva para nós por aqui.
+```
+
+### Acompanhamento de um lead sem resposta (marketing)
+
+```text
+Olá, {{1}}! Aqui é da {{2}}. Escrevemos há alguns dias sobre a sua consulta
+e não queremos deixar você sem resposta. Ainda tem interesse?
+Estamos aqui para ajudar quando você precisar.
+```
+
+### Reativação de cliente (marketing)
+
+```text
+Olá, {{1}}! Aqui é da {{2}}. Já faz um tempo desde a sua última
+visita e queríamos saber como você está. Se quiser agendar, responda por aqui.
+Se preferir não receber estas mensagens, responda SAIR.
+```
+
+### Pedido de avaliação (utilidade)
+
+```text
+Olá, {{1}}! Agradecemos por confiar na {{2}}.
+Se você teve uma boa experiência, sua opinião aqui nos ajudaria muito: {{3}}
+Agradecemos pelo seu tempo.
+```
+
+## Editar, reenviar ou clonar um modelo
+
+<Steps>
+  <Step title="Abra o modelo">
+    Vá em **Configurações → WhatsApp → Modelos** e abra o menu de três pontos do modelo.
+  </Step>
+  <Step title="Edite ou clone">
+    - **Editar modelo:** faça as alterações (por exemplo, depois de uma rejeição) e envie-o novamente.
+    - **Clonar modelo:** crie uma cópia para reutilizar uma estrutura aprovada. Mude o nome e ajuste conteúdo, variáveis ou botões.
+  </Step>
+  <Step title="Corrija e salve">
+    Corrija os erros de variáveis que o editor marcar e crie ou reenvie o modelo.
+  </Step>
+</Steps>
+
+<Warning>
+  Não há penalidade por corrigir e reenviar. O que prejudica é enviar muitos modelos malfeitos em sequência. Se três ou quatro forem rejeitados, pare e analise o padrão antes de continuar.
+</Warning>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que não consigo salvar meu modelo?">
+    Verifique se o cabeçalho ou o corpo tem variáveis marcadas em vermelho: chaves a mais ou a menos, caracteres não permitidos ou um corpo que começa ou termina com uma variável.
+  </Accordion>
+  <Accordion title="Que formato de variável devo usar?">
+    Marcadores numerados como `{{1}}`, `{{2}}` e `{{3}}`, com as chaves completas e sem outros caracteres dentro.
+  </Accordion>
+  <Accordion title="Se o editor aceitar minhas variáveis, a Meta vai aprovar?">
+    Não necessariamente. O editor só valida o formato das variáveis. A Meta pode rejeitar o modelo por categoria, conteúdo, duplicação ou políticas.
+  </Accordion>
+  <Accordion title="Posso criar modelos pelo app móvel?">
+    Não. Os modelos são criados na versão web. Pelo app móvel, você pode enviar os que já estão aprovados.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Modelos multimídia" icon="image" href="/pt/whatsapp/plantillas-multimedia">
+    Modelos com imagem, vídeo, documento ou localização.
+  </Card>
+  <Card title="Status dos modelos" icon="list-check" href="/pt/whatsapp/estados-de-plantillas">
+    O que significa cada status e por que um modelo é rejeitado.
+  </Card>
+</CardGroup>

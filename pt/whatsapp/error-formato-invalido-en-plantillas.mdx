@@ -1,0 +1,98 @@
+---
+title: "Modelo do WhatsApp rejeitado por formato inválido"
+description: "Corrija variáveis mal escritas e outros erros de formato para que seus modelos do WhatsApp sejam salvos e aprovados."
+icon: "triangle-exclamation"
+---
+
+O erro de **formato inválido** (Invalid Format) significa que alguma parte do seu modelo do WhatsApp não cumpre as regras de formato exigidas pelo WhatsApp. Quase sempre o problema está nas variáveis: chaves mal fechadas, caracteres estranhos dentro da variável ou uma variável colocada no início ou no fim do corpo. A Chateea detecta vários desses erros enquanto você escreve, para que você os corrija antes de salvar e não precise esperar a Meta rejeitar o modelo.
+
+## Erros que a Chateea detecta antes de salvar
+
+Ao criar um modelo em **Configurações → WhatsApp → Modelos**, o editor revisa as variáveis do cabeçalho e do corpo. Se encontrar um destes problemas, ele marca o campo afetado e não deixa você salvar até corrigir:
+
+| Problema | Exemplo | O que acontece |
+| --- | --- | --- |
+| Caracteres não permitidos dentro da variável | `{{1$}}` | O campo é marcado e você precisa corrigi-lo. |
+| Chaves faltando ou sem fechar | `{{1` | O cabeçalho ou o corpo mostra um erro. |
+| Chaves a mais | `{{1}}}` | Você precisa corrigir a variável antes de salvar. |
+| O corpo começa ou termina com uma variável | `{{1}} seu pedido está pronto.` | O corpo fica marcado até que haja texto antes e depois. |
+
+<Note>
+A sintaxe das variáveis é validada tanto no **cabeçalho** quanto no **corpo**. A regra de não começar nem terminar com uma variável vale só para o **corpo**.
+</Note>
+
+## Regras de formato das variáveis
+
+- **Correto:** `{{1}}`, `{{2}}`, `{{3}}`
+- **Incorreto:** `{{1$}}`, `{{1`, `{{1}}}`
+- **Posição válida no corpo:** `Olá {{1}}, seu agendamento está confirmado.`
+- **Posição inválida:** `{{1}} seu agendamento está confirmado.` ou `Seu agendamento é com {{1}}`
+- **Numeração contínua:** se você usa várias variáveis, não pule números. Evite usar `{{1}}`, `{{2}}` e `{{4}}` sem `{{3}}`.
+
+## Motivos pelos quais a Meta ainda pode rejeitá-lo
+
+Passar na validação da Chateea não garante a aprovação do modelo. A Meta analisa o modelo completo e pode rejeitá-lo por:
+
+- **Variáveis não consecutivas ou variáveis demais** para a quantidade de texto.
+- **Conteúdo ou políticas:** conteúdo sensível, enganoso, abusivo ou que não cumpre as políticas do WhatsApp.
+- **Limites de caracteres ou formatação de texto** não permitida em algum componente.
+- **Conteúdo duplicado:** um modelo igual a outro que já existe.
+- **Categoria incorreta:** o conteúdo não corresponde à categoria escolhida (marketing, utilidade ou autenticação).
+
+## Como corrigir um erro de formato inválido
+
+<Steps>
+  <Step title="Revise o campo marcado">
+    Leia o aviso no cabeçalho ou no corpo e localize a variável com o problema.
+  </Step>
+  <Step title="Corrija a sintaxe">
+    Use variáveis numeradas como `{{1}}` e `{{2}}`. Remova caracteres não permitidos e corrija chaves faltando ou sobrando.
+  </Step>
+  <Step title="Revise a posição no corpo">
+    Verifique se há texto antes e depois de qualquer variável que esteja no início ou no fim da mensagem.
+  </Step>
+  <Step title="Revise o restante do modelo">
+    Confira a numeração das variáveis, os valores de exemplo, o tamanho, a categoria e os botões.
+  </Step>
+  <Step title="Salve e envie">
+    Quando os avisos desaparecerem, salve o modelo para enviá-lo à análise da Meta.
+  </Step>
+</Steps>
+
+<Tip>
+Os novos modelos de solicitação de avaliações do módulo de **Reputação** já vêm com um texto padrão que não termina em variável, então cumprem esta regra sem alterações.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que a Chateea não me deixa salvar o modelo?">
+    O editor detectou uma variável mal escrita, chaves incorretas, caracteres não permitidos ou um corpo que começa ou termina com uma variável. Corrija o que aparece marcado.
+  </Accordion>
+  <Accordion title="Qual é o formato correto das variáveis?">
+    Números entre chaves duplas: `{{1}}`, `{{2}}`, `{{3}}`.
+  </Accordion>
+  <Accordion title="O corpo pode começar ou terminar com uma variável?">
+    Não. Adicione texto antes e depois da variável.
+  </Accordion>
+  <Accordion title="Se passar na validação, a Meta vai aprovar com certeza?">
+    Não. A validação cobre o formato das variáveis. A Meta pode rejeitá-lo por conteúdo, categoria, políticas, duplicidade ou outros problemas de formato.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Modelos do WhatsApp" icon="file-lines" href="/pt/whatsapp/plantillas">
+    Como criar modelos passo a passo.
+  </Card>
+  <Card title="Status dos modelos" icon="list-check" href="/pt/whatsapp/estados-de-plantillas">
+    O que significa cada status de análise.
+  </Card>
+  <Card title="Categorias de modelos" icon="tags" href="/pt/whatsapp/categorias-de-plantillas">
+    Escolha a categoria correta para evitar rejeições.
+  </Card>
+  <Card title="Erro de parâmetro inválido" icon="circle-exclamation" href="/pt/whatsapp/error-parametro-invalido">
+    Erros com as variáveis no envio.
+  </Card>
+</CardGroup>

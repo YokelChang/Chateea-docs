@@ -1,0 +1,106 @@
+---
+title: "Error 131000: something went wrong"
+description: "How to diagnose WhatsApp's generic error 131000: Meta outages, account status, templates, and numbers."
+icon: "bug"
+---
+
+Error **131000** (Something Went Wrong) is the WhatsApp API's generic error. Meta returns it as an internal server error when a message fails for a reason it can't describe more precisely. It's often temporary and resolves on its own, but it can also hide a problem with your account, the template, or the destination number. This guide helps you check everything in order.
+
+```json
+"errors": [
+  {
+    "code": 131000,
+    "title": "Something Went Wrong",
+    "message": "Message failed to send due to an unknown error."
+  }
+]
+```
+
+## Known causes
+
+1. **Temporary Meta failure or outage.** This is the first thing to rule out. If the platform is having problems, the error appears on every message.
+2. **WhatsApp Business account restricted or flagged** for policy violations, low quality, or a pending review.
+3. **Template not approved or in bad standing**: in review, rejected, paused, or disabled, or with a name or language that doesn't match the approved one.
+4. **Free-form message outside the 24-hour window.** Outside the window you can only send approved templates.
+5. **Badly formatted destination number**: missing the country code, or with spaces and special characters.
+6. **Connection or authorization problem** between your WhatsApp account and Chateea, or internal Meta failures (for example, with business key signing or its internal services).
+
+## How to fix it
+
+<Steps>
+  <Step title="Check Meta's status">
+    Go to [metastatus.com/whatsapp-business-api](https://metastatus.com/whatsapp-business-api). If there's an active incident, wait for Meta to resolve it. Don't keep checking your account: the error will go away once the platform is back to normal.
+  </Step>
+  <Step title="Wait a bit and retry">
+    If no outage is reported, wait at least 30 to 60 seconds and send again. If the error was a one-off, that's usually enough. Don't retry in a loop: leave more time between attempts each time.
+  </Step>
+  <Step title="Check the status of your WhatsApp Business account">
+    In Meta Business Suite, confirm that your account is **active** (not restricted, flagged, or disabled), that the number shows as **connected**, that its quality isn't red, and that you have no pending violation notices.
+  </Step>
+  <Step title="Check the template">
+    In **Settings → WhatsApp → Templates**, confirm that the template is **active** and that the name and language exactly match the approved ones.
+  </Step>
+  <Step title="Check the contact's number">
+    Verify that it includes the country code, with no spaces, dashes, or special characters. Also try sending to another number you know works to see whether the problem is only with that contact.
+  </Step>
+  <Step title="Check the customer service window">
+    If you were sending a free-form message and the customer hasn't messaged you in the last 24 hours, use an approved template.
+  </Step>
+  <Step title="Check the connection in Chateea">
+    In **Settings → WhatsApp**, confirm that the integration shows as connected. Chateea manages the technical authorization between your WhatsApp account and Chateea: you don't need to create apps or tokens in Meta.
+  </Step>
+  <Step title="Contact support if it persists">
+    Email Chateea support at **soporte@mail.chateea.com** so we can escalate it to Meta. Include the full error response (with the `fbtrace_id` if you see it), the time it started, how often it happens, whether it affects certain templates, numbers, or contacts, and which steps you've already checked.
+  </Step>
+</Steps>
+
+## How to prevent it
+
+- **Check your account's health** often: status, number quality, and policy notices.
+- **Use approved templates** to message outside the 24-hour window.
+- **Validate phone number formats** when you import or capture contacts.
+- **Subscribe to alerts from [metastatus.com](https://metastatus.com)** to find out about WhatsApp outages.
+
+## Other related codes
+
+| Code | Name | Description |
+| --- | --- | --- |
+| `131005` | Access denied | The permission wasn't granted or was removed |
+| `131031` | Account locked | Your WhatsApp Business account was restricted for violating a policy |
+| `131047` | Re-engagement message | More than 24 hours have passed since the customer's last reply. Use a template |
+| `132001` | Template doesn't exist | It doesn't exist in that language or isn't approved yet |
+| `1` | Unknown API error | Invalid request or possible server error |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Everything was working and suddenly 131000 appears. What happened?">
+    Most likely it's a temporary Meta failure. Check the platform's status. If there are no incidents, confirm that your WhatsApp account is still in good standing and that the connection in Chateea is active.
+  </Accordion>
+  <Accordion title="Should I retry right away?">
+    Wait at least 30 to 60 seconds before the first retry, then leave more time each time. If it still fails after several attempts, go through the causes in this guide.
+  </Accordion>
+  <Accordion title="Am I charged for messages that fail with 131000?">
+    No. Messages that fail before being delivered aren't charged.
+  </Accordion>
+  <Accordion title="It only happens with one contact. Is the problem on their end?">
+    Probably. The number may not be on WhatsApp, may be typed incorrectly, or the 24-hour window may be closed. Try sending them a template and compare with another contact.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="24-hour window error" icon="clock" href="/en/whatsapp/error-ventana-de-24-horas-cerrada">
+    When the customer hasn't messaged you in 24 hours.
+  </Card>
+  <Card title="Restricted account and appeals" icon="shield-halved" href="/en/whatsapp/cuenta-restringida-y-apelaciones">
+    Review violations and appeal.
+  </Card>
+  <Card title="Template statuses" icon="list-check" href="/en/whatsapp/estados-de-plantillas">
+    What each status means.
+  </Card>
+  <Card title="WhatsApp troubleshooting" icon="wrench" href="/en/whatsapp/solucion-de-problemas">
+    General troubleshooting guide.
+  </Card>
+</CardGroup>

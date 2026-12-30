@@ -1,0 +1,112 @@
+---
+title: "Erro 135000: erro genérico de usuário"
+description: "Por que um modelo do WhatsApp falha com o erro 135000 e os passos que resolvem o problema na maioria dos casos."
+icon: "triangle-exclamation"
+---
+
+O erro **135000** (Generic User Error) aparece quando um modelo do WhatsApp não pode ser enviado por um problema desconhecido com os dados da mensagem ou por uma restrição interna da Meta. É um erro frustrante porque a Meta não explica o motivo exato: só indica que está relacionado a restrições de modelos aplicadas por segurança. A boa notícia é que há soluções que funcionam na maioria dos casos.
+
+<Info>
+  Segundo o suporte da Meta, este erro às vezes se deve a **falsos positivos** do sistema de detecção de spam e golpes. Um modelo legítimo pode ser marcado por engano, mesmo que antes funcionasse sem problemas.
+</Info>
+
+## Causas conhecidas
+
+1. **Valores de variáveis não aceitos.** É a causa confirmada mais comum. Se o que você insere nas variáveis `{{1}}`, `{{2}}` etc. contém emojis, links do WhatsApp, caracteres especiais ou textos muito longos, o envio falha.
+2. **Modelo marcado pelo sistema antispam da Meta.** A Meta analisa os modelos no momento do envio. Se parecerem spam, phishing ou golpe, podem ser bloqueados mesmo sendo legítimos.
+3. **Violação de políticas.** O conteúdo ou os valores das variáveis podem violar a política comercial ou de comércio do WhatsApp (produtos proibidos, dados sensíveis, linguagem ameaçadora). A Meta verifica isso no envio, não só na aprovação.
+4. **Dados do envio que não correspondem ao modelo.** Por exemplo, um número de variáveis diferente do modelo aprovado ou componentes que não correspondem. Acontece com mais frequência depois de editar um modelo.
+5. **Modelo corrompido ou dessincronizado na Meta.** Às vezes, um modelo aprovado que funcionava começa a falhar sem nenhuma mudança da sua parte, por um problema interno da Meta.
+
+## Como resolver
+
+Não existe uma solução única garantida. Siga estes passos em ordem, do mais simples ao mais drástico.
+
+<Steps>
+  <Step title="Revise os valores das variáveis">
+    Confira o que está sendo inserido em cada variável, principalmente se os dados vêm de campos do contato ou valores personalizados.
+
+    | Evite nas variáveis | Valores seguros |
+    | --- | --- |
+    | Emojis | Texto simples |
+    | Links do WhatsApp (wa.me) | Números e datas |
+    | Caracteres como # $ % & | Nomes e frases curtas |
+    | Textos muito longos | Conteúdo alfanumérico padrão |
+    | Formato HTML ou markdown | Links só se o modelo foi aprovado com uma variável de URL |
+    | Valores vazios | |
+  </Step>
+  <Step title="Confirme que o envio corresponde ao modelo aprovado">
+    Abra o modelo em **Configurações → WhatsApp → Modelos** e verifique se o número de variáveis, os componentes (cabeçalho, corpo e botões), o nome e o idioma correspondem ao que você está enviando.
+  </Step>
+  <Step title="Exclua e recrie o modelo">
+    É a solução mais eficaz, segundo a Meta e muitos negócios:
+
+    1. Copie o conteúdo do modelo afetado.
+    2. Exclua-o em **Configurações → WhatsApp → Modelos**.
+    3. Crie um modelo novo com o mesmo conteúdo ou um parecido, mas com um **nome novo**.
+    4. Envie-o para aprovação e espere a Meta aprovar (até 24 horas).
+    5. Teste-o e atualize seus fluxos de trabalho e campanhas para usarem o novo modelo.
+  </Step>
+  <Step title="Se persistir, peça ajuda antes de mexer no número">
+    Em casos extremos, excluir e adicionar novamente o número no Meta Business Manager resolveu o problema. É uma medida delicada: o número sai da sua conta do WhatsApp Business, você terá que verificá-lo de novo com um código e isso pode afetar sua conexão com a Chateea. Antes de fazer isso, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+  </Step>
+</Steps>
+
+<Tip>
+  Ao escrever para o suporte, inclua o nome do modelo, o número afetado, a resposta completa do erro (incluindo o valor `fbtrace_id`, se aparecer), quando o problema começou e se você fez mudanças recentes no modelo ou na conta.
+</Tip>
+
+## Como prevenir
+
+- **Mantenha simples os valores das variáveis:** sem emojis, caracteres especiais, links do WhatsApp, HTML nem textos longos.
+- **Siga as diretrizes de modelos da Meta** ao redigir, principalmente as de formato de variáveis.
+- **Teste com valores de exemplo** antes de enviar para uma lista grande.
+- **Não reutilize nomes** de modelos rejeitados ou excluídos.
+- **Evite que seu modelo pareça phishing ou spam:** nada de urgência exagerada, links suspeitos nem pedidos de dados pessoais.
+
+## Outros códigos relacionados
+
+| Código | Nome | Descrição |
+| --- | --- | --- |
+| `132000` | Número de parâmetros incorreto | O número de variáveis não corresponde ao modelo aprovado |
+| `132001` | O modelo não existe | Não existe nesse idioma ou ainda não foi aprovado |
+| `132007` | Violação de políticas de conteúdo | O conteúdo do modelo viola uma política do WhatsApp |
+| `132012` | Formato de parâmetro incorreto | Os valores das variáveis não têm o formato aprovado |
+| `131037` | Nome de exibição sem aprovação | O número não tem um nome de exibição aprovado |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Meu modelo funcionava e não mudei nada. Por que ele falha agora?">
+    É um caso conhecido. A análise automática da Meta pode marcar por engano um modelo aprovado. Excluí-lo e criá-lo de novo com outro nome é a solução mais eficaz.
+  </Accordion>
+  <Accordion title="Posso recriar o mesmo modelo?">
+    Sim, com o mesmo conteúdo, mas com um **nome novo**. Usar o mesmo nome pode manter o problema.
+  </Accordion>
+  <Accordion title="A culpa é sempre do meu modelo?">
+    Não. A Meta confirmou que o erro pode ser causado por falsos positivos do seu sistema antispam. Se você revisou tudo e está correto, provavelmente o problema está do lado da Meta.
+  </Accordion>
+  <Accordion title="Sou cobrado pelas mensagens que falham com o erro 135000?">
+    Não. Elas não são entregues nem cobradas.
+  </Accordion>
+  <Accordion title="Posso recorrer à Meta?">
+    Não há um processo de recurso específico para este erro. O recomendado é recriar o modelo e, se persistir, pedir ao suporte que encaminhe o caso à Meta com o `fbtrace_id` do erro.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Erro de parâmetro inválido" icon="triangle-exclamation" href="/pt/whatsapp/error-parametro-invalido">
+    Problemas com as variáveis dos modelos.
+  </Card>
+  <Card title="Criar modelos do WhatsApp" icon="file-lines" href="/pt/whatsapp/plantillas">
+    Como criar e editar modelos.
+  </Card>
+  <Card title="Status dos modelos" icon="list-check" href="/pt/whatsapp/estados-de-plantillas">
+    O que significa cada status.
+  </Card>
+  <Card title="Por que você não consegue editar um modelo" icon="lock" href="/pt/whatsapp/por-que-no-puedo-editar-una-plantilla">
+    Limites de edição da Meta.
+  </Card>
+</CardGroup>

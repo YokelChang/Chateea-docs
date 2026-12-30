@@ -1,0 +1,90 @@
+---
+title: "Verificar a janela de atendimento ao cliente em fluxos"
+description: "Confira em um fluxo se a janela de 24 horas está aberta para enviar uma mensagem livre ou um modelo."
+icon: "window-maximize"
+---
+
+A ação **WhatsApp: Verificar janela de atendimento ao cliente** (Customer Service Window Check) confere, dentro de um fluxo de trabalho, se a janela de 24 horas com o cliente está aberta. Se estiver, você envia uma mensagem livre. Se não, envia um modelo aprovado. Assim suas automações nunca tentam mandar uma mensagem que o WhatsApp não permite e você aproveita as mensagens de serviço gratuitas.
+
+## Conceitos-chave
+
+### Janela de atendimento ao cliente
+
+Quando um cliente escreve para você pelo WhatsApp, um temporizador de **24 horas** é aberto ou reiniciado. Enquanto a janela está aberta, você pode enviar qualquer tipo de mensagem, inclusive mensagens livres. Quando ela se fecha, só é possível escrever com um modelo aprovado.
+
+### Tipos de conversa
+
+- **Marketing, utilidade e autenticação:** são abertas ao enviar um modelo dessa categoria.
+- **Serviço:** é aberta ao enviar uma mensagem livre (que não é modelo) dentro da janela de atendimento.
+
+Por exemplo:
+
+| Momento | O que acontece |
+| --- | --- |
+| Hora 0 | Você envia uma promoção (modelo de marketing). |
+| Hora 4 | O cliente responde. Abre-se a janela de atendimento de 24 horas. |
+| Hora 5 | Você envia uma mensagem livre. Já há uma conversa aberta (a de marketing). |
+| Hora 25 | A janela continua aberta porque o cliente escreveu na hora 4. Você envia outra mensagem livre: abre-se uma conversa de serviço. |
+| Hora 26 | Você envia uma terceira mensagem livre dentro da mesma conversa de serviço. |
+
+### Mensagens de serviço gratuitas
+
+Até 30 de setembro de 2026, as mensagens de serviço não têm custo. A partir de **1º de outubro de 2026**, as primeiras **1.000 mensagens de serviço por número ao mês** são grátis e as seguintes são cobradas por mensagem. A cota é renovada no início de cada mês. Os modelos de marketing, utilidade e autenticação não entram nessa cota. Os detalhes estão em [Preços e cobrança do WhatsApp](/pt/whatsapp/precios-y-cobro-de-whatsapp).
+
+## Configure a verificação em um fluxo
+
+<Steps>
+  <Step title="Crie o fluxo">
+    Vá para **Automação → Fluxos de trabalho → Criar fluxo de trabalho** e escolha **Começar do zero**. Adicione o gatilho de que você precisa.
+  </Step>
+  <Step title="Adicione a verificação">
+    Clique em **+** e selecione **WhatsApp: Verificar janela de atendimento ao cliente**.
+  </Step>
+  <Step title="Escolha o número">
+    Selecione o número de WhatsApp da conversa que você quer verificar.
+  </Step>
+  <Step title="Configure a ramificação Aberta">
+    Na ramificação **Aberta**, adicione a ação **WhatsApp** e, no modelo, escolha **Nenhum, mensagem livre**. Escreva sua mensagem.
+  </Step>
+  <Step title="Configure a ramificação Fechada">
+    Na ramificação **Fechada**, adicione a ação **WhatsApp** e escolha um modelo de marketing ou utilidade para reabrir a conversa.
+  </Step>
+  <Step title="Publique">
+    Salve as ações, publique o fluxo e salve-o.
+  </Step>
+</Steps>
+
+<Tip>
+  Combine esta verificação com respostas salvas: na ramificação Aberta, você pode colar o texto de um dos seus snippets para responder sempre da mesma forma. Consulte [Snippets e modelos em conversas](/pt/whatsapp/fragmentos-y-plantillas-en-conversaciones).
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Qual é a diferença entre mensagem livre e modelo na ação do WhatsApp?">
+    A mensagem livre só pode ser enviada com a janela de 24 horas aberta. O modelo é aprovado pela Meta e serve para iniciar conversas fora dessa janela ou para mensagens de marketing e suporte com formato fixo.
+  </Accordion>
+  <Accordion title="Onde vejo quantas mensagens de serviço grátis já usei?">
+    No [Meta Business Manager](https://business.facebook.com/wa/manage/insights/): escolha sua conta do WhatsApp e vá para **Ferramentas da conta → Estatísticas**.
+  </Accordion>
+  <Accordion title="Posso combinar WhatsApp com SMS ou e-mail no mesmo fluxo?">
+    Sim. Por exemplo, na ramificação Fechada você pode enviar um SMS em vez de um modelo se a mensagem não justificar o custo.
+  </Accordion>
+  <Accordion title="Posso escrever fora da janela de 24 horas?">
+    Sim, com modelos aprovados. Esses envios têm custo de acordo com a categoria e o país.
+  </Accordion>
+  <Accordion title="O que é uma conversa de ponto de entrada gratuito?">
+    Ela é aberta quando o cliente escreve para você a partir de um anúncio que abre o WhatsApp, usando o app do Android ou iOS, e você responde dentro de 24 horas. Pode durar até 7 dias e, durante esse tempo, a Meta não cobra suas mensagens, sejam livres ou modelos. Fonte: [documentação de preços da Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing#free-entry-point-window-fep).
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="WhatsApp em fluxos de trabalho" icon="diagram-project" href="/pt/whatsapp/whatsapp-en-flujos-de-trabajo">
+    Respostas automáticas, esperas, status de entrega e Não perturbe.
+  </Card>
+  <Card title="WhatsApp na Chateea" icon="whatsapp" href="/pt/whatsapp/introduccion">
+    A janela de 24 horas explicada com exemplos.
+  </Card>
+</CardGroup>

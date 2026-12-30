@@ -1,0 +1,68 @@
+---
+title: "Erro de modelo: a variável do corpo contém uma URL"
+description: "Por que a Meta rejeita links dentro das variáveis de um modelo do WhatsApp e duas formas de resolver."
+icon: "link-slash"
+---
+
+O erro **“body: Parameter at index contains URL”** aparece quando você envia um modelo do WhatsApp e uma das variáveis do corpo (por exemplo `{{1}}`) leva um link completo. A Meta não permite URLs dentro das variáveis do corpo, então rejeita o envio. Aqui explicamos por que isso acontece e as duas formas de resolver.
+
+## O que significa
+
+Seu modelo foi aprovado com o corpo como texto e variáveis pensadas para dados como nomes, códigos ou datas. Ao enviá-lo, você está preenchendo uma dessas variáveis com um link. Por segurança (contra phishing) e por qualidade, a Meta exige que os links façam parte do texto aprovado do modelo ou fiquem em **botões**, que podem ter uma parte final dinâmica.
+
+## Causas comuns
+
+- Você está passando um valor como `https://example.com/deal/123` na variável `{{1}}`.
+- O corpo do modelo foi aprovado como texto normal e não espera links.
+- Você usa um encurtador de links dentro de uma variável (muitos são bloqueados).
+- O que você realmente precisa é de um **botão de site**, não de uma variável no corpo.
+
+## Como resolver
+
+Escolha a opção que melhor se ajusta ao seu caso.
+
+### Opção A: escreva o link fixo no corpo
+
+Crie um modelo em que a URL completa esteja escrita diretamente no texto aprovado, sem variável.
+
+```text
+Olá, {{1}}! Confira sua oferta aqui: https://example.com/ofertas
+```
+
+**Use quando** o link for o mesmo para todos os destinatários.
+
+### Opção B: use um botão de chamada para ação de site
+
+Crie ou modifique o modelo para incluir um botão do tipo **Visitar site**:
+
+| Campo | Exemplo |
+| --- | --- |
+| URL base do botão | `https://example.com/pedido/` |
+| Texto do botão | Ver pedido |
+
+**Use quando** cada destinatário precisar de um link diferente (por exemplo, com o número do pedido ou o ID do contato no final). A Meta aprova a URL base uma única vez e, no envio, só a parte final dinâmica é preenchida.
+
+<Tip>
+Se você também quiser medir quem toca no botão e reagir com uma automação, use um link de gatilho no botão do modelo.
+</Tip>
+
+<Note>
+Lembre-se de que qualquer mudança de conteúdo em um modelo aprovado exige uma nova análise da Meta. Se precisar mudar a estrutura, costuma ser mais rápido criar um modelo novo.
+</Note>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Links de gatilho em modelos do WhatsApp" icon="link" href="/pt/whatsapp/enlaces-de-disparo-en-plantillas">
+    Botões com rastreamento de cliques para suas automações.
+  </Card>
+  <Card title="Erro de parâmetro inválido" icon="circle-exclamation" href="/pt/whatsapp/error-parametro-invalido">
+    Outros erros com as variáveis dos seus modelos.
+  </Card>
+  <Card title="Modelos do WhatsApp" icon="file-lines" href="/pt/whatsapp/plantillas">
+    Como criar e enviar modelos.
+  </Card>
+  <Card title="Por que você não consegue editar um modelo" icon="pen-to-square" href="/pt/whatsapp/por-que-no-puedo-editar-una-plantilla">
+    O que fazer quando você precisa mudar um modelo aprovado.
+  </Card>
+</CardGroup>

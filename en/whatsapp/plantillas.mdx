@@ -1,0 +1,202 @@
+---
+title: "Create WhatsApp templates"
+description: "Create WhatsApp templates with variables, media, and buttons, and get them approved by Meta."
+icon: "file-lines"
+---
+
+Templates are messages with a format pre-approved by Meta. They're the only way to message a customer outside the [24-hour window](/en/whatsapp/introduccion) and to start marketing, utility, or authentication conversations. In Chateea, you create them with text, variables, media files, and buttons, and submit them to Meta for review without leaving your account.
+
+## Before you create a template
+
+- WhatsApp must be active and connected in your account. If it isn't yet, follow [Connect WhatsApp to your account](/en/whatsapp/conectar-whatsapp).
+- Be clear about the purpose of the message so you can choose the right **category** and **language**.
+- Prepare realistic examples for each variable you're going to use.
+
+<Note>
+  When you connect your WhatsApp Business account, Chateea imports the templates you already had in Meta. After that first import, create and manage your templates from Chateea so they're available in conversations, automations, and bulk sends.
+</Note>
+
+## Create a template
+
+<Steps>
+  <Step title="Open the template manager">
+    Go to **Settings → WhatsApp → Templates** and click **Create template**.
+  </Step>
+  <Step title="Fill in the basic details">
+    - **Name:** lowercase letters and underscores only, for example `recordatorio_cita_24h`. It's internal; your customers don't see it.
+    - **Category:** marketing, utility, or authentication, depending on the purpose of the message.
+    - **Language:** the language the message is written in.
+    - **Header (optional):** text, media file, or a variable, where available.
+  </Step>
+  <Step title="Write the body and footer">
+    Write the main message in the **Body**. Use **Add variable** to insert placeholders like `{{1}}` and `{{2}}`. If you want, add a short **Footer**, for example the business name or an opt-out line.
+
+    Write a realistic **sample value** for each variable. Meta uses it to review how the finished message will look.
+  </Step>
+  <Step title="Add buttons (optional)">
+    You can add **Quick reply**, **Visit website**, **Call phone number**, **Copy offer code**, or **Marketing opt-out**. Buttons greatly increase the response rate.
+  </Step>
+  <Step title="Review and submit for approval">
+    Review the content, category, variables, samples, and buttons. Fix any error marked in red and click **Create**. Meta usually responds within minutes, sometimes within a few hours.
+  </Step>
+  <Step title="Track the status">
+    In **Settings → WhatsApp → Templates** you can see whether the template is in review, approved, or rejected. The meaning of each status is explained in [Template statuses](/en/whatsapp/estados-de-plantillas).
+  </Step>
+</Steps>
+
+## Variable rules
+
+<Warning>
+  **WhatsApp templates use numbered variables, not named fields.** You write `{{1}}`, `{{2}}`, `{{3}}`. If you use named fields, Meta rejects the template or the customer receives the variable text without it being replaced.
+</Warning>
+
+<CodeGroup>
+
+```text Correct
+Hi {{1}}, this is a reminder of your appointment at {{2}} on {{3}} at {{4}}.
+If you need to reschedule, reply to this message.
+```
+
+```text Incorrect
+Hi {{contact.first_name}}, this is a reminder of your appointment at {{business.name}}
+on {{appointment.date}}.
+```
+
+</CodeGroup>
+
+When you use the template in an automation, a bulk send, or a conversation, you map each number to the matching piece of data: `{{1}}` to the contact's name, `{{2}}` to the business name, and so on.
+
+The editor validates variables as you type. If a rule isn't met, it marks the field and won't let you save until you fix it:
+
+| Rule | Valid | Not valid |
+| --- | --- | --- |
+| Numbered placeholder | `{{1}}`, `{{2}}` | `{{1$}}` |
+| Complete braces | `{{1}}` | `{{1` or `{{1}}}` |
+| Text around it in the body | `Hi {{1}}, your appointment is confirmed.` | `{{1}} your appointment is confirmed.` |
+
+- The **body can't start or end with a variable**. Add text before and after, for example `Hi {{1}}, your order is ready.` instead of `Your order is ready for {{1}}`.
+- Improperly closed braces and characters that aren't allowed are validated in both the **header** and the **body**.
+- Number them in order, with no gaps: if you use `{{1}}`, `{{2}}`, and `{{4}}` without `{{3}}`, Meta may reject it.
+
+<Note>
+  Inside the 24-hour window you can use named fields in free-form messages, because they don't go through Meta. The numbered variable rule applies only to templates.
+</Note>
+
+<Tip>
+  The default template for requesting reviews from **Reputation** already comes with a body that doesn't end in a variable, so you don't need to fix it.
+</Tip>
+
+## How to get it approved
+
+Passing the editor's validation doesn't guarantee approval: Meta also reviews the category, the content, and its policies.
+
+<AccordionGroup>
+  <Accordion title="Choose the right category">
+    If the message sells something, it's marketing. A utility message with a promotion is considered marketing. See [Template categories](/en/whatsapp/categorias-de-plantillas).
+  </Accordion>
+  <Accordion title="Give context about who is writing">
+    Meta rejects messages that seem to come out of nowhere. Mention your business name in the body.
+  </Accordion>
+  <Accordion title="Use correct spelling">
+    Mistakes and too many capital letters or exclamation points read as spam.
+  </Accordion>
+  <Accordion title="Don't promise results">
+    Avoid “make money”, “guaranteed results”, or “an offer you can't refuse”.
+  </Accordion>
+  <Accordion title="Don't ask for sensitive data">
+    Passwords, full card numbers, or identity documents mean immediate rejection.
+  </Accordion>
+  <Accordion title="Don't duplicate templates">
+    A template with the same body and footer as an existing one may be rejected.
+  </Accordion>
+  <Accordion title="Include a way out in marketing templates">
+    An opt-out line or the [marketing opt-out button](/en/whatsapp/boton-de-baja-de-marketing) improves approval and protects the quality of your number.
+  </Accordion>
+</AccordionGroup>
+
+## Templates every business needs
+
+### Appointment reminder (utility)
+
+```text
+Hi {{1}}, this is a reminder of your appointment at {{2}} tomorrow, {{3}}, at {{4}}.
+If you need to reschedule, reply to this message and we'll help you.
+```
+
+### Appointment confirmation (utility)
+
+```text
+Hi {{1}}, your appointment at {{2}} is confirmed for {{3}} at {{4}}.
+We look forward to seeing you. If anything comes up, message us here.
+```
+
+### Follow-up with an unresponsive lead (marketing)
+
+```text
+Hi {{1}}, we messaged you from {{2}} a few days ago about your inquiry
+and we don't want to leave you without an answer. Are you still interested?
+We're here to help whenever you need us.
+```
+
+### Customer reactivation (marketing)
+
+```text
+Hi {{1}}, greetings from {{2}}. It's been a while since your last
+visit and we wanted to see how you're doing. If you'd like to book, reply here.
+If you'd rather not receive these messages, reply STOP.
+```
+
+### Review request (utility)
+
+```text
+Hi {{1}}, thank you for trusting {{2}}.
+If you had a good experience, your review here would help us a lot: {{3}}
+Thank you for your time.
+```
+
+## Edit, resubmit, or clone a template
+
+<Steps>
+  <Step title="Open the template">
+    Go to **Settings → WhatsApp → Templates** and open the template's three-dot menu.
+  </Step>
+  <Step title="Edit or clone">
+    - **Edit template:** make your changes (for example, after a rejection) and submit it again.
+    - **Clone template:** create a copy to reuse an approved structure. Change its name and adjust the content, variables, or buttons.
+  </Step>
+  <Step title="Fix and save">
+    Fix any variable errors the editor marks, then create or resubmit the template.
+  </Step>
+</Steps>
+
+<Warning>
+  There's no penalty for fixing and resubmitting. What does hurt you is submitting many poorly made templates in a row. If three or four get rejected, stop and look for the pattern before you continue.
+</Warning>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why can't I save my template?">
+    Check whether the header or body has variables marked in red: extra or missing braces, characters that aren't allowed, or a body that starts or ends with a variable.
+  </Accordion>
+  <Accordion title="Which variable format should I use?">
+    Numbered placeholders like `{{1}}`, `{{2}}`, and `{{3}}`, with complete braces and no other characters inside.
+  </Accordion>
+  <Accordion title="If the editor accepts my variables, will Meta approve it?">
+    Not necessarily. The editor only validates the format of the variables. Meta may reject it because of its category, content, duplication, or policies.
+  </Accordion>
+  <Accordion title="Can I create templates from the mobile app?">
+    No. Templates are created in the web version. From the mobile app you can send the ones that are already approved.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Media templates" icon="image" href="/en/whatsapp/plantillas-multimedia">
+    Templates with an image, video, document, or location.
+  </Card>
+  <Card title="Template statuses" icon="list-check" href="/en/whatsapp/estados-de-plantillas">
+    What each status means and why a template gets rejected.
+  </Card>
+</CardGroup>

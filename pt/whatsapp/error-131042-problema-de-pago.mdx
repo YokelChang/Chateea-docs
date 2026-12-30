@@ -1,0 +1,116 @@
+---
+title: "Erro 131042: problema de pagamento do WhatsApp"
+description: "O que verificar quando o WhatsApp bloqueia seus envios por um problema com o pagamento, a carteira ou o faturamento na Meta."
+icon: "credit-card"
+---
+
+O erro **131042** (Business Eligibility Payment Issue) significa que o WhatsApp não encontra uma forma válida de cobrar o uso da sua conta do WhatsApp Business. Enquanto o problema de pagamento não for resolvido, **todas as mensagens enviadas que são cobradas ficam bloqueadas**. A solução quase sempre está nas configurações de faturamento, então neste guia mostramos exatamente o que verificar.
+
+```json
+"errors": [
+  {
+    "code": 131042,
+    "title": "Business Eligibility Payment Issue",
+    "details": "Message failed to send because there are restrictions on how many messages can be sent from this phone number."
+  }
+]
+```
+
+## Primeiro: como o seu WhatsApp é pago?
+
+O consumo do WhatsApp pode ser pago de duas formas, e o que você deve verificar depende de qual delas usa:
+
+| Forma de pagamento | Como funciona | Onde verificar |
+| --- | --- | --- |
+| **Pela Chateea** | Sua conta do WhatsApp Business usa a linha de crédito da Chateea e o consumo é descontado da **carteira** da sua conta | **Configurações → Faturamento** na Chateea |
+| **Direto com a Meta** | Você adicionou sua própria forma de pagamento no Meta Business Suite e a Meta cobra de você | **Faturamento e pagamentos** no Meta Business Suite |
+
+Se você não sabe qual se aplica ao seu caso, consulte [Linha de crédito do WhatsApp](/pt/whatsapp/linea-de-credito-de-whatsapp) ou escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+
+## Causas conhecidas
+
+Segundo a documentação da Meta, o erro aparece quando ocorre uma ou mais destas situações:
+
+1. **Não há forma de pagamento vinculada à sua conta do WhatsApp Business.** É a causa mais comum. Adicionar um cartão ao Meta Business Suite não o atribui automaticamente à sua conta do WhatsApp: é preciso vinculá-lo.
+2. **O limite de crédito** da conta de pagamento foi ultrapassado.
+3. **A linha de crédito está inativa ou não foi configurada.**
+4. **A conta do WhatsApp Business foi excluída ou suspensa** pela Meta, por descumprimento de políticas ou inatividade.
+5. **O fuso horário ou a moeda** da conta do WhatsApp Business não foram definidos ou estão errados.
+6. **As mensagens gratuitas acabaram e não há uma forma de pagamento válida.** Cada número tem 1.000 mensagens de serviço grátis por mês. Passado esse limite, é necessário um meio de pagamento ativo.
+7. **Faltam as informações fiscais** no Meta Business Manager. É uma causa muito esquecida.
+8. **Há pagamentos pendentes**: uma cobrança anterior falhou (cartão vencido ou sem saldo) e a Meta bloqueia os envios até que ela seja paga.
+
+## Como resolver
+
+<Steps>
+  <Step title="Se você paga pela Chateea, verifique sua carteira">
+    Vá em **Configurações → Faturamento** e confirme que sua carteira tem saldo e que sua forma de pagamento está ativa. Recarregue se for necessário e tente enviar de novo.
+  </Step>
+  <Step title="Se você paga direto à Meta, vincule a forma de pagamento à sua conta do WhatsApp">
+    Em [business.facebook.com](https://business.facebook.com), vá em **Configurações → Faturamento e pagamentos → Contas → Contas do WhatsApp Business**. Encontre a conta com o erro, clique nos três pontos e escolha **Ver detalhes**. Se não aparecer uma forma de pagamento, clique em **Adicionar forma de pagamento** e conclua as duas etapas: adicionar o cartão **e** atribuí-lo a essa conta do WhatsApp Business.
+  </Step>
+  <Step title="Pague as cobranças pendentes">
+    Na mesma seção, veja se há cobranças com falha ou pendentes e pague-as. Motivos comuns: cartão vencido, saldo insuficiente, banco que bloqueia cobranças internacionais ou recorrentes, ou uma pequena verificação da Meta que falhou ao cadastrar o cartão.
+  </Step>
+  <Step title="Verifique o limite de crédito">
+    Confira o status da sua linha de crédito. Se você chegou ao limite, use um cartão com limite maior ou solicite um aumento à Meta.
+  </Step>
+  <Step title="Corrija o fuso horário e a moeda">
+    Nas configurações da sua conta do WhatsApp Business no Meta Business Suite, confirme que o fuso horário e a moeda correspondem ao seu país. Depois de definidos, nem sempre é possível alterá-los; se precisar corrigi-los, fale com o suporte da Meta.
+  </Step>
+  <Step title="Adicione suas informações fiscais">
+    No Meta Business Manager, vá em **Configurações → Informações do negócio**, role até **Informações fiscais** e insira sua identificação fiscal (RFC, RUT, NIT, CUIT, IVA ou outra, conforme o seu país). Salve e teste um envio.
+  </Step>
+  <Step title="Confirme que sua conta do WhatsApp está ativa">
+    Verifique no Meta Business Suite se sua conta do WhatsApp Business não está restrita, desativada nem suspensa. Se estiver, siga as instruções da Meta para recorrer. Consulte [Conta restrita e recursos](/pt/whatsapp/cuenta-restringida-y-apelaciones).
+  </Step>
+  <Step title="Se continuar falhando, fale com o suporte">
+    Escreva para o suporte da Chateea em **soporte@mail.chateea.com** com o ID da sua conta do WhatsApp Business, o número afetado, uma captura de tela do seu status de faturamento, a resposta completa do erro (com o `fbtrace_id`, se ele aparecer) e as etapas que você já fez.
+  </Step>
+</Steps>
+
+## Como evitar
+
+- **Configure o pagamento antes de começar a enviar**, não quando as mensagens já estão falhando.
+- **Mantenha saldo na sua carteira** se você paga pela Chateea.
+- **Prefira cartão de crédito** se você paga direto à Meta. Os de débito com restrições internacionais falham com frequência.
+- **Atualize seu cartão antes do vencimento.**
+- **Preencha suas informações fiscais** desde o início.
+- **Ative as notificações de faturamento** no Meta Business Suite para saber a tempo das cobranças que falharam.
+
+## Outros códigos relacionados
+
+| Código | Nome | Descrição |
+| --- | --- | --- |
+| `131031` | Conta bloqueada | Sua conta do WhatsApp Business foi restrita ou desativada por descumprir uma política |
+| `130497` | País restrito | Sua conta não pode escrever para usuários de certos países |
+| `131026` | Mensagem não entregável | Número inválido, contato que bloqueou você ou limite de frequência |
+| `131048` | Limite por spam | Muitos usuários marcaram suas mensagens como spam e sua qualidade caiu |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Minha assinatura da Chateea está em dia. Por que recebo este erro?">
+    Porque o erro não tem relação com o seu plano da Chateea, e sim com o pagamento do consumo do WhatsApp: a carteira, se você paga pela Chateea, ou a forma de pagamento na Meta, se paga direto.
+  </Accordion>
+  <Accordion title="Quanto tempo leva para resolver depois de corrigir o pagamento?">
+    Normalmente o erro desaparece na hora. Em alguns casos, a Meta leva até 24 horas para atualizar o status. Se continuar depois desse prazo, fale com o suporte.
+  </Accordion>
+  <Accordion title="Já adicionei meu cartão e o erro continua. O que falta?">
+    O item mais esquecido são as informações fiscais no Meta Business Manager. Verifique também se o cartão está atribuído à sua conta do WhatsApp Business (não apenas adicionado) e se não há uma retenção de verificação pendente no seu banco.
+  </Accordion>
+  <Accordion title="Afeta todas as mensagens?">
+    Bloqueia todas as mensagens enviadas que são cobradas: modelos de marketing, utilidade e autenticação, e as mensagens de serviço que passarem das gratuitas do mês.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Preços e cobrança do WhatsApp" icon="credit-card" href="/pt/whatsapp/precios-y-cobro-de-whatsapp">
+    Como cada tipo de mensagem é cobrado.
+  </Card>
+  <Card title="Linha de crédito do WhatsApp" icon="file-invoice" href="/pt/whatsapp/linea-de-credito-de-whatsapp">
+    O que é e por que não pode ser alterada.
+  </Card>
+</CardGroup>

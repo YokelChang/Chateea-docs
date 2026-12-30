@@ -1,0 +1,127 @@
+---
+title: "Erro 131026: mensagem não entregável"
+description: "Causas do erro 131026 do WhatsApp, como diagnosticá-lo por eliminação e como evitar que se repita."
+icon: "circle-exclamation"
+---
+
+O erro **131026** (Message Undeliverable) indica que sua mensagem chegou aos servidores da Meta, mas não pôde ser entregue no celular do destinatário. A Meta o usa como um erro “coringa”: várias causas diferentes retornam o mesmo código e, para proteger a privacidade do usuário, nem sempre ela informa qual foi. Este guia ajuda você a descobrir a causa por eliminação e a evitar que ela se repita.
+
+```json
+"errors": [
+  {
+    "code": 131026,
+    "title": "Message Undeliverable"
+  }
+]
+```
+
+<Info>
+  As mensagens que falham com 131026 **não são cobradas**: não foram entregues e nenhuma conversa foi aberta.
+</Info>
+
+## Causas conhecidas
+
+| Causa | O que acontece |
+| --- | --- |
+| **O número não tem WhatsApp** | O destinatário não tem conta do WhatsApp ou o número não existe mais. É a causa mais comum |
+| **O destinatário bloqueou você** | A Meta não revela o bloqueio, só retorna este erro |
+| **Não aceitou os termos do WhatsApp** | Se o usuário não aceitou os termos e a política de privacidade mais recentes, algumas mensagens (principalmente modelos) não são entregues |
+| **Versão do WhatsApp desatualizada** | As mensagens com botões, links ou mídia podem falhar. Versões mínimas: Android 2.21.15.15, iOS 2.21.170.4 e KaiOS 2.2130.10 |
+| **Modelo de autenticação para um número da Índia (+91)** | A Meta não permite enviar modelos de autenticação a números com prefixo +91. É uma restrição fixa |
+| **Limite de frequência de marketing** | Se o usuário já recebeu várias mensagens de marketing de empresas diferentes em pouco tempo, a Meta pode reter as seguintes. Às vezes aparece como erro 131049 |
+| **País restrito ou sancionado** | Não são entregues mensagens a usuários em países com restrições legais |
+| **Mensagens entre duas contas da API** | A API foi pensada para que uma empresa escreva a consumidores, não a outra conta da API do WhatsApp Business |
+
+## Como diagnosticar a causa
+
+<Steps>
+  <Step title="Envie uma mensagem simples de utilidade">
+    Envie ao mesmo número um modelo de utilidade só de texto, sem botões, links nem mídia. Se for entregue, o mais provável é que o cliente esteja com o WhatsApp desatualizado: peça que ele atualize. Se também falhar, o número provavelmente não tem WhatsApp ou bloqueou você.
+  </Step>
+  <Step title="Veja se o problema é isolado ou geral">
+    Se falha só com um número, a causa está nesse contato (não tem WhatsApp, bloqueou você ou não aceitou os termos). Se muitas mensagens de marketing falham ao mesmo tempo, o mais provável é o limite de frequência de marketing: teste com mensagens de utilidade.
+  </Step>
+  <Step title="Confira o formato do número">
+    Confirme que os números incluem o código do país correto e não têm caracteres a mais.
+  </Step>
+  <Step title="Confira a categoria do modelo">
+    Se você escreve para um número da Índia (+91), verifique se não está usando um modelo de autenticação.
+  </Step>
+  <Step title="Consulte o status da Meta">
+    Acesse [metastatus.com/whatsapp-business-api](https://metastatus.com/whatsapp-business-api) para descartar uma queda da plataforma.
+  </Step>
+</Steps>
+
+## Como resolver de acordo com a causa
+
+| Causa | O que fazer |
+| --- | --- |
+| O número não tem WhatsApp | Retire o número dos seus envios pelo WhatsApp. Valide os números antes de carregá-los |
+| Bloqueou você | Pare de escrever para essa pessoa. Continuar tentando não vai funcionar |
+| Não aceitou os termos | Não há nada que você possa fazer. O usuário precisa abrir o WhatsApp e aceitá-los |
+| WhatsApp desatualizado | Envie primeiro um texto simples e peça que atualize o app |
+| Autenticação para +91 | Envie o código por SMS, e-mail ou outro canal |
+| Limite de marketing | Envie uma mensagem de utilidade, se for o caso. Espere antes de tentar o marketing de novo e aumente o tempo entre as tentativas |
+| País restrito | Retire esses contatos das suas listas do WhatsApp |
+| Mensagens entre contas da API | Não é possível. O contato precisa escrever para você pelo app do WhatsApp para abrir a conversa |
+
+<Warning>
+  **Não tente de novo imediatamente.** Se a causa for o limite de frequência, reenviar a mesma mensagem logo em seguida retornará o mesmo erro. Espere e tente de novo com intervalos cada vez maiores.
+</Warning>
+
+## Como prevenir
+
+- **Valide os números** antes de carregá-los para confirmar que existem e têm WhatsApp.
+- **Obtenha o consentimento explícito** de cada contato para receber mensagens pelo WhatsApp.
+- **Limpe suas listas** com frequência: retire contatos que se descadastraram, bloquearam você ou falham repetidamente.
+- **Use a categoria correta**: um modelo de utilidade classificado por engano como marketing tem mais risco de esbarrar nos limites.
+- **Cuide da qualidade dos seus modelos**: uma classificação baixa aumenta as falhas de entrega.
+- **Não use modelos de autenticação para +91**: use SMS ou e-mail para esses códigos.
+
+## Outros códigos relacionados
+
+| Código | Nome | Descrição |
+| --- | --- | --- |
+| `131049` | Limite de marketing por usuário | A Meta bloqueou uma mensagem de marketing para não saturar o usuário. Não tente de novo imediatamente |
+| `131051` | Tipo de mensagem não compatível | O tipo de mensagem não é aceito pela API |
+| `131021` | Mesmo remetente e destinatário | O número de envio e o de destino são iguais |
+| `130497` | País restrito | Sua conta não está aprovada para escrever a usuários desse país |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Sou cobrado pelas mensagens que falham com 131026?">
+    Não. Elas não são entregues e não abrem conversa, então não há cobrança.
+  </Accordion>
+  <Accordion title="Posso saber exatamente por que não foi entregue?">
+    Não diretamente. A Meta usa este código de forma ampla para proteger a privacidade do destinatário. As etapas de diagnóstico ajudam você a delimitar a causa.
+  </Accordion>
+  <Accordion title="Antes eram entregues normalmente e agora falham. O que mudou?">
+    Um aumento repentino de 131026 em modelos de marketing costuma se dever ao limite de frequência de marketing da Meta, que vem sendo ampliado desde 2024. Teste com mensagens de utilidade para os mesmos contatos: se forem entregues, o problema está no limite de marketing.
+  </Accordion>
+  <Accordion title="Qual é a diferença entre 131026 e 131049?">
+    O 131049 está ligado especificamente ao limite de frequência de marketing. O 131026 é mais amplo: número inválido, bloqueio, app desatualizado e outras causas. Às vezes o limite de marketing também aparece como 131026.
+  </Accordion>
+  <Accordion title="Posso escrever para números da Índia (+91)?">
+    Sim. Você pode enviar modelos de marketing e de utilidade. Só os de autenticação estão bloqueados para +91.
+  </Accordion>
+</AccordionGroup>
+
+Se depois de verificar tudo o problema continuar, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Por que uma mensagem não foi entregue" icon="circle-exclamation" href="/pt/whatsapp/mensaje-no-entregado">
+    Guia geral de mensagens não entregues.
+  </Card>
+  <Card title="Limite de marketing por usuário" icon="gauge" href="/pt/whatsapp/limite-de-marketing-por-usuario">
+    Tudo sobre o erro 131049.
+  </Card>
+  <Card title="Qualidade e limites de mensagens" icon="chart-line" href="/pt/whatsapp/calidad-y-limites-de-mensajes">
+    Mantenha saudável a qualidade do seu número.
+  </Card>
+  <Card title="Erro 131051: mensagem não compatível" icon="ban" href="/pt/whatsapp/error-131051-tipo-de-mensaje-no-compatible">
+    Tipos de mensagem que a API não aceita.
+  </Card>
+</CardGroup>

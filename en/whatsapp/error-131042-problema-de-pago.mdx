@@ -1,0 +1,116 @@
+---
+title: "Error 131042: WhatsApp payment issue"
+description: "What to check when WhatsApp blocks your messages because of a problem with payment, your wallet, or billing in Meta."
+icon: "credit-card"
+---
+
+Error **131042** (Business Eligibility Payment Issue) means WhatsApp can't find a valid way to charge for your WhatsApp Business account's usage. Until the payment issue is resolved, **all billable outbound messages are blocked**. The solution is almost always in your billing settings, so this guide tells you exactly what to check.
+
+```json
+"errors": [
+  {
+    "code": 131042,
+    "title": "Business Eligibility Payment Issue",
+    "details": "Message failed to send because there are restrictions on how many messages can be sent from this phone number."
+  }
+]
+```
+
+## First: how is your WhatsApp paid for?
+
+WhatsApp usage can be paid for in two ways, and what you need to check depends on which one you use:
+
+| Payment method | How it works | Where to check |
+| --- | --- | --- |
+| **Through Chateea** | Your WhatsApp Business account uses Chateea's credit line, and usage is deducted from your account's **wallet** | **Settings → Billing** in Chateea |
+| **Directly with Meta** | You added your own payment method in Meta Business Suite, and Meta charges you | **Billing & payments** in Meta Business Suite |
+
+If you don't know which one applies to you, see [WhatsApp credit line](/en/whatsapp/linea-de-credito-de-whatsapp) or write to Chateea support at **soporte@mail.chateea.com**.
+
+## Known causes
+
+According to Meta's documentation, the error appears when one or more of these situations occur:
+
+1. **There's no payment method linked to your WhatsApp Business account.** This is the most common cause. Adding a card to Meta Business Suite doesn't automatically assign it to your WhatsApp account: you have to link it.
+2. **The payment account went over its credit limit.**
+3. **The credit line is inactive or not set up.**
+4. **The WhatsApp Business account was deleted or suspended** by Meta, for policy violations or inactivity.
+5. **The time zone or currency** of the WhatsApp Business account is missing or incorrect.
+6. **You used up your free messages without a valid payment method.** Each number has 1,000 free service messages per month. Past that limit, you need an active payment method.
+7. **Your tax information is missing** in Meta Business Manager. This cause is often overlooked.
+8. **There are outstanding payments**: an earlier charge failed (expired card or insufficient funds) and Meta blocks sending until it's paid.
+
+## How to fix it
+
+<Steps>
+  <Step title="If you pay through Chateea, check your wallet">
+    Go to **Settings → Billing** and confirm that your wallet has a balance and your payment method is active. Add funds if needed and try sending again.
+  </Step>
+  <Step title="If you pay Meta directly, link the payment method to your WhatsApp account">
+    At [business.facebook.com](https://business.facebook.com), go to **Settings → Billing & payments → Accounts → WhatsApp Business accounts**. Find the account with the error, click the three dots, and choose **View details**. If no payment method appears, click **Add payment method** and complete both steps: add the card **and** assign it to that WhatsApp Business account.
+  </Step>
+  <Step title="Pay any outstanding charges">
+    In the same section, check for failed or pending charges and pay them. Common reasons: an expired card, insufficient funds, a bank that blocks international or recurring charges, or a small Meta verification charge that failed when you registered the card.
+  </Step>
+  <Step title="Check your credit limit">
+    Check the status of your credit line. If you've reached the limit, use a card with more available credit or ask Meta for an increase.
+  </Step>
+  <Step title="Correct the time zone and currency">
+    In your WhatsApp Business account settings in Meta Business Suite, check that the time zone and currency match your country. Once set, they can't always be changed; if you need to correct them, contact Meta support.
+  </Step>
+  <Step title="Add your tax information">
+    In Meta Business Manager, go to **Settings → Business information**, scroll down to **Tax information**, and enter your tax ID (RFC, RUT, NIT, CUIT, VAT, or another one depending on your country). Save and send a test message.
+  </Step>
+  <Step title="Confirm that your WhatsApp account is active">
+    In Meta Business Suite, check that your WhatsApp Business account isn't restricted, disabled, or suspended. If it is, follow Meta's instructions to appeal. See [Restricted account and appeals](/en/whatsapp/cuenta-restringida-y-apelaciones).
+  </Step>
+  <Step title="If it still fails, contact support">
+    Write to Chateea support at **soporte@mail.chateea.com** with your WhatsApp Business account ID, the affected number, a screenshot of your billing status, the full error response (with the `fbtrace_id` if you see it), and the steps you've already taken.
+  </Step>
+</Steps>
+
+## How to prevent it
+
+- **Set up payment before you start sending**, not once messages are already failing.
+- **Keep a balance in your wallet** if you pay through Chateea.
+- **Use a credit card if you can** when you pay Meta directly. Debit cards with international restrictions often fail.
+- **Update your card before it expires.**
+- **Add your tax information** from the start.
+- **Turn on billing notifications** in Meta Business Suite to find out about failed charges in time.
+
+## Other related codes
+
+| Code | Name | Description |
+| --- | --- | --- |
+| `131031` | Account locked | Your WhatsApp Business account was restricted or disabled for violating a policy |
+| `130497` | Restricted country | Your account can't message users in certain countries |
+| `131026` | Message undeliverable | Invalid number, a contact who blocked you, or a frequency limit |
+| `131048` | Spam limit | Too many users marked your messages as spam and your quality dropped |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="My Chateea subscription is up to date. Why am I getting this error?">
+    Because the error has nothing to do with your Chateea plan. It's about paying for WhatsApp usage: your wallet if you pay through Chateea, or your payment method in Meta if you pay directly.
+  </Accordion>
+  <Accordion title="How long does it take to clear after I fix the payment?">
+    The error usually goes away immediately. In some cases, Meta takes up to 24 hours to update the status. If it's still there after that, contact support.
+  </Accordion>
+  <Accordion title="I already added my card and the error is still there. What am I missing?">
+    The most commonly overlooked item is the tax information in Meta Business Manager. Also check that the card is assigned to your WhatsApp Business account (not just added) and that it doesn't have a pending verification hold at your bank.
+  </Accordion>
+  <Accordion title="Does it affect all messages?">
+    It blocks all billable outbound messages: marketing, utility, and authentication templates, plus any service messages beyond the month's free ones.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="WhatsApp pricing and billing" icon="credit-card" href="/en/whatsapp/precios-y-cobro-de-whatsapp">
+    How each type of message is charged.
+  </Card>
+  <Card title="WhatsApp credit line" icon="file-invoice" href="/en/whatsapp/linea-de-credito-de-whatsapp">
+    What it is and why it can't be changed.
+  </Card>
+</CardGroup>

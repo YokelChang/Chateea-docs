@@ -1,0 +1,106 @@
+---
+title: "Erro 131000: algo deu errado"
+description: "Como diagnosticar o erro genérico 131000 do WhatsApp: quedas da Meta, status da conta, modelos e números."
+icon: "bug"
+---
+
+O erro **131000** (Something Went Wrong) é o erro genérico da API do WhatsApp. A Meta o retorna como um erro interno do servidor quando uma mensagem falha por um motivo que ela não consegue descrever com mais precisão. Muitas vezes é temporário e se resolve sozinho, mas também pode esconder um problema na sua conta, no modelo ou no número de destino. Este guia ajuda você a verificar tudo em ordem.
+
+```json
+"errors": [
+  {
+    "code": 131000,
+    "title": "Something Went Wrong",
+    "message": "Message failed to send due to an unknown error."
+  }
+]
+```
+
+## Causas conhecidas
+
+1. **Falha temporária ou queda da Meta.** É a primeira coisa a descartar. Se a plataforma está com problemas, o erro aparece em todas as mensagens.
+2. **Conta do WhatsApp Business restrita ou sinalizada** por descumprimento de políticas, qualidade baixa ou uma análise pendente.
+3. **Modelo não aprovado ou com problemas**: em análise, recusado, pausado ou desativado, ou com um nome ou idioma que não coincide com o aprovado.
+4. **Mensagem livre fora da janela de 24 horas.** Fora da janela, só é possível enviar modelos aprovados.
+5. **Número de destino mal formatado**: sem código do país ou com espaços e caracteres especiais.
+6. **Problema de conexão ou autorização** entre sua conta do WhatsApp e a Chateea, ou falhas internas da Meta (por exemplo, com a assinatura de chaves da empresa ou seus serviços internos).
+
+## Como resolver
+
+<Steps>
+  <Step title="Confira o status da Meta">
+    Acesse [metastatus.com/whatsapp-business-api](https://metastatus.com/whatsapp-business-api). Se houver um incidente ativo, espere a Meta resolvê-lo. Não continue verificando sua conta: o erro vai desaparecer quando a plataforma se normalizar.
+  </Step>
+  <Step title="Espere um pouco e tente de novo">
+    Se não houver queda informada, espere pelo menos 30 a 60 segundos e envie de novo. Se o erro foi pontual, isso costuma bastar. Não tente repetidamente sem parar: deixe cada vez mais tempo entre as tentativas.
+  </Step>
+  <Step title="Confira o status da sua conta do WhatsApp Business">
+    No Meta Business Suite, confirme que sua conta está **ativa** (não restrita, sinalizada nem desativada), que o número aparece como **conectado**, que a qualidade dele não está em vermelho e que você não tem avisos de descumprimento pendentes.
+  </Step>
+  <Step title="Confira o modelo">
+    Em **Configurações → WhatsApp → Modelos**, confirme que o modelo está **ativo** e que o nome e o idioma coincidem exatamente com os aprovados.
+  </Step>
+  <Step title="Confira o número do contato">
+    Verifique se ele inclui o código do país, sem espaços, hifens nem caracteres especiais. Teste também enviar para outro número que você saiba que funciona, para ver se o problema é só desse contato.
+  </Step>
+  <Step title="Verifique a janela de atendimento">
+    Se você estava enviando uma mensagem livre e o cliente não escreveu nas últimas 24 horas, use um modelo aprovado.
+  </Step>
+  <Step title="Confira a conexão na Chateea">
+    Em **Configurações → WhatsApp**, confirme que a integração aparece conectada. A autorização técnica entre sua conta do WhatsApp e a Chateea é gerenciada pela Chateea: você não precisa criar aplicativos nem tokens na Meta.
+  </Step>
+  <Step title="Fale com o suporte se persistir">
+    Escreva para o suporte da Chateea em **soporte@mail.chateea.com** para que a gente encaminhe o caso à Meta. Inclua a resposta completa do erro (com o `fbtrace_id`, se você o vir), a hora em que começou, com que frequência ocorre, se afeta determinados modelos, números ou contatos e quais etapas você já verificou.
+  </Step>
+</Steps>
+
+## Como prevenir
+
+- **Confira a saúde da sua conta** com frequência: status, qualidade do número e avisos de políticas.
+- **Use modelos aprovados** para escrever fora da janela de 24 horas.
+- **Valide o formato dos telefones** ao importar ou capturar contatos.
+- **Inscreva-se nos alertas de [metastatus.com](https://metastatus.com)** para ficar sabendo de quedas do WhatsApp.
+
+## Outros códigos relacionados
+
+| Código | Nome | Descrição |
+| --- | --- | --- |
+| `131005` | Acesso negado | A permissão não foi concedida ou foi retirada |
+| `131031` | Conta bloqueada | Sua conta do WhatsApp Business foi restrita por descumprir uma política |
+| `131047` | Mensagem de reengajamento | Passaram mais de 24 horas desde a última resposta do cliente. Use um modelo |
+| `132001` | O modelo não existe | Não existe nesse idioma ou ainda não está aprovado |
+| `1` | Erro desconhecido da API | Solicitação inválida ou possível erro do servidor |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Tudo funcionava e de repente aparece 131000. O que aconteceu?">
+    O mais provável é uma falha temporária da Meta. Confira o status da plataforma. Se não houver incidentes, confirme que sua conta do WhatsApp continua em boa situação e que a conexão na Chateea está ativa.
+  </Accordion>
+  <Accordion title="Devo tentar de novo imediatamente?">
+    Espere pelo menos 30 a 60 segundos antes da primeira nova tentativa e depois deixe cada vez mais tempo. Se continuar falhando depois de várias tentativas, verifique as causas deste guia.
+  </Accordion>
+  <Accordion title="Sou cobrado pelas mensagens que falham com 131000?">
+    Não. As mensagens que falham antes de serem entregues não são cobradas.
+  </Accordion>
+  <Accordion title="Só acontece com um contato. O problema é dele?">
+    É provável. Pode ser que o número não tenha WhatsApp, esteja escrito errado ou que a janela de 24 horas esteja fechada. Tente enviar um modelo e compare com outro contato.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Erro de janela de 24 horas" icon="clock" href="/pt/whatsapp/error-ventana-de-24-horas-cerrada">
+    Quando o cliente não escreveu em 24 horas.
+  </Card>
+  <Card title="Conta restrita e recursos" icon="shield-halved" href="/pt/whatsapp/cuenta-restringida-y-apelaciones">
+    Verifique infrações e apresente um recurso.
+  </Card>
+  <Card title="Status dos modelos" icon="list-check" href="/pt/whatsapp/estados-de-plantillas">
+    O que significa cada status.
+  </Card>
+  <Card title="Solução de problemas do WhatsApp" icon="wrench" href="/pt/whatsapp/solucion-de-problemas">
+    Guia geral de problemas.
+  </Card>
+</CardGroup>

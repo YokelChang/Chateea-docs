@@ -1,0 +1,129 @@
+---
+title: "Erro 131053: erro ao enviar mídia"
+description: "Formatos, codecs e tamanhos aceitos pelo WhatsApp e como corrigir arquivos que falham com o erro 131053."
+icon: "file-image"
+---
+
+O erro **131053** (Media Upload Error) aparece quando o WhatsApp não consegue processar o arquivo que você tenta enviar: uma imagem, um vídeo, um áudio, um documento ou uma figurinha. A mensagem não é entregue. Em quase todos os casos, a causa é um formato não aceito, um codec de vídeo incorreto ou um arquivo pesado demais, e a solução é converter ou comprimir o arquivo.
+
+```json
+"errors": [
+  {
+    "code": 131053,
+    "title": "Media upload error",
+    "error_data": {
+      "details": "Unable to upload the media used in the message."
+    }
+  }
+]
+```
+
+<Tip>
+  O detalhe do erro costuma indicar a causa exata. Por exemplo: `Unsupported Image mime type image/webp. Please use one of image/png, image/jpeg.` Se você vir esse detalhe, comece por aí.
+</Tip>
+
+## Formatos e tamanhos aceitos
+
+| Tipo | Tamanho máximo | Formatos |
+| --- | --- | --- |
+| Imagem | 5 MB | JPEG e PNG, de 8 bits, RGB ou RGBA. WebP **não** é aceito como imagem |
+| Vídeo | 16 MB | MP4 e 3GPP com codec de vídeo H.264 e de áudio AAC. Uma única faixa de áudio ou nenhuma |
+| Áudio | 16 MB | AAC, MP4, MPEG, AMR e OGG (somente com codec OPUS) |
+| Documento | 100 MB | PDF, Word, Excel, PowerPoint e a maioria dos formatos. Qualquer arquivo que não se encaixe em outro tipo pode ser enviado como documento |
+| Figurinha | 100 KB | Somente WebP estático, de exatamente 512 x 512 pixels e com fundo transparente |
+
+<Warning>
+  As imagens WebP **só** servem como figurinha. Se você enviar um WebP como imagem normal, sempre vai falhar com 131053. Converta para JPEG ou PNG.
+</Warning>
+
+## Causas conhecidas
+
+1. **Formato ou tipo de arquivo não aceito.** Por exemplo, WebP como imagem, TIFF, GIF ou um vídeo com o codec errado. O que importa é o formato real do arquivo, não a extensão: um WebP renomeado para `.jpg` continua falhando.
+2. **O arquivo ultrapassa o tamanho máximo.** O WhatsApp mede o tamanho depois de criptografar o arquivo, que pode ficar um pouco maior que o original.
+3. **Arquivo danificado ou com metadados estranhos.** Acontece com imagens editadas ou exportadas com codificações pouco comuns.
+4. **Figurinha fora da especificação.** Dimensões diferentes de 512 x 512, sem transparência, mais de 100 KB ou formato diferente de WebP.
+5. **Vídeo com codec não aceito.** H.265 (HEVC), VP9 ou AV1 falham. Também falham os vídeos com várias faixas de áudio.
+6. **Link do arquivo inacessível.** Se o arquivo é enviado a partir de uma URL, ela deve ser pública, usar HTTPS, não pedir login e não redirecionar para outro endereço.
+7. **A URL não termina em uma extensão reconhecida.** As URLs dinâmicas sem `.jpg`, `.mp4` ou `.pdf` no final podem confundir o processador da Meta.
+
+## Como resolver
+
+<Steps>
+  <Step title="Leia o detalhe do erro">
+    Veja a mensagem de erro completa. Muitas vezes ela indica o formato detectado ou o motivo exato da rejeição.
+  </Step>
+  <Step title="Converta o arquivo para um formato aceito">
+    | Formato não aceito | Converta para | Observação |
+    | --- | --- | --- |
+    | WebP (como imagem) | JPEG ou PNG | WebP só é aceito como figurinha |
+    | GIF | Vídeo MP4 | GIFs animados não são aceitos |
+    | TIFF, BMP, HEIC | JPEG ou PNG | Com qualquer editor de imagens |
+    | MOV, AVI, MKV | MP4 (H.264 + AAC) | Com HandBrake ou ffmpeg |
+    | WAV, FLAC, WMA | AAC ou MP3 | Com um conversor de áudio |
+    | Arquivo grande demais | Comprima ou envie como documento | Os documentos aceitam até 100 MB |
+  </Step>
+  <Step title="Confira o tamanho">
+    Se o arquivo ultrapassa o limite, comprima-o. Você pode usar o TinyPNG para imagens, o HandBrake para vídeos ou exportar documentos para PDF.
+  </Step>
+  <Step title="Se você usa uma URL, confirme que ela é pública">
+    A URL deve começar com `https://`, abrir sem login (teste em uma janela anônima), terminar na extensão correta e não redirecionar para outro endereço.
+  </Step>
+  <Step title="Exporte o arquivo novamente">
+    Se o formato e o tamanho estão corretos, mas continua falhando, salve ou exporte o arquivo de novo no programa original para limpar os metadados. Em vídeos, codificar novamente com HandBrake ou ffmpeg gera um arquivo limpo.
+  </Step>
+  <Step title="Fale com o suporte se o erro persistir">
+    Escreva para o suporte da Chateea em **soporte@mail.chateea.com** com o tipo, o formato e o tamanho do arquivo, a mensagem de erro completa e, se for o caso, a URL do arquivo.
+  </Step>
+</Steps>
+
+## Como evitar
+
+- **Use sempre JPEG ou PNG para imagens.** Evite WebP, TIFF, BMP e HEIC.
+- **Codifique os vídeos em MP4 com H.264 e AAC** antes de enviá-los.
+- **Deixe uma margem nos tamanhos:** procure usar imagens de menos de 4 MB, vídeos de menos de 15 MB e figurinhas de menos de 80 KB.
+- **Hospede os arquivos em um servidor HTTPS público e estável.** Evite links temporários ou que expiram.
+- **Teste as URLs** em uma janela anônima antes de usá-las.
+- **Na dúvida, envie como documento.** Aceita mais formatos e até 100 MB.
+
+## Outros códigos relacionados
+
+| Código | Nome | Descrição |
+| --- | --- | --- |
+| `131052` | Erro ao baixar mídia | O WhatsApp não conseguiu baixar o arquivo da URL (link quebrado, servidor lento ou inacessível) |
+| `131051` | Tipo de mensagem não compatível | O tipo de mensagem não é aceito pela API |
+| `100` | Parâmetro inválido | Um ou mais dados do envio estão incorretos |
+| `131026` | Mensagem não entregável | Número inválido, contato que bloqueou você ou limite de frequência |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Minha imagem é JPEG e mesmo assim falha. Por quê?">
+    A extensão nem sempre reflete o formato real. Um arquivo `.jpg` pode estar codificado como WebP por dentro. Abra-o em um editor e exporte novamente como JPEG.
+  </Accordion>
+  <Accordion title="Posso enviar GIFs animados?">
+    Não. Converta-os em um vídeo MP4 curto com H.264 e AAC. O WhatsApp o reproduz dentro da conversa.
+  </Accordion>
+  <Accordion title="Meu vídeo é MP4 e tem menos de 16 MB. Por que falha?">
+    Porque, além do formato, o codec também importa. Muitos MP4 usam H.265 (HEVC). Codifique de novo em H.264 com áudio AAC.
+  </Accordion>
+  <Accordion title="Qual é a diferença entre 131052 e 131053?">
+    O 131052 ocorre quando o WhatsApp não consegue baixar o arquivo da URL. O 131053 ocorre quando ele acessa o arquivo, mas não consegue processá-lo, normalmente por causa do formato, do codec ou de um arquivo danificado.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Enviar mídia com texto" icon="paperclip" href="/pt/whatsapp/enviar-multimedia-con-texto-en-conversaciones">
+    Envie arquivos em Conversas.
+  </Card>
+  <Card title="Enviar mídia em fluxos" icon="diagram-project" href="/pt/whatsapp/enviar-multimedia-desde-flujos">
+    Arquivos nas suas automações.
+  </Card>
+  <Card title="Modelos com mídia" icon="image" href="/pt/whatsapp/plantillas-multimedia">
+    Modelos com imagem, vídeo ou documento.
+  </Card>
+  <Card title="Erro 131051: mensagem não compatível" icon="ban" href="/pt/whatsapp/error-131051-tipo-de-mensaje-no-compatible">
+    Tipos de mensagem que a API não aceita.
+  </Card>
+</CardGroup>

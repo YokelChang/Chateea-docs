@@ -1,0 +1,68 @@
+---
+title: "Template error: the body variable contains a URL"
+description: "Why Meta rejects links inside the variables of a WhatsApp template and two ways to fix it."
+icon: "link-slash"
+---
+
+The error **“body: Parameter at index contains URL”** appears when you send a WhatsApp template and one of the body variables (for example `{{1}}`) contains a full link. Meta doesn't allow URLs inside body variables, so it rejects the send. Here we explain why it happens and the two ways to fix it.
+
+## What it means
+
+Your template was approved with the body as text and with variables intended for data such as names, codes, or dates. When you send it, you're filling one of those variables with a link. For security (against phishing) and quality, Meta requires links to be part of the template's approved text or to go in **buttons**, which can have a dynamic ending.
+
+## Common causes
+
+- You're passing a value like `https://example.com/deal/123` in the variable `{{1}}`.
+- The template body was approved as regular text and doesn't expect links.
+- You're using a link shortener inside a variable (many are blocked).
+- What you really need is a **website button**, not a variable in the body.
+
+## How to fix it
+
+Choose the option that best fits your case.
+
+### Option A: write the fixed link in the body
+
+Create a template where the full URL is written directly in the approved text, without a variable.
+
+```text
+Hi {{1}}, check out your offer here: https://example.com/ofertas
+```
+
+**Use it when** the link is the same for all recipients.
+
+### Option B: use a website call-to-action button
+
+Create or modify the template to include a **Visit website** button:
+
+| Field | Example |
+| --- | --- |
+| Button base URL | `https://example.com/pedido/` |
+| Button text | View order |
+
+**Use it when** each recipient needs a different link (for example, with the order number or the contact ID at the end). Meta approves the base URL only once and, when you send, only the dynamic ending is filled in.
+
+<Tip>
+If you also want to measure who taps the button and respond with an automation, use a trigger link in the template button.
+</Tip>
+
+<Note>
+Remember that any content change to an approved template requires a new review by Meta. If you need to change the structure, it's usually faster to create a new template.
+</Note>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Trigger links in WhatsApp templates" icon="link" href="/en/whatsapp/enlaces-de-disparo-en-plantillas">
+    Buttons with click tracking for your automations.
+  </Card>
+  <Card title="Invalid parameter error" icon="circle-exclamation" href="/en/whatsapp/error-parametro-invalido">
+    Other errors with your template variables.
+  </Card>
+  <Card title="WhatsApp templates" icon="file-lines" href="/en/whatsapp/plantillas">
+    How to create and send templates.
+  </Card>
+  <Card title="Why you can't edit a template" icon="pen-to-square" href="/en/whatsapp/por-que-no-puedo-editar-una-plantilla">
+    What to do when you need to change an approved template.
+  </Card>
+</CardGroup>

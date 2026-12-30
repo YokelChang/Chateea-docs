@@ -1,0 +1,112 @@
+---
+title: "Error 135000: generic user error"
+description: "Why a WhatsApp template fails with error 135000 and the steps that fix it in most cases."
+icon: "triangle-exclamation"
+---
+
+Error **135000** (Generic User Error) appears when a WhatsApp template can't be sent because of an unknown problem with the message data or an internal Meta restriction. It's a frustrating error because Meta doesn't explain the exact reason: it only indicates that it's related to template restrictions applied for security. The good news is that there are fixes that work in most cases.
+
+<Info>
+  According to Meta support, this error is sometimes caused by **false positives** in its spam and scam detection system. A legitimate template can be flagged by mistake, even if it worked without problems before.
+</Info>
+
+## Known causes
+
+1. **Unsupported variable values.** This is the most common confirmed cause. If what you insert in the variables `{{1}}`, `{{2}}`, etc. contains emojis, WhatsApp links, special characters, or very long text, the send fails.
+2. **Template flagged by Meta's anti-spam system.** Meta analyzes templates when you send them. If they look like spam, phishing, or scams, they can be blocked even if they're legitimate.
+3. **Policy violation.** The content or the variable values may violate WhatsApp's business or commerce policy (prohibited products, sensitive data, threatening language). Meta checks this at send time, not only at approval.
+4. **Send data that doesn't match the template.** For example, a different number of variables than the approved template, or components that don't match. This happens more often after editing a template.
+5. **Template corrupted or out of sync in Meta.** Sometimes an approved template that was working starts failing with no changes on your side, because of an internal Meta problem.
+
+## How to fix it
+
+There's no single guaranteed fix. Follow these steps in order, from the simplest to the most drastic.
+
+<Steps>
+  <Step title="Check the variable values">
+    Check what is being inserted in each variable, especially if the values come from contact fields or custom values.
+
+    | Avoid in variables | Safe values |
+    | --- | --- |
+    | Emojis | Plain text |
+    | WhatsApp links (wa.me) | Numbers and dates |
+    | Characters like # $ % & | Names and short phrases |
+    | Very long text | Standard alphanumeric content |
+    | HTML or markdown formatting | Links only if the template was approved with a URL variable |
+    | Empty values | |
+  </Step>
+  <Step title="Confirm that the send matches the approved template">
+    Open the template in **Settings → WhatsApp → Templates** and check that the number of variables, the components (header, body, and buttons), the name, and the language match what you're sending.
+  </Step>
+  <Step title="Delete and recreate the template">
+    This is the most effective fix according to Meta and many businesses:
+
+    1. Copy the content of the affected template.
+    2. Delete it from **Settings → WhatsApp → Templates**.
+    3. Create a new template with the same or similar content, but with a **new name**.
+    4. Submit it for approval and wait for Meta to approve it (up to 24 hours).
+    5. Test it and update your workflows and campaigns to use the new template.
+  </Step>
+  <Step title="If it persists, ask for help before touching the number">
+    In extreme cases, deleting the number and adding it again in Meta Business Manager has solved the problem. It's a delicate step: the number leaves your WhatsApp Business account, you'll have to verify it again with a code, and it may affect your connection with Chateea. Before you do it, write to Chateea support at **soporte@mail.chateea.com**.
+  </Step>
+</Steps>
+
+<Tip>
+  When you write to support, include the template name, the affected number, the full error response (including the `fbtrace_id` value if you see it), when the problem started, and whether you made recent changes to the template or the account.
+</Tip>
+
+## How to prevent it
+
+- **Keep variable values simple:** no emojis, special characters, WhatsApp links, HTML, or long text.
+- **Follow Meta's template guidelines** when writing, especially the ones about variable formatting.
+- **Test with sample values** before sending to a large list.
+- **Don't reuse names** of rejected or deleted templates.
+- **Keep your template from looking like phishing or spam:** no exaggerated urgency, suspicious links, or requests for personal data.
+
+## Other related codes
+
+| Code | Name | Description |
+| --- | --- | --- |
+| `132000` | Incorrect number of parameters | The number of variables doesn't match the approved template |
+| `132001` | Template doesn't exist | It doesn't exist in that language or isn't approved yet |
+| `132007` | Content policy violation | The template content violates a WhatsApp policy |
+| `132012` | Incorrect parameter format | The variable values don't have the approved format |
+| `131037` | Display name not approved | The number doesn't have an approved display name |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="My template was working and I didn't change anything. Why does it fail now?">
+    This is a known case. Meta's automated analysis can flag an approved template by mistake. Deleting it and creating it again with another name is the most effective fix.
+  </Accordion>
+  <Accordion title="Can I recreate the same template?">
+    Yes, with the same content but a **new name**. Using the same name may keep the problem going.
+  </Accordion>
+  <Accordion title="Is it always my template's fault?">
+    No. Meta has confirmed that the error can be caused by false positives in its anti-spam system. If you checked everything and it's correct, the problem is probably on Meta's side.
+  </Accordion>
+  <Accordion title="Am I charged for messages that fail with 135000?">
+    No. They aren't delivered and they aren't charged.
+  </Accordion>
+  <Accordion title="Can I appeal to Meta?">
+    There's no specific appeal process for this error. We recommend recreating the template and, if the error persists, asking support to escalate it to Meta with the error's `fbtrace_id`.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Invalid parameter error" icon="triangle-exclamation" href="/en/whatsapp/error-parametro-invalido">
+    Problems with template variables.
+  </Card>
+  <Card title="Create WhatsApp templates" icon="file-lines" href="/en/whatsapp/plantillas">
+    How to create and edit templates.
+  </Card>
+  <Card title="Template statuses" icon="list-check" href="/en/whatsapp/estados-de-plantillas">
+    What each status means.
+  </Card>
+  <Card title="Why you can't edit a template" icon="lock" href="/en/whatsapp/por-que-no-puedo-editar-una-plantilla">
+    Meta's editing limits.
+  </Card>
+</CardGroup>
