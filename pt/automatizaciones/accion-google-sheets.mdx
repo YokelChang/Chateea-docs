@@ -1,0 +1,199 @@
+---
+title: "Ação: Google Sheets"
+description: "Crie, busque, atualize e limpe linhas do Google Sheets automaticamente a partir dos seus fluxos."
+icon: "table"
+---
+
+A ação **Google Sheets** conecta seus fluxos de trabalho diretamente às suas planilhas do Google. Sem depender de ferramentas externas, você pode adicionar linhas novas, buscar registros, atualizar dados ou limpar linhas à medida que os contatos avançam em um fluxo. É ideal para registrar vendas, inscrições, pedidos ou prospects em uma planilha que sua equipe já usa.
+
+<Note>
+  **Google Sheets** é uma ação premium: cada execução é descontada da carteira da sua conta. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios).
+</Note>
+
+## Para que serve
+
+- **Automatizar suas planilhas:** crie, busque ou modifique registros automaticamente conforme o que acontece nos seus fluxos.
+- **Menos digitação manual:** os dados do fluxo chegam direto à planilha, sem copiar e colar.
+- **Dados organizados:** cada valor vai para a sua coluna, assim todos os registros seguem a mesma estrutura.
+- **Um ou vários registros:** use ações de uma linha ou de várias linhas conforme os dados que você tiver.
+- **Reaproveitar dados da planilha:** as buscas retornam valores que você pode usar nas etapas seguintes do fluxo.
+
+## Antes de começar
+
+1. Conecte uma conta do Google à sua conta da Chateea.
+2. Verifique se essa conta do Google tem acesso ao drive (Drive) e à planilha que você vai usar.
+3. Coloque cabeçalhos claros na **primeira linha** da planilha. Essa linha é usada como cabeçalho e define as colunas que você poderá mapear.
+4. Confirme que a aba correta existe dentro do arquivo.
+
+## Configurar a ação
+
+<Steps>
+  <Step title="Adicione a ação">
+    Acesse **Automação → Fluxos de trabalho**, abra ou crie um fluxo, clique em **+**, busque **Google Sheets** e escolha a operação desejada (por exemplo, **Criar linha**).
+  </Step>
+  <Step title="Conecte sua conta do Google">
+    Se ainda não houver uma conta conectada, conecte e autorize. Ela precisa ter acesso ao drive e à planilha que o fluxo vai usar.
+  </Step>
+  <Step title="Escolha drive, planilha e aba">
+    Selecione o **Drive**, a **Planilha** e a **Página** (aba) em que o fluxo vai trabalhar.
+  </Step>
+  <Step title="Defina o intervalo de colunas">
+    Escolha a **Coluna inicial** e a **Coluna final**. Os cabeçalhos dentro desse intervalo ficam disponíveis para mapear. Se você alterou colunas depois de configurar a ação, clique em **Atualizar cabeçalhos** (Refresh Headers).
+  </Step>
+  <Step title="Mapeie e salve">
+    Atribua a cada coluna o valor correspondente do fluxo e clique em **Salvar ação**.
+  </Step>
+</Steps>
+
+<Tip>
+  Ter à mão os nomes exatos do drive, da planilha e da aba economiza tempo na hora de encontrá-los nos menus suspensos.
+</Tip>
+
+## Operações disponíveis
+
+| Operação | O que faz |
+| --- | --- |
+| **Criar linha** | Adiciona uma linha nova abaixo da última linha com dados |
+| **Criar várias linhas** | Adiciona uma linha por registro quando o fluxo tem uma lista de registros |
+| **Buscar linha** | Encontra uma linha que atenda aos critérios de busca |
+| **Buscar várias linhas** | Retorna várias linhas correspondentes, até o número que você indicar |
+| **Atualizar linha específica** | Altera os valores de um número de linha específico |
+| **Atualizar várias linhas** | Altera valores em linhas que já existem, a partir de uma linha inicial |
+| **Atualizar linha com busca** | Atualiza a linha encontrada por uma busca anterior |
+| **Limpar linha específica** | Esvazia os valores de um número de linha específico |
+| **Limpar linha com busca** | Esvazia a linha encontrada por uma busca anterior |
+
+<Warning>
+  As operações de **limpar** esvaziam o conteúdo da linha, mas **não excluem a linha** da planilha.
+</Warning>
+
+## Criar linhas
+
+### Criar linha
+
+Use quando cada execução do fluxo precisar criar um único registro, por exemplo uma linha para cada nova venda. Configure a conta, o drive, a planilha, a aba e o intervalo de colunas, mapeie os valores e salve.
+
+### Criar várias linhas
+
+Cria várias linhas em uma única execução, mas **somente** quando o fluxo recebe os dados como uma **lista (array) de objetos**. Cada objeto da lista vira uma linha: uma lista com três objetos cria três linhas.
+
+Fontes comuns de listas:
+
+- Um **webhook de entrada** que envia vários registros juntos.
+- Uma integração ou etapa anterior que retorna uma lista que você pode mapear.
+
+<Note>
+  Essa operação não agrupa contatos. Cada contato que entra no fluxo é uma execução independente, portanto inscrever mil contatos um a um não gera uma única solicitação de mil linhas. Se houver apenas um registro disponível, é criada uma única linha.
+</Note>
+
+## Buscar linhas
+
+### Buscar linha
+
+Busca um registro existente e deixa os valores disponíveis para as etapas seguintes. Por exemplo, buscar o contato pelo e-mail ou telefone.
+
+- **Ordem de busca:** **De cima para baixo** retorna a primeira correspondência; **De baixo para cima** retorna a correspondência mais recente conforme a posição na planilha.
+- **Coluna e valor de busca:** escolha em qual coluna buscar e qual valor deve corresponder.
+- **Coluna de busca adicional:** adicione outra coluna e valor quando a correspondência precisar atender a mais de uma condição.
+
+**Criar linha se não houver correspondência:** dentro de **Buscar linha**, você pode ativar a opção de criar uma linha quando nenhuma for encontrada. É útil para atualizar o registro se existir e criá-lo se não existir. Essa criação é registrada e cobrada como uma execução premium separada.
+
+### Buscar várias linhas
+
+Funciona como **Buscar linha**, mas com um campo adicional, **Número de linhas**, para indicar quantas correspondências você quer receber.
+
+## Atualizar linhas
+
+### Atualizar linha específica
+
+Use quando você já sabe qual linha modificar. Indique o **Número da linha** (você pode inseri-lo de forma dinâmica com o seletor de valores personalizados), escolha o intervalo de colunas e mapeie os novos valores. Se deixar um campo vazio, essa coluna não é modificada (quando a ação permitir).
+
+### Atualizar várias linhas
+
+Para atualizar dados em linhas que já existem sem criar duplicados. Indique a linha onde a atualização começa, o intervalo de colunas e os valores a alterar.
+
+### Atualizar linha com busca
+
+<Steps>
+  <Step title="Adicione uma busca">
+    Configure antes no fluxo uma ação **Buscar linha** que encontre a linha desejada.
+  </Step>
+  <Step title="Adicione a atualização">
+    Adicione outra ação do Google Sheets e escolha **Atualizar linha com busca**.
+  </Step>
+  <Step title="Escolha a busca">
+    Selecione a busca cujo resultado você quer atualizar. Só aparecem as buscas que vêm antes no fluxo.
+  </Step>
+  <Step title="Mapeie as colunas">
+    Escolha a coluna inicial e final e atribua os novos valores.
+  </Step>
+</Steps>
+
+Só é possível escolher uma busca por ação. Se a busca não retornar nenhuma linha, essa etapa é ignorada e o fluxo continua.
+
+## Limpar linhas
+
+- **Limpar linha específica:** indique o **Número da linha** (fixo ou dinâmico) e salve.
+- **Limpar linha com busca:** adicione antes uma ação **Buscar linha**, depois esta ação, e selecione essa busca. Se a busca não encontrar nada, a etapa é ignorada e o fluxo segue.
+
+Nos dois casos o conteúdo é esvaziado; a linha continua existindo.
+
+## Usar os resultados de uma busca
+
+Quando **Buscar linha** encontra uma correspondência, os valores dessa linha ficam disponíveis conforme os cabeçalhos das colunas. Por exemplo, se a sua planilha tem as colunas Nome, E-mail, Telefone e Status, uma busca por e-mail retorna todos esses dados para usar em mensagens, condições ou outras ações.
+
+- **Índice de busca:** cada ação de busca recebe automaticamente um índice que a identifica. Ele não pode ser alterado.
+- **Número da linha encontrada:** use `{{sheet.x.rowNumber}}`, trocando `x` pelo índice da busca, para se referir à linha em outra ação.
+- **Condições Se/Então:** use o resultado para atualizar a linha se ela existir ou criá-la se não existir, evitando duplicados.
+
+<Warning>
+  Se uma busca não encontrar correspondências, as ações que dependem dela (**Atualizar linha com busca**, **Limpar linha com busca**) podem ser ignoradas porque não têm uma linha de destino.
+</Warning>
+
+## Solução de problemas
+
+<AccordionGroup>
+  <Accordion title="A planilha ou a aba não aparece">
+    Confirme que você conectou a conta correta do Google, que ela tem acesso ao drive e permissão sobre a planilha, que você escolheu o drive certo e que a aba existe. Se necessário, conecte ou autorize a conta novamente.
+  </Accordion>
+  <Accordion title="Faltam cabeçalhos ou eles estão desatualizados">
+    Se você adicionou, renomeou, excluiu ou reordenou colunas, clique em **Atualizar cabeçalhos** e revise o mapeamento antes de publicar.
+  </Accordion>
+  <Accordion title="Os dados caem nas colunas erradas">
+    Verifique se a primeira linha tem os cabeçalhos esperados, se o intervalo de colunas está correto, se você atualizou os cabeçalhos após as alterações e se cada valor está mapeado para a sua coluna.
+  </Accordion>
+  <Accordion title="A busca não retorna nenhuma linha">
+    Revise a coluna de busca, o valor, a ordem de busca, os critérios adicionais e os valores reais da planilha. Consulte o histórico de execução do fluxo para confirmar o resultado.
+  </Accordion>
+  <Accordion title="Criar várias linhas só cria uma">
+    A ação precisa de uma lista com vários objetos na mesma execução. Se chegar apenas um registro, ela cria uma linha. Contatos que entram separadamente não são agrupados.
+  </Accordion>
+</AccordionGroup>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Qual é a diferença entre Criar várias linhas e Atualizar várias linhas?">
+    **Criar várias linhas** adiciona registros novos. **Atualizar várias linhas** altera valores em linhas que já existem.
+  </Accordion>
+  <Accordion title="Posso atualizar ou limpar todas as linhas retornadas por Buscar várias linhas?">
+    Não automaticamente. **Atualizar linha com busca** e **Limpar linha com busca** trabalham com uma única linha. Para atualizações em massa, use **Atualizar várias linhas**; se precisar tratar cada resultado separadamente, será necessária lógica adicional no fluxo.
+  </Accordion>
+  <Accordion title="Posso usar várias planilhas no mesmo fluxo?">
+    Sim. Cada ação do Google Sheets é configurada com a própria conta, drive, planilha e aba.
+  </Accordion>
+  <Accordion title="Preciso de cabeçalhos na minha planilha?">
+    Sim. A primeira linha é usada como cabeçalho e define as colunas disponíveis. Use nomes claros e únicos.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Gatilho: Webhook de entrada" icon="plug" href="/pt/automatizaciones/activador-premium-webhook-entrante">
+    Receba listas de registros de outros aplicativos.
+  </Card>
+  <Card title="Como os fluxos funcionam" icon="diagram-project" href="/automatizaciones/introduccion">
+    Conceitos básicos de gatilhos e ações.
+  </Card>
+</CardGroup>

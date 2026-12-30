@@ -1,0 +1,142 @@
+---
+title: "Usar os produtos comprados nos seus fluxos"
+description: "Extraia e formate os produtos de um pedido nos seus fluxos com o formatador de listas ou com pluck e join."
+icon: "cart-shopping"
+---
+
+Quando um cliente faz um pedido, as informações dos produtos chegam ao fluxo de trabalho como uma **lista** (um produto para cada item comprado). Para usar esses dados em uma mensagem, em uma planilha do Google Sheets ou em outra plataforma, você precisa convertê-los em texto. A Chateea oferece duas formas de fazer isso: o formatador de listas do seletor de valores personalizados e os auxiliares `pluck` e `join`.
+
+## Quando você precisa
+
+- Registrar no Google Sheets quais produtos cada cliente comprou.
+- Enviar à equipe um aviso interno com o detalhe do pedido.
+- Mandar os produtos a um sistema externo por meio de um webhook.
+- Personalizar um e-mail de agradecimento com os nomes do que foi comprado.
+
+Funciona com qualquer gatilho que traga uma lista de dados, por exemplo **Pedido enviado** (Order Submitted), **Pagamento recebido** ou **Webhook de entrada**.
+
+## Opção 1: formatar a lista pelo seletor de valores personalizados
+
+É a forma mais simples e não exige escrever expressões.
+
+<Steps>
+<Step title="Abra o seletor de valores personalizados">
+Em um campo de texto compatível da sua ação (por exemplo, o corpo de um e-mail ou uma coluna do Google Sheets), abra o seletor de **Valores personalizados**.
+</Step>
+<Step title="Escolha a lista">
+Selecione o valor do tipo lista, como os itens do pedido.
+</Step>
+<Step title="Escolha o campo que quer extrair">
+Indique qual dado pegar de cada item, por exemplo, o título do produto.
+</Step>
+<Step title="Escolha o formato">
+Selecione como os valores serão exibidos: **separados por vírgulas**, **lista com marcadores**, **lista numerada** ou com um **separador personalizado**.
+</Step>
+<Step title="Configure um texto alternativo (opcional)">
+Defina o que mostrar se a lista chegar vazia.
+</Step>
+<Step title="Revise e insira">
+Confira o resultado na prévia e clique em **Inserir** para adicioná-lo na posição do cursor.
+</Step>
+</Steps>
+
+## Opção 2: usar os auxiliares pluck e join
+
+Se você precisa de mais controle, pode escrever as expressões manualmente:
+
+- `pluck` extrai um campo específico de cada item da lista (por exemplo, o título de cada produto).
+- `join` une esses valores em um único texto com o separador que você escolher.
+
+Extrair os títulos dos produtos do pedido:
+
+```text
+{{ pluck order.line_items "title" }}
+```
+
+Unir os títulos em um único texto separado por vírgulas:
+
+```text
+{{ join (pluck order.line_items "title") ", " }}
+```
+
+Se o seu gatilho for de pagamentos, a lista se chama `payment.line_items`:
+
+```text
+{{ pluck payment.line_items "title" }}
+{{ pluck payment.line_items "line_subtotal" }}
+{{ pluck payment.line_items "meta.product_id" }}
+```
+
+Para extrair outro dado, troque o nome do campo entre aspas.
+
+### Campos disponíveis em cada item
+
+| Campo | O que contém |
+| --- | --- |
+| `title` | Nome do produto |
+| `image` | Imagem do produto |
+| `price` | Preço unitário |
+| `quantity` | Quantidade comprada |
+| `line_subtotal` | Subtotal da linha |
+| `line_discount` | Desconto aplicado à linha |
+| `line_price` | Preço total da linha |
+| `meta.product_id` | ID do produto |
+| `meta.price_id` | ID do preço |
+| `meta.order_id` ou `meta.invoice_id` | ID do pedido ou da fatura |
+
+## Exemplo: registrar pedidos no Google Sheets
+
+Você quer salvar em uma planilha o nome, o e-mail e os produtos de cada pedido.
+
+<Steps>
+<Step title="Adicione o gatilho">
+Use o gatilho **Pedido enviado**.
+</Step>
+<Step title="Adicione a ação do Google Sheets">
+Escolha **Criar linha no Google Sheets** e conecte sua planilha.
+</Step>
+<Step title="Mapeie as colunas">
+- **Nome:** `{{ contact.first_name }}`
+- **E-mail:** `{{ contact.email }}`
+- **Produtos:** `{{ join (pluck order.line_items "title") ", " }}`
+</Step>
+<Step title="Teste e publique">
+Faça um pedido de teste e confirme que a linha aparece corretamente antes de publicar o fluxo.
+</Step>
+</Steps>
+
+Resultado na planilha:
+
+| Nome | E-mail | Produtos |
+| --- | --- | --- |
+| Ana | ana@ejemplo.com | Curso básico, Modelo de vendas |
+| Luis | luis@ejemplo.com | Sessão de consultoria |
+
+<Tip>
+Antes de publicar, teste sempre com um pedido real de teste ou enviando dados de exemplo ao webhook. Assim você confirma que o nome da lista (`order` ou `payment`) e os campos são os corretos para o seu gatilho.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Ainda posso usar pluck e join se existe o formatador?">
+Sim. As duas opções coexistem. O formatador é mais rápido para mostrar a lista como texto, e `pluck` e `join` dão controle total sobre a expressão.
+</Accordion>
+<Accordion title="Funciona com dados de um webhook de entrada?">
+Sim, desde que o webhook envie uma lista. Use o nome da lista e dos campos exatamente como chegam nos dados do webhook.
+</Accordion>
+<Accordion title="O que acontece se o pedido tiver um único produto?">
+O resultado será somente esse produto, sem separadores.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Várias linhas no Google Sheets" icon="table" href="/pt/automatizaciones/google-sheets-varias-filas">
+Crie ou atualize várias linhas de uma vez a partir de um fluxo.
+</Card>
+<Card title="Lista de gatilhos" icon="bolt" href="/automatizaciones/lista-de-disparadores">
+Encontre os gatilhos de pedidos e pagamentos.
+</Card>
+</CardGroup>

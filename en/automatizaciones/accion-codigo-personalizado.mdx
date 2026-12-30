@@ -1,0 +1,110 @@
+---
+title: "Custom code action in workflows"
+description: "Run your own JavaScript inside a workflow to transform data, do calculations, or call APIs, or generate the code with AI."
+icon: "code"
+---
+
+The **Custom code** action lets you write your own JavaScript logic inside a workflow. Use it when the prebuilt actions aren’t enough: transforming data, doing calculations, connecting to an external service over HTTP, or making decisions with your own rules. If you don’t code, the **Build with AI** option writes the code from a description.
+
+<Note>
+It’s a premium action: each execution is deducted from your account **wallet**. Check current rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios).
+</Note>
+
+## Set up the action
+
+<Steps>
+  <Step title="Add the action">
+    In the workflow, click **+** and search for **Custom code**.
+  </Step>
+  <Step title="Language">
+    The code is written in JavaScript, which is selected by default.
+  </Step>
+  <Step title="Define the input properties">
+    If you need data from previous steps (the trigger or other actions), add them as properties. Type a name in **Key** and assign it a value with the custom value picker. Use **Add property** to add more.
+  </Step>
+  <Step title="Write the code">
+    The editor includes a reference example. The result must be returned from the code itself and has to be a JavaScript object or an array of objects.
+  </Step>
+  <Step title="Test the code">
+    Click **Test your code**. This is required: if you don’t test it, the following steps won’t be able to use its result.
+  </Step>
+</Steps>
+
+### Use properties in the code
+
+Properties are stored in an object called `inputData`. If you created a property with the key `nombre`, you can read it like this:
+
+```javascript
+const nombre = inputData.nombre;
+// o también
+const mismoNombre = inputData['nombre'];
+
+return { saludo: `Hola, ${nombre}` };
+```
+
+## Editor tools
+
+| Tool | What it’s for |
+| --- | --- |
+| **Console** | Logs everything you print with `console.log`, to debug and monitor your code. |
+| **HTTP request** | Inserts at the end of the editor a template for an external request with the method you choose: GET, POST, PUT, PATCH, DELETE, HEAD, or OPTIONS. |
+| **Format code** | Tidies indentation, spacing, and line breaks to make the code more readable. |
+| **Direct response** | You can return the response directly from the code, which simplifies handling asynchronous operations. |
+
+## Test the code
+
+1. Click **Test your code**. A test window opens.
+2. If you added properties, enter sample values in the **Test configuration** tab. If not, you can run the test directly.
+3. Run the test. If there are no errors you’ll see **Test successful**; if something fails you’ll see **Test failed** and you’ll need to review the code.
+
+After running the workflow, you can check the input values the action received in the execution logs: open the execution and click **More details**.
+
+## Build code with AI
+
+If you don’t want to write the code from scratch, AI does it for you from a natural-language description. It also detects and adds the input properties it needs.
+
+<Steps>
+  <Step title="Open the assistant">
+    In the **Custom code** action, click **Build with AI**.
+  </Step>
+  <Step title="Describe what you need">
+    Be as specific as possible. For example: “I have an API that returns the date in MM-DD-YYYY format. Convert it to YYYY-MM-DD”.
+  </Step>
+  <Step title="Generate and adjust">
+    Click **Generate**. If you want changes, describe them in the text box and click **Regenerate**.
+  </Step>
+  <Step title="Use the code">
+    Review the result and click **Use code** to insert it into the action. Then test it like any other code.
+  </Step>
+</Steps>
+
+### Ideas for use
+
+- **Format data:** phone numbers or dates in the format you prefer.
+- **Integrate an API:** call an external service over HTTP.
+- **Calculations:** interest, discount percentages, or other formulas.
+- **Handle text:** extract an email or a code from a piece of text.
+- **Conditional logic:** your own rules, such as distributing contacts by several criteria.
+
+## Keep in mind
+
+- During testing, only the contact information is sent. Custom values and other properties aren’t received in the test; use sample values in **Test configuration**.
+- Testing the code is required. Without a test, the result won’t be available in the following actions.
+- Give your properties clear key names and access them with `inputData.clave` or `inputData['clave']`.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Premium actions" icon="bolt" href="/en/automatizaciones/acciones-premium-y-planes-de-ejecuciones">
+    How premium actions are charged.
+  </Card>
+  <Card title="Execution logs" icon="clock-rotate-left" href="/automatizaciones/registros-de-ejecucion-e-historial-de-inscripcion">
+    See what each action did with each contact.
+  </Card>
+  <Card title="Array functions" icon="table-list" href="/en/automatizaciones/accion-premium-funciones-de-matriz">
+    Work with data lists without writing code.
+  </Card>
+  <Card title="Action list" icon="list" href="/automatizaciones/lista-de-acciones">
+    All the actions available in workflows.
+  </Card>
+</CardGroup>

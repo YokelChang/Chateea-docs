@@ -1,0 +1,124 @@
+---
+title: "Gatilho: Agendador"
+description: "Execute fluxos sem contatos em horários fixos: todo dia, toda semana, todo mês ou com expressões cron."
+icon: "clock"
+---
+
+O gatilho **Agendador** (Scheduler) inicia um fluxo de trabalho nos momentos que você definir, sem precisar inscrever contatos. É perfeito para tarefas operacionais recorrentes: resumos diários, relatórios semanais, sincronizações com planilhas, avisos à equipe ou chamadas a webhooks.
+
+Todas as execuções seguem o **fuso horário da sua conta**, e antes de publicar você pode ver quando serão as próximas.
+
+## Benefícios
+
+- **Automação pelo relógio:** de hora em hora, diária, semanal, mensal, em uma data específica ou com uma expressão cron.
+- **Sem contatos:** ideal para tarefas internas. As ações que exigem um contato são ignoradas automaticamente para evitar erros.
+- **Respeita seu fuso horário:** seus relatórios e processos são executados sempre no mesmo horário local.
+- **Controles incluídos:** **Pular fins de semana** e **Parar em** (data de término) para respeitar seu calendário de trabalho.
+- **Publicação segura:** com **Verificar programação do gatilho**, você vê as próximas cinco execuções antes de ativá-lo.
+- **Pronto para integrações:** combine com webhooks, Google Sheets, Airtable, Slack, notificações internas, valores personalizados e criação de tarefas.
+
+## Como configurar
+
+<Steps>
+  <Step title="Abra o fluxo">
+    Vá em **Automação → Fluxos de trabalho** e crie um fluxo novo ou abra um existente.
+  </Step>
+  <Step title="Adicione o gatilho">
+    Clique em **Adicionar gatilho** e escolha **Agendador**.
+  </Step>
+  <Step title="Escolha o tipo de intervalo">
+    - **Personalizado:** o enésimo dia da semana do mês, por exemplo a segunda sexta-feira ou a quarta segunda-feira. Aceita vários horários.
+    - **Diário:** uma ou várias vezes por dia.
+    - **Semanal:** você escolhe os dias da semana e o horário.
+    - **Mensal:** um dia de 1 a 31, ou o **Último** dia do mês, e o horário.
+    - **A cada N dias:** por exemplo, a cada 2 dias às 9:00.
+    - **Data e hora única:** é executado uma só vez.
+    - **Avançado (cron):** para programações complexas.
+  </Step>
+  <Step title="Defina o horário ou os horários">
+    Indique em que momento ele deve ser executado conforme o intervalo escolhido.
+  </Step>
+  <Step title="Ajuste as configurações avançadas (opcional)">
+    Em **Configurações avançadas**, ative **Pular fins de semana** e defina **Parar em** se quiser uma data de término.
+  </Step>
+  <Step title="Revise a programação">
+    Clique em **Verificar programação do gatilho** para ver as próximas cinco execuções e confirmar que a frequência está correta.
+  </Step>
+  <Step title="Adicione ações e publique">
+    Adicione ações que não dependam de um contato e publique o fluxo. Ele começará a ser executado nos horários configurados a partir desse momento.
+  </Step>
+</Steps>
+
+## Programação avançada com cron
+
+Se os intervalos predefinidos não forem suficientes, use uma expressão cron no formato padrão de cinco campos: minuto, hora, dia do mês, mês e dia da semana. Aceita listas, intervalos e saltos.
+
+```text
+0 9 * * 1       Todas as segundas-feiras às 9:00
+30 14 1 * *     No dia 1 de cada mês às 14:30
+0 */2 * * *     A cada 2 horas
+```
+
+<Note>
+  Não são permitidas expressões que sejam executadas mais de uma vez por hora.
+</Note>
+
+## Pular fins de semana e data de término
+
+- **Pular fins de semana:** remove as execuções de sábado e domingo nos intervalos diário, semanal, a cada N dias e em expressões cron que incluam fins de semana.
+- **Parar em:** fixa uma data e hora a partir da qual não haverá mais execuções.
+
+As duas opções aparecem imediatamente na prévia das próximas cinco execuções.
+
+## Ações compatíveis
+
+Como o agendador não inscreve contatos, as ações que precisam de um não são executadas. O fluxo continua no próximo passo compatível.
+
+| Funcionam bem | São ignoradas |
+| --- | --- |
+| Webhook de saída e webhook personalizado | Qualquer ação direcionada a um contato, como enviar um SMS ao contato |
+| Google Sheets e Airtable | |
+| Slack | |
+| E-mail ou SMS interno para sua equipe | |
+| Atualizar valores personalizados | |
+| Criar tarefa | |
+
+Os passos ignorados ficam anotados nos registros de execução. Os passos seguintes são executados se não exigirem dados de um contato.
+
+## Exemplos de uso
+
+- **Atualizar dados:** sincronizar registros do Airtable a cada 4 horas.
+- **Relatórios periódicos:** enviar um resumo diário ou um relatório semanal por e-mail ou Slack.
+- **Lembretes para a equipe:** um aviso toda manhã às 8:00.
+- **Tarefas de manutenção:** limpeza de dados à noite ou sincronizações com Google Sheets, Asana ou Slack.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O agendador inscreve contatos?">
+    Não. É um gatilho sem contatos. Os passos que exigem um contato são ignorados e a execução continua no próximo passo compatível.
+  </Accordion>
+  <Accordion title="Ele recupera execuções perdidas?">
+    Não. Só é executado nos horários futuros enquanto o fluxo está publicado. As execuções passadas não são disparadas retroativamente.
+  </Accordion>
+  <Accordion title="Posso programar vários horários no mesmo dia?">
+    Sim. Os intervalos Diário e Personalizado aceitam vários horários.
+  </Accordion>
+  <Accordion title="Como funciona Pular fins de semana?">
+    Remove automaticamente as execuções de sábado e domingo. A prévia mostra isso na hora.
+  </Accordion>
+  <Accordion title="O que faz Parar em?">
+    Fixa a data e hora final depois da qual não há mais execuções.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Airtable em fluxos de trabalho" icon="table" href="/pt/automatizaciones/airtable-en-flujos-de-trabajo">
+    Crie e atualize registros do Airtable pelos seus fluxos.
+  </Card>
+  <Card title="Registros de execução e histórico de inscrição" icon="list-check" href="/automatizaciones/registros-de-ejecucion-e-historial-de-inscripcion">
+    Veja quais passos foram executados e quais foram ignorados.
+  </Card>
+</CardGroup>

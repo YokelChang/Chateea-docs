@@ -1,0 +1,83 @@
+---
+title: "Appointment details don't appear in your messages"
+description: "What to do if the appointment time or other appointment values come out blank in your emails, SMS, or reminders."
+icon: "circle-question"
+---
+
+Appointment custom values, like `{{appointment.start_time}}`, let you include an appointment's date, time, location, or links in your emails and SMS. If they appear blank in your messages, your reminders aren't sent at the right time, or the links to add the appointment to Google Calendar or iCal/Outlook don't work, the cause is almost always the same: the message doesn't know which appointment it's about.
+
+## Common symptoms
+
+- `{{appointment.start_time}}` or other appointment values come out blank in the email or SMS.
+- The appointment reminder isn't sent based on the appointment's start time.
+- The **Add to Google Calendar** or **Add to iCal/Outlook** links don't work in a test email.
+
+## Why it happens
+
+Appointment values are filled with data from **a specific appointment**. For that, the automation has to have been started by an appointment event. If the workflow starts for another reason (for example, a pipeline stage change), Chateea doesn't know which appointment to use and leaves the values blank.
+
+## How to fix it
+
+### Use an appointment trigger
+
+In the workflow that sends the confirmation or reminders, use one of these as the trigger:
+
+- **Appointment Status**: fires when an appointment is created or its status changes.
+- **Customer Booked Appointment**: fires when the customer books from your calendar.
+
+<Warning>
+  Avoid triggers like **Pipeline stage changed** for messages that use appointment data. Even if the contact has an appointment, the workflow doesn't know which one you mean.
+</Warning>
+
+### Test with a real appointment
+
+A test email or SMS sent from the editor isn't linked to any appointment, so appointment values come out blank and the add-to-calendar links don't work. To test properly:
+
+<Steps>
+  <Step title="Book a test appointment">
+    Open your calendar link and book an appointment with a test contact (for example, your own email and phone).
+  </Step>
+  <Step title="Let the workflow fire">
+    The booking fires the appointment trigger and the workflow sends the message with the real data.
+  </Step>
+  <Step title="Check the message you receive">
+    Verify that the date, time, location, and links appear correctly.
+  </Step>
+</Steps>
+
+## Reschedule appointments without breaking reminders
+
+- **If you reschedule:** change the appointment time from the calendar or from the appointments tab on the contact record, instead of creating a new appointment. If your reminders come from a workflow with the **Appointment Status** trigger, the contact re-enters with the new time and the reminders are calculated again.
+- **If you want the customer to reschedule:** include in your reminders the rescheduling link you'll find among the appointment custom values. The customer picks a new time and the appointment data updates on its own.
+
+<Tip>
+  Use the custom value picker in the message editor to insert appointment values. That way you avoid typos in names like `{{appointment.start_time}}` or `{{appointment.location}}`.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why is the value blank if the contact does have an appointment?">
+    Because the value depends on the event that started the workflow, not on the appointments the contact has. If the workflow didn't start with an appointment trigger, there's no linked appointment.
+  </Accordion>
+  <Accordion title="Can I test appointment values with the send test button?">
+    No. The test send has no linked appointment. Book a real test appointment to check the values and links.
+  </Accordion>
+  <Accordion title="If I manually add a contact to a reminder workflow, does it work?">
+    Only if the workflow can know which appointment to use. The most reliable way is for the contact to enter the workflow through the appointment trigger, when the appointment is created or booked.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Reminders and no-shows" icon="bell" href="/en/calendarios/recordatorios">
+    Set up automatic reminders for your appointments.
+  </Card>
+  <Card title="Custom values in calendars" icon="code" href="/en/calendarios/valores-personalizados-en-calendarios">
+    Insert your business data into calendars.
+  </Card>
+  <Card title="Cancellation and rescheduling policy" icon="calendar-xmark" href="/en/calendarios/politica-de-cancelacion-y-reprogramacion">
+    Set when your customers can cancel or reschedule.
+  </Card>
+</CardGroup>

@@ -1,0 +1,158 @@
+---
+title: "Gatilho Agendamento de serviço em fluxos de trabalho"
+description: "Automatize confirmações e tarefas uma única vez por agendamento de serviços, mesmo que inclua vários serviços."
+icon: "bolt"
+---
+
+O gatilho **Agendamento de serviço** (Service Booking) inicia um fluxo de trabalho sempre que um agendamento de serviços é criado ou atualizado. Ele trabalha com o agendamento completo, e não com cada horário: se um cliente agenda um corte, uma limpeza facial e uma massagem no mesmo pagamento, o fluxo é executado uma única vez, não três. Assim você evita mensagens duplicadas e tem todos os detalhes do agendamento em um só lugar.
+
+## Para que serve
+
+- **Evitar mensagens repetidas**: uma única execução por agendamento, mesmo que inclua vários serviços.
+- **Comunicação mais clara**: você pode enviar ao cliente o serviço, a data, o horário, a duração, o profissional, os complementos e o fuso horário.
+- **Segmentar melhor**: filtre por status, serviço, categoria, tag, local ou por quem criou ou modificou o agendamento.
+- **Resumos de vários serviços**: uma única confirmação pode listar todos os serviços agendados e seus complementos.
+
+## Quando é acionado
+
+O fluxo começa quando um novo agendamento de serviços é criado a partir de:
+
+- **Página de agendamento**, quando o cliente agenda por conta própria.
+- **Um usuário da sua equipe**, quando cria o agendamento manualmente.
+
+## Diferença em relação ao gatilho de status do agendamento
+
+| | Status do agendamento | Agendamento de serviço |
+| --- | --- | --- |
+| **Funciona com** | Agendamentos de calendários (reuniões) | Agendamentos de serviços |
+| **Nível** | Cada agendamento individual | O agendamento completo |
+| **Agendamento com 5 serviços** | Pode ser executado para cada um | É executado uma única vez |
+
+Por exemplo, se a ação do fluxo for **Enviar e-mail**, o cliente recebe um único e-mail com todos os serviços agendados, desde que você use os valores personalizados do agendamento de serviço (veja abaixo).
+
+## Filtros disponíveis
+
+- **Status do agendamento**: não confirmado, confirmado, compareceu, não compareceu, cancelado ou inválido.
+- **Criado por** / **Modificado por**.
+- **Tem tag**.
+- **No serviço**: um serviço específico.
+- **Na categoria de serviço**.
+- **No local do serviço**.
+
+## Quando está disponível
+
+O gatilho só aparece se sua conta tiver o módulo de **Serviços** ativo. Se Serviços for desativado:
+
+- **Em fluxos novos**: você não poderá selecionar esse gatilho.
+- **Em fluxos existentes que já o usam**: novos agendamentos não o acionam, mas, se o status de um agendamento que já existia mudar, o fluxo é executado.
+
+## Agendamentos de serviços e o gatilho de pedido enviado
+
+Cada agendamento de serviços gera automaticamente um **pedido**. Para não duplicar automações, o gatilho **Pedido enviado** não é acionado com os pedidos criados por agendamentos de serviços.
+
+Se você quiser que seus fluxos de pedidos também sejam executados com esses agendamentos, adicione ao gatilho **Pedido enviado** o filtro **Origem do pedido = Calendário**.
+
+## Ações de agendamento compatíveis
+
+| Ação | Compatível? | Observações |
+| --- | --- | --- |
+| **Atualizar status do agendamento** | Sim | Usa o ID do agendamento de serviço. |
+| **Criar nota no agendamento** | Sim | A nota se aplica ao agendamento completo. |
+| **Agendar horário** | Não | |
+| **Agendamento com o bot de IA conversacional** | Não | |
+
+## Mostrar os detalhes do agendamento nas suas mensagens
+
+Você pode incluir automaticamente os dados de cada serviço agendado em e-mails, SMS ou lembretes. Para cada serviço você tem disponível:
+
+- **Nome do serviço**, por exemplo “Corte” ou “Massagem”.
+- **Preço**.
+- **Duração**, por exemplo 60 minutos.
+- **Data e hora** do atendimento.
+- **Fuso horário** do cliente.
+- **Profissional atribuído**.
+- **Complementos** escolhidos, com o preço.
+
+Se o cliente agendou vários serviços, eles são listados um após o outro.
+
+### Modelo de exemplo
+
+Copie este bloco no seu modelo de e-mail ou mensagem:
+
+```text
+{{#each serviceBooking.services}}
+  {{this.name}} - {{this.duration}} | Preço: {{this.price}}
+  Data: {{this.startDate}} às {{this.startTime}} ({{this.timezone}})
+  Com: {{this.assignedUser}}
+
+  {{#if addOns}}
+    Complementos:
+    {{#each addOns}}
+      - {{this.addonName}} ({{this.addonPrice}})
+    {{/each}}
+  {{/if}}
+{{/each}}
+```
+
+Como funciona:
+
+- Tudo o que está entre `{{#each serviceBooking.services}}` e `{{/each}}` se repete uma vez para cada serviço. Se o cliente agendou 3 serviços, o bloco aparece 3 vezes.
+- Os complementos, se houver, são listados abaixo do serviço ao qual pertencem.
+
+### Adicionar mais informações
+
+Para mostrar outro dado, como o nome completo de quem atende, coloque o cursor dentro do bloco e adicione o marcador correspondente:
+
+```text
+{{#each serviceBooking.services}}
+  {{this.name}} - {{this.duration}} | Preço: {{this.price}}
+  Quem atende você: {{this.user.name}}
+  Data: {{this.startDate}} às {{this.startTime}} ({{this.timezone}})
+{{/each}}
+```
+
+<Tip>
+  Envie um teste para o seu próprio e-mail antes de ativar o fluxo para conferir se a lista de serviços fica boa quando há mais de um.
+</Tip>
+
+## Como configurar o gatilho
+
+<Steps>
+  <Step title="Crie ou abra um fluxo de trabalho">
+    Entre em **Automação** no menu lateral. Clique no nome de um fluxo existente ou em **Criar fluxo de trabalho** para começar um novo.
+  </Step>
+  <Step title="Adicione o gatilho">
+    Clique em **Adicionar gatilho** e procure **Agendamento de serviço**.
+  </Step>
+  <Step title="Configure os filtros">
+    Adicione os filtros de que precisar (status, serviço, categoria, local, tags) e clique em **Salvar gatilho**.
+  </Step>
+  <Step title="Adicione as ações e publique">
+    Adicione as ações do fluxo, por exemplo um e-mail de confirmação com o modelo acima, e publique o fluxo.
+  </Step>
+</Steps>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Não encontro o gatilho Agendamento de serviço">
+    Verifique se o módulo de Serviços está ativo na sua conta. Se não estiver, o gatilho não aparece em fluxos novos. Se precisar de ajuda para ativá-lo, escreva para **soporte@mail.chateea.com**.
+  </Accordion>
+  <Accordion title="Posso incluir os dados do profissional nas confirmações?">
+    Sim. Use os valores personalizados do agendamento para mostrar o profissional atribuído, o preço, a data, o local e outros dados.
+  </Accordion>
+  <Accordion title="Por que meu fluxo de pedidos não é executado com os agendamentos de serviços?">
+    Porque o gatilho Pedido enviado ignora por padrão os pedidos criados por agendamentos. Adicione o filtro Origem do pedido = Calendário se quiser incluí-los.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Configurações globais de serviços" icon="gear" href="/pt/calendarios/configuracion-global-de-servicios">
+    Notificações, pagamentos e regras comuns dos seus serviços.
+  </Card>
+  <Card title="Valores personalizados em calendários" icon="code" href="/pt/calendarios/valores-personalizados-en-calendarios">
+    Dados dinâmicos que você pode usar nas suas mensagens.
+  </Card>
+</CardGroup>

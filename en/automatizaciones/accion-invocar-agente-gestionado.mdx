@@ -1,0 +1,142 @@
+---
+title: "Action: Invoke managed agent"
+description: "Use an AI managed agent inside a workflow and put its response to work in the following steps."
+icon: "robot"
+---
+
+The **Invoke managed agent** action lets you bring the reasoning of an AI agent into a specific point of your workflow. The workflow passes the agent the contact, the context it needs, and, if necessary, attachments; the agent does its job with its instructions, tools, and CRM permissions, and returns a response you can use in the next steps. This way you combine the predictable structure of a workflow with the flexibility of AI.
+
+## What it’s for
+
+- **AI right where you need it:** add analysis, interpretation, or writing at the exact step of the workflow.
+- **Context for each execution:** you send contact and workflow data so the task adapts to each case.
+- **Dynamic instructions:** include variable values in the instruction to personalize each execution.
+- **Attachments:** pass documents when they’re part of what the agent needs to review.
+- **Reusable setup:** the agent is configured once and you call it from as many workflows as you want.
+- **Results you can use:** use the response to update records, choose a branch, or send messages.
+
+## How it works
+
+The workflow decides **when** the task is done and the agent decides **how** to do it based on its configuration.
+
+1. A contact enters or moves through the workflow.
+2. They reach the **Invoke managed agent** action.
+3. Chateea sends the agent the contact, the configured context, the dynamic values, and the attachments.
+4. The agent processes the instruction with its published configuration, its tools, and its CRM capabilities.
+5. The agent returns its response.
+6. The workflow continues and can use that response in the following actions.
+
+Leave what’s fixed and predictable (triggers, waits, messages, conditions) in the workflow and delegate to the agent what requires judgment.
+
+## Agent requirements
+
+You can only choose managed agents set up to receive calls from workflows. Before adding the action:
+
+- Open the agent in **AI → Agent Studio → Managed agents**.
+- Add the **Invoked from a workflow** trigger to it.
+- Confirm that it has the instructions, tools, knowledge base access, and CRM capabilities the task needs.
+- Test it before using it in a real automation.
+- Publish it.
+
+## Set up the action
+
+<Steps>
+  <Step title="Prepare the managed agent">
+    Go to **AI → Agent Studio** and open the **Managed agents** tab. Create an agent or open an existing one. Configure its instructions, tools, knowledge base, and CRM capabilities. In its triggers, add **Invoked from a workflow**. Test it and publish it.
+  </Step>
+  <Step title="Add the action to the workflow">
+    Go to **Automation → Workflows**, open or create the workflow, position yourself where the agent should act, click **+ Add action**, and choose **Invoke managed agent**. Select the published agent.
+  </Step>
+  <Step title="Write the instruction">
+    Describe the task the agent must do. Add dynamic contact or workflow data when it changes between executions, give enough context for it to understand the expected result, and add attachments if it has to review a file.
+  </Step>
+  <Step title="Use the response in the following steps">
+    Add the action that will come after the agent. In the dynamic value picker, choose the response from the **Invoke managed agent** step and use it where you need it. If the result should change the workflow path, add a condition or a record update.
+  </Step>
+  <Step title="Save, test, and publish">
+    Save the action, review the whole sequence, and test the workflow with a representative contact. Confirm that the agent receives the correct information and that the later actions use its response properly. Publish when everything works.
+  </Step>
+</Steps>
+
+<Tip>
+  If the agent doesn’t appear in the list, check that it has the **Invoked from a workflow** trigger and that it’s published.
+</Tip>
+
+### How to write a good instruction
+
+- State clearly which task it must complete.
+- Include only the context relevant to that decision or result.
+- Describe the format or type of response you expect.
+- Use dynamic values when the instruction should change depending on the contact.
+- Attach files only if the agent needs to review them.
+
+Example instruction:
+
+```text
+Review the contact information and the context this workflow sends you. Decide what the most appropriate next action is for this contact and return a brief explanation that the following workflow steps can use.
+```
+
+## What you can do with the response
+
+- Update CRM records.
+- Decide which workflow branch runs.
+- Fill in the content of a later message.
+- Pass information to another automation step.
+
+## When to use this action and when to use another AI option
+
+Chateea offers several ways to use AI in workflows. Choose based on where you maintain the agent’s logic:
+
+| Option | Where the AI is configured | What the workflow does |
+| --- | --- | --- |
+| **Invoke managed agent** | Managed agents | Calls a published managed agent with the **Invoked from a workflow** trigger |
+| **AI agent** | Inside the workflow builder | Creates and configures the AI step (instructions, model, tools, memory, and output) within the workflow itself |
+| **Invoke Agent Studio agent** | Agent Studio workflow agents | Calls a workflow agent published in Agent Studio |
+
+For new autonomous agents, managed agents are recommended; Agent Studio workflow agents remain available to maintain the ones you already have.
+
+## Ideas for use
+
+- **Contact analysis:** review their information and return a summary or a classification.
+- **Choose the workflow path:** evaluate the context and give an answer that decides the next branch.
+- **Personalized content:** write tailored text for a later message or record.
+- **Process records:** interpret information before updating fields, notes, or other records.
+- **Review attachments:** read a file available in the workflow and extract what’s needed for the next steps.
+- **Complex tasks:** delegate a task with several reasoning steps while the rest of the process stays in the workflow.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why doesn’t my managed agent appear in the action?">
+    Check that it has the **Invoked from a workflow** trigger and that it’s published. Only those agents can be chosen.
+  </Accordion>
+  <Accordion title="Is it the same as Invoke Agent Studio agent?">
+    No. **Invoke managed agent** is for managed agents with the **Invoked from a workflow** trigger. **Invoke Agent Studio agent** is for Agent Studio workflow agents and has its own settings.
+  </Accordion>
+  <Accordion title="Does it replace normal workflow actions?">
+    No. It works alongside them. Use the agent where you need flexible reasoning or action and continue with normal actions afterward.
+  </Accordion>
+  <Accordion title="Can the agent make changes in the CRM when a workflow calls it?">
+    Yes, it can use the tools and CRM capabilities configured for it. Carefully review its permissions and instructions before publishing it.
+  </Accordion>
+  <Accordion title="Do business rules go in the workflow or in the agent?">
+    Keep the sequence and fixed conditions in the workflow whenever you can. Use the agent for tasks that require interpreting, reasoning, generating content, or acting according to context.
+  </Accordion>
+  <Accordion title="How detailed should the instruction be?">
+    Detailed enough for the agent to understand the immediate task, the context, and the expected result. Its permanent role and capabilities should live in the agent’s configuration, so you don’t have to repeat them in every workflow.
+  </Accordion>
+  <Accordion title="Can the agent still use other triggers?">
+    Yes. A managed agent can have several triggers. **Invoked from a workflow** is just one more way to activate it.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Managed agents in Agent Studio" icon="robot" href="/ia/agentes-gestionados-agent-studio">
+    Create, test, and publish your managed agents.
+  </Card>
+  <Card title="Workflow agents in Agent Studio" icon="diagram-project" href="/ia/agentes-de-flujo-agent-studio">
+    Build agents based on visual flows.
+  </Card>
+</CardGroup>

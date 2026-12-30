@@ -1,0 +1,127 @@
+---
+title: "Criar e associar empresas ao importar contatos"
+description: "Ative a automação por nome de empresa para criar empresas e vinculá-las aos contatos ao importá-los ou atualizá-los."
+icon: "users"
+---
+
+Contatos e empresas são importados separadamente, mas você não precisa criar e vincular as empresas à mão. Se ativar a automação por nome de empresa, a Chateea usa o campo **Nome da empresa** (Business Name) de cada contato para criar a empresa, se não existir, e associá-la ao contato automaticamente. Funciona ao importar contatos, ao criá-los ou editá-los, e também com os contatos que você já tem.
+
+## O que resolve
+
+Essa automação cobre os cenários mais comuns:
+
+- Você tem contatos e empresas, mas não estão associados.
+- Você tem contatos, mas ainda não tem empresas.
+- Você não tem contatos nem empresas e vai importar tudo do zero.
+- Você tem empresas, mas ainda não carregou os contatos.
+
+Em todos os casos, basta que cada contato tenha o nome da empresa dele.
+
+## Vantagens
+
+- **Empresas criadas automaticamente** a partir do nome de empresa dos seus contatos.
+- **Associação incluída**: cada contato é vinculado à empresa no momento em que é criado ou atualizado.
+- **Serve para cargas em massa e para o dia a dia**: funciona em importações e em cada atualização de contatos.
+- **Dados consistentes**: ao usar um único campo como origem, você reduz duplicados e nomes escritos errado.
+- **Menos trabalho manual**: você não precisa criar empresas nem vincular contatos um a um.
+
+## Passo 1: ative a automação
+
+<Steps>
+<Step title="Abra o objeto Empresas">
+Vá em **Configurações → Objetos** e, na lista de objetos padrão, abra **Empresas**.
+</Step>
+<Step title="Ative a opção">
+Marque a caixa para criar e associar empresas automaticamente a partir do nome de empresa dos contatos.
+</Step>
+<Step title="Salve">
+Salve as alterações. A automação só começa a funcionar depois de salvar.
+</Step>
+</Steps>
+
+<Info>
+Ao ativá-la, ela também se aplica retroativamente: os contatos que já têm um nome de empresa ficam associados à empresa, que é criada se não existia. Não é preciso importá-los novamente.
+</Info>
+
+## Passo 2: prepare seu arquivo CSV de contatos
+
+Seu arquivo deve incluir uma coluna chamada exatamente **Business Name**. É esse dado que dispara a criação e a associação da empresa. As demais colunas são os dados habituais dos seus contatos; você não precisa de colunas específicas de empresa.
+
+```text
+First Name,Last Name,Email,Phone,Business Name
+Ana,López,ana@ejemplo.com,+5215512345678,Comercial del Norte
+Luis,Pérez,luis@ejemplo.com,+5215587654321,Comercial del Norte
+Marta,Ruiz,marta@ejemplo.com,+5215511112222,Grupo Andino
+```
+
+Neste exemplo seriam criadas duas empresas, “Comercial del Norte” (com Ana e Luis associados) e “Grupo Andino” (com Marta).
+
+<Warning>
+O nome da coluna deve coincidir exatamente. Outras variações do nome não ativam a automação. Confira também se o mesmo cliente está escrito sempre igual em todas as linhas, senão serão criadas empresas diferentes.
+</Warning>
+
+## Passo 3: importe os contatos
+
+<Steps>
+<Step title="Inicie a importação">
+Vá em **Contatos** e clique em **Importar**.
+</Step>
+<Step title="Escolha Contatos como objeto">
+Na tela inicial, selecione **Contatos**. A automação só é executada quando contatos são criados ou atualizados, então este passo é importante.
+</Step>
+<Step title="Envie o arquivo">
+Selecione seu CSV ou arraste-o para a área de envio. Confira se ele inclui a coluna **Business Name**.
+</Step>
+<Step title="Escolha como importar">
+Selecione **Criar e atualizar contatos**. Assim a automação vale tanto para os contatos novos quanto para os existentes que tragam um nome de empresa.
+</Step>
+<Step title="Relacione os campos">
+Confirme que a coluna **Business Name** do CSV fica relacionada ao campo **Nome da empresa** do contato. Se for relacionada a outro campo, a automação não funcionará.
+</Step>
+<Step title="Conclua a importação">
+Revise o resumo e inicie a importação.
+</Step>
+</Steps>
+
+## Passo 4: verifique o resultado
+
+- **Na ficha do contato**: abra um contato importado e confira a seção **Empresas** dentro das associações. Se você vir uma empresa marcada como principal, a automação funcionou.
+- **Em Empresas**: abra **Contatos → Empresas** e confira se aparecem as empresas com os nomes do seu arquivo.
+
+## Completar os dados das empresas
+
+A automação cria as empresas apenas com o nome. Se quiser adicionar mais informações (setor, site, campos personalizados), exporte as empresas criadas, preencha as colunas que faltam no arquivo e importe-o novamente em modo de atualização. O arquivo exportado inclui o ID de cada empresa, então as linhas serão relacionadas às empresas corretas.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Isso serve para importar empresas diretamente?">
+Não. As empresas são criadas ou atualizadas apenas quando contatos com um nome de empresa são criados ou atualizados. Para importar empresas com todos os dados, use a importação de empresas por CSV.
+</Accordion>
+<Accordion title="Qual campo ativa a criação e a associação?">
+O campo **Nome da empresa** do contato. No CSV, a coluna deve se chamar exatamente **Business Name**.
+</Accordion>
+<Accordion title="Funciona com os contatos que já tenho?">
+Sim. Ao ativá-la, são criadas e associadas empresas para os contatos existentes que já têm um nome de empresa, sem precisar importá-los novamente.
+</Accordion>
+<Accordion title="Como confirmo que funcionou?">
+Abra um contato e confira a seção **Empresas** nas associações, ou entre em **Contatos → Empresas** e procure os nomes do seu arquivo.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Importar contatos de um CSV" icon="file-import" href="/pt/contactos/importar-contactos-desde-csv">
+Tudo sobre a importação de contatos.
+</Card>
+<Card title="Importar empresas com um arquivo CSV" icon="building" href="/pt/crm/importar-empresas-csv">
+Crie ou atualize empresas com todos os dados.
+</Card>
+<Card title="Exportar empresas para CSV" icon="file-export" href="/pt/crm/exportar-empresas-csv">
+Baixe suas empresas para completá-las e importá-las novamente.
+</Card>
+<Card title="Fluxos de trabalho de empresas" icon="bolt" href="/pt/crm/flujos-de-trabajo-de-empresas">
+Crie empresas associadas também a partir de automações.
+</Card>
+</CardGroup>

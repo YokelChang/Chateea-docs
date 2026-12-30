@@ -1,0 +1,132 @@
+---
+title: "Campos únicos em objetos personalizados"
+description: "Evite valores repetidos em identificadores como números de processo ou de chassi marcando campos como únicos."
+icon: "fingerprint"
+---
+
+Os campos únicos garantem que um valor não se repita entre os registros de um objeto personalizado. São ideais para identificadores como número de processo, número de chassi (VIN), ID de paciente ou código de funcionário: a Chateea bloqueia qualquer registro novo ou editado que tente usar um valor já existente, e assim você evita duplicados desde o início.
+
+## Benefícios
+
+- **Sem duplicados:** a regra vale na criação e na atualização, pela interface, formulários, fluxos de trabalho, importações e API.
+- **Relatórios confiáveis:** cada identificador corresponde a um único registro, então seus painéis e métricas refletem a realidade.
+- **Automações seguras:** importações e ações de fluxo não criam registros duplicados por acidente.
+
+## Regras e limites
+
+| Regra | Detalhe |
+| --- | --- |
+| Quando se marca | Ao criar o campo, ou ao criar o objeto no caso do campo principal. |
+| Máximo | 10 campos únicos por objeto. |
+| Alcance | Toda a sua conta. Outras contas podem ter o mesmo valor. |
+| Onde se aplica | Interface, fluxos de trabalho, formulários, importações e API. |
+| Tipos aceitos | Texto de uma linha, texto de várias linhas, número e telefone. |
+| Remover a unicidade | É possível, mas é **irreversível**: você não poderá marcá-lo como único de novo. |
+
+## Marcar um campo como único
+
+### Opção 1: ao criar um campo personalizado
+
+<Steps>
+  <Step title="Abra os campos personalizados">
+    Vá em **Configurações → Campos personalizados**.
+  </Step>
+  <Step title="Adicione um campo">
+    Clique em **+ Adicionar campo** e escolha um tipo compatível: texto de uma linha, texto de várias linhas, número ou telefone.
+  </Step>
+  <Step title="Preencha os dados">
+    Digite o nome do campo e escolha o objeto e o grupo.
+  </Step>
+  <Step title="Marque-o como único">
+    Ative a caixa **Marcar campo como único** e clique em **Salvar**.
+  </Step>
+</Steps>
+
+### Opção 2: o campo principal ao criar o objeto
+
+<Steps>
+  <Step title="Crie o objeto">
+    Vá em **Configurações → Objetos** e clique em **+ Adicionar objeto personalizado**.
+  </Step>
+  <Step title="Defina nome e campo principal">
+    Digite o nome do objeto e o campo principal de exibição.
+  </Step>
+  <Step title="Marque-o como único">
+    Ative **Marcar campo principal como único** e clique em **Criar objeto personalizado**. Assim, por exemplo, nenhum processo ou veículo poderá repetir o número.
+  </Step>
+</Steps>
+
+## Remover a unicidade de um campo
+
+<Warning>
+Se você tornar um campo único em não único, não poderá torná-lo único novamente.
+</Warning>
+
+<Steps>
+  <Step title="Encontre o campo">
+    Vá em **Configurações → Campos personalizados** e procure o campo único.
+  </Step>
+  <Step title="Edite-o">
+    Selecione o campo e clique em **Ações em massa → Editar**.
+  </Step>
+  <Step title="Desmarque a opção">
+    Desmarque **Marcar campo como único** e salve.
+  </Step>
+</Steps>
+
+## O que acontece em cada caso
+
+| Situação | Resultado |
+| --- | --- |
+| Você salva um registro com um campo principal que já existe | Erro: “Já existe um registro com o mesmo valor.” |
+| Você importa registros com um valor repetido em um campo único que não é o principal | Sucesso parcial: as linhas duplicadas são ignoradas com um aviso. |
+| Você tenta excluir um campo marcado como único | Aviso: o campo não pode ser excluído. |
+| Você remove a unicidade de um campo | É permitido, mas é irreversível. |
+| Você atualiza um registro via API com um valor repetido | A API retorna um erro de validação. |
+
+## Boas práticas
+
+- Use campos únicos para identificadores ou chaves: ID de paciente, número de processo, código de funcionário.
+- Não marque como únicos campos de texto que mudam com frequência.
+- Antes de importar, remova os duplicados do seu arquivo para evitar linhas ignoradas.
+- Decida desde o início quais campos serão únicos: não é possível reativar a unicidade depois.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="A unicidade vale para a conta inteira?">
+    Sim. Ela é controlada em todos os registros do objeto dentro da sua conta.
+  </Accordion>
+  <Accordion title="A verificação também acontece na atualização, não só na criação?">
+    Sim. Tanto a criação quanto a atualização são bloqueadas se o valor já existir.
+  </Accordion>
+  <Accordion title="Que mensagem o usuário vê diante de um duplicado?">
+    Um aviso indicando que já existe um registro com o mesmo valor nesse campo.
+  </Accordion>
+  <Accordion title="Posso marcar como único um campo de e-mail ou um menu suspenso?">
+    Não. Por enquanto, só são aceitos texto de uma linha, texto de várias linhas, número e telefone.
+  </Accordion>
+  <Accordion title="O que acontece em uma importação CSV com duplicados?">
+    A importação termina, mas as linhas com valores repetidos em um campo único falham.
+  </Accordion>
+  <Accordion title="A validação deixa mais lentas as inserções em massa via API?">
+    Não. A validação é otimizada e o impacto no desempenho é mínimo, mesmo em lotes grandes.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Criar e editar objetos personalizados" icon="cubes" href="/pt/crm/crear-y-editar-objetos-personalizados">
+    Defina seu objeto e o campo principal.
+  </Card>
+  <Card title="Criar e atualizar registros" icon="pen-to-square" href="/pt/crm/crear-y-actualizar-registros-de-objetos">
+    Gerencie e importe registros.
+  </Card>
+  <Card title="Importar registros com associações" icon="link" href="/pt/crm/importar-registros-con-asociaciones">
+    Use identificadores únicos para associar registros.
+  </Card>
+  <Card title="Objetos personalizados em fluxos de trabalho" icon="bolt" href="/pt/crm/objetos-personalizados-en-flujos-de-trabajo">
+    Automatize sobre os seus registros.
+  </Card>
+</CardGroup>

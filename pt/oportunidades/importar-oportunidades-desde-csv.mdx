@@ -1,0 +1,163 @@
+---
+title: "Importar oportunidades a partir de um arquivo CSV"
+sidebarTitle: "Importar oportunidades de um CSV"
+description: "Crie ou atualize oportunidades em massa com um CSV: requisitos, mapeamento de campos, erros e solução de problemas."
+icon: "file-import"
+---
+
+Com a importação por CSV você pode criar muitas oportunidades de uma vez ou atualizar as que já tem: pipeline, etapa, status, valor e campos personalizados. É a forma mais rápida de migrar seus negócios de outro CRM ou de adicionar oportunidades a contatos que já estão na Chateea.
+
+Toda oportunidade precisa estar associada a um contato. Se os contatos já existem na sua conta, faça uma importação **apenas de oportunidades** usando o ID do contato. Se você também precisa criar os contatos, use uma importação de **contatos e oportunidades**.
+
+<Info>
+Em uma importação apenas de oportunidades, cada linha deve incluir um **ID de contato** válido, o **nome da oportunidade** e o **pipeline**.
+</Info>
+
+## Antes de importar
+
+- Salve o arquivo no formato **CSV**.
+- Mantenha o arquivo abaixo de **30 MB**.
+- Crie na Chateea os **pipelines** que você vai usar e suas **etapas**. A importação não cria pipelines.
+- Crie os **campos personalizados de oportunidade** que deseja mapear.
+- Confira se cada linha tem um **ID de contato** válido (em importações apenas de oportunidades).
+- Inclua o **ID de oportunidade** se for atualizar oportunidades existentes.
+- Verifique se não há valores vazios ou incorretos.
+- Faça um teste com um arquivo pequeno antes de importar um volume grande.
+
+<Warning>
+Uma importação concluída não pode ser desfeita com um clique. Revise bem o mapeamento e teste antes com poucos registros.
+</Warning>
+
+## Qual tipo de importação escolher
+
+| Tipo | Quando usar |
+| --- | --- |
+| **Apenas oportunidades** | Os contatos já existem na Chateea e você tem os IDs deles. |
+| **Contatos e oportunidades** | Você precisa criar os contatos e associar as oportunidades a partir das mesmas linhas do CSV. |
+
+Em uma importação apenas de oportunidades, não são necessários o nome, o e-mail nem o formato do telefone do contato, porque a associação é feita pelo ID. Em uma importação de contatos e oportunidades, valem os requisitos da importação de contatos.
+
+## Campos obrigatórios e opcionais
+
+| Campo | Requisito | Para que serve |
+| --- | --- | --- |
+| **ID de contato** | Obrigatório em importações apenas de oportunidades | Associa a oportunidade a um contato existente. |
+| **Nome da oportunidade** | Obrigatório | Define o nome do negócio. |
+| **Pipeline** | Obrigatório | Atribui a oportunidade a um pipeline existente. |
+| **Etapa do pipeline** | Recomendado | Coloca a oportunidade na etapa correta. |
+| **ID de oportunidade** | Obrigatório para atualizar | Identifica a oportunidade existente que deve ser atualizada. |
+| **Valor da oportunidade** | Opcional | Guarda o valor monetário do negócio. |
+| **Status** | Opcional | Define o status da oportunidade. |
+| **Campos personalizados de oportunidade** | Opcional | Importa informações adicionais do negócio. |
+
+**Status aceitos:** Aberta (Open), Ganha (Won), Perdida (Lost) e Abandonada (Abandoned). Se seu CRM anterior usa outros nomes, converta-os para estes antes de importar.
+
+**Campos personalizados:** os de oportunidade são diferentes dos de contato. Crie-os para o objeto **Oportunidade** antes de começar.
+
+## Importar oportunidades passo a passo
+
+<Steps>
+  <Step title="Inicie a importação">
+    Vá em **Oportunidades**, clique em **Importar** e escolha **Oportunidades** ou **Contatos e oportunidades**.
+  </Step>
+  <Step title="Envie o CSV">
+    Selecione ou arraste o arquivo, confirme se ele carregou corretamente e revise os avisos iniciais.
+  </Step>
+  <Step title="Escolha o comportamento">
+    Indique se você vai criar registros novos ou atualizar existentes. Para atualizar, o CSV deve incluir o **ID de oportunidade** correto.
+  </Step>
+  <Step title="Mapeie as colunas">
+    Associe cada coluna ao campo correspondente na Chateea. Mapeie primeiro os obrigatórios (ID de contato, nome da oportunidade e pipeline) e depois os opcionais: etapa, ID de oportunidade, valor, status e campos personalizados. Se uma coluna não deve ser importada, deixe-a sem mapear e confirme **Não importar dados de colunas não mapeadas**.
+  </Step>
+  <Step title="Decida o que fazer com as células vazias">
+    Ao atualizar, ative **Não atualizar valores vazios** se quiser que uma célula vazia do CSV mantenha intacto o valor que já existe na Chateea, em vez de apagá-lo.
+  </Step>
+  <Step title="Revise e importe">
+    Confira o mapeamento, se os obrigatórios estão mapeados, os avisos, a opção de valores vazios e se as colunas indesejadas estão excluídas. Depois, inicie a importação.
+  </Step>
+</Steps>
+
+## Criar ou atualizar: como a Chateea decide
+
+**Para criar oportunidades novas**, inclua ID de contato, nome da oportunidade e pipeline. Adicione etapa, status, valor e campos personalizados se precisar. O ID de oportunidade não é necessário.
+
+**Para atualizar oportunidades existentes:**
+
+1. Inclua o **ID de oportunidade** no CSV e mapeie-o.
+2. Mapeie apenas os campos que deseja atualizar.
+3. Decida se as células vazias devem sobrescrever os valores atuais.
+4. Faça primeiro um teste com poucas linhas.
+
+<Warning>
+Se o ID de oportunidade estiver faltando ou incorreto, o importador pode criar uma oportunidade nova em vez de atualizar a que você queria.
+</Warning>
+
+## Importar contatos e oportunidades juntos
+
+Use essa opção quando os contatos ainda não existem na Chateea. Cada linha do CSV traz os dados do contato e os da oportunidade dele:
+
+| Dados do contato | Dados da oportunidade |
+| --- | --- |
+| Nome | Nome da oportunidade |
+| Sobrenome | Pipeline |
+| E-mail | Etapa |
+| Telefone | Valor |
+| Campos personalizados de contato | Status |
+| | Campos personalizados de oportunidade |
+
+Selecione **Contatos e oportunidades**, envie o arquivo, mapeie as colunas de contato para campos de contato e as de oportunidade para campos de oportunidade, revise os dois mapeamentos e conclua a importação. Valem os requisitos da importação de contatos, como dados de identificação válidos e o formato do telefone.
+
+## Conferir resultados e corrigir erros
+
+1. Vá em **Ações em massa** e encontre a importação.
+2. Confira o status e clique em **Mostrar estatísticas** (Show Stats).
+3. Se houver falhas, abra a aba **Erro** e baixe o registro de erros.
+4. Corrija no seu CSV as linhas que falharam.
+5. Importe novamente apenas as linhas corrigidas.
+
+<Tip>
+Não reimporte o arquivo original completo se só algumas linhas falharam: as que já foram importadas criariam oportunidades duplicadas.
+</Tip>
+
+## Solução de problemas
+
+| Problema | O que verificar |
+| --- | --- |
+| A oportunidade não está vinculada ao contato certo | Se o ID de contato está correto e mapeado como ID de contato. |
+| Foi criada uma oportunidade nova em vez de atualizar | O ID de oportunidade dessa linha. |
+| O pipeline não é aceito | Se o pipeline existe na Chateea com esse nome. Crie-o antes de importar. |
+| A oportunidade ficou na etapa errada | Se a etapa existe dentro do pipeline indicado. |
+| Dados existentes foram apagados | Se **Não atualizar valores vazios** estava ativado ao atualizar. |
+| Falta um campo personalizado no mapeamento | Se o campo existe, se é do objeto **Oportunidade** e não de Contato, e se você mapeou a coluna para o campo correto. |
+| Algumas linhas foram importadas e outras não | Abra **Ações em massa → Mostrar estatísticas → Erro**, baixe o registro, corrija e reimporte essas linhas. |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso importar oportunidades sem importar contatos?">
+    Sim, se os contatos já existem na sua conta. Cada oportunidade deve incluir um ID de contato válido.
+  </Accordion>
+  <Accordion title="Meus pipelines e etapas precisam existir antes?">
+    Sim. Crie os pipelines e as etapas antes de importar. O valor de pipeline do CSV deve coincidir com um existente, e a etapa deve pertencer a esse pipeline.
+  </Accordion>
+  <Accordion title="Posso importar campos personalizados de oportunidade?">
+    Sim. Crie-os para o objeto Oportunidade antes de começar e mapeie as colunas durante a importação.
+  </Accordion>
+  <Accordion title="Posso desfazer uma importação?">
+    Não com um clique. Teste primeiro com um arquivo pequeno e revise bem o mapeamento.
+  </Accordion>
+  <Accordion title="Onde vejo as linhas que falharam?">
+    Em **Ações em massa**: encontre a importação, clique em **Mostrar estatísticas** e abra a aba **Erro** para baixar o registro.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Importar contatos de um CSV" icon="file-import" href="/pt/contactos/importar-contactos-desde-csv">
+    Requisitos e passos para importar contatos.
+  </Card>
+  <Card title="Campos personalizados de oportunidades" icon="list-check" href="/pt/oportunidades/campos-personalizados-de-oportunidades">
+    Crie os campos antes de importar.
+  </Card>
+</CardGroup>

@@ -1,0 +1,124 @@
+---
+title: "Como o Calendly é sincronizado"
+description: "Quais dados do Calendly chegam à Chateea, como os contatos são criados e a quem cada agendamento é atribuído."
+icon: "rotate"
+---
+
+Depois que você conecta o Calendly, as reservas dos calendários escolhidos entram na Chateea como agendamentos, quase em tempo real. Este artigo explica quais dados são sincronizados, como os contatos são criados, a quem cada agendamento é atribuído e quais limites a integração tem, para que suas automações funcionem como você espera.
+
+## Como funciona a sincronização
+
+A integração com o Calendly funciona de forma diferente de Google, Outlook ou iCloud: é **em um só sentido**. A Chateea traz os eventos do Calendly, mas não envia nada de volta.
+
+- Os agendamentos que você cria na Chateea não aparecem no Calendly.
+- Os eventos que vêm do Calendly não podem ser editados na Chateea. Qualquer mudança é feita no Calendly.
+- Somente os calendários que você selecionou ao conectar são sincronizados.
+- Cada evento do Calendly entra como um **agendamento** real, não como um bloqueio de horário.
+
+## O que é e o que não é sincronizado
+
+| É sincronizado | Não é sincronizado |
+| --- | --- |
+| Data e hora do evento | Cancelamentos ou reagendamentos feitos depois no Calendly |
+| Nome e e-mail do convidado | Eventos criados mais de 180 dias antes de conectar o Calendly |
+| Título do agendamento | Anexos e notas |
+| Origem (marcada como "Calendly") | Respostas do formulário de perguntas e campos personalizados |
+| Calendário ao qual o evento pertence | |
+| Telefone, do local ou do formulário (conforme sua configuração) | |
+
+## Eventos importados
+
+- **Ao conectar:** são importados todos os eventos futuros e os eventos passados criados nos últimos 180 dias.
+- **Depois:** cada nova reserva do Calendly é sincronizada automaticamente.
+- **Se você remover um calendário:** as novas reservas dele deixam de ser sincronizadas.
+- **Se você adicioná-lo de novo:** são importados novamente os eventos futuros e os passados dos últimos 180 dias, contados desde que você conectou sua conta do Calendly. As reservas feitas enquanto ele esteve desconectado não são recuperadas.
+
+<Warning>
+  Os eventos passados importados ao conectar não disparam fluxos de trabalho. Somente os eventos futuros ativam automações.
+</Warning>
+
+## Contatos criados a partir do Calendly
+
+Quando uma reserva do Calendly entra na Chateea:
+
+- Se o convidado for novo, é criado um contato com o nome e o e-mail dele.
+- Se o contato já existir, o agendamento é adicionado à ficha dele.
+- O contato pode entrar em fluxos de trabalho ativados por status de agendamento.
+
+## A quem o agendamento é atribuído
+
+| Tipo de calendário no Calendly | Dono do agendamento na Chateea |
+| --- | --- |
+| Link pessoal | O usuário que conectou a própria conta do Calendly |
+| Calendário compartilhado (rotativo ou de equipe) | Um usuário escolhido aleatoriamente entre os que conectaram o Calendly |
+
+Além disso, o campo **Usuário atribuído** do contato é atualizado para coincidir com o dono do agendamento mais recente. Assim os follow-ups e as automações chegam à pessoa certa.
+
+## Telefone do convidado
+
+- Se o telefone estiver no local da reunião e o formulário não tiver campos de telefone, ele é sincronizado automaticamente.
+- Se o formulário do Calendly tiver um campo de telefone, você escolhe a fonte em uma tela de mapeamento: o campo do formulário, o telefone do local ou **Não sincronizar**.
+- Se não houver telefone em nenhuma fonte, a sincronização do telefone é ignorada.
+
+Em calendários compartilhados, mudar essa opção afeta todos os usuários conectados a esse calendário.
+
+## Gerenciar os calendários depois de conectar
+
+Vá em **Calendários → Configurações de calendários → Conexões**, procure sua conexão do Calendly e clique no ícone de edição. Adicione ou remova calendários e clique em **Salvar**. Somente os calendários selecionados são sincronizados.
+
+### Apagar eventos sincronizados
+
+Ao remover um calendário ou desconectar o Calendly, a Chateea pergunta se você quer apagar os eventos que já foram sincronizados:
+
+- **Um calendário:** você pode apagar todos os eventos que vieram desse calendário.
+- **Calendários compartilhados:** se vários usuários conectaram o mesmo calendário, todos precisam escolher apagar os eventos para que desapareçam. Se um deles os mantiver, os eventos continuam visíveis.
+- **Desconectar o Calendly por completo:** você pode apagar todos os eventos sincronizados de todos os calendários.
+
+<Warning>
+  A exclusão de eventos sincronizados é permanente e não pode ser desfeita. Se você reconectar o Calendly, os eventos futuros e os passados dos últimos 180 dias serão importados novamente.
+</Warning>
+
+## Limites da integração
+
+- Uma conta do Calendly por usuário em cada conta da Chateea.
+- Você pode conectar a mesma conta do Calendly em várias contas da Chateea às quais pertence.
+- Só funciona com os planos Standard, Teams e Enterprise do Calendly. Free e Essentials não são compatíveis.
+- Os eventos não podem ser editados na Chateea.
+- Do convidado, são sincronizados somente nome, e-mail e, se você configurar, telefone.
+
+## Boas práticas
+
+- Selecione apenas os calendários do Calendly de que você realmente precisa na Chateea.
+- Garanta que seus tipos de evento no Calendly peçam pelo menos nome e e-mail.
+- Se você reagendar ou cancelar no Calendly, atualize também o status do agendamento na Chateea, porque essas mudanças não são sincronizadas.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que meus eventos antigos do Calendly não aparecem?">
+    Ao conectar, só são importados os eventos passados criados nos últimos 180 dias, além de todos os futuros. Os eventos mais antigos não são incluídos.
+  </Accordion>
+  <Accordion title="Posso editar ou reagendar um evento do Calendly pela Chateea?">
+    Não. Os eventos são editados diretamente no Calendly.
+  </Accordion>
+  <Accordion title="O que acontece se eu reconectar o Calendly?">
+    São importados os eventos futuros e os passados criados nos últimos 180 dias.
+  </Accordion>
+  <Accordion title="Quem é o dono dos agendamentos de um calendário compartilhado?">
+    Um dos usuários que conectaram o Calendly, escolhido aleatoriamente.
+  </Accordion>
+  <Accordion title="Posso conectar a mesma conta do Calendly a vários usuários ou contas?">
+    Sim. A mesma conta do Calendly pode ser conectada a vários usuários em diferentes contas da Chateea.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Conectar o Calendly" icon="plug" href="/pt/calendarios/conectar-calendly">
+    Conecte sua conta e escolha quais calendários sincronizar.
+  </Card>
+  <Card title="Lista de agendamentos" icon="list" href="/pt/calendarios/lista-de-citas">
+    Gerencie seus agendamentos em formato de lista.
+  </Card>
+</CardGroup>

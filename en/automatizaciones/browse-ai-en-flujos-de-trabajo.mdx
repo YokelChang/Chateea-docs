@@ -1,0 +1,124 @@
+---
+title: "Browse AI in workflows"
+description: "Run Browse AI robots, retrieve the extracted data and start workflows when a task finishes."
+icon: "globe"
+---
+
+Browse AI is a no-code platform for extracting and monitoring data from websites. It works with **robots** (extractors trained for a page), each run of a robot is a **task**, and a **bulk run** launches many tasks of the same robot at once. By connecting it to your Chateea workflows, you can react when an extraction finishes, and also launch robots from a workflow and bring in the captured data.
+
+## How the integration works
+
+- **Trigger (from Browse AI to Chateea):** **New task completed**, instant, fires when a robot finishes a task.
+- **Actions (from Chateea to Browse AI):** four actions to run single or bulk tasks and retrieve their results.
+
+<Note>
+  The Browse AI trigger and actions are **premium**: each execution is deducted from your account's wallet. Check current rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios). Browse AI usage (robot and task credits) is billed by Browse AI on your account.
+</Note>
+
+## Connect Browse AI
+
+The connection uses an API key. To generate it, go into Browse AI, go to **Settings → API Keys**, click **Create new API key**, give it a name (for example “Chateea workflows”) and copy the value.
+
+<Steps>
+  <Step title="Add a Browse AI step">
+    Go to **Automation → Workflows**, open or create a workflow and find **Browse AI** in the **Apps** tab. Choose any trigger or action.
+  </Step>
+  <Step title="Connect your account">
+    Click **Connect your account**, paste the API key and click **Save**. The panel will show **Connected**.
+  </Step>
+</Steps>
+
+You can also connect it from **Settings → Integrations**: search for **Browse AI**, click **Connect**, paste the key and save.
+
+If you connect more than one Browse AI account, each step shows a **Connected account** selector to choose which one to work with. If you only have one, it's selected automatically.
+
+## Trigger
+
+| Trigger | When it fires |
+| --- | --- |
+| **New task completed** | When a robot finishes a task (by default, successfully completed ones). You can filter by robot and with additional conditions. It's instant: it fires seconds after the task finishes. |
+
+## Actions
+
+| Action | What it's for |
+| --- | --- |
+| **Run task** | Launches a robot once, with optional input parameters. |
+| **Bulk run tasks** | Queues many runs of the same robot, one per row of input data. |
+| **Get task** | Retrieves a task by its ID, with the captured data once it's ready. |
+| **Get bulk run** | Retrieves a bulk run by its ID, with the results of all its tasks. |
+
+## Example: New task completed trigger
+
+<Steps>
+  <Step title="Add the trigger">
+    In the workflow, click **Add trigger**, go into **Apps**, search for **Browse AI** and choose **New task completed**.
+  </Step>
+  <Step title="Set it up">
+    Choose the connected account, give it a clear name (for example “New competitor page extraction”) and, under **Filters → Robot**, choose the robot you want to monitor. If a robot runs with many different inputs, use the additional filters to keep only the ones you care about (by status, captured value or input).
+  </Step>
+  <Step title="Test it">
+    Click **Fetch new records**, choose one in **Records: select mapping reference** to set the captured fields and click **Save trigger**.
+  </Step>
+</Steps>
+
+If no tasks appear, run the robot manually in Browse AI to generate a sample and search again.
+
+## Example: Run task action
+
+<Steps>
+  <Step title="Add the action">
+    In the workflow, click **Add**, go into **Apps**, choose **Browse AI** and then **Run task**. If it's your first time, connect your account with the API key.
+  </Step>
+  <Step title="Set it up">
+    Give it a name (for example “Extract URL sent by the customer”), choose the **robot** and fill in its **input parameters**. Each robot defines its own (a URL, a search, etc.); you can use workflow variables, such as the URL that arrived in a form.
+  </Step>
+  <Step title="Continue with the result">
+    **Run task** returns a task ID. You have two options:
+    - **Wait with a trigger:** save the ID on the contact and end the workflow. Another workflow with the **New task completed** trigger picks up the process when the extraction finishes.
+    - **Wait with a pause:** if the extraction is usually fast, add a **Wait** (for example, 30 seconds) and then **Get task** with the returned ID.
+  </Step>
+  <Step title="Test">
+    Click **Test action**, confirm in Browse AI that the task appears in the robot's history, save the action and test the full workflow before publishing it.
+  </Step>
+</Steps>
+
+## Usage examples
+
+### Competitor monitoring with alerts
+
+- **Trigger:** New task completed (robot for a competitor's pricing page).
+- **Actions:** a condition on a captured field (price, headline or status) and an internal notification if it changed.
+
+### On-demand extraction of a URL sent by a customer
+
+- **Workflow 1:** Form submitted with a URL, **Run task** with that URL and save the task ID on the contact.
+- **Workflow 2:** New task completed, find the contact by task ID, update their fields with the captured data and send them a follow-up.
+
+### Bulk lead enrichment
+
+With a list of websites or companies, use **Bulk run tasks** (one task per row), wait for it to finish, retrieve everything with **Get bulk run** and update each contact's custom fields.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Is the trigger instant?">
+    Yes. It works with a webhook and fires seconds after the robot finishes the task.
+  </Accordion>
+  <Accordion title="How do I get the Browse AI API key?">
+    In Browse AI, go to **Settings → API Keys**, click **Create new API key**, give it a name and copy the value. Paste it into the connection screen.
+  </Accordion>
+  <Accordion title="Can I use prebuilt robots?">
+    Yes. Browse AI offers hundreds of ready-to-use robots, in addition to the ones you train yourself.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Apify in workflows" icon="spider" href="/en/automatizaciones/apify-en-flujos-de-trabajo">
+    Run Apify actors and scraping tasks.
+  </Card>
+  <Card title="Test integration actions" icon="flask" href="/automatizaciones/probar-acciones-de-integraciones">
+    Validate each action with real data before publishing.
+  </Card>
+</CardGroup>

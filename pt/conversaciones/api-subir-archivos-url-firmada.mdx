@@ -1,0 +1,111 @@
+---
+title: "API: enviar anexos com URL assinada"
+description: "Envie arquivos anexos pela API com uma URL assinada para mandar mensagens mais rápido e com arquivos maiores."
+icon: "cloud-arrow-up"
+---
+
+Se a sua equipe técnica usa a API da Chateea para enviar mensagens com anexos, este guia explica como enviar esses arquivos com uma **URL assinada**. Em vez de passar o arquivo pelos servidores do aplicativo, seu sistema o envia direto para o armazenamento em nuvem por meio de uma URL segura e temporária. O resultado: envios mais rápidos e estáveis, e suporte a arquivos maiores, **até 100 MB no WhatsApp**.
+
+<Note>
+  Este guia é para desenvolvedores que integram sistemas externos com a Chateea. Para obter suas credenciais da API e a URL base, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+</Note>
+
+## Vantagens
+
+| Vantagem | Detalhe |
+| --- | --- |
+| Estabilidade | O arquivo nunca é armazenado na memória do servidor, o que elimina falhas por falta de memória. |
+| Arquivos maiores | Até 100 MB no WhatsApp e até 5 MB nos demais canais. |
+| Desempenho | A transferência vai direto do cliente para o armazenamento, com menos saltos e menor latência. |
+| Confiabilidade | As URLs assinadas vencem em 15 minutos, com erros claros se expirarem. |
+| Segurança | Validação de caminho, controle de acesso e verificação do tipo de conteúdo em várias etapas. |
+
+## O fluxo em três passos
+
+<Steps>
+  <Step title="Iniciar">
+    Envie os metadados do arquivo (nome, tamanho e tipo de conteúdo) para solicitar uma URL assinada e o caminho do objeto.
+
+    ```text
+    POST /conversations/messages/upload/initiate
+    ```
+  </Step>
+  <Step title="Enviar">
+    Seu cliente envia o arquivo diretamente para a URL assinada com uma requisição `PUT`, antes que ela vença.
+
+    ```text
+    PUT <url-firmada-recibida-en-el-paso-1>
+    Content-Type: <tipo-de-contenido-del-archivo>
+    ```
+  </Step>
+  <Step title="Concluir">
+    Confirme o envio. A Chateea verifica o arquivo salvo e devolve a **URL pública** que você vai usar na mensagem.
+
+    ```text
+    POST /conversations/messages/upload/complete
+    ```
+  </Step>
+</Steps>
+
+## Limites de tamanho por canal
+
+| Canal | Tamanho máximo |
+| --- | --- |
+| WhatsApp | 100 MB |
+| Todos os demais canais | 5 MB |
+
+Os arquivos que ultrapassam o limite são rejeitados **antes** de o envio começar, para não gastar tempo nem dados.
+
+## Validação do tipo de conteúdo
+
+O tipo de conteúdo (MIME) é validado duas vezes para bloquear arquivos disfarçados ou com extensão incorreta:
+
+- **Ao iniciar:** verifica-se se o tipo declarado corresponde à extensão do arquivo.
+- **Ao concluir:** verifica-se se o tipo armazenado corresponde ao nome do arquivo.
+
+## Segurança e controle de acesso
+
+- Confirma-se que a conversa existe e pertence à sua conta.
+- Verifica-se se o usuário tem acesso a essa conta.
+- Valida-se se o caminho do arquivo tem o formato esperado para a conta e a conversa.
+- As URLs assinadas duram 15 minutos para reduzir o risco de uso indevido.
+
+## Erros comuns e como resolvê-los
+
+| Erro | O que fazer |
+| --- | --- |
+| A URL venceu | Repita o passo **Iniciar** para obter uma nova URL. |
+| Arquivo grande demais | Reduza o arquivo ou envie por um canal com mais capacidade, como o WhatsApp. |
+| Tipo de conteúdo não corresponde | Confira se a extensão e o cabeçalho `Content-Type` correspondem ao arquivo real. |
+| Erro de permissões ou de caminho | Verifique o acesso à conta e os identificadores da conversa. |
+
+## Recomendações de implementação
+
+- Chame **Iniciar** logo antes de enviar, para aproveitar os 15 minutos completos.
+- Envie sempre um cabeçalho `Content-Type` explícito no `PUT`, que corresponda ao arquivo.
+- Guarde nos seus registros o caminho do objeto que **Iniciar** devolve. Isso ajuda a diagnosticar problemas.
+- Com arquivos grandes, como vídeos para o WhatsApp, evite novas tentativas desnecessárias. Se o envio travar perto do vencimento, inicie de novo.
+- Valide tamanho e tipo no seu próprio sistema antes de iniciar, para mostrar os erros mais rápido aos seus usuários.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O passo Concluir é obrigatório?">
+    Sim. É ele que verifica o arquivo salvo e devolve a URL final para usar na mensagem.
+  </Accordion>
+  <Accordion title="O que acontece se a URL vencer no meio do envio?">
+    Reinicie o fluxo: chame Iniciar de novo, envie o arquivo e conclua.
+  </Accordion>
+  <Accordion title="O arquivo fica público ao concluir?">
+    O passo Concluir devolve uma URL pública para usar em mensagens. Siga as políticas de tratamento de dados do seu negócio ao compartilhá-la.
+  </Accordion>
+  <Accordion title="Posso enviar qualquer tipo de arquivo se ele respeitar o tamanho?">
+    Não. Se a extensão e o tipo de conteúdo não corresponderem, a validação bloqueia o arquivo.
+  </Accordion>
+  <Accordion title="Outros canais além do WhatsApp aceitam 100 MB?">
+    Não. Os demais canais têm limite de 5 MB.
+  </Accordion>
+  <Accordion title="Posso reutilizar uma URL assinada para vários arquivos?">
+    Não. Cada chamada a Iniciar gera uma URL para um arquivo, um caminho e um período específicos.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,124 @@
+---
+title: "Trigger: Scheduler"
+description: "Run workflows without contacts on fixed schedules: daily, weekly, monthly, or with cron expressions."
+icon: "clock"
+---
+
+The **Scheduler** trigger starts a workflow at the times you define, without enrolling any contacts. It's perfect for recurring operational tasks: daily summaries, weekly reports, spreadsheet syncs, team alerts, or webhook calls.
+
+All runs follow your **account's time zone**, and before publishing you can see when the next ones will be.
+
+## Benefits
+
+- **Clock-based automation:** hourly, daily, weekly, monthly, on a specific date, or with a cron expression.
+- **No contacts:** ideal for internal tasks. Actions that require a contact are skipped automatically to avoid errors.
+- **Respects your time zone:** your reports and processes always run at the same local time.
+- **Built-in controls:** **Skip weekends** and **Stop on** (end date) to fit your work calendar.
+- **Safe publishing:** with **Check trigger schedule** you see the next five runs before turning it on.
+- **Ready for integrations:** combine it with webhooks, Google Sheets, Airtable, Slack, internal notifications, custom values, and task creation.
+
+## How to set it up
+
+<Steps>
+  <Step title="Open the workflow">
+    Go to **Automation → Workflows** and create a new workflow or open an existing one.
+  </Step>
+  <Step title="Add the trigger">
+    Click **Add trigger** and choose **Scheduler**.
+  </Step>
+  <Step title="Choose the interval type">
+    - **Custom:** the nth weekday of the month, for example the second Friday or the fourth Monday. Supports several times.
+    - **Daily:** once or several times a day.
+    - **Weekly:** you choose the days of the week and the time.
+    - **Monthly:** a day from 1 to 31, or the **Last** day of the month, and the time.
+    - **Every N days:** for example, every 2 days at 9:00.
+    - **One-time date and time:** runs only once.
+    - **Advanced (cron):** for complex schedules.
+  </Step>
+  <Step title="Set the time or times">
+    Indicate when it should run based on the chosen interval.
+  </Step>
+  <Step title="Adjust the advanced settings (optional)">
+    Under **Advanced settings**, turn on **Skip weekends** and set **Stop on** if you want an end date.
+  </Step>
+  <Step title="Review the schedule">
+    Click **Check trigger schedule** to see the next five runs and confirm the frequency is right.
+  </Step>
+  <Step title="Add actions and publish">
+    Add actions that don't depend on a contact and publish the workflow. From then on, it will run at the configured times.
+  </Step>
+</Steps>
+
+## Advanced scheduling with cron
+
+If the preset intervals aren't enough, use a cron expression in the standard five-field format: minute, hour, day of the month, month, and day of the week. It supports lists, ranges, and steps.
+
+```text
+0 9 * * 1       Every Monday at 9:00
+30 14 1 * *     On day 1 of each month at 14:30
+0 */2 * * *     Every 2 hours
+```
+
+<Note>
+  Expressions that run more than once per hour aren't allowed.
+</Note>
+
+## Skip weekends and end date
+
+- **Skip weekends:** removes Saturday and Sunday runs in daily, weekly, and every-N-days intervals, and in cron expressions that include weekends.
+- **Stop on:** sets a date and time after which there will be no more runs.
+
+Both options are reflected immediately in the preview of the next five runs.
+
+## Compatible actions
+
+Since the scheduler doesn't enroll contacts, actions that need one don't run. The workflow continues with the next compatible step.
+
+| Work well | Are skipped |
+| --- | --- |
+| Outbound webhook and custom webhook | Any action aimed at a contact, such as sending the contact an SMS |
+| Google Sheets and Airtable | |
+| Slack | |
+| Internal email or SMS to your team | |
+| Update custom values | |
+| Create task | |
+
+Skipped steps are noted in the execution logs. Later steps run if they don't require contact data.
+
+## Usage examples
+
+- **Update data:** sync Airtable records every 4 hours.
+- **Periodic reports:** send a daily summary or weekly report by email or Slack.
+- **Team reminders:** a notice every morning at 8:00.
+- **Maintenance tasks:** overnight data cleanup or syncs with Google Sheets, Asana, or Slack.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does the scheduler enroll contacts?">
+    No. It's a contactless trigger. Steps that require a contact are skipped and execution continues with the next compatible step.
+  </Accordion>
+  <Accordion title="Does it make up missed runs?">
+    No. It only runs at future times while the workflow is published. Past runs aren't triggered retroactively.
+  </Accordion>
+  <Accordion title="Can I schedule several times on the same day?">
+    Yes. The Daily and Custom intervals support several times.
+  </Accordion>
+  <Accordion title="How does Skip weekends work?">
+    It automatically removes Saturday and Sunday runs. The preview reflects it instantly.
+  </Accordion>
+  <Accordion title="What does Stop on do?">
+    It sets the final date and time after which it no longer runs.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Airtable in workflows" icon="table" href="/en/automatizaciones/airtable-en-flujos-de-trabajo">
+    Create and update Airtable records from your workflows.
+  </Card>
+  <Card title="Execution logs and enrollment history" icon="list-check" href="/automatizaciones/registros-de-ejecucion-e-historial-de-inscripcion">
+    Check which steps ran and which were skipped.
+  </Card>
+</CardGroup>

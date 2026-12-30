@@ -1,0 +1,112 @@
+---
+title: "Trigger: Inbound webhook"
+description: "Receive data from other apps at a unique URL to start workflows and use that data in your actions."
+icon: "plug"
+---
+
+The **Inbound webhook** trigger gives your workflow a unique URL that other systems can send data to. When something happens in another tool (a sale in your online store, a support ticket, an event registration), that tool sends an HTTP request to the URL and your workflow starts instantly with that data. This way you connect Chateea to almost any app without copying information by hand.
+
+<Note>
+  **Inbound webhook** is a premium trigger: each execution is deducted from your account wallet. Check current rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios).
+</Note>
+
+## Ideas for use
+
+| Case | What the other system sends | What your workflow does |
+| --- | --- | --- |
+| **Online store orders** | Name, email, phone, and order value | Creates or updates the contact and saves the order in their record |
+| **Support ticket system** | Customer email, ticket title, and description | Links the ticket to the contact so your team sees it in Chateea |
+| **Event registration** | Attendee details and event name | Creates or updates the contact and sends them the event information |
+| **External forms** | Prospect name, email, and phone | Creates the prospect and alerts sales for quick follow-up |
+
+## Set up the trigger
+
+<Steps>
+  <Step title="Add the trigger and copy the URL">
+    In **Automation → Workflows**, open or create a workflow, click **Add trigger**, and choose **Inbound webhook**. Copy the webhook URL that appears and paste it into the app or system that will send the data.
+  </Step>
+  <Step title="Send a test request">
+    From your app, send data to the URL with a supported method (**POST**, **GET**, or **PUT**). Then click **Test trigger**.
+  </Step>
+  <Step title="Choose the mapping reference">
+    Chateea shows you the requests received; the most recent one always appears at the top and with **Load more** you see earlier ones. To find yours, copy the ID returned in the request response and search for it in the list. Select the correct reference, check that the data body is what you expect, and save the trigger.
+  </Step>
+  <Step title="Create or update the contact (optional)">
+    When you save, the workflow takes you to the **Create or update contact** action. Map the fields that arrived in the webhook to the contact fields. To create or find a contact you need to send an **email or a phone number**. If your data includes neither, delete this action and the workflow will keep working without a contact.
+  </Step>
+</Steps>
+
+The reference you save works as a sample of your data structure. Thanks to it, each received field appears as a custom value you can use in the rest of the workflow, just like a contact field.
+
+## Use the data in the workflow
+
+Once the trigger is saved, the webhook data is available in all actions:
+
+- **In messages:** insert the values into the text of an email, SMS, or WhatsApp, for example to confirm the order number.
+- **In If/Else conditions:** create branches based on a received value, such as the order amount or ticket type.
+- **In other actions:** send them to Google Sheets, Slack, or another webhook.
+
+## Workflows without a contact
+
+The workflow can run without any associated contact. This lets you send any type of data and use it in actions that don’t depend on a contact, such as **Custom webhook**, **Google Sheets**, **Slack**, AI actions, and internal tools.
+
+Examples:
+
+- Receive order data, add it to a Google Sheets spreadsheet, classify it with a condition based on the amount, and send an alert to Slack.
+- Receive a contact ID and use the **Find contact** action to bring their data into the workflow when you need it.
+
+## Format requirements
+
+- Always use a supported method: **POST**, **GET**, or **PUT**.
+- Send the data as a **JSON** object. It’s the only supported format.
+- Keys must be a single word, without spaces. Use formats such as `camelCase` or `snake_case` (for example, `orderTotal` or `order_total`, not `order total`).
+- If you want to create or update a contact, include their email or phone number in the data.
+- Lists or arrays that arrive in the webhook can be used in supported text fields. When you choose a list in the custom value picker, a formatter opens where you choose which field to extract and how to display the values.
+
+Example of valid data:
+
+```json
+{
+  "first_name": "Ana",
+  "email": "ana@ejemplo.com",
+  "phone": "+525512345678",
+  "order_total": 1250,
+  "items": [
+    { "name": "Crema facial", "qty": 2 },
+    { "name": "Protector solar", "qty": 1 }
+  ]
+}
+```
+
+## Best practices and security
+
+- **If your data structure changes**, select the mapping reference in the trigger again so new or renamed fields are available in the other actions.
+- **If your URL is leaked** or you receive unwanted requests, delete the trigger and add a new one. A different URL will be generated; update it in your integrations. From then on, requests to the old URL will no longer enter the workflow.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Which HTTP methods does it accept?">
+    **POST**, **GET**, and **PUT**.
+  </Accordion>
+  <Accordion title="Can I send data in a format other than JSON?">
+    No. Data must be sent as a JSON object.
+  </Accordion>
+  <Accordion title="Is it required to send an email or phone?">
+    Only if you want to create, update, or find a contact with the **Create or update contact** action. If the workflow works without a contact, they’re not needed.
+  </Accordion>
+  <Accordion title="I can’t find my request in the reference list">
+    The most recent one appears at the top. Use **Load more** and search with the ID returned in your request’s response.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Workflow troubleshooting" icon="circle-question" href="/automatizaciones/solucion-de-problemas">
+    What to check when a workflow doesn’t behave as you expect.
+  </Card>
+  <Card title="Slack action" icon="slack" href="/en/automatizaciones/accion-workflow-premium-de-slack">
+    Send alerts to Slack from your workflows.
+  </Card>
+</CardGroup>

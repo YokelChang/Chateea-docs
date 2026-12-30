@@ -1,0 +1,150 @@
+---
+title: "Campos condicionais em oportunidades"
+description: "Mostre ou torne obrigatórios campos de oportunidade conforme o pipeline, a etapa, o status ou outros valores."
+icon: "sliders"
+---
+
+Os campos condicionais permitem decidir quais campos de uma oportunidade são exibidos e quais são obrigatórios conforme o pipeline, a etapa, o status ou outros valores. Assim o formulário da oportunidade mostra apenas o que importa em cada momento e sua equipe registra a informação certa no ponto adequado do processo de venda. Por exemplo, você pode mostrar os campos de integração quando um negócio é ganho, ou exigir os dados da proposta quando ele chega à etapa **Proposta enviada**.
+
+## Como funcionam as regras
+
+Cada regra condicional tem duas partes:
+
+- **Gatilhos:** as condições que ativam a regra.
+- **Resultados:** os campos ou pastas que são exibidos ou se tornam obrigatórios quando as condições são cumpridas.
+
+| Gatilhos disponíveis | Resultados disponíveis |
+| --- | --- |
+| Pipeline | **Mostrar campo:** mostra um campo específico |
+| Etapa do pipeline | **Mostrar pasta:** mostra uma pasta inteira de campos |
+| Status | **Tornar obrigatório:** exige o preenchimento de um campo visível antes de salvar |
+| Campos de menu suspenso | |
+| Campos de seleção única (botão de opção) | |
+| Caixas de seleção | |
+| Campos de seleção múltipla | |
+
+## Ativar a função
+
+Se você ainda não a tem ativa:
+
+1. Vá em **Configurações → Labs**.
+2. Encontre **Mostrar e exigir campos de oportunidade de forma condicional** (Show & Require Opportunity Fields Conditionally).
+3. Ative-a para a sua conta.
+
+Ativá-la não muda nada nos seus formulários atuais. O comportamento condicional começa quando um administrador cria e salva a primeira regra.
+
+## Criar uma regra condicional
+
+<Steps>
+  <Step title="Abra as regras condicionais">
+    Vá em **Configurações → Campos personalizados**, selecione **Oportunidade** e abra a aba **Regras condicionais**.
+  </Step>
+  <Step title="Crie a regra">
+    Clique em **Criar regra condicional**.
+  </Step>
+  <Step title="Defina o gatilho">
+    Escolha o campo que ativará a regra, o operador e o valor. Adicione mais condições se precisar e una-as com **E** ou **OU**.
+  </Step>
+  <Step title="Adicione os resultados">
+    Inclua um ou mais resultados: **Mostrar campo**, **Mostrar pasta** ou **Tornar obrigatório**, e escolha os campos ou pastas afetados.
+  </Step>
+  <Step title="Revise e salve">
+    Confira o comportamento na pré-visualização ao vivo e clique em **Salvar regra**. A regra é ativada assim que você a salva.
+  </Step>
+</Steps>
+
+## Condições E / OU
+
+Use **E** quando todas as condições precisam ser cumpridas:
+
+- Pipeline é **Vendas**
+- **E** Etapa é **Fechado**
+
+Use **OU** quando basta que uma seja cumprida:
+
+- Etapa é **Proposta enviada**
+- **OU** Etapa é **Fechado**
+
+Antes de salvar, confira a pré-visualização para confirmar que a regra faz o que você espera.
+
+## Mostrar campos e pastas
+
+Os campos e pastas incluídos em um resultado **Mostrar** ficam **ocultos por padrão** e só aparecem quando as condições da regra são cumpridas. Os campos que não fazem parte de nenhuma regra de mostrar continuam visíveis como sempre.
+
+## Tornar campos obrigatórios
+
+O resultado **Tornar obrigatório** exige o preenchimento de um campo visível antes de salvar a oportunidade.
+
+Exemplo:
+
+- **Gatilho:** Etapa é **Fechado**.
+- **Resultados:** tornar obrigatórios **Valor da proposta**, **Data estimada de fechamento** e **Pessoa que decide**.
+
+Quando alguém mover uma oportunidade para **Fechado**, precisará preencher esses campos para salvar a alteração.
+
+<Warning>
+Tornar um campo obrigatório não o mostra automaticamente. Se esse campo também for controlado por uma regra de mostrar, garanta que as condições de visibilidade sejam cumpridas no mesmo momento em que ele precisa ser obrigatório.
+</Warning>
+
+## Gerenciar as regras existentes
+
+Vá em **Configurações → Campos personalizados → Oportunidade → Regras condicionais**. Ali você pode ver os gatilhos e resultados de cada regra, buscar regras, editá-las, excluí-las ou criar novas. As alterações são aplicadas assim que você salva.
+
+Você também pode gerenciar as regras de um pipeline específico pela lista de pipelines:
+
+1. Vá em **Configurações → Oportunidades e pipelines**.
+2. Encontre o pipeline e abra o menu **Ações** dele.
+3. Selecione **Gerenciar regras condicionais**.
+4. Crie ou atualize a regra, confira a pré-visualização e clique em **Salvar regra**.
+
+## Observações e limites importantes
+
+- Somente os administradores podem criar, editar ou excluir regras condicionais.
+- As regras são configuradas por conta.
+- Funcionam ao criar, editar ou editar em massa oportunidades, tanto na web quanto no aplicativo móvel.
+- Os campos ocultos **mantêm o valor**: ocultar um campo não apaga nem altera os dados dele.
+- Os campos ocultos não são validados como obrigatórios enquanto estiverem ocultos.
+- Se várias regras se aplicarem ao mesmo tempo, os campos obrigatórios delas se somam.
+- A validação condicional **não se aplica** às atualizações feitas pela API pública nem por fluxos de trabalho.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que um campo continua visível mesmo sem as condições serem cumpridas?">
+    Um campo só fica oculto por padrão se estiver incluído em um resultado **Mostrar campo** ou **Mostrar pasta**. Se ele não fizer parte de nenhuma regra de mostrar, está sempre visível.
+  </Accordion>
+  <Accordion title="O que acontece com o valor de um campo quando ele é ocultado?">
+    Ele é mantido. Ocultar um campo não exclui nem modifica os dados dele.
+  </Accordion>
+  <Accordion title="O que acontece se várias regras se aplicarem à mesma oportunidade?">
+    Os resultados são combinados. Será preciso preencher todos os campos visíveis que qualquer uma dessas regras tornar obrigatórios.
+  </Accordion>
+  <Accordion title="Por que um campo condicional não aparece?">
+    Verifique se:
+    - A função está ativada em **Labs**.
+    - A regra está salva.
+    - A oportunidade cumpre as condições do gatilho.
+    - O pipeline, a etapa, o status ou o valor corretos estão selecionados.
+    - O campo ou a pasta dele está incluído em um resultado **Mostrar**.
+  </Accordion>
+  <Accordion title="As regras se aplicam a alterações feitas pela API ou por fluxos de trabalho?">
+    Não. A validação é aplicada ao salvar pela web e pelo app móvel, mas não a atualizações pela API pública nem por fluxos de trabalho.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Campos personalizados de oportunidades" icon="table-list" href="/pt/oportunidades/campos-personalizados-de-oportunidades">
+    Crie os campos de que seu processo precisa.
+  </Card>
+  <Card title="Tipos avançados de campos personalizados" icon="sliders" href="/pt/oportunidades/tipos-avanzados-de-campos-personalizados">
+    Opções e formatos adicionais de campos.
+  </Card>
+  <Card title="Editar oportunidades" icon="pen-to-square" href="/pt/oportunidades/editar-oportunidades">
+    Atualize os dados dos seus negócios.
+  </Card>
+  <Card title="Edição em massa de oportunidades" icon="layer-group" href="/pt/oportunidades/edicion-masiva-de-oportunidades">
+    Altere várias oportunidades de uma vez.
+  </Card>
+</CardGroup>

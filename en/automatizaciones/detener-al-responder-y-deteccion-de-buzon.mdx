@@ -1,0 +1,78 @@
+---
+title: "Stop on response and voicemail detection"
+description: "How to combine Stop on Response with the Call action's voicemail detection to prioritize accuracy or speed."
+icon: "phone"
+---
+
+If your workflow makes automated calls, two settings decide what happens when you call a contact: **Stop on Response**, in the workflow settings, and **Disable Voicemail Detect**, inside the **Call** action. Combining them well lets you choose between **accuracy** (telling whether a person or voicemail answered) and **speed** (connecting the call faster).
+
+## What each setting does
+
+### Stop on Response
+
+This is a general setting for the whole workflow. When it's turned on, the contact automatically leaves the workflow if they respond to any communication sent from it: SMS, email, or call. This way you don't keep sending automated messages to someone who's already talking with you.
+
+### Disable Voicemail Detect
+
+This is an advanced setting of the **Call** action. It controls whether Chateea's phone system tries to identify if a person or voicemail answered the call. By default, detection is on.
+
+<Note>
+What your business does in the **Call** action doesn't affect **Stop on Response**. Your business is called first: if no one answers, the workflow continues; if you answer and then the contact doesn't, the workflow also continues. Only what happens with the contact (or their voicemail) counts.
+</Note>
+
+## Possible combinations
+
+| Stop on Response | Disable Voicemail Detect | Result |
+| --- | --- | --- |
+| On | On | The workflow **stops if the contact's voicemail answers**, because the system doesn't distinguish between a person and voicemail. Set the call timeout to **less than 20 seconds** so it doesn't reach voicemail. |
+| On | Off | The system detects voicemail, so a call that goes to voicemail **doesn't** count as a response and the contact stays in the workflow. |
+| Off | Off | The workflow continues whether the contact answers or voicemail picks up. Connecting is a bit slower, because voicemail detection is on. |
+| Off | On | The workflow continues whether the contact answers or voicemail picks up. Connecting is a bit faster, because there's no voicemail detection. |
+
+## Which combination to choose
+
+- **You want the workflow to stop only when a person answers:** turn on **Stop on Response** and keep voicemail detection active (don't check **Disable Voicemail Detect**).
+- **You want the fastest possible connection and don't use Stop on Response:** check **Disable Voicemail Detect**.
+- **You need Stop on Response and also a fast connection:** turn off detection, but lower the call timeout to less than 20 seconds to keep voicemail from answering.
+
+## Where to set them up
+
+<Steps>
+<Step title="Stop on Response">
+Open your workflow in **Automation → Workflows**, go to the workflow's **Settings** tab, and turn **Stop on Response** on or off.
+</Step>
+<Step title="Voicemail detection">
+In the builder, open the **Call** action, go to the advanced options, and check or uncheck **Disable Voicemail Detect**. You can also adjust the **call timeout** there.
+</Step>
+<Step title="Save and publish">
+Save the action and publish the workflow. Make a test call to your own number to confirm the behavior.
+</Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Why does my workflow stop after a call even though no one answered?">
+This usually happens when **Stop on Response** is turned on in the workflow and **Disable Voicemail Detect** is checked in the **Call** action. If the call goes to voicemail, the system treats it as a response and stops the workflow. To avoid this, set that action's timeout to 20 seconds or less.
+</Accordion>
+<Accordion title="Why is there a short delay when connecting with detection turned on?">
+With detection on (the default), the system waits a few seconds after the call is answered to analyze the audio and tell a person apart from a recorded greeting. That analysis causes the brief delay.
+</Accordion>
+<Accordion title="What timeout is recommended to avoid voicemail?">
+About 20 seconds. Most phone carriers let the phone ring for more than 20 seconds before forwarding the call to voicemail.
+</Accordion>
+<Accordion title="Does Stop on Response apply to manual calls from Conversations?">
+No. It only applies to automated actions sent from that workflow. Manual communications or those from other workflows don't trigger it.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Workflow troubleshooting" icon="circle-question" href="/automatizaciones/solucion-de-problemas">
+Fix the most common problems in your automations.
+</Card>
+<Card title="How workflows work" icon="diagram-project" href="/automatizaciones/introduccion">
+Review the basics of triggers and actions.
+</Card>
+</CardGroup>

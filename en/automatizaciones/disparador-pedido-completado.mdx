@@ -1,0 +1,106 @@
+---
+title: "Trigger: Order fulfilled in e-commerce stores"
+description: "Send shipping notices and automate follow-up as soon as an order from your store or Shopify is fulfilled."
+icon: "truck"
+---
+
+The **Order Fulfilled** trigger starts a workflow when an order's status changes to **Fulfilled** (shipped or ready for delivery). It works with orders from your Chateea store, external stores like Shopify, and shipping connectors like Shippo or ShipStation. So you have a single automation point for everything that happens when a product leaves your warehouse.
+
+## Benefits
+
+- **A complete customer experience:** send the shipping notice the moment the order is fulfilled.
+- **Less manual work:** update your CRM, inventory, or accounting automatically.
+- **Segmentation by shipping data:** cart value, products, carrier, tracking number.
+- **Several stores, one trigger:** covers your Chateea store and external sources like Shopify.
+
+## Order sources
+
+| Source | What it includes |
+| --- | --- |
+| Store | Orders created in your Chateea store. |
+| External | Orders synced from third-party stores (today, Shopify). |
+
+Shipping events coming from Shippo, ShipStation, and other connected shipping tools also fire this trigger, no matter where the labels are created.
+
+<Note>
+  The old Shopify-only trigger now appears as **Shopify Order Fulfilled (retiring soon)**. Your current workflows keep working, but for new automations use **E-commerce stores → Order Fulfilled**, which also offers all the filters.
+</Note>
+
+## How to set it up
+
+<Steps>
+  <Step title="Open your workflows">
+    Go to **Automation → Workflows** and click **Create workflow**, or open the workflow you want to update.
+  </Step>
+  <Step title="Add the trigger">
+    Click **Add trigger**, scroll down to **E-commerce stores**, and select **Order Fulfilled**.
+  </Step>
+  <Step title="Name it">
+    Use a clear name, for example “Order fulfilled: store and Shopify”. It will help in workflows with several entry points.
+  </Step>
+  <Step title="Add filters">
+    Under **Filters**, click **Add filters** and choose the conditions you need (see the table below). This avoids unnecessary enrollments and makes your messages more relevant.
+  </Step>
+  <Step title="Save the trigger">
+    Check the name and filters and click **Save trigger**.
+  </Step>
+  <Step title="Add actions, publish, and test">
+    Add your post-shipping actions, publish the workflow, and test it by fulfilling a test order in your store or in Shopify. If you expect several shipments per order, turn on **Allow multiple**.
+  </Step>
+</Steps>
+
+### Available filters
+
+| Filter | How to use it |
+| --- | --- |
+| Cart value | Choose an operator like **Greater than** or **Between** and the amount. Useful for giving large orders VIP treatment. |
+| Fulfilled products | **Contains any** to include specific products or **Is none of** to exclude them. It's based on what was actually shipped, not just what was ordered. |
+| Order source | **Store** or **External**. |
+| Order sub-source | If the source is External, limit it to a platform like **Shopify**. |
+| Carrier | **Contains phrase** (type the name and press **Enter**) or **Is not empty**. Useful for tailoring the message by FedEx, UPS, USPS, etc. |
+| Tracking number | **Is not empty** so the workflow only runs once a tracking number exists. |
+
+<Tip>
+  Use the **Tracking number: Is not empty** filter so you don't send notices too early. That way your customer always gets a message with useful information to track their package.
+</Tip>
+
+## Action ideas
+
+- Send an email, SMS, or WhatsApp with the tracking link.
+- Move the customer to a “Shipped” stage in your pipeline.
+- Alert the warehouse's Slack channel.
+- Schedule a review request a few days after the estimated delivery.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does it fire on partial shipments?">
+    Yes. Every time a group of products is marked as fulfilled, the workflow runs. Use filters to control duplicates.
+  </Accordion>
+  <Accordion title="Will my old Shopify workflows stop working?">
+    No. They keep working, but we recommend moving them before the old trigger is retired.
+  </Accordion>
+  <Accordion title="Can I wait until the tracking number is available?">
+    Yes. Add a wait action until the tracking link is not empty, or a wait of a few minutes after the trigger.
+  </Accordion>
+  <Accordion title="How do I avoid duplicate notices on split shipments?">
+    Use the **Tracking number** filter with **Is not empty** so only shipments with a new tracking number fire it.
+  </Accordion>
+  <Accordion title="Does marking an order as Delivered fire the workflow again?">
+    No. This trigger only fires when the status changes to Fulfilled. For delivery, use other triggers.
+  </Accordion>
+  <Accordion title="Is it compatible with WooCommerce?">
+    Not yet. New platforms will appear in the sub-source filters as they're integrated.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Abandoned checkout" icon="cart-shopping" href="/en/automatizaciones/disparador-checkout-abandonado">
+    Recover sales from unpaid carts.
+  </Card>
+  <Card title="Product review submitted" icon="star" href="/en/automatizaciones/disparador-resena-de-producto-enviada">
+    React to your customers' opinions.
+  </Card>
+</CardGroup>

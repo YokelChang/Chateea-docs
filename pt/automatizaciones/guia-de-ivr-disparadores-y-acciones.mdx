@@ -1,0 +1,177 @@
+---
+title: "Guia de URA (IVR): gatilhos e ações"
+description: "Crie um menu telefônico automático com fluxos de trabalho: saudação, opções pelo teclado, transferências e correio de voz."
+icon: "phone-volume"
+---
+
+Uma **URA** (IVR, resposta de voz interativa) é um menu telefônico automático: cumprimenta quem liga com uma mensagem gravada ou de texto para voz, pede que a pessoa digite uma opção e a direciona para a área certa, para um correio de voz ou para outra ação, sem que ninguém da equipe precise atender primeiro. Na Chateea, a URA é construída com fluxos de trabalho, usando um gatilho e ações específicas para ligações.
+
+Este guia explica as peças da URA e duas formas de montá-la: com a receita pronta ou do zero.
+
+## Peças de uma URA
+
+| Componente | Função | Exemplo |
+| --- | --- | --- |
+| **Gatilho Iniciar URA** | Ativa a URA quando entra uma ligação em um número atribuído. | Um cliente liga para o seu número e o fluxo começa. |
+| **Ação Falar ou reproduzir mensagem** | Reproduz um áudio ou uma mensagem de texto para voz. | “Boas-vindas à Nome da empresa. Digite 1 para vendas ou 2 para suporte.” |
+| **Ação Coletar dados na ligação** | Capta as teclas que quem liga digita. | O cliente digita 1 ou 2. |
+| **Condição pela tecla digitada** | Envia a ligação por um caminho ou outro conforme a opção. | Se digitar 1, vai para vendas; se digitar 2, para o suporte. |
+| **Ação Conectar ligação** | Transfere para um usuário, uma área ou um número externo. | Depois de digitar 1, a ligação passa para um vendedor. |
+| **Ação Gravar correio de voz** | Permite deixar um recado se ninguém puder atender. | Se não houver ninguém disponível, oferece deixar um recado. |
+| **Condição pelo status da ligação** | Decide o que fazer conforme a ligação foi atendida, perdida ou desligada. | Se ninguém atender, reproduz uma mensagem e oferece retornar a ligação. |
+
+## Vantagens
+
+- **Melhor gestão de ligações:** cada pessoa chega à área certa e espera menos.
+- **Mais eficiência:** sua equipe deixa de filtrar ligações na mão.
+- **Disponível 24/7:** atende consultas mesmo fora do horário comercial.
+- **Interações sob medida:** texto para voz, roteamento, correio de voz e coleta de dados conforme o que cada pessoa digitar.
+- **Integrado às suas automações:** dispare acompanhamentos, agendamentos ou tags a partir do mesmo fluxo.
+
+## Método 1: usar a receita de URA (mais rápido)
+
+<Steps>
+  <Step title="Crie o fluxo a partir de uma receita">
+    Vá em **Automação**, clique em **Criar fluxo** e escolha **Selecionar uma receita**. Escolha a receita de **URA (IVR)**, que já inclui o gatilho, as ações e a lógica de roteamento.
+  </Step>
+  <Step title="Escolha o número de telefone">
+    No gatilho, selecione o número ou os números que a URA vai usar. Se o número não for atribuído, a URA não funcionará.
+  </Step>
+  <Step title="Personalize as mensagens">
+    Mude o texto para voz ou envie seus próprios áudios para a saudação, as opções do menu e as instruções.
+  </Step>
+  <Step title="Ajuste o roteamento">
+    Revise as condições de cada tecla para que cada opção leve à área, pessoa ou correio de voz corretos.
+  </Step>
+  <Step title="Salve e publique">
+    Salve o fluxo e publique para ativar a URA.
+  </Step>
+</Steps>
+
+## Método 2: criar a URA do zero
+
+<Steps>
+  <Step title="Abra o construtor">
+    Vá em **Automação**, clique em **+ Criar fluxo** e escolha **Começar do zero**.
+  </Step>
+  <Step title="Adicione o gatilho Iniciar URA">
+    Clique em **+ Adicionar gatilho** e procure **Iniciar URA** (Start IVR).
+  </Step>
+  <Step title="Atribua o número">
+    Nas configurações do gatilho, escolha o número de telefone da URA e clique em **Salvar**. Cada número só pode estar atribuído a um fluxo de URA por vez.
+  </Step>
+  <Step title="Configure as ações">
+    Adicione as ações de URA descritas abaixo e conecte-as com condições conforme o que quem liga digitar.
+  </Step>
+  <Step title="Salve e publique">
+    Teste ligando para o seu número e publique o fluxo.
+  </Step>
+</Steps>
+
+## Ações de URA
+
+### Coletar dados na ligação
+
+Capta as teclas que quem liga digita para navegar pelo menu. Opções:
+
+- **Falar ou reproduzir mensagem:** escolha **Falar mensagem** para escrever um texto que será convertido em voz, ou **Reproduzir mensagem** para enviar um áudio. Por exemplo: “Digite 1 para consultar seu saldo ou 2 para falar com um atendente.”
+- **Texto a falar:** a mensagem ouvida antes de digitar.
+- **Idioma e voz:** com texto para voz, o idioma padrão é inglês (EUA), e você pode escolher voz masculina ou feminina.
+- **Número de repetições:** quantas vezes a mensagem se repete antes de parar de esperar resposta.
+
+**Condições de correspondência (Match Conditions).** Ao ativá-las, você cria uma ramificação para cada tecla:
+
+- **Nome da ramificação:** um rótulo descritivo, como “Digitou 1”.
+- **Ao pressionar a tecla:** a tecla que leva a essa ramificação.
+- **Ramificação Nenhuma:** o que acontece se a pessoa digitar uma tecla inválida, por exemplo repetir o menu ou passar para um agente.
+
+**Configurações avançadas:**
+
+| Opção | O que faz |
+| --- | --- |
+| **Parar de coletar depois de (segundos)** | Tempo máximo para digitar, entre 5 e 30 segundos. |
+| **Parar de coletar ao pressionar uma tecla** | Se estiver ativa, a coleta termina assim que uma tecla é digitada. Caso contrário, espera o limite de tempo ou de dígitos. |
+| **Parar de coletar depois de (dígitos)** | Quantos dígitos são esperados. Ao atingi-los, a resposta é enviada. |
+
+### Falar ou reproduzir mensagem
+
+Dá instruções ou informações com texto para voz ou com um áudio gravado.
+
+- **Falar ou reproduzir:** escreva o texto ou envie o arquivo de áudio.
+- **Formato recomendado:** use arquivos **.wav**; os **.mp3** nem sempre são compatíveis.
+- **Idioma:** o texto para voz está disponível em inglês (EUA).
+- **Voz:** masculina ou feminina.
+- **Número de repetições:** quantas vezes se repete antes de passar ao próximo passo (1 por padrão).
+
+<Tip>
+  Se o seu público fala português, grave suas mensagens em um arquivo .wav e use **Reproduzir mensagem**. Assim, você controla o idioma, o sotaque e o tom da sua marca.
+</Tip>
+
+### Conectar ligação
+
+Transfere a ligação para quem for responsável.
+
+- **Conectar com:** escolha usuários da sua conta ou adicione um número personalizado externo. Você pode adicionar até **10 números** para que a ligação toque em várias linhas.
+- **Detectar correio de voz:** identifica se quem atendeu foi uma pessoa ou um correio de voz. Pode adicionar um pequeno atraso e gerar cobranças adicionais.
+- **Gravar ligação:** grava a ligação conectada para controle de qualidade ou conformidade.
+- **Tempo de espera (segundos):** quanto esperar que atendam antes de redirecionar ou encerrar. Por padrão 10 segundos; aceita de 1 a 600.
+- **Limite de tempo (segundos):** duração máxima da ligação conectada. Por padrão não há limite; você pode definir até 24 horas.
+
+### Encerrar ligação
+
+Encerra a ligação da URA. Por padrão, termina imediatamente, mas você pode ativar **Adicionar instruções de voz** para falar ou reproduzir uma mensagem de encerramento antes de desligar (com as mesmas opções de texto, áudio .wav, voz e repetições).
+
+### Gravar correio de voz
+
+Permite que quem liga deixe um recado quando ninguém puder atender.
+
+| Opção | O que faz |
+| --- | --- |
+| **Tocar bipe** | Toca um bipe para indicar que a gravação começou. |
+| **Parar de gravar após (segundos de silêncio)** | Encerra a gravação depois desse silêncio. Por padrão 5 segundos. |
+| **Parar de gravar ao pressionar uma tecla** | Permite terminar digitando 0 a 9, asterisco ou jogo da velha. Por padrão não há tecla atribuída. |
+| **Duração máxima** | Entre 1 e 14.400 segundos (4 horas). Por padrão 3.600 segundos (1 hora). |
+| **Adicionar instruções de voz** | Reproduz uma mensagem antes de começar a gravar. |
+
+## Ramificações com a condição Se/Senão
+
+Além das condições de correspondência, você pode usar uma **Condição Se/Senão** com **Coletar dados na ligação** como origem:
+
+1. Adicione **Coletar dados na ligação** com uma mensagem como “Digite 1 para serviços ou 2 para marcar um agendamento.”
+2. Adicione uma **Condição Se/Senão** e escolha a resposta da URA como origem da condição.
+3. Defina os caminhos: se digitar 1, reproduza informações de serviços; se digitar 2, conecte com um agente para agendar.
+4. Prepare uma alternativa para quando a pessoa não digitar nada: repetir a mensagem ou enviar ao correio de voz.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O que acontece se a pessoa desligar no meio da URA?">
+    O contato continua avançando pelo fluxo, mas as ações próprias da URA (como transferências ou gravações de correio de voz) são ignoradas. As demais ações, como adicionar tags ou enviar mensagens de acompanhamento, são executadas normalmente.
+  </Accordion>
+  <Accordion title="Posso usar o mesmo número em vários fluxos de URA?">
+    Não. Cada número de telefone só pode estar atribuído a um fluxo de URA por vez.
+  </Accordion>
+  <Accordion title="Posso transferir ligações para números externos?">
+    Sim. A ação Conectar ligação permite transferir para usuários da sua conta ou para números externos.
+  </Accordion>
+  <Accordion title="O que acontece se a pessoa não digitar a tempo?">
+    Configure o tempo de espera em Coletar dados na ligação e defina uma alternativa: repetir a mensagem ou enviar a ligação ao correio de voz.
+  </Accordion>
+  <Accordion title="Onde encontro as gravações do correio de voz?">
+    Em **Conversas**, onde você pode ouvi-las, baixá-las e gerenciá-las.
+  </Accordion>
+  <Accordion title="Posso fazer transferências cegas ou assistidas dentro de uma ligação de URA?">
+    Não. Quando uma ligação de URA é direcionada ao aplicativo web, as transferências cegas e assistidas não estão disponíveis.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Ação Encerrar ligação da URA" icon="phone-slash" href="/pt/automatizaciones/accion-finalizar-llamada-ivr">
+    Como encerrar as ligações da URA com uma mensagem final.
+  </Card>
+  <Card title="Receber ligações da URA no app" icon="mobile" href="/automatizaciones/recibir-llamadas-ivr-en-la-app">
+    Atenda no aplicativo as ligações que chegam da sua URA.
+  </Card>
+</CardGroup>

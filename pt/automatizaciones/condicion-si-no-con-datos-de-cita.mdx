@@ -1,0 +1,127 @@
+---
+title: "Condição Se/Senão com dados do agendamento"
+description: "Divida seus fluxos de agendamentos conforme o agendamento foi reagendado ou conforme a data de início ou de término."
+icon: "calendar-check"
+---
+
+Nos fluxos ativados por um agendamento, a ação **Se/Senão** (If/Else) inclui a opção **Agendamento**. Com ela, você pode dividir o fluxo conforme o agendamento foi reagendado ou conforme a data de início ou de término. Assim você envia um acompanhamento diferente a quem mudou o horário, um lembrete a quem tem compromisso amanhã ou uma oferta a quem já foi atendido.
+
+## Filtros disponíveis
+
+| Filtro | O que avalia |
+| --- | --- |
+| **Reagendado** | Se o agendamento foi reagendado nesta execução do fluxo. |
+| **Data de início** | Quando o agendamento começa. |
+| **Data de término** | Quando o agendamento termina. |
+
+<Note>
+  A opção **Agendamento** só aparece se o fluxo usa um destes gatilhos:
+  - **Agendamento feito pelo cliente** (Customer Booked Appointment): quando um novo agendamento é marcado.
+  - **Status do agendamento** (Appointment Status): quando o status de um agendamento muda, por exemplo, para "não compareceu" ou "cancelado".
+</Note>
+
+## Para que serve
+
+- **Acompanhamentos precisos:** envie uma mensagem diferente a quem reagendou.
+- **Recuperar faltas:** separe quem agendou e não compareceu para entrar em contato de novo.
+- **Mensagens conforme a data:** lembretes antes do agendamento ou acompanhamentos depois que ele termina.
+- **Promoções com prazo:** aja conforme a data do agendamento em campanhas por tempo limitado.
+
+## Como configurar
+
+<Steps>
+  <Step title="Abra o fluxo">
+    Vá em **Automação → Fluxos de trabalho** e crie um fluxo novo ou abra um existente.
+  </Step>
+  <Step title="Configure o gatilho">
+    Escolha **Agendamento feito pelo cliente** ou **Status do agendamento** como gatilho.
+  </Step>
+  <Step title="Adicione a condição">
+    Clique em **+** para adicionar uma ação e escolha **Se/Senão** (If/Else).
+  </Step>
+  <Step title="Dê um nome claro">
+    Em **Nome da ação**, troque o nome padrão ("Condição") por uma pergunta que explique o que é avaliado. Por exemplo: "O cliente reagendou?".
+  </Step>
+  <Step title="Escolha Criar a sua">
+    No menu suspenso de receitas de cenário, escolha **Criar a sua** (Build Your Own) para ter controle total sobre a condição.
+  </Step>
+  <Step title="Nomeie as ramificações">
+    Dê a cada ramificação um nome que descreva o resultado, por exemplo, "Reagendado" e "Não reagendado".
+  </Step>
+  <Step title="Selecione Agendamento e configure o filtro">
+    Escolha a opção **Agendamento** e depois o filtro necessário: **Reagendado**, **Data de início** ou **Data de término**. Para criar mais condições, clique em **+ Adicionar ramificação**.
+  </Step>
+</Steps>
+
+### Exemplos de nomes para a condição
+
+| Filtro | Nome sugerido |
+| --- | --- |
+| Reagendado | "O cliente reagendou?" |
+| Data de início | "O agendamento é daqui a mais de duas semanas?" |
+| Data de término | "O agendamento terminou há mais de 4 dias?" |
+
+## Filtro Reagendado
+
+Tem dois valores:
+
+- **Verdadeiro:** a ramificação é seguida quando o cliente mudou o horário. Útil para confirmar o novo horário ou perguntar se ele precisa de ajuda.
+- **Falso:** a ramificação é seguida quando o agendamento se mantém como foi marcado originalmente.
+
+Se um cliente reagendar várias vezes, a condição é avaliada com o status mais recente.
+
+## Filtros Data de início e Data de término
+
+Os dois funcionam igual: **Data de início** avalia quando o agendamento começa e **Data de término**, quando termina. Ao escolher um, aparecem dois menus suspensos.
+
+**Primeiro menu suspenso: operador**
+
+| Operador | O que faz |
+| --- | --- |
+| **É** | Corresponde a uma data exata. |
+| **Não é** | Aplica-se a todos os agendamentos, exceto os dessa data. |
+| **Está vazio** | Aplica-se se o agendamento não tem data. Útil para detectar reservas incompletas. |
+| **Não está vazio** | Aplica-se somente a agendamentos com data definida. |
+
+**Segundo menu suspenso: referência de tempo**
+
+| Opção | O que filtra |
+| --- | --- |
+| **Hoje** | Agendamentos de hoje. |
+| **Amanhã** | Agendamentos do dia seguinte. |
+| **Ontem** | Agendamentos do dia anterior. |
+| **Depois** | Agendamentos posteriores a uma data. |
+| **Antes** | Agendamentos anteriores a uma data. |
+| **Data** | Uma data específica que você escolhe manualmente. |
+
+<Tip>
+  Use **Data de início** para lembretes antes do agendamento e **Data de término** para acompanhamentos posteriores, como pedir uma avaliação ou enviar uma oferta de recompra.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que não vejo a opção Agendamento na condição Se/Senão?">
+    Ela só aparece se o fluxo usa o gatilho **Agendamento feito pelo cliente** ou **Status do agendamento**. Com outros gatilhos, não está disponível.
+  </Accordion>
+  <Accordion title="Posso usar vários filtros de agendamento na mesma condição?">
+    Não. Cada condição Se/Senão aceita um único filtro de agendamento. Se precisar de mais, adicione outras condições Se/Senão no fluxo.
+  </Accordion>
+  <Accordion title="O que acontece se o cliente reagendar várias vezes?">
+    A condição considera o status de reagendamento mais recente.
+  </Accordion>
+  <Accordion title="Posso combinar a opção Agendamento com outros filtros?">
+    Sim. Você pode adicionar outras condições, como dados do contato ou data e hora, junto à opção Agendamento para criar fluxos mais personalizados.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Como funcionam os fluxos" icon="diagram-project" href="/automatizaciones/introduccion">
+    Gatilhos, ações e condições.
+  </Card>
+  <Card title="Ação de divisão" icon="code-branch" href="/pt/automatizaciones/accion-dividida">
+    Distribua contatos entre vários caminhos.
+  </Card>
+</CardGroup>

@@ -1,0 +1,156 @@
+---
+title: "Ação Invocar agente do Agent Studio"
+description: "Execute um agente do Agent Studio a partir de um fluxo, envie contexto e use a resposta nas etapas seguintes."
+icon: "robot"
+---
+
+A ação **Invocar agente do Agent Studio** (Invoke Agent Studio Agent) executa um dos seus agentes de IA a partir de um fluxo de trabalho. O fluxo envia contexto ao agente, espera a resposta e continua com as próximas etapas usando esse resultado, sem precisar programar nada.
+
+É ideal quando uma automação precisa “pensar”: resumir uma conversa, qualificar um lead, redigir um texto, classificar uma solicitação ou retornar dados estruturados para decidir qual caminho o contato segue.
+
+## Para que serve
+
+- **Automação com critério:** o agente analisa as informações em um ponto específico do fluxo e a automação continua com a resposta dele.
+- **Manuseio flexível de dados:** você envia instruções no campo Mensagem, atribui dados do fluxo às variáveis do agente e reaproveita a resposta depois.
+- **Melhores próximos passos:** use o resultado em e-mails, notificações internas, atualizações de campos, condições Sim/Não ou webhooks.
+- **Decisões estruturadas:** se você pedir ao agente que responda em JSON, as ramificações e atualizações posteriores ficam mais confiáveis.
+- **Um mesmo padrão para muitos processos:** enriquecimento de leads, resumos, roteamento, preparação de acompanhamentos e atualização de registros.
+
+## Requisitos
+
+Antes de usar a ação, confirme o seguinte:
+
+- Sua conta tem o **Funcionário de IA** ativo, com acesso ao Agent Studio.
+- O agente está **publicado em Produção**. As versões em rascunho ou em testes (Staging) não aparecem no seletor da ação.
+- Seu usuário tem permissão para editar fluxos de trabalho e agentes de IA.
+
+<Info>
+  Crie o agente com o gatilho **Fluxos de trabalho** (Workflows) quando o objetivo for executá-lo por esta ação. Esse gatilho foi pensado para agentes iniciados a partir de um fluxo, o que facilita passar as entradas corretamente e receber a resposta para as etapas seguintes.
+</Info>
+
+## Passo 1: prepare o agente no Agent Studio
+
+<Steps>
+  <Step title="Abra o Agent Studio">
+    Entre no **Agent Studio** e clique em **Criar agente**, ou abra um agente existente.
+  </Step>
+  <Step title="Escolha o gatilho Fluxos de trabalho">
+    No painel de seleção de gatilho, escolha **Fluxos de trabalho**.
+  </Step>
+  <Step title="Configure o agente">
+    Defina as instruções, ferramentas e variáveis de entrada conforme os dados que você vai enviar pelo fluxo.
+  </Step>
+  <Step title="Teste">
+    Faça testes e confirme que o formato da resposta é o que o seu fluxo precisa (texto ou JSON).
+  </Step>
+  <Step title="Publique em Produção">
+    Clique em **Publicar em Produção**. Somente os agentes publicados em Produção ficam disponíveis na ação.
+  </Step>
+</Steps>
+
+## Passo 2: adicione a ação ao fluxo
+
+<Steps>
+  <Step title="Abra o fluxo">
+    Acesse **Automação → Fluxos de trabalho** e abra um fluxo existente ou crie um novo.
+  </Step>
+  <Step title="Adicione a ação">
+    Clique em **+ Adicionar ação** e, em **Agent Studio**, escolha **Invocar agente do Agent Studio**.
+  </Step>
+  <Step title="Dê um nome">
+    Escreva um **nome de ação** claro, por exemplo “Analisar mensagem do lead” ou “Resumo com IA”. Isso não muda o comportamento do agente, mas facilita ler e depurar o fluxo.
+  </Step>
+  <Step title="Selecione o agente">
+    Em **Selecionar agente** (obrigatório), escolha o agente que deve ser executado.
+  </Step>
+  <Step title="Escreva a mensagem">
+    Em **Mensagem** (opcional, mas recomendado), indique o que o agente deve fazer nesta etapa. Você pode usar campos de mesclagem, por exemplo: “Analise a última mensagem de `{{contact.name}}` e entregue um resumo breve com os próximos passos recomendados para a equipe de vendas.”
+  </Step>
+  <Step title="Atribua as variáveis de entrada">
+    Em **Variáveis de entrada**, atribua a cada variável do agente um valor do fluxo ou um texto fixo. As variáveis obrigatórias precisam ficar preenchidas.
+  </Step>
+  <Step title="Salve a saída">
+    Use **Salvar saída como** (Store Output As) se quiser guardar a resposta completa como um valor personalizado para as etapas seguintes.
+  </Step>
+  <Step title="Salve a ação">
+    Clique em **Salvar ação**.
+  </Step>
+</Steps>
+
+<Warning>
+  Se faltar alguma variável de entrada obrigatória, a ação pode falhar. Revise as atribuições antes de publicar o fluxo.
+</Warning>
+
+## Resumo da configuração
+
+| Campo | O que faz |
+| --- | --- |
+| **Agente** | O agente publicado em Produção que o fluxo vai executar. |
+| **Mensagem** | Instruções em texto livre para esta execução. Aceita campos de mesclagem. |
+| **Variáveis de entrada** | Atribuem dados do fluxo ou texto fixo às entradas nomeadas do agente. |
+| **Salvar saída como** | Guarda a resposta completa como valor personalizado para usar depois. |
+
+## Como usar a resposta do agente
+
+A resposta fica disponível para as etapas posteriores do fluxo. Usos comuns:
+
+- Salvar o resumo em um campo personalizado ou em uma observação.
+- Criar ramificações com uma **Condição Sim/Não** conforme os valores que o agente retornou.
+- Inserir a resposta em um e-mail, SMS, WhatsApp ou notificação interna.
+- Enviar a resposta completa para um webhook ou sistema externo.
+
+<Tip>
+  Retorne texto simples quando o resultado for para uma mensagem ou observação. Peça JSON estruturado quando for usá-lo em ramificações, atualizações de campos ou integrações.
+</Tip>
+
+## Boas práticas e casos de uso
+
+- Mantenha a mensagem curta e passe o contexto detalhado por variáveis.
+- Se usar vários agentes no mesmo fluxo, dê um nome diferente a cada ação.
+- Teste o formato de saída do agente antes de conectá-lo a etapas importantes.
+- Lembre-se de publicar em Produção cada alteração do agente para o fluxo usá-la.
+
+Exemplos: enriquecer um lead depois de um formulário, resumir uma conversa ao encerrá-la, classificar uma consulta de vendas, preparar notas de repasse para a equipe de atendimento ou enviar dados estruturados para outras ferramentas.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que meu agente não aparece no menu suspenso?">
+    Confirme que ele está publicado em Produção, que pertence à sua conta e que foi criado com o gatilho Fluxos de trabalho. Se você acabou de publicá-lo, atualize o construtor e abra a ação de novo.
+  </Accordion>
+  <Accordion title="Um fluxo pode chamar vários agentes?">
+    Sim. Você pode adicionar várias ações Invocar agente do Agent Studio no mesmo fluxo, uma depois da outra ou em ramificações diferentes.
+  </Accordion>
+  <Accordion title="O que acontece se o agente der erro?">
+    A ação falha e o erro aparece no registro de execução do fluxo. Se necessário, prepare a lógica do fluxo para tratar esses casos.
+  </Accordion>
+  <Accordion title="Consome créditos de IA adicionais?">
+    A execução do agente é medida da mesma forma que quando você o executa no Agent Studio. Não há cobrança extra por fazer isso a partir de um fluxo.
+  </Accordion>
+  <Accordion title="Há um tempo limite?">
+    Sim. O agente precisa responder em no máximo 60 segundos.
+  </Accordion>
+  <Accordion title="Posso testar com o fluxo em rascunho?">
+    Sim. Você pode testar a ação com o fluxo em rascunho. Os contatos são processados de verdade quando você publica o fluxo.
+  </Accordion>
+  <Accordion title="Como resolvo problemas com as variáveis?">
+    Compare o registro de execução do fluxo com as entradas e saídas que você vê nos testes ou registros do Agent Studio. Assim você descobre qual valor não chegou ou chegou em outro formato.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Agentes de fluxo no Agent Studio" icon="robot" href="/ia/agentes-de-flujo-agent-studio">
+    Como criar agentes pensados para serem executados em automações.
+  </Card>
+  <Card title="Gatilhos de agentes de fluxo" icon="bolt" href="/ia/disparadores-agentes-de-flujo">
+    Escolha como cada agente é iniciado.
+  </Card>
+  <Card title="Testar e depurar agentes" icon="bug" href="/ia/probar-y-depurar-agentes-agent-studio">
+    Revise o comportamento do agente antes de usá-lo em produção.
+  </Card>
+  <Card title="Variáveis no Agent Studio" icon="code" href="/ia/variables-y-valores-personalizados-agent-studio">
+    Personalize as entradas dos seus agentes com variáveis.
+  </Card>
+</CardGroup>

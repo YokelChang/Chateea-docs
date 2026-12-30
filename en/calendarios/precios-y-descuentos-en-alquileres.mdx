@@ -1,0 +1,192 @@
+---
+title: "Rental pricing and discounts"
+description: "Set base price, deposits, and rules by season, day, time, duration, and quantity for your rentals."
+icon: "tags"
+---
+
+Pricing in Rentals is dynamic: it adapts to the dates, the booking length, and the number of units. Each listing or variant has its own settings, so you can charge more in high season, reward long rentals, or give volume discounts without managing promotions by hand. This article explains each rule type, the order in which they apply, and how the total is calculated.
+
+## What makes up the price
+
+- **Base price**: the main rate of the listing or variant.
+- **Security deposit** (optional): a refundable amount or card on file to cover damage or loss.
+- **Advanced pricing rules**: automatic adjustments by date, day, time, duration, or quantity.
+
+## Advantages
+
+- **Precise control**: layer rules to reflect seasons and demand.
+- **Consistency**: the same rules apply on the booking page and to bookings your team creates.
+- **Automatic incentives**: reward long rentals without managing promotions.
+- **Peak hours**: charge more during the busiest hours.
+- **Separate deposits**: they're shown separately at checkout and on invoices, which makes reconciliation easier.
+
+## Where to set them
+
+1. Go to **Calendars → Calendar settings → Rentals**.
+2. Click the **pencil** icon next to the listing.
+3. Open the **Inventory and pricing** tab.
+
+If the listing has **variants**, each one has its own pricing tab and its own rules.
+
+### 1. Base price
+
+It's the amount charged for each booking unit: hour, day, week, or month. For example, if you charge 50 per hour and the customer books 4 hours, the total before adjustments is 200.
+
+### 2. Security deposit
+
+Only available if you turn it on first in the global settings: **Rentals → Global settings → Payments → Enable security deposits**.
+
+- If the deposit is 0, it isn't shown on the booking page or charged.
+- The deposit doesn't change the base price: it appears separately at checkout and on invoices.
+
+### 3. Advanced pricing rules
+
+Click **Advanced pricing** and turn on the rules you want to use.
+
+## Rule types
+
+### Seasonal pricing
+
+Changes the rate on specific dates, such as holidays or low season. It has two modes:
+
+| Mode | How it works | Example with base price 100 |
+| --- | --- | --- |
+| **Percentage (+/−)** | Raises or lowers the base price by a percentage. | −20% brings the price to 80. |
+| **Fixed** | Replaces the base price with the amount you enter. It isn't added on top. | Fixed price of 150: 150 is charged, not 250. |
+
+Use fixed mode when you want a set rate for a season, and percentage when you prefer a relative adjustment. To add more periods, click **Add date range**.
+
+### Day-of-week pricing
+
+Adjusts the price by day, ideal if weekends see more demand. Each day can have its own percentage: use the minus sign for discounts and a number with no sign for increases. For example: Saturday +10%, Sunday −15%.
+
+### Time-of-day pricing
+
+Charge more or less during certain time windows. For example, from 18:00 to 22:00, +20%.
+
+<Note>
+  This rule only works if the listing's booking unit is **hourly**. On daily, weekly, or monthly listings it's ignored.
+</Note>
+
+### Duration discounts
+
+They reward long rentals. You enter them as positive values, but they lower the price.
+
+- You set thresholds, for example 3, 7, or 30 days. Each one is a **tier**.
+- When the duration reaches or exceeds a tier, its discount applies.
+- They can be **fixed** or **percentage**.
+- The **highest tier reached** applies. If you only have 5% starting at 3 days, any booking of 3 days or more gets that 5%.
+
+Example: 10% from 7 days and 20% from 30 days. A 14-day booking gets 10% and a 40-day booking gets 20%.
+
+The discount is based on the duration used to calculate the price. If a booking is charged as 3 months, it gets the 3-month discount even if its actual length is somewhat shorter (for example, 2 months and 1 day).
+
+### Quantity discounts
+
+They lower the price when the customer rents several units of the same listing. You also enter them as positive values.
+
+- You set thresholds, for example 3, 5, or 10 units.
+- When a tier is reached, the discount applies to **all** booked units.
+- They follow the same tier logic as duration discounts.
+
+Example: 5% from 5 units and 10% from 10 units. A booking of 7 units gets 5% and one of 12 gets 10%.
+
+<Note>
+  Quantity discounts are only available if the listing has **inventory** turned on.
+</Note>
+
+## Order in which rules apply
+
+Rules are calculated in this order, and each one applies to the result of the previous one:
+
+| Order | Rule | When it applies | Notes |
+| --- | --- | --- | --- |
+| 1 | **Base price** | Always | The listing's main rate. |
+| 2 | **Season** | If the date falls within a defined range | Temporarily replaces or adjusts the base price. |
+| 3 | **Day of week** | If the booking includes a configured day | Adjusts the total after the season. |
+| 4 | **Time of day** | Hourly listings only | Finer adjustment by time window. |
+| 5 | **Duration discount** | If the duration reaches a threshold | Applies after the time adjustments. |
+| 6 | **Quantity discount** | If several units are booked | Lowers the price per unit. |
+
+## Calculation details
+
+Rules work the same on the booking page and on bookings created from Chateea, so the charge is always predictable.
+
+### Each charged unit uses the rule at its start
+
+To decide which adjustment to apply (season, day, or time), the system looks at the **start time of each charged unit** (each hour, day, week, or month) and applies that rule to the whole unit. It doesn't split the price partway through a unit.
+
+Example: a daily listing has +10% on Tuesdays. A booking starts Tuesday at 23:30 and ends Thursday at 23:30. The first full day is charged with the Tuesday surcharge, and from the second day (Wednesday) the base rate applies.
+
+### Exact time is measured
+
+On daily, weekly, or monthly listings, the system calculates the actual elapsed time, not just the difference between dates.
+
+- A daily rental from October 18 at 14:00 to October 19 at 14:05 is charged as **two days**, because it goes over 24 hours.
+- The same happens with weeks and months: any minute over 7 days (week) or 30 days (month) starts a new billing cycle.
+
+<Tip>
+  If you offer pickup and return at the same time, leave a small buffer or adjust the rental hours so you don't charge an extra day for a few minutes' delay.
+</Tip>
+
+## Calculation examples
+
+**Example 1: daily listing with season and duration**
+
+- Base price: 100 per day.
+- Season: +20% from June 1 to August 31.
+- Duration discount: 10% from 6 days.
+- Booking: 7 days in July.
+
+Calculation: 100 × 7 = 700. With season: 700 × 1.2 = 840. With discount: 840 × 0.9 = **756**.
+
+**Example 2: hourly listing with day and time**
+
+- Base price: 25 per hour.
+- Day of week: +10% on Saturday.
+- Time of day: +15% from 18:00 to 21:00.
+- Booking: 3 hours on Saturday, from 18:00 to 21:00.
+
+Calculation: 25 × 3 = 75. With Saturday: 75 × 1.10 = 82.50. With the time window: 82.50 × 1.15 = **94.88**.
+
+**Example 3: equipment with quantity discount**
+
+- Base price: 50 per day.
+- Quantity discount: 5% from 5 units.
+- Booking: 5 units for 1 day.
+
+Calculation: 50 × 5 = 250. With discount: 250 × 0.95 = **237.50**.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I have several discounts for the same duration?">
+    No. For each rule type, only the highest applicable discount is applied.
+  </Accordion>
+  <Accordion title="What happens if several rules are met at once?">
+    They're applied in order, one after another, adjusting the total at each step.
+  </Accordion>
+  <Accordion title="Do rules apply per variant?">
+    Yes. Each variant has its own pricing structure.
+  </Accordion>
+  <Accordion title="Can I use time-of-day pricing on daily or weekly rentals?">
+    No. It only works on listings with an hourly booking unit.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Create and edit listings" icon="pen-to-square" href="/en/calendarios/crear-y-editar-listados-de-alquiler">
+    Inventory, variants, and booking rules.
+  </Card>
+  <Card title="Global rental settings" icon="gear" href="/en/calendarios/configuracion-global-de-alquileres">
+    Currency, payments, and security deposits.
+  </Card>
+  <Card title="Create a rental booking" icon="calendar-plus" href="/en/calendarios/crear-una-reserva-de-alquiler">
+    Check pricing with a test booking.
+  </Card>
+  <Card title="Introduction to Rentals" icon="key" href="/en/calendarios/introduccion-a-alquileres">
+    What you can do and how to get started.
+  </Card>
+</CardGroup>

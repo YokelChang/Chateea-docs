@@ -1,0 +1,147 @@
+---
+title: "Action: Math operation"
+description: "Calculate with numeric, monetary, and date fields in your workflows: scores, renewals, commissions, and more."
+icon: "calculator"
+---
+
+The **Math operation** action performs automatic calculations with numeric, monetary, and date fields inside a workflow, and saves the result in the field you choose. With it you can add points to a prospect every time they interact, calculate the renewal date of a membership, or subtract units sold from an inventory, without doing math by hand and without errors.
+
+## What it’s for
+
+Some real business examples:
+
+| Case | How it’s solved |
+| --- | --- |
+| **Membership renewal** | Add 1 year to the current expiration date to schedule reminders in time |
+| **Prospect scoring** | Add points every time the contact calls, opens an email, or visits your website |
+| **Subscription expiration** | Add the contracted duration to the activation date |
+| **Project deadlines** | Add or subtract days from the start date and schedule team alerts |
+| **Sales commissions** | Multiply the amount sold by the commission percentage |
+| **Prices with discount or tax** | Multiply the price by the corresponding percentage |
+| **Loyalty program** | Add points for each purchase and notify when the customer reaches a threshold |
+| **Inventory** | Subtract units sold from stock to know when to restock |
+| **Warranties** | Add the warranty period to the purchase date |
+| **Late fees** | Multiply the daily rate by the days overdue |
+
+## How to set it up
+
+<Steps>
+  <Step title="Open the workflow">
+    Go to **Automation → Workflows** and create or open the workflow where you want to do the calculation.
+  </Step>
+  <Step title="Add the action">
+    Click **+ Add action** and choose **Math operation**.
+  </Step>
+  <Step title="Choose the input field">
+    In **Select field**, choose the numeric, monetary, or date field you want to calculate with. It can be a standard field, a custom field, or a value coming from the trigger.
+  </Step>
+  <Step title="Choose the operation and value">
+    - For **numeric or monetary** fields: add, subtract, multiply, or divide.
+    - For **date** fields: add or subtract days, months, or years.
+
+    In **Value**, enter the amount (for example, `10` to add 10) or choose a field or trigger value to use as the operand.
+  </Step>
+  <Step title="Choose where to save the result">
+    In **Update field**, select the field that will receive the result. You can choose from standard fields, custom fields, and custom values.
+  </Step>
+  <Step title="Save and publish">
+    Click **Save** and publish the workflow. The calculation will run automatically every time a contact reaches this step.
+  </Step>
+</Steps>
+
+In short: **input field** (numeric, monetary, or date) → **operation and value** → **output field** where the result is saved.
+
+<Note>
+  - Only numeric, monetary, and date field types are supported.
+  - The input and output fields can be the same or different, but they must be of the **same type**.
+  - If the result is negative, it’s saved as zero.
+</Note>
+
+## Supported field types
+
+### Numeric
+
+Stores whole or decimal numbers: counts, quantities, percentages, scores, or conversion rates. Supports addition, subtraction, multiplication, and division.
+
+### Monetary
+
+Stores amounts in a currency: prices, costs, revenue, commissions. It has fixed precision for cents. Supports the same four operations as numeric and its minimum value is 0.
+
+### Date
+
+Stores dates (and sometimes times) of events, expirations, or milestones. You can:
+
+| Operation | Usage examples |
+| --- | --- |
+| **Add or subtract days** | Follow-up date, end of a trial period, task deadline |
+| **Add or subtract months** | Next billing date, monthly recurring event, end of a contract |
+| **Add or subtract years** | Annual renewal, anniversaries, end of a license |
+
+### Current date
+
+You can also calculate from the **current date**, which corresponds to the day and time according to your account’s time zone. It’s useful for setting dates relative to today: “in 30 days”, “next month”, or “in one year”.
+
+<Warning>
+  Negative values aren’t supported in operations with date fields or with the current date. To go backward, use the subtract operation.
+</Warning>
+
+## Negative results
+
+- **Monetary fields:** if a discount leaves the price below 0, the result is saved as 0. That way you’ll never have a negative charge. If you want to control it yourself, first add an **If/Else** condition that checks the result.
+- **Numeric fields:** they can store negative values as data (for example, a loss), but keep in mind that the result of this action is saved as zero if it comes out negative. If you need to record negatives, check the behavior with a test before publishing.
+
+## Combine with other actions and conditions
+
+The math operation becomes more powerful when you combine it with **If/Else** conditions and other actions:
+
+<AccordionGroup>
+  <Accordion title="Prioritize prospects">
+    Add points with each interaction. Then, a condition separates contacts into hot, warm, and cold: you assign the hot ones to a salesperson for immediate contact and send the others an email sequence.
+  </Accordion>
+  <Accordion title="Renewal reminders">
+    Calculate the renewal date by adding the subscription duration to the start date. A condition checks whether less than two weeks remain and, if so, sends the reminder.
+  </Accordion>
+  <Accordion title="Commissions and recognition">
+    Calculate each salesperson’s commission. If it exceeds a threshold, send them a congratulations email with the details of their commission.
+  </Accordion>
+  <Accordion title="Deadline tracking">
+    Add the project duration to the start date. If the deadline is near or has passed, send a reminder to the team or escalate the case to a manager.
+  </Accordion>
+  <Accordion title="Loyalty program">
+    Add points with each purchase. When the customer reaches the threshold, send them a notice with their reward.
+  </Accordion>
+</AccordionGroup>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I do several operations in one step?">
+    No. Each action does a single operation. For more complex calculations, chain several **Math operation** actions in the same workflow.
+  </Accordion>
+  <Accordion title="How are decimals handled?">
+    Decimal precision is managed automatically. Monetary fields use the currency’s fixed precision.
+  </Accordion>
+  <Accordion title="Does it work with custom date fields?">
+    Yes. You can add or subtract days, months, or years to any custom date field.
+  </Accordion>
+  <Accordion title="Are there limits on values?">
+    It depends on the field type. For monetary fields the minimum is 0. Negative values aren’t allowed for dates.
+  </Accordion>
+  <Accordion title="Can I use the result in an If/Else condition?">
+    Yes. Once saved in a field, you can use it in conditions to send the contact down different paths, for example based on their score, total spend, or the days left until a date.
+  </Accordion>
+  <Accordion title="Can I calculate with data coming from another app?">
+    Yes, if that data reaches a field in your account or is part of the trigger (for example, an inbound webhook). In that case you can use it as the input field or as the operation value.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Action: Update contact field" icon="pen-to-square" href="/en/automatizaciones/accion-actualizar-el-campo-de-contacto">
+    Write or clear contact fields from a workflow.
+  </Card>
+  <Card title="Action: Update custom value" icon="sliders" href="/en/automatizaciones/accion-actualizar-valor-personalizado">
+    Change your account’s custom values from a workflow.
+  </Card>
+</CardGroup>

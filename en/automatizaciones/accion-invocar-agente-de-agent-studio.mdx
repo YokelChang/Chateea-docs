@@ -1,0 +1,156 @@
+---
+title: "Invoke Agent Studio agent action"
+description: "Run an Agent Studio agent from a workflow, send it context, and use its response in the following steps."
+icon: "robot"
+---
+
+The **Invoke Agent Studio agent** action runs one of your AI agents from a workflow. The workflow sends context to the agent, waits for its response, and continues with the next steps using that result, without any coding.
+
+It’s ideal when an automation needs to “think”: summarize a conversation, qualify a lead, write a text, classify a request, or return structured data to decide which path the contact follows.
+
+## What it’s for
+
+- **Automation with judgment:** the agent analyzes information at a specific point in the workflow and the automation continues with its response.
+- **Flexible data handling:** you send instructions in the Message field, assign workflow data to the agent’s variables, and reuse the response later.
+- **Better next steps:** use the result in emails, internal notifications, field updates, If/Else conditions, or webhooks.
+- **Structured decisions:** if you ask the agent to reply in JSON, later branches and updates are more reliable.
+- **One pattern for many processes:** lead enrichment, summaries, routing, follow-up preparation, and record updates.
+
+## Requirements
+
+Before using the action, confirm the following:
+
+- Your account has **AI Employee** turned on with access to Agent Studio.
+- The agent is **published to Production**. Draft or Staging versions don’t appear in the action’s picker.
+- Your user has permission to edit workflows and AI agents.
+
+<Info>
+  Create the agent with the **Workflows** trigger when the goal is to run it from this action. That trigger is designed for agents started from a workflow, which makes it easier to pass inputs correctly and receive the response for the following steps.
+</Info>
+
+## Step 1: prepare the agent in Agent Studio
+
+<Steps>
+  <Step title="Open Agent Studio">
+    Go to **Agent Studio** and click **Create agent**, or open an existing agent.
+  </Step>
+  <Step title="Choose the Workflows trigger">
+    In the trigger selection panel, choose **Workflows**.
+  </Step>
+  <Step title="Configure the agent">
+    Define its instructions, tools, and input variables according to the data you’ll send from the workflow.
+  </Step>
+  <Step title="Test it">
+    Run tests and confirm that the response format is the one your workflow needs (text or JSON).
+  </Step>
+  <Step title="Publish to Production">
+    Click **Publish to Production**. Only agents published to Production are available in the action.
+  </Step>
+</Steps>
+
+## Step 2: add the action to the workflow
+
+<Steps>
+  <Step title="Open the workflow">
+    Go to **Automation → Workflows** and open an existing workflow or create a new one.
+  </Step>
+  <Step title="Add the action">
+    Click **+ Add action** and, under **Agent Studio**, choose **Invoke Agent Studio agent**.
+  </Step>
+  <Step title="Name it">
+    Enter a clear **action name**, for example “Analyze lead message” or “AI summary”. It doesn’t change the agent’s behavior, but it makes the workflow easier to read and debug.
+  </Step>
+  <Step title="Select the agent">
+    In **Select agent** (required), choose the agent that should run.
+  </Step>
+  <Step title="Write the message">
+    In **Message** (optional but recommended), indicate what the agent should do at this step. You can use merge fields, for example: “Analyze the latest message from `{{contact.name}}` and provide a brief summary with the recommended next steps for the sales team.”
+  </Step>
+  <Step title="Assign the input variables">
+    In **Input variables**, assign a workflow value or fixed text to each agent variable. Required variables must be assigned.
+  </Step>
+  <Step title="Save the output">
+    Use **Store output as** if you want to save the full response as a custom value for the following steps.
+  </Step>
+  <Step title="Save the action">
+    Click **Save action**.
+  </Step>
+</Steps>
+
+<Warning>
+  If any required input variable is missing, the action may fail. Review the assignments before publishing the workflow.
+</Warning>
+
+## Settings summary
+
+| Field | What it does |
+| --- | --- |
+| **Agent** | The agent published to Production that the workflow will run. |
+| **Message** | Free-text instructions for this execution. Supports merge fields. |
+| **Input variables** | Assign workflow data or fixed text to the agent’s named inputs. |
+| **Store output as** | Saves the full response as a custom value to use later. |
+
+## How to use the agent’s response
+
+The response is available to the later steps of the workflow. Common uses:
+
+- Save the summary in a custom field or a note.
+- Create branches with an **If/Else condition** based on the values the agent returned.
+- Insert the response into an email, SMS, WhatsApp, or internal notification.
+- Send the full response to a webhook or an external system.
+
+<Tip>
+  Return plain text when the result goes inside a message or note. Ask for structured JSON when you’re going to use it for branches, field updates, or integrations.
+</Tip>
+
+## Best practices and use cases
+
+- Keep the message short and pass detailed context through variables.
+- If you use several agents in the same workflow, give each action a different name.
+- Test the agent’s output format before connecting it to important steps.
+- Remember to publish every agent change to Production so the workflow uses it.
+
+Examples: enrich a lead after a form, summarize a conversation when it closes, classify a sales inquiry, prepare handoff notes for the service team, or send structured data to other tools.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why doesn’t my agent appear in the drop-down?">
+    Confirm that it’s published to Production, that it belongs to your account, and that it was created with the Workflows trigger. If you just published it, refresh the builder and reopen the action.
+  </Accordion>
+  <Accordion title="Can a workflow call several agents?">
+    Yes. You can add several Invoke Agent Studio agent actions in the same workflow, one after another or in different branches.
+  </Accordion>
+  <Accordion title="What happens if the agent returns an error?">
+    The action fails and the error appears in the workflow’s execution log. If you need to, prepare the workflow logic to handle those cases.
+  </Accordion>
+  <Accordion title="Does it consume additional AI credits?">
+    Agent execution is metered the same as when you run it from Agent Studio. There’s no extra charge for running it from a workflow.
+  </Accordion>
+  <Accordion title="Is there a time limit?">
+    Yes. The agent must respond within a maximum of 60 seconds.
+  </Accordion>
+  <Accordion title="Can I test it with the workflow in draft?">
+    Yes. You can test the action with the workflow in draft. Contacts are processed for real when you publish the workflow.
+  </Accordion>
+  <Accordion title="How do I troubleshoot variable problems?">
+    Compare the workflow’s execution log with the inputs and outputs you see in Agent Studio tests or logs. That way you can detect which value didn’t arrive or arrived in another format.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Workflow agents in Agent Studio" icon="robot" href="/ia/agentes-de-flujo-agent-studio">
+    How to create agents meant to run from automations.
+  </Card>
+  <Card title="Workflow agent triggers" icon="bolt" href="/ia/disparadores-agentes-de-flujo">
+    Choose how each agent starts.
+  </Card>
+  <Card title="Test and debug agents" icon="bug" href="/ia/probar-y-depurar-agentes-agent-studio">
+    Check the agent’s behavior before using it in production.
+  </Card>
+  <Card title="Variables in Agent Studio" icon="code" href="/ia/variables-y-valores-personalizados-agent-studio">
+    Customize your agents’ inputs with variables.
+  </Card>
+</CardGroup>

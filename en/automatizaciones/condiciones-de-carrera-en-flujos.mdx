@@ -1,0 +1,65 @@
+---
+title: "Race conditions in workflows"
+description: "Find out why an action shows as executed but wasn't applied, and how to prevent it with a wait."
+icon: "stopwatch"
+---
+
+Sometimes a workflow's history says an action ran fine, but when you check the contact the change isn't there. A common cause is a **race condition**: two or more updates happen at the same time (in the same second), “compete” with each other and end up running in a different order than expected, or one of them is marked as completed even though it wasn't actually applied. In this guide you'll see how to detect it and how to prevent it.
+
+## How to recognize a race condition
+
+Typical symptoms:
+
+- The execution history shows an action as completed (for example, **Add tag**), but the contact doesn't have the tag.
+- A field is updated and then appears with the previous value.
+- Two actions that depend on each other run with the same timestamp.
+
+The key clue is the **exact time** of each action. If two steps that modify the same contact ran in the same second, they most likely collided.
+
+## Open the exact execution from the message
+
+To diagnose properly, check the contact's specific execution and the affected moment.
+
+<Steps>
+  <Step title="Open the conversation">
+    Go to **Conversations** and open the conversation containing the affected message.
+  </Step>
+  <Step title="Open the message details">
+    Open the **message details** of the message the workflow sent.
+  </Step>
+  <Step title="Jump to the execution">
+    Click the **Workflow** link to open the **Execution details** with the contact and time already loaded.
+  </Step>
+  <Step title="Check times and order">
+    Compare the timestamps and order of the actions to see whether several ran in the same second.
+  </Step>
+</Steps>
+
+If the workflow link doesn't appear in the message details, go to **Automation → Workflows**, open the workflow, go into its **Execution history** (Logs) and filter by the contact and by the time range around the message.
+
+## Example: the tag “was added” but isn't there
+
+1. In the execution history, the **Add tag** action appears as completed for the contact.
+2. When you open the contact record, the tag isn't there.
+3. When you return to the history and look at the time, you see that the **Add to workflow** action and the **Add tag** action ran in exactly the same second.
+
+Both actions modified the contact at once and one of them “overwrote” the other. That's a race condition.
+
+## How to prevent it
+
+The solution is to separate in time the actions that modify the same contact. Add a **Wait** action of **1 minute** between them. With that pause, each update finishes before the next starts and the race condition disappears.
+
+<Tip>
+  Apply this pause especially after actions that move the contact to another workflow, field or tag updates that another workflow also touches, and right at the start of workflows triggered by changes another workflow just made.
+</Tip>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Workflow troubleshooting" icon="circle-question" href="/automatizaciones/solucion-de-problemas">
+    Other common causes when a workflow doesn't do what you expect.
+  </Card>
+  <Card title="How workflows work" icon="diagram-project" href="/automatizaciones/introduccion">
+    Basic concepts of triggers and actions.
+  </Card>
+</CardGroup>

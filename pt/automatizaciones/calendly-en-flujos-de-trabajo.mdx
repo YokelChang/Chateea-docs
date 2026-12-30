@@ -1,0 +1,191 @@
+---
+title: "Calendly em fluxos de trabalho: gatilhos e ações"
+description: "Conecte o Calendly para automatizar reservas, cancelamentos e faltas e criar reuniões a partir dos seus fluxos."
+icon: "calendar-check"
+---
+
+Se sua equipe agenda ligações de vendas, demonstrações ou entrevistas com o Calendly, você pode conectá-lo aos seus fluxos de trabalho da Chateea. Assim, cada reserva, cancelamento ou falta no Calendly dispara uma automação na hora, e seus fluxos também podem criar reuniões, cancelar eventos ou atualizar contatos no Calendly sem que ninguém precise fazer isso manualmente.
+
+## Como funciona a integração
+
+A integração tem duas partes:
+
+- **Gatilhos (do Calendly para a Chateea):** cinco gatilhos que cobrem reservas, cancelamentos (feitos pelo convidado ou pelo anfitrião), faltas e envios de formulários de roteamento. Quatro são instantâneos e um consulta o Calendly a cada 5 minutos.
+- **Ações (da Chateea para o Calendly):** nove ações para criar reuniões de uso único, reservar em nome de um convidado, buscar e cancelar eventos, marcar faltas, gerenciar contatos e buscar usuários.
+
+<Note>
+  Todos os gatilhos e ações do Calendly são **ações premium**: cada execução é descontada da carteira da sua conta. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios). O uso do seu plano do Calendly (usuários ativos, tipos de evento pagos, integrações) é cobrado pelo Calendly diretamente na sua conta do Calendly.
+</Note>
+
+## Conectar sua conta do Calendly
+
+Antes de usar qualquer gatilho ou ação, você precisa autorizar a conexão com o Calendly.
+
+### Pelo construtor de fluxos (recomendado)
+
+<Steps>
+  <Step title="Abra um fluxo">
+    Vá em **Automação → Fluxos de trabalho** e abra ou crie um fluxo.
+  </Step>
+  <Step title="Procure o Calendly">
+    Adicione um gatilho ou uma ação, mude para a aba **Aplicativos** (Apps) e procure **Calendly**. Escolha qualquer gatilho ou ação.
+  </Step>
+  <Step title="Inicie a conexão">
+    No painel lateral, clique em **Conectar sua conta** (Connect your account).
+  </Step>
+  <Step title="Dê um nome à conexão">
+    Na janela de configuração, digite um **Nome** fácil de reconhecer (por exemplo, "Calendly Vendas" ou "Calendly Suporte") e o **E-mail** associado a essa conta. Os dois dados aparecem no menu suspenso **Conta conectada** de cada gatilho e ação. Clique em **Continuar**.
+  </Step>
+  <Step title="Autorize no Calendly">
+    O Calendly mostra as permissões solicitadas. Revise-as e clique em **Allow**. Ao voltar ao construtor, o painel mostrará **Conectado**.
+  </Step>
+</Steps>
+
+### Pelas Configurações
+
+Você também pode ir em **Configurações → Integrações**, procurar **Calendly**, clicar em **Conectar** e concluir o mesmo processo (nome, e-mail e autorização).
+
+<Tip>
+  Se você conectar várias contas do Calendly (por equipe, marca ou país), use nomes claros. Assim você evita que uma etapa do fluxo aponte para a conta errada.
+</Tip>
+
+## Gatilhos disponíveis
+
+| Gatilho | Tipo | Quando é ativado |
+| --- | --- | --- |
+| **Convidado criado** (Invitee created) | Instantâneo | Alguém reserva uma reunião com um link do Calendly |
+| **Convidado cancelou** (Invitee canceled) | Instantâneo | A reserva de um convidado é cancelada |
+| **Falta de convidado criada** (Invitee no show created) | Instantâneo | O convidado é marcado como ausente |
+| **Novo envio de formulário de roteamento** | Instantâneo | Alguém preenche um formulário de roteamento do Calendly |
+| **Evento cancelado** (Event cancelled) | Consulta a cada 5 minutos | O anfitrião cancela um evento |
+
+O gatilho **Evento cancelado** não é instantâneo porque o Calendly não envia um aviso automático quando o anfitrião cancela, então a integração consulta a cada 5 minutos.
+
+## Ações disponíveis
+
+### Eventos
+
+| Ação | Para que serve |
+| --- | --- |
+| **Criar reunião de uso único** | Cria um tipo de evento do Calendly de uso único com anfitrião, duração (máximo de 720 minutos), janela de disponibilidade (datas no formato `YYYY-MM-DD`) e fuso horário opcional. Retorna o link de reserva |
+| **Reservar reunião para um convidado** | Agenda a reunião em nome do convidado com os dados dele e um tipo de evento, sem passar pela página de agendamento |
+| **Buscar evento** | Localiza um evento pelo ID ou URI e retorna os dados (tipo, anfitrião, horário e convidados) |
+| **Cancelar um evento** | Cancela um evento programado. Aceita um motivo opcional que o convidado vê |
+
+### Convidados
+
+| Ação | Para que serve |
+| --- | --- |
+| **Marcar convidado como ausente** | Marca o convidado como alguém que não compareceu. Isso, por sua vez, ativa o gatilho **Falta de convidado criada** |
+
+### Contatos e usuários
+
+| Ação | Para que serve |
+| --- | --- |
+| **Criar contato** | Cria um contato no Calendly e retorna o ID |
+| **Buscar contato** | Busca um contato do Calendly por e-mail ou telefone |
+| **Atualizar contato** | Atualiza um contato existente por ID ou e-mail |
+| **Buscar usuário** | Busca um usuário do Calendly por e-mail ou URI. Retorna nome, e-mail, fuso horário, link de agenda e função na organização |
+
+## Exemplo: configurar o gatilho "Convidado criado"
+
+Este exemplo inicia um fluxo toda vez que alguém reserva com um link da conta conectada. Os gatilhos **Convidado cancelou**, **Falta de convidado criada** e **Novo envio de formulário de roteamento** são configurados da mesma forma.
+
+<Steps>
+  <Step title="Adicione o gatilho">
+    No fluxo, clique em **Adicionar gatilho**, abra a aba **Aplicativos**, procure **Calendly** e escolha **Convidado criado**.
+  </Step>
+  <Step title="Configure">
+    - **Conta conectada:** a conta do Calendly que você quer monitorar.
+    - **Nome do gatilho:** algo descritivo, como "Nova ligação de descoberta".
+    - **Escopo da assinatura:** escolha **Usuário** para escutar somente os eventos do usuário conectado ou **Organização** para escutar todos os usuários da sua organização no Calendly.
+    - **Filtros (opcional):** limite o gatilho por tipo de evento, domínio do e-mail do convidado ou respostas a perguntas personalizadas.
+  </Step>
+  <Step title="Teste">
+    No painel **Teste seu gatilho**, clique em **Buscar novos registros** (Find new records). Se nada aparecer, faça uma reserva de teste com um link da conta conectada e busque de novo. Selecione o registro retornado como referência e clique em **Salvar gatilho**.
+  </Step>
+</Steps>
+
+## Exemplo: configurar a ação "Criar reunião de uso único"
+
+Esta ação gera um link do Calendly válido para uma única reserva, ideal para enviar a um contato específico.
+
+<Steps>
+  <Step title="Adicione a ação">
+    Clique em **+** no ponto do fluxo onde você quer a ação, abra a aba **Aplicativos**, escolha **Calendly** e depois **Criar reunião de uso único**.
+  </Step>
+  <Step title="Preencha os campos">
+    - **Conta conectada:** a conta que será anfitriã.
+    - **Nome da ação:** por exemplo, "Link de ligação de acompanhamento".
+    - **Nome do evento** (obrigatório): o que o convidado verá.
+    - **Usuário anfitrião** (obrigatório): quem atende a reunião. Se o anfitrião muda conforme o contato, use antes a ação **Buscar usuário**.
+    - **Duração em minutos** (obrigatório): máximo de 720 (12 horas).
+    - **Fuso horário** (opcional): nome IANA, como `America/Mexico_City`. Se você deixar vazio, é usado o do anfitrião.
+    - **Data de início** e **Data de término** (obrigatórias): a janela de disponibilidade, no formato `YYYY-MM-DD`.
+  </Step>
+  <Step title="Teste e salve">
+    Clique em **Testar ação**. O teste cria um tipo de evento real no Calendly e o link de reserva aparece na resposta. Salve a ação e teste o fluxo completo antes de publicá-lo.
+  </Step>
+</Steps>
+
+## Como testar gatilhos e ações
+
+Teste sempre antes de publicar: o teste fixa a estrutura dos dados e fornece um registro real para usar nas etapas seguintes.
+
+- **Gatilhos instantâneos:** clique em **Buscar novos registros**. Se não houver resultados, faça a ação no Calendly (reserve, cancele ou envie um formulário de roteamento) e busque de novo.
+- **Evento cancelado:** cancele um evento no Calendly como anfitrião (não como convidado), espere até 5 minutos pelo próximo ciclo de consulta e busque de novo.
+- **Ações:** clique em **Testar ação**. Ela é executada na sua conta real do Calendly, então confirme o resultado lá (um novo evento de uso único, uma reserva no calendário do anfitrião, um contato atualizado etc.).
+
+## Reagendamentos
+
+O Calendly não envia um aviso específico de "reagendado". Quando um convidado muda o horário, o Calendly envia um cancelamento do agendamento anterior seguido de uma nova reserva. Nos seus fluxos, você verá isso como dois disparos: **Convidado cancelou** e depois **Convidado criado**.
+
+Para que seu fluxo de cancelamentos não seja executado a cada reagendamento, adicione uma espera (por exemplo, 30 minutos) depois do gatilho **Convidado cancelou** e, em seguida, uma condição que verifique se o contato reservou de novo nesse período. Se reservou, encerre o fluxo; se não, trate como um cancelamento real.
+
+## Ideias de uso
+
+<AccordionGroup>
+  <Accordion title="Nova reserva: sincronizar o contato e preparar a ligação">
+    Gatilho **Convidado criado** → ação **Buscar contato** por e-mail → se não existir, criá-lo; se existir, atualizá-lo com os dados da reserva → enviar um SMS ou e-mail prévio com a pauta e as informações do anfitrião. Por exemplo, quando um prospect agenda uma ligação de 30 minutos, o fluxo adiciona a tag "Origem: Calendly", salva a data em um campo personalizado e envia material de preparação.
+  </Accordion>
+  <Accordion title="Cancelamento: recuperar o agendamento">
+    Gatilho **Convidado cancelou** → espera de 30 minutos → condição: reservou de novo? Se não, **Criar reunião de uso único** com o mesmo anfitrião e uma janela de 7 dias → enviar uma mensagem gentil com o novo link.
+  </Accordion>
+  <Accordion title="Falta: sequência de recuperação">
+    Gatilho **Falta de convidado criada** → adicionar a tag "Recuperar falta" → enviar uma mensagem de "sentimos sua falta" com um novo link → esperar alguns dias e, se não reservar, criar uma tarefa para que um consultor entre em contato pessoalmente.
+  </Accordion>
+  <Accordion title="Link sob medida ao chegar a uma etapa">
+    Gatilho de um marco do seu negócio (por exemplo, uma oportunidade que passa para "Proposta enviada") → **Buscar usuário** para obter o anfitrião atribuído → **Criar reunião de uso único** de 45 minutos com 5 dias de disponibilidade → enviar o link por SMS ou e-mail.
+  </Accordion>
+</AccordionGroup>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Quais gatilhos são instantâneos e quais não são?">
+    **Convidado criado**, **Convidado cancelou**, **Falta de convidado criada** e **Novo envio de formulário de roteamento** são instantâneos. **Evento cancelado** (cancelamento feito pelo anfitrião) é consultado a cada 5 minutos.
+  </Accordion>
+  <Accordion title="Por que me pede um nome e um e-mail ao conectar?">
+    Servem para identificar a conexão no menu suspenso **Conta conectada**. Se você tem várias contas do Calendly conectadas, ajudam a escolher a correta em cada etapa.
+  </Accordion>
+  <Accordion title="O que a ação Criar reunião de uso único retorna?">
+    O link de reserva de uso único e os dados do evento (anfitrião, duração e janela de disponibilidade). Compartilhe com um único convidado: ele poderá reservar dentro dessa janela sem ver a disponibilidade geral do anfitrião.
+  </Accordion>
+  <Accordion title="Qual a diferença entre a ação Cancelar um evento e o convidado cancelar?">
+    **Cancelar um evento** equivale ao anfitrião cancelar no Calendly e gera a mesma notificação de cancelamento para cada convidado. Se o convidado cancelar diretamente no Calendly, é gerada essa mesma notificação. Nos dois casos, o gatilho **Convidado cancelou** detecta.
+  </Accordion>
+  <Accordion title="O que acontece se o Calendly demorar para avisar?">
+    Normalmente os avisos chegam em segundos, mas pode haver atrasos pontuais. Os gatilhos instantâneos são ativados assim que o aviso chega. Se o Calendly não chegasse a enviá-lo, o gatilho não seria executado, então em processos críticos vale prever uma revisão periódica.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Como funcionam os fluxos" icon="diagram-project" href="/automatizaciones/introduccion">
+    Conceitos básicos de gatilhos e ações.
+  </Card>
+  <Card title="Solução de problemas de fluxos" icon="circle-question" href="/automatizaciones/solucion-de-problemas">
+    O que verificar quando um fluxo não se comporta como você espera.
+  </Card>
+</CardGroup>

@@ -1,0 +1,170 @@
+---
+title: "Workflow settings"
+description: "Control re-entry, time zone, time window, sender and what happens when a contact replies in each workflow."
+icon: "gear"
+---
+
+Each workflow's **Settings** tab controls how contacts enter and leave, when messages are sent, which sender is used and what happens when a contact replies. Spending two minutes on it before publishing avoids duplicate messages, sends at odd hours and automations that keep writing when the customer has already answered.
+
+## Why set up a workflow properly
+
+- **Control entries:** decide whether a contact can go through the workflow more than once.
+- **Send at the right time:** you can use each contact's time zone instead of one for everyone.
+- **Respect business hours:** messages only go out at the hours and on the days you define.
+- **Hand the conversation to a person:** the workflow stops on its own when the contact replies.
+- **Keep a consistent image:** set a default sender name, email and number for the whole workflow.
+
+## How to open the settings
+
+<Steps>
+  <Step title="Go to Automation">
+    In the side menu, go to **Automation → Workflows**.
+  </Step>
+  <Step title="Open the workflow">
+    Open an existing workflow or create a new one.
+  </Step>
+  <Step title="Switch tabs">
+    At the top of the builder, click the **Settings** tab.
+  </Step>
+</Steps>
+
+## Contact settings
+
+This group defines who enters the workflow, how many times and what removes them.
+
+### Allow re-entry
+
+Indicates whether a contact can enter the workflow more than once.
+
+- **On:** the contact can enter again once they've finished the workflow or been removed manually. Useful for repeating processes, such as follow-ups after every purchase. A contact who's still active in the workflow can't enter again.
+- **Off:** the contact can only go through the workflow once.
+
+<Note>
+Workflows with **appointment** or **invoice** triggers always let the contact enter once for each new appointment or invoice, regardless of this setting. That way every booking or invoice gets its own sequence.
+</Note>
+
+### Allow multiple opportunities
+
+Applies to workflows triggered by opportunity events, such as **Pipeline stage change**.
+
+- **On:** if a contact has several opportunities, they enter the workflow once for each opportunity that meets the trigger. Each deal has its own sequence.
+- **Off:** the contact only enters for the first opportunity that meets the criteria.
+
+It's on by default in new workflows. In workflows created before this option existed, it's off.
+
+If an opportunity's data changes while it's in the workflow, the workflow doesn't restart: it continues from the step it's on, using the updated information.
+
+### Stop on response
+
+Removes the contact from the workflow as soon as they reply to a message sent by that workflow. It's key so that automated messages don't keep going out when the customer is already waiting for a person's reply.
+
+- **On:** the workflow ends for that contact when they reply through any of the channels the workflow uses.
+- **Off:** the contact continues to the end of the workflow even if they reply.
+
+It only affects the contact who replied. Other contacts continue their path as usual.
+
+#### How it works with the Call action
+
+By default, the system uses voicemail detection to tell whether an outbound call was answered by a person or a machine. That way a voicemail doesn't count as a reply.
+
+That detection adds a small delay when connecting the call. Inside the **Call** action there's an advanced option to **turn off voicemail detection**: it removes the delay, but then a voicemail does count as a reply and stops the workflow. If you use that option, set a call timeout of less than 20 seconds so the voicemail doesn't pick up.
+
+<Info>
+What happens with your team in the Call action doesn't affect **Stop on response**. Your business is called first: if nobody answers, the workflow continues; if your team answers but the contact doesn't, the workflow also continues. Only the contact's reply counts (or their voicemail's, if you turned off detection).
+</Info>
+
+## Communication settings
+
+These settings control timing, sender and how the workflow's messages appear in **Conversations**.
+
+### Time zone
+
+Defines the time zone used by time-dependent steps, such as waits and the time window.
+
+| Option | How it works |
+| --- | --- |
+| Account time zone | All actions run according to the time zone set in your account. |
+| Contact time zone | Each action runs according to the contact's time zone. Ideal if you sell in several countries or cities: the 9:00 message arrives at 9:00 local time. If the contact has no time zone on their record, the account's is used. |
+
+In the workflow history you'll see, for each action, whether it ran with the account or contact time zone.
+
+### Time window
+
+Limits when communication actions (email, SMS, calls) run. If an action falls outside the window, it pauses and runs at the next available time.
+
+Turn on **Specific time** and define:
+
+- **Start time:** for example, 9:00.
+- **End time:** for example, 17:00.
+- **Included days:** the days of the week the window applies.
+
+The window is the same for all selected days; you can't set different hours per day within the same workflow. It also doesn't affect internal actions such as adding a tag, updating a field or creating an opportunity.
+
+### Sender details
+
+Saves you from setting the sender in each email or SMS action.
+
+- **Sender name:** the name the contact will see in emails.
+- **Sender email:** the address emails are sent from.
+- **Sender number:** the number SMS are sent from.
+
+Each **Send email** action can override these details with its own sender name and email.
+
+#### If the sender details aren't saved
+
+- Check that the sender email is a complete, valid address.
+- If you use a dedicated sending domain, confirm the email belongs to that domain.
+- If you have several sending domains, check that you're using the right one.
+- Check whether any **Send email** action has its own sender that conflicts with the workflow's.
+- Read the validation message on screen and fix the problem before saving again.
+
+If the problem persists, write to Chateea support at **soporte@mail.chateea.com** with the sender email, the sending domain, the actions that override it and the exact error message.
+
+### Conversations: mark as read
+
+By default, when the workflow sends a message, the conversation stays **unread** to catch your team's attention. If you turn on this option, all conversations the workflow is involved in are automatically marked as **read**.
+
+It's useful for administrative or purely informational workflows that don't need manual review. It applies to all the workflow's outbound messages (emails, SMS, calls and voice messages); you can't choose only some types.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="If I turn off Allow re-entry, can a contact with a new appointment enter my reminder workflow?">
+    Yes. Appointment and invoice triggers are an exception: the contact enters once for each new appointment or invoice, regardless of this setting.
+  </Accordion>
+  <Accordion title="What happens if I choose the contact time zone and the contact doesn't have one?">
+    The workflow doesn't fail. The account time zone is used for that contact.
+  </Accordion>
+  <Accordion title="If I change the account time zone, does it affect contacts already in the workflow?">
+    No. The change only applies to contacts who enter the workflow from then on.
+  </Accordion>
+  <Accordion title="Can I use different time zones in different steps?">
+    No. The time zone is set for the whole workflow, not per step.
+  </Accordion>
+  <Accordion title="If a contact has two opportunities and Allow multiple opportunities is on, do they get two sequences?">
+    Yes. Each opportunity that meets the trigger starts an independent path, so the contact may receive communications for each deal separately.
+  </Accordion>
+  <Accordion title="Can I use different senders in the same workflow?">
+    Yes. The sender in settings is the default, but each email action can have its own sender name and email.
+  </Accordion>
+  <Accordion title="Does Stop on response remove all contacts from the workflow?">
+    No. It only ends the workflow for the contact who replied.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="A tour of the workflow builder" icon="diagram-project" href="/en/automatizaciones/generador-de-flujos-de-trabajo-descripcion-general">
+    Get to know the canvas, testing, version history and publishing.
+  </Card>
+  <Card title="Appointment scenarios in workflows" icon="calendar" href="/en/automatizaciones/escenarios-de-citas-en-flujos">
+    What happens to the contact when they book, cancel or reschedule.
+  </Card>
+  <Card title="Multiple opportunities in workflows" icon="filter-circle-dollar" href="/en/oportunidades/varias-oportunidades-en-flujos-de-trabajo">
+    How workflows behave when a contact has several deals.
+  </Card>
+  <Card title="Workflow troubleshooting" icon="circle-question" href="/automatizaciones/solucion-de-problemas">
+    What to check when a workflow doesn't behave as you expect.
+  </Card>
+</CardGroup>

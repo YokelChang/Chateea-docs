@@ -1,0 +1,134 @@
+---
+title: "Gatilho Validação de número"
+description: "Inicie fluxos conforme o resultado da validação do telefone de um contato antes do primeiro SMS."
+icon: "phone"
+---
+
+O gatilho **Validação de número** (Number Validation) inicia um fluxo de trabalho conforme o resultado da validação do telefone de um contato. Essa validação verifica se o número de destino é válido e pode receber SMS antes de enviar a ele o primeiro SMS.
+
+A validação de números faz parte da **Inteligência de números** (Number Intelligence), um recurso que também inclui a detecção de spam e a consulta de nome. Usar o resultado nos seus fluxos ajuda a direcionar cada contato pelo caminho certo e a evitar tentativas de SMS para números inválidos ou que não aceitam mensagens.
+
+<Warning>
+  A validação de número não indica se o contato aceitou receber mensagens. Continue cumprindo suas obrigações de consentimento (opt-in) e as regras de mensagens aplicáveis.
+</Warning>
+
+## Para que serve
+
+- **Menos SMS com falha:** você identifica números que não deveriam continuar em um processo baseado em SMS.
+- **Roteamento automático:** você envia cada contato por um caminho diferente conforme o resultado.
+- **Dados de contato melhores:** você marca os contatos cujo telefone precisa de correção.
+- **Avisos à equipe:** você notifica alguém quando um número exige atenção.
+- **Acompanhamento multicanal:** você leva o contato a outro canal adequado quando o SMS não é uma opção.
+
+## Requisito: ative a Inteligência de números
+
+A validação só funciona se a **Inteligência de números** estiver ativada na sua conta:
+
+<Steps>
+  <Step title="Abra as configurações de telefonia">
+    Vá em **Configurações → Sistema de telefonia**.
+  </Step>
+  <Step title="Entre nas configurações adicionais">
+    Abra **Configurações adicionais** (Additional Settings).
+  </Step>
+  <Step title="Ative o recurso">
+    Localize **Inteligência de números** e ative.
+  </Step>
+</Steps>
+
+<Note>
+  A validação de número, a detecção de spam e a consulta de nome fazem parte da Inteligência de números e são ativadas ou desativadas juntas.
+</Note>
+
+## Como funciona
+
+A validação **não** é executada só por criar ou importar um contato. Ela é executada quando a Chateea prepara o primeiro SMS para aquele número:
+
+**Um SMS é preparado para envio → a validação é executada → o resultado é gerado → o fluxo de Validação de número é acionado → o SMS é enviado ou bloqueado conforme o resultado.**
+
+Por isso, um contato que já existia também pode passar pela validação quando você envia a ele o primeiro SMS.
+
+<Info>
+  Este gatilho se baseia no resultado da Inteligência de números. Ele não é acionado porque um SMS recebeu depois um erro de entrega da operadora. Para reagir a esses erros, use o gatilho de erro de mensagem.
+</Info>
+
+## Como configurar o gatilho
+
+<Steps>
+  <Step title="Abra seu fluxo">
+    Vá em **Automação → Fluxos de trabalho** e crie ou abra um fluxo.
+  </Step>
+  <Step title="Adicione o gatilho">
+    Clique em **Adicionar gatilho**, procure e selecione **Validação de número**.
+  </Step>
+  <Step title="Adicione o filtro">
+    Adicione o filtro **O número é** (Number is) e escolha o resultado de validação que deve acionar o fluxo, entre as opções que o construtor mostra.
+  </Step>
+  <Step title="Salve e adicione ações">
+    Salve o gatilho e adicione as ações que devem ser executadas com esse resultado.
+  </Step>
+  <Step title="Teste e publique">
+    Teste o fluxo e publique quando ele se comportar como você espera.
+  </Step>
+</Steps>
+
+## Usos comuns
+
+### Direcionar conforme a capacidade de receber SMS
+
+- **Número apto para SMS:** o contato continua no seu fluxo de SMS.
+- **Número que não deve receber SMS:** o contato vai para um acompanhamento alternativo, por exemplo por e-mail ou WhatsApp, se você tiver a permissão dele.
+
+### Avisar a equipe
+
+Envie uma notificação interna quando o resultado indicar que o telefone precisa de revisão, para que alguém o corrija.
+
+### Segmentar contatos
+
+Use ações para adicionar uma tag, atualizar um campo personalizado ou mover o contato para outro fluxo. Assim, sua equipe distingue facilmente os telefones que precisam de revisão.
+
+### Pedir dados atualizados
+
+Quando o número não serve para SMS, leve o contato a um processo para obter um telefone correto, usando outro canal se tiver a permissão dele.
+
+<Warning>
+  Não exclua automaticamente um contato só porque o número deu inválido ou não apto para SMS. Ele pode ter informações úteis ou ser alcançável por outro canal.
+</Warning>
+
+## Validação de número x erros de mensagem
+
+| Gatilho | Use para |
+| --- | --- |
+| **Validação de número** | Reagir ao resultado da Inteligência de números antes do primeiro SMS. |
+| **Erro de mensagem / SMS** | Reagir a um erro que ocorre durante ou depois de uma tentativa de entrega de SMS. |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Quando a validação é executada?">
+    Antes de enviar o primeiro SMS para aquele número. Criar ou importar um contato não a executa.
+  </Accordion>
+  <Accordion title="O número é validado a cada SMS?">
+    Não. A validação foi pensada para o primeiro SMS para aquele número, não para cada mensagem.
+  </Accordion>
+  <Accordion title="É acionado se um SMS retornar um erro de entrega?">
+    Não. Para esses casos, use o gatilho de erro de mensagem.
+  </Accordion>
+  <Accordion title="Funciona com contatos que já existiam?">
+    Sim. Um contato existente passa pela validação quando o primeiro SMS para ele é preparado.
+  </Accordion>
+  <Accordion title="Se o número for válido, já tenho permissão para enviar SMS?">
+    Não. A validação verifica se o número é válido e pode receber SMS, mas não confirma que o contato deu consentimento.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Gatilho de erro de mensagem SMS" icon="triangle-exclamation" href="/pt/automatizaciones/disparador-error-de-mensajeria-sms">
+    Reaja quando um SMS não for entregue.
+  </Card>
+  <Card title="Configure e-mail, telefone e SMS" icon="phone" href="/pt/primeros-pasos/configura-correo-telefono-y-sms">
+    Deixe seus canais prontos antes de automatizar.
+  </Card>
+</CardGroup>

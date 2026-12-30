@@ -1,0 +1,116 @@
+---
+title: "Email verification action in workflows"
+description: "Verify your contacts’ email before sending them messages to reduce bounces and protect your sending reputation."
+icon: "envelope-circle-check"
+---
+
+The **Email verification** action checks a contact’s email address inside a workflow before you send them an email. This way you avoid sending to invalid or risky addresses, reduce bounces, and protect your sending domain’s reputation.
+
+You can place it anywhere in the workflow, but it’s usually placed right before a **Send email** action, followed by a condition to decide what to do based on the result.
+
+## What it checks
+
+Verification can analyze signals such as:
+
+- That the address syntax is correct.
+- That the domain is valid.
+- That the mailbox exists.
+- Risk indicators, such as disposable, inactive, or low-quality emails.
+
+## What it’s for
+
+- **Fewer bounces:** you don’t try to deliver to addresses that don’t exist.
+- **Better sending reputation:** you avoid risky addresses that damage your domain.
+- **Better deliverability:** you send to addresses more likely to receive your messages.
+- **Decisions within the workflow:** depending on the result, you continue, change paths, or stop sends.
+
+## Requirements
+
+- **Email verification must be turned on in your account**. If you don’t see it available, contact Chateea support at **soporte@mail.chateea.com**. Usage is deducted from your account wallet; check rates in **Settings → Billing**.
+- The contact **must not be excluded from verification**. If they are, the action is skipped.
+- The workflow must have access to the contact’s email address.
+- The action must go before the steps that send email, and any If/Else condition must go after it.
+
+## Possible results
+
+| Result | What it means | What to do |
+| --- | --- | --- |
+| **Valid** | The address passed verification and is safer to send to. | Continue to sending the email. |
+| **Risky** | It may receive emails, but has signals that affect deliverability or reputation. | Send it down a separate path or to review, especially for bulk sends. |
+| **Invalid** | It didn’t pass verification. | Exclude it from email sends. |
+
+The action by itself doesn’t stop the workflow. What happens next depends on how you set up the following steps.
+
+## Recommended order in the workflow
+
+1. The trigger starts the workflow.
+2. **Email verification** action.
+3. **If/Else condition** based on the verification result.
+4. Send the email only to contacts who meet your criteria.
+5. Send risky or invalid contacts down another path: a tag, an internal notification, turning on Do Not Disturb (DND) for email, or exiting the workflow.
+
+For example, in the condition you can use the result `isEmailVerified = true` so those contacts continue to **Send email**, while the rest go to another branch.
+
+## How to set it up
+
+<Steps>
+  <Step title="Open your workflow">
+    Go to **Automation → Workflows** and open an existing workflow or create a new one.
+  </Step>
+  <Step title="Add a trigger">
+    For example, **Contact created**.
+  </Step>
+  <Step title="Add the verification">
+    Click **+**, search for **Email verification**, select it, and click **Save action**. Place it before any **Send email**.
+  </Step>
+  <Step title="Add a condition">
+    Below it, add an **If/Else condition** that uses the verification result.
+  </Step>
+  <Step title="Define the paths">
+    Send verified contacts to your emails and risky or invalid ones down an alternative path, such as turning on Do Not Disturb for email or ending the workflow.
+  </Step>
+  <Step title="Test and publish">
+    Test the workflow with sample contacts to confirm that each follows the expected path. Then save and publish.
+  </Step>
+</Steps>
+
+## Best practices
+
+- Put verification before every important email send.
+- Use a condition to separate verified contacts from risky or invalid ones.
+- Don’t send marketing or automated emails to invalid addresses.
+- Handle risky results carefully, especially in high-volume campaigns.
+- Use tags, notes, or alternative paths to identify contacts with problematic emails.
+- Check the workflow’s execution history when testing the logic.
+- Remember that verification is only one part of your deliverability strategy: it doesn’t guarantee reaching the inbox.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Where do I place the action in the workflow?">
+    Before any Send email action or email-related step, to validate the address before sending.
+  </Accordion>
+  <Accordion title="Does verification stop the workflow automatically?">
+    No. It depends on what you configure afterward: you can let the contact continue, split them with a condition, or stop email sends if the address is risky or invalid.
+  </Accordion>
+  <Accordion title="What does a risky email mean?">
+    That it might receive the message, but has signals that can affect your bounce rate, reputation, or deliverability. It’s better to send it down a separate path than to email it automatically.
+  </Accordion>
+  <Accordion title="Is verification done in real time?">
+    Yes. The address is checked at the moment the contact reaches that action.
+  </Accordion>
+  <Accordion title="Does it guarantee my emails will reach the inbox?">
+    No. It helps you avoid sending to poor-quality addresses, but reaching the inbox also depends on your reputation, your content, your domain setup, and your contacts’ engagement.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Templates in the Send email action" icon="envelope" href="/automatizaciones/plantillas-de-correo-en-accion-enviar-correo">
+    Use your email templates inside workflows.
+  </Card>
+  <Card title="Action list" icon="list" href="/automatizaciones/lista-de-acciones">
+    All the actions available in workflows.
+  </Card>
+</CardGroup>

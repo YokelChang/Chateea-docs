@@ -1,0 +1,65 @@
+---
+title: "Condições de corrida em fluxos de trabalho"
+description: "Descubra por que uma ação aparece como executada, mas não foi aplicada, e como evitar isso com uma espera."
+icon: "stopwatch"
+---
+
+Às vezes, o histórico de um fluxo de trabalho diz que uma ação foi executada corretamente, mas, ao revisar o contato, a mudança não aparece. Uma causa frequente é uma **condição de corrida**: duas ou mais atualizações ocorrem ao mesmo tempo (no mesmo segundo), "competem" entre si e acabam sendo executadas em uma ordem diferente da esperada, ou uma delas é marcada como concluída, embora não tenha sido aplicada de fato. Neste guia, você verá como detectá-la e como evitá-la.
+
+## Como reconhecer uma condição de corrida
+
+Sintomas típicos:
+
+- O histórico de execução mostra uma ação como concluída (por exemplo, **Adicionar tag**), mas o contato não tem a tag.
+- Um campo é atualizado e depois aparece com o valor anterior.
+- Duas ações que dependem uma da outra são executadas com o mesmo registro de data e hora.
+
+A pista principal está na **hora exata** de cada ação. Se duas etapas que modificam o mesmo contato foram executadas no mesmo segundo, o mais provável é que tenham colidido.
+
+## Abrir a execução exata a partir da mensagem
+
+Para diagnosticar bem, revise a execução específica do contato e o momento afetado.
+
+<Steps>
+  <Step title="Abra a conversa">
+    Vá em **Conversas** e abra a conversa que contém a mensagem afetada.
+  </Step>
+  <Step title="Abra os detalhes da mensagem">
+    Abra os **detalhes da mensagem** que o fluxo enviou.
+  </Step>
+  <Step title="Pule para a execução">
+    Clique no link **Fluxo de trabalho** para abrir os **Detalhes de execução** com o contato e a hora já carregados.
+  </Step>
+  <Step title="Revise horários e ordem">
+    Compare os registros de data e hora e a ordem das ações para ver se várias foram executadas no mesmo segundo.
+  </Step>
+</Steps>
+
+Se o link para o fluxo não aparecer nos detalhes da mensagem, vá em **Automação → Fluxos de trabalho**, abra o fluxo, entre no **Histórico de execução** (Logs) e filtre pelo contato e pelo intervalo de tempo próximo à mensagem.
+
+## Exemplo: a tag "foi adicionada", mas não está lá
+
+1. No histórico de execução, a ação **Adicionar tag** aparece como concluída para o contato.
+2. Ao abrir a ficha do contato, a tag não está lá.
+3. Ao voltar ao histórico e olhar o horário, vê-se que a ação **Adicionar ao fluxo de trabalho** e a ação **Adicionar tag** foram executadas exatamente no mesmo segundo.
+
+As duas ações modificaram o contato ao mesmo tempo e uma "passou por cima" da outra. Isso é uma condição de corrida.
+
+## Como evitar
+
+A solução é separar no tempo as ações que modificam o mesmo contato. Adicione uma ação **Esperar** de **1 minuto** entre elas. Com essa pausa, cada atualização termina antes de a seguinte começar e a condição de corrida desaparece.
+
+<Tip>
+  Aplique essa pausa principalmente depois de ações que movem o contato para outro fluxo, de atualizações de campos ou tags que outro fluxo também altera e logo no início de fluxos ativados por mudanças que outro fluxo acabou de fazer.
+</Tip>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Solução de problemas de fluxos" icon="circle-question" href="/automatizaciones/solucion-de-problemas">
+    Outras causas comuns quando um fluxo não faz o esperado.
+  </Card>
+  <Card title="Como funcionam os fluxos" icon="diagram-project" href="/automatizaciones/introduccion">
+    Conceitos básicos de gatilhos e ações.
+  </Card>
+</CardGroup>

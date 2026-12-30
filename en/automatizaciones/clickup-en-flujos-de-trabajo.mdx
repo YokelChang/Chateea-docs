@@ -1,0 +1,155 @@
+---
+title: "ClickUp triggers and actions in workflows"
+description: "Connect ClickUp to create tasks, lists, spaces and documents from your workflows and start workflows with ClickUp events."
+icon: "list-check"
+---
+
+The native **ClickUp** integration connects your workflows to your project manager with no intermediate tools. **Triggers** listen to what happens in ClickUp (a new task, a status change) to start workflows in Chateea, and **actions** create or update tasks, spaces, lists and documents in ClickUp from your workflows. That way your CRM and your project execution always stay in sync.
+
+## What you get
+
+- **No double entry:** customer and project data moves between Chateea and ClickUp on its own.
+- **Faster kickoffs:** spaces, folders, lists and tasks are created as soon as a deal reaches the key stage.
+- **AI documents:** generate content with your workflows' AI steps and save it straight to ClickUp Docs.
+- **Clearer handoffs:** comments and statuses stay where your team works.
+- **Fewer tools:** replace webhooks and external connectors with native steps you can audit.
+
+## Before you start
+
+- You need access to **Workflows** and **Integrations** in your Chateea account.
+- The ClickUp user you connect must have permission to create and edit items in the workspace. Actions respect ClickUp's permissions.
+- ClickUp triggers and actions are **premium** and billed per execution. See [Premium actions and execution plans](/en/automatizaciones/acciones-premium-y-planes-de-ejecuciones).
+
+## Connect your ClickUp account
+
+The connection uses ClickUp's official authorization (OAuth).
+
+- **From a workflow:** add any ClickUp trigger or action. If it isn't connected, click **Connect now**, sign in to ClickUp and approve access. If it already is, the fields load instantly.
+- **From settings:** go to **Settings → Integrations → ClickUp → Connect**.
+
+## Triggers (from ClickUp to Chateea)
+
+They fire when ClickUp sends an event. Use filters to limit them to a workspace or list and avoid noise.
+
+| Trigger | Fires when |
+| --- | --- |
+| **New task** | A task is created. |
+| **Task changes** | A task is updated (status, due date, etc.). |
+| **New list** | A list is created. |
+| **New folder** | A folder is created. |
+| **New comment on a task** | Someone comments on a task. |
+| **New attachment on a task** | A file is added to a task. |
+| **New reaction on a chat message** | Someone reacts to a message in a public channel. |
+| **New reaction on a comment** | Someone reacts to a task comment. |
+| **New time entry** | Time is logged on a task. |
+
+## Actions (from Chateea to ClickUp)
+
+| Action | What it's for |
+| --- | --- |
+| **Create task** | Creates a task with name, due date, assignee, etc. |
+| **Update task** | Changes status, due date or priority. |
+| **Archive or delete task** | Archives the task or permanently deletes it. |
+| **Create space** | Creates a workspace space. |
+| **Create folder** | Adds a folder to organize lists. |
+| **Create list** | Creates a task list. |
+| **Post task comment** | Adds a comment to a task. |
+| **Post attachment** | Uploads files to a task. |
+| **Create document** | Creates a document in ClickUp. |
+| **Edit document page** | Updates an existing page. |
+| **Create document page** | Adds a page to a document. |
+| **Find task by ID** | Locates a task by its ID. |
+| **Find documents** | Searches for documents. |
+| **Find custom fields** | Locates a custom field. |
+| **Find all tasks** | Returns the tasks in a space or list. |
+| **Find user by name or email** | Locates a ClickUp user. |
+
+## How to set it up
+
+<Steps>
+  <Step title="Open a workflow">
+    Go to **Automation → Workflows** and create a new workflow or open an existing one.
+  </Step>
+  <Step title="Connect ClickUp">
+    Add a ClickUp step and click **Connect now**, or connect it from **Settings → Integrations**.
+  </Step>
+  <Step title="Choose the direction">
+    - **From ClickUp to Chateea:** add a ClickUp trigger (for example, **New task** or **Task changes**) to start the workflow.
+    - **From Chateea to ClickUp:** add a ClickUp action (for example, **Create task**, **Create list** or **Create document**), choose the destination space or list and map the fields with data from the contact, opportunity or form.
+  </Step>
+  <Step title="Organize and protect the workflow">
+    - Use **Yes/No** conditions to separate by pipeline stage, service type or tag.
+    - Add waits when an item must exist before the next step (for example, after **Create list** and before creating tasks in it).
+    - If you create many items at once, space out the actions so you don't exceed the ClickUp API limits.
+  </Step>
+  <Step title="Test">
+    For triggers, create a test event in ClickUp. For actions, run the workflow with a test contact. Check the execution logs to see the data sent, responses and returned IDs.
+  </Step>
+  <Step title="Publish">
+    Click **Publish** and monitor the first executions.
+  </Step>
+</Steps>
+
+<Info>
+  ClickUp triggers aren't associated with a contact. If you need to link the workflow to one, add the **Find contact** action and use the email that arrives in the trigger data, or **Create contact** if it's someone new.
+</Info>
+
+## Use cases
+
+### Create tasks from forms
+
+- **Trigger:** Form submitted (filter: “New client” form).
+- **Actions:** Create task in ClickUp and Post task comment.
+- **Result:** when a client submits the form with their requirements, a task is created in the “Client setup” list and a comment is added with what they expect.
+
+### AI-generated proposals
+
+- **Trigger:** Opportunity status change (filter: “Proposal request” stage).
+- **Actions:** an AI action generates the proposal content and **Create document** saves it in ClickUp, in the sales documents folder.
+- **Result:** your team receives a personalized proposal draft to review, with a title like `Proposal for {{contact.name}}`.
+
+### Project spaces by service
+
+- **Trigger:** Pipeline stage change (for example, to “Contract signed”).
+- **Action:** Create space in ClickUp with the client's name.
+- **Branches:** a **Yes/No** condition based on the service purchased. Each branch creates the matching list and first task (for example, “Keyword research” for SEO) and sends an internal notification to the responsible team. If no branch matches, the workflow ends.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Which ClickUp plan do I need?">
+    It works with ClickUp's free and paid plans. Some features, such as time tracking or certain custom fields, may require a paid ClickUp plan.
+  </Accordion>
+  <Accordion title="How many ClickUp workspaces can I connect?">
+    Connect the workspace that corresponds to your account. Actions and permissions follow that workspace's authorization.
+  </Accordion>
+  <Accordion title="Can I use dynamic due dates?">
+    Yes. Use relative calculations like `+7 days` in the due date field.
+  </Accordion>
+  <Accordion title="Where do I see errors?">
+    In the workflow's execution logs and enrollment history you'll see the input data, responses and any error message.
+  </Accordion>
+  <Accordion title="Is there a limit on workflows with ClickUp?">
+    The integration has no limit of its own, beyond the ClickUp API usage limits.
+  </Accordion>
+  <Accordion title="Do these actions have a cost?">
+    Yes. They're premium actions and billed per execution according to your execution plan.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Premium actions and plans" icon="bolt" href="/en/automatizaciones/acciones-premium-y-planes-de-ejecuciones">
+    How premium executions are billed.
+  </Card>
+  <Card title="Execution logs" icon="list-check" href="/automatizaciones/registros-de-ejecucion-e-historial-de-inscripcion">
+    Check the inputs and outputs of each step.
+  </Card>
+  <Card title="Airtable in workflows" icon="table" href="/en/automatizaciones/airtable-en-flujos-de-trabajo">
+    Sync Airtable records.
+  </Card>
+  <Card title="Notion in workflows" icon="book" href="/automatizaciones/notion-en-flujos-de-trabajo">
+    Create pages and records in Notion.
+  </Card>
+</CardGroup>

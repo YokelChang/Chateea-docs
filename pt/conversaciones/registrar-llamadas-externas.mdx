@@ -1,0 +1,144 @@
+---
+title: "Ação de fluxo: registrar ligação externa"
+description: "Registre no histórico do contato as ligações feitas com outro sistema telefônico usando uma ação de fluxo."
+icon: "phone-arrow-down-left"
+---
+
+A ação de fluxo de trabalho **Registrar ligação externa** (Log External Call) adiciona ao histórico de um contato as ligações que a sua equipe fez ou recebeu em outro sistema telefônico. A ligação fica na conversa do contato com direção, data, números, status e, se disponível, a gravação. Assim você tem toda a atividade do cliente na Chateea, mesmo que nem todas as ligações passem pelo sistema telefônico da Chateea.
+
+## Para que serve
+
+- **Histórico completo:** as ligações externas ficam associadas ao contato certo, junto com as demais mensagens.
+- **Visibilidade de outros sistemas:** você traz para a Chateea as informações do seu provedor externo de ligações.
+- **Dados de cada ligação:** você salva direção, data, números de origem e destino e status.
+- **Acesso às gravações:** você pode incluir a referência da gravação para ouvi-la na conversa.
+- **Flexibilidade:** a ação usa qualquer dado disponível no fluxo, inclusive os que chegam por webhook.
+
+## Como funciona
+
+A ação pega os dados da ligação que o fluxo tiver e os registra em um contato. Por isso você precisa de duas coisas: que os dados da ligação cheguem ao fluxo e que o fluxo identifique o contato certo.
+
+O esquema mais comum é este:
+
+```text
+Sistema externo de ligações → Webhook de entrada → identificar ou criar o contato → Registrar ligação externa → conversa do contato
+```
+
+Por exemplo, seu provedor de ligações envia os dados para o **Webhook de entrada** da Chateea quando uma ligação termina. O fluxo distingue se foi recebida ou feita, identifica o contato e registra a ligação.
+
+<Note>
+  O webhook de entrada é a forma mais comum de receber os dados, mas não é obrigatório. A ação pode usar qualquer valor disponível no contexto do fluxo.
+</Note>
+
+## Campos da ação
+
+| Campo | O que representa | O que mapear |
+| --- | --- | --- |
+| **Direção** | Se a ligação foi recebida ou feita | O valor de direção que seu sistema envia |
+| **Data** | Quando a ligação aconteceu | A data e a hora da ligação |
+| **Para** | O número de destino | O número para o qual se ligou |
+| **De** | O número de origem | O número de onde se ligou |
+| **Status da ligação** | O resultado registrado pelo sistema | O valor que indica o resultado da ligação |
+| **Anexo** | A gravação da ligação | A referência de gravação compatível, se existir |
+
+<Warning>
+  Os valores de **Direção**, **Data**, **Status da ligação** e **Anexo** precisam ter o formato que a ação aceita. Não presuma que um status ou uma disposição personalizada do seu provedor se converte sozinha no campo equivalente da Chateea.
+</Warning>
+
+Para que os contatos sejam reconhecidos corretamente, use números no formato internacional E.164 sempre que puder, por exemplo `+15551234567`.
+
+## Configuração com um webhook de entrada
+
+<Steps>
+  <Step title="Crie o fluxo e adicione o webhook">
+    Vá em **Automação → Fluxos de trabalho**, crie um novo fluxo ou abra um existente e adicione o gatilho **Webhook de entrada** (Inbound Webhook). Copie a URL que a Chateea fornece e configure-a no seu sistema de ligações para que ele envie para lá os dados de cada chamada.
+
+    O envio deve incluir, no mínimo: direção da ligação, número de origem, número de destino, data e hora, status e, se existir, a referência da gravação.
+  </Step>
+  <Step title="Envie dados de teste">
+    Faça seu sistema enviar uma ligação de exemplo ao webhook, com os mesmos campos que enviará na operação normal. Confirme que a Chateea recebeu e que você vê todos os campos necessários.
+  </Step>
+  <Step title="Separe ligações recebidas e feitas">
+    Depois do gatilho, adicione uma ação **Se/Senão** (If/Else) com uma condição sobre o valor de direção da ligação. Crie um ramo para as recebidas e outro para as feitas.
+  </Step>
+  <Step title="Identifique ou crie o contato">
+    Em cada ramo, adicione uma ação que identifique o contato usando o número da outra pessoa:
+
+    | Direção | Número que identifica o contato | Por quê |
+    | --- | --- | --- |
+    | Recebida | **De** (número de origem) | O cliente ligou para o seu negócio |
+    | Feita | **Para** (número de destino) | Seu negócio ligou para o cliente |
+
+    Use **Criar contato** se quiser que o fluxo crie o contato ou o associe a um existente conforme suas regras de duplicados. Use **Buscar contato** se preferir controlar o que acontece quando o contato existe ou não, com os ramos **Contato encontrado** e **Contato não encontrado**.
+  </Step>
+  <Step title="Adicione a ação Registrar ligação externa">
+    Em cada ramo, depois de identificar o contato, adicione **Registrar ligação externa**. Em cada campo, abra o seletor de valores personalizados, escolha os dados que chegaram pelo webhook e salve.
+  </Step>
+</Steps>
+
+<Tip>
+  Em **Status da ligação**, mapeie o resultado técnico da ligação (atendida, não atendida, ocupado etc.), não a disposição que o agente escolhe, a menos que sua integração converta expressamente uma na outra.
+</Tip>
+
+<Warning>
+  A correspondência de contatos depende dos dados que você envia e da sua configuração de duplicados. Teste o fluxo com registros representativos antes de processar ligações reais.
+</Warning>
+
+## Teste e verifique
+
+O webhook receber os dados não garante que a ligação fique no contato certo. Antes de publicar:
+
+1. Envie uma ligação recebida de teste e confirme que o ramo das recebidas é executado.
+2. Verifique se o número **De** identificou o contato certo e se a ligação ficou registrada nele.
+3. Envie uma ligação feita de teste e confirme que o ramo das feitas é executado.
+4. Verifique se o número **Para** identificou o contato certo.
+5. Abra o contato e revise a ligação na conversa: direção, data e hora, números, status e gravação.
+6. Publique o fluxo quando os resultados forem os esperados.
+
+Se a ligação não aparecer ou aparecer errada, revise o histórico de execução do fluxo e confirme que:
+
+- O webhook recebeu os dados esperados.
+- A condição Se/Senão escolheu o ramo correto.
+- O contato certo foi encontrado ou criado.
+- Os valores mapeados tinham conteúdo quando a ação foi executada.
+- A estrutura dos dados que seu provedor envia não mudou. Se mudou, envie uma amostra de novo e revise o mapeamento.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Preciso de um webhook de entrada para usar esta ação?">
+    Não é obrigatório. É a forma mais comum de receber dados de um sistema externo, mas a ação usa qualquer valor disponível no fluxo.
+  </Accordion>
+  <Accordion title="A ação precisa de um contato?">
+    Sim. A ligação é registrada na atividade de um contato, então o fluxo precisa identificá-lo antes. Se os dados chegam por webhook, use primeiro uma ação para buscar ou criar o contato.
+  </Accordion>
+  <Accordion title="Uso Criar contato ou Buscar contato?">
+    Criar contato cria ou associa o contato conforme suas regras de correspondência. Buscar contato dá controle explícito para decidir o que fazer se ele existe ou não.
+  </Accordion>
+  <Accordion title="Como evito criar contatos duplicados?">
+    Envie sempre os números no mesmo formato, revise sua configuração de duplicados e teste com contatos reais. Buscar contato ajuda a verificar se ele já existe antes de criar um.
+  </Accordion>
+  <Accordion title="Posso incluir a gravação?">
+    Sim. Mapeie a referência de gravação compatível que seu provedor fornece no campo **Anexo** e verifique se dá para ouvi-la na conversa.
+  </Accordion>
+  <Accordion title="Por que a ligação não aparece em Conversas?">
+    Revise a execução do fluxo: se o webhook recebeu os dados, se o ramo correto foi executado, se o contato foi identificado e se os campos tinham valores. Se seu provedor mudou o formato dos dados, atualize o mapeamento.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Gatilho Webhook de entrada" icon="plug" href="/pt/automatizaciones/activador-premium-webhook-entrante">
+    Receba dados de sistemas externos nos seus fluxos.
+  </Card>
+  <Card title="Como funcionam os fluxos" icon="bolt" href="/automatizaciones/introduccion">
+    Gatilhos, ações e ramificações.
+  </Card>
+  <Card title="Telefonia e SMS" icon="phone" href="/telefonia/introduccion">
+    Ligações pelo sistema telefônico da Chateea.
+  </Card>
+  <Card title="A caixa de entrada unificada" icon="inbox" href="/pt/conversaciones/bandeja-unificada">
+    Onde você vê as ligações registradas.
+  </Card>
+</CardGroup>

@@ -1,0 +1,123 @@
+---
+title: "Domínio de empresa e prevenção de duplicados"
+description: "Como funciona o campo de domínio das empresas e como manter um único registro por domínio."
+icon: "globe"
+---
+
+Cada empresa do seu CRM pode ter um domínio da web, como `acme.com`. É esse dado que permite manter um único registro por negócio, e é ele que a Chateea verifica primeiro ao procurar a qual empresa um contato novo pertence.
+
+## Para que serve o campo Domínio
+
+O campo **Nome de domínio** tem duas funções:
+
+- **Prevenção de duplicados.** Com essa opção ativa, apenas uma empresa da sua conta pode ter determinado domínio.
+- **Associação automática.** Quando chega um contato com e-mail corporativo, o domínio dele é a primeira coisa verificada para encontrar a empresa.
+
+Uma empresa sem domínio funciona normalmente. Ela apenas não fica protegida pela prevenção de duplicados, e não é possível associar contatos a ela pelo domínio até que você o adicione.
+
+Você vai ver o campo em três lugares:
+
+- Na ficha da empresa, como **Nome de domínio**, dentro de **Informações da empresa**.
+- Como coluna na sua lista de empresas.
+- Em importações, listas inteligentes e na API da Chateea como `domainname`, junto com `companylogo`.
+
+## Adicionar um domínio a uma empresa
+
+<Steps>
+  <Step title="Abra a empresa">
+    Entre na ficha da empresa.
+  </Step>
+  <Step title="Digite o domínio">
+    Em **Informações da empresa**, preencha **Nome de domínio**.
+  </Step>
+  <Step title="Salve">
+    Clique em **Salvar**.
+  </Step>
+</Steps>
+
+Digite apenas o domínio: `acme.com`, não `https://www.acme.com`, e nunca um endereço de e-mail.
+
+Os domínios também são preenchidos sozinhos de duas formas: quando a Chateea cria uma empresa a partir do e-mail de um contato ou quando adiciona um domínio a uma empresa que não tinha. Além disso, você pode preenchê-los em massa nas empresas existentes (veja mais abaixo).
+
+<Note>
+Um domínio digitado por você nunca é sobrescrito, nem pela associação automática nem por nenhum outro processo.
+</Note>
+
+## Manter uma empresa por domínio
+
+Vá em **Configurações → Objetos → Empresas** e, em **Automações**, ative **Evitar empresas duplicadas automaticamente**.
+
+| Estado | Resultado |
+| --- | --- |
+| **Ativado (recomendado)** | Uma empresa por domínio. Nenhuma outra empresa pode usar um domínio que já está em uso, então a associação sempre encontra exatamente uma empresa. |
+| **Desativado** | Várias empresas podem ter o mesmo domínio. A associação funciona da mesma forma, mas tem mais de uma empresa para escolher. |
+
+Se você desativar, verá um aviso, e a mudança fica registrada para poder ser rastreada depois.
+
+<Warning>
+Essa opção impede a criação de novos domínios duplicados, mas não mescla as empresas que você já tem. Se hoje você tem dois registros do mesmo negócio, eles continuam separados até você resolver.
+</Warning>
+
+A correspondência é exata: `acme.com` e `mail.acme.com` contam como domínios diferentes.
+
+## Preencher domínios em empresas existentes
+
+As empresas criadas antes de você usar a associação por domínio costumam não ter domínio. Enquanto não tiverem, não é possível associar contatos a elas pelo domínio, e elas não ficam protegidas contra duplicados.
+
+Ao ativar **Criar empresas a partir do domínio do e-mail do contato**, a Chateea oferece a opção **Preencher domínios de empresas existentes**. Esse processo revisa suas empresas e adiciona um domínio onde isso pode ser feito com segurança: usa o site da empresa ou, se não houver, busca o domínio a partir do nome.
+
+**O que é ignorado:**
+
+- Domínios digitados por você. Eles nunca são alterados.
+- Provedores de e-mail gratuitos, por exemplo uma empresa cujo site informado é `gmail.com`.
+- Endereços de redes sociais e criadores de sites como Facebook, LinkedIn, Wix, Squarespace ou Linktree, para não atribuir o mesmo endereço a empresas sem relação.
+- Valores que não são domínios, como um telefone digitado no campo do site.
+- Empresas que acabariam compartilhando um domínio. Se várias empresas apontam para o mesmo site, nenhuma é atualizada, para que você decida qual deve ficar com ele.
+
+Por exemplo, se quatro filiais informam como site o da matriz, em vez de dar o domínio à primeira que aparecer, as quatro ficam sem alteração para você organizar.
+
+O processo roda em segundo plano, e a duração depende de quantas empresas você tem. Você pode continuar trabalhando. Se também escolheu aplicar a associação aos contatos existentes, os domínios são preenchidos primeiro, para que seus contatos se unam às empresas que você já tem.
+
+<Info>
+Esse preenchimento não dispara seus fluxos de trabalho, webhooks nem integrações. Suas automações continuam funcionando normalmente para as empresas criadas ou atualizadas pelas vias habituais.
+</Info>
+
+As empresas que você adicionar depois recebem o domínio quando um contato é associado a elas, ou você pode digitá-lo na ficha.
+
+## O que levar em conta
+
+- A correspondência de domínios é exata. Subdomínios não contam como o mesmo domínio.
+- Cada empresa tem um único domínio. Se um negócio usa vários, deixe o principal na ficha e gerencie os outros manualmente.
+- A prevenção de duplicados não mescla empresas existentes.
+- O preenchimento de domínios não pode ser desfeito e nunca sobrescreve um domínio digitado por você.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Em que formato devo digitar o domínio?">
+    Apenas o domínio, por exemplo `acme.com`. Sem `https://`, sem `www`, sem caminhos e sem endereços de e-mail.
+  </Accordion>
+  <Accordion title="Duas empresas podem compartilhar um domínio?">
+    Somente se você desativar a prevenção de duplicados. Não recomendamos, porque a associação automática teria mais de uma empresa para escolher.
+  </Accordion>
+  <Accordion title="Ativar a prevenção de duplicados mescla as empresas que já tenho?">
+    Não. Ela só impede novos domínios duplicados. Os duplicados existentes precisam ser resolvidos por você.
+  </Accordion>
+  <Accordion title="Os subdomínios correspondem ao domínio principal?">
+    Não. A correspondência é exata, então `acme.com` e `mail.acme.com` são diferentes.
+  </Accordion>
+  <Accordion title="O preenchimento de domínios pode sobrescrever um que eu coloquei?">
+    Nunca.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Criação e enriquecimento automático de empresas" icon="building" href="/pt/crm/creacion-y-enriquecimiento-automatico-de-empresas">
+    Associe contatos a empresas e crie empresas automaticamente.
+  </Card>
+  <Card title="Empresas" icon="building" href="/pt/contactos/empresas">
+    Crie e gerencie os registros de empresa do seu CRM.
+  </Card>
+</CardGroup>

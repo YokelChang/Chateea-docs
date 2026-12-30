@@ -1,0 +1,183 @@
+---
+title: "Importar empresas em massa com um arquivo CSV"
+description: "Crie ou atualize centenas de empresas de uma vez com um CSV: modos de importação, mapeamento de campos, duplicados e acompanhamento do resultado."
+icon: "file-import"
+---
+
+Se suas empresas estão em uma planilha ou em outro CRM, não é preciso criá-las uma a uma. Com a importação em massa, você envia um arquivo CSV e a Chateea cria empresas novas, atualiza as que já existem ou faz as duas coisas em uma só operação. Um assistente guiado acompanha você para enviar o arquivo, relacionar colunas com campos, detectar duplicados e revisar tudo antes de processar.
+
+## Para que serve
+
+- **Migrar de outro CRM** sem digitar os dados de novo.
+- **Atualizar em massa** telefones, endereços ou campos personalizados de centenas de empresas.
+- **Sincronizar** periodicamente as informações que você recebe de outro sistema (por exemplo, uma exportação mensal com clientes novos e mudanças nos existentes).
+- **Controlar a qualidade**: o assistente valida o arquivo, detecta duplicados e no final entrega relatórios de sucesso e de erros.
+
+## Antes de começar
+
+Confira se estes requisitos são atendidos:
+
+- Seu usuário tem permissão para acessar **Empresas**.
+- O arquivo está salvo no formato `.csv`, de preferência com codificação UTF-8, para que os acentos e o ç apareçam corretamente.
+- A primeira linha contém os cabeçalhos das colunas.
+- Você incluiu os campos obrigatórios da empresa (no mínimo, o nome).
+- Os campos personalizados de empresa para os quais você quer importar dados **já estão criados**. A Chateea não cria campos personalizados automaticamente durante a importação.
+- Se for atualizar empresas existentes, o arquivo inclui o **ID da empresa** (Record ID) em cada linha.
+
+<Note>
+Se você não vê o botão **Importar** em **Contatos → Empresas**, entre em **Configurações → Labs** e ative a opção de importação de empresas e objetos personalizados (Company and Custom Object Import). Se também não aparecer lá, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+</Note>
+
+<Tip>
+Não tem os IDs das suas empresas à mão? Exporte primeiro as empresas da Chateea: o arquivo baixado inclui o ID de cada uma e você pode usá-lo como modelo para a atualização.
+</Tip>
+
+### Erros comuns ao preparar o CSV
+
+Quase todas as falhas de importação vêm do arquivo. Antes de enviá-lo, evite:
+
+- Cabeçalhos em branco ou colunas com o mesmo nome.
+- Campos obrigatórios vazios.
+- Datas em formatos diferentes na mesma coluna.
+- Espaços sobrando no início ou no fim de valores importantes.
+- E-mails ou telefones digitados errado.
+- Caracteres especiais não compatíveis.
+- Linhas duplicadas e colunas vazias que você não vai usar.
+- Texto em campos numéricos ou valores que passam do tamanho permitido no campo.
+
+## Modos de importação
+
+Escolha o modo de acordo com o que você quer fazer com cada linha do arquivo:
+
+| Modo | O que faz | Quando usar |
+| --- | --- | --- |
+| **Criar empresas** | Só cria registros novos. | Você está migrando empresas para a Chateea pela primeira vez. |
+| **Atualizar empresas** | Só modifica empresas que já existem. Precisa de um identificador confiável, como o ID da empresa. | Você quer corrigir telefones ou endereços sem criar registros novos. |
+| **Criar e atualizar empresas** | Atualiza as que já existem e cria as que não existem. | Você recebe um arquivo misto, com clientes novos e mudanças nos atuais. |
+
+<Warning>
+No modo **Criar empresas**, não são buscadas correspondências para atualizar. Então, se o arquivo trouxer empresas que já existem na sua conta, você pode gerar duplicados.
+</Warning>
+
+## Como importar empresas
+
+<Steps>
+<Step title="Comece a importação">
+Vá em **Contatos → Empresas** e clique em **Importar**. Se for pedido que você escolha o tipo de objeto, selecione **Empresas**.
+</Step>
+<Step title="Escolha o modo de importação">
+Selecione **Criar empresas**, **Atualizar empresas** ou **Criar e atualizar empresas** e clique em **Avançar**.
+</Step>
+<Step title="Envie seu arquivo CSV">
+Arraste o arquivo para a área de envio ou clique para selecioná-lo. A Chateea valida o arquivo antes de passar para o próximo passo. Se for atualizar registros, escolha o **ID da empresa** como critério para detectar duplicados.
+</Step>
+<Step title="Relacione as colunas com os campos">
+A Chateea tenta relacionar cada coluna do CSV com um campo de empresa e mostra uma prévia dos dados do arquivo. Revise cada coluna: confirme o campo detectado, corrija se precisar, ignore as colunas desnecessárias e confira se os campos personalizados ficaram bem relacionados.
+</Step>
+<Step title="Verifique a configuração">
+Antes de processar, revise o resumo: modo de importação, número de registros, relação de campos, critério de duplicados e a opção para valores vazios (explicada mais abaixo). Se estiver tudo certo, clique em **Iniciar importação em massa** (Start Bulk Import).
+</Step>
+</Steps>
+
+<Note>
+Revise com calma a relação de campos. Se uma coluna for para o campo errado, os dados aparecerão no lugar incorreto e você terá de corrigi-los à mão ou importar de novo.
+</Note>
+
+## ID da empresa e detecção de duplicados
+
+O ID da empresa (Record ID) identifica cada registro de forma única na Chateea. Usá-lo nas importações de atualização garante que a empresa certa seja modificada, mesmo que haja várias com nomes parecidos.
+
+| Empresa | ID da empresa |
+| --- | --- |
+| Manufaturas ABC | 672918 |
+| Logística XYZ | 918234 |
+
+Conforme o modo escolhido, a Chateea compara cada linha com suas empresas usando o ID da empresa ou os campos únicos configurados. O resultado de cada linha pode ser:
+
+- Uma empresa nova foi criada.
+- Uma empresa existente foi atualizada.
+- Um duplicado foi detectado.
+- Um erro de validação foi gerado.
+
+Se você não tem os IDs, configure um campo único de empresa para servir de critério de correspondência sempre que possível.
+
+## O que acontece com as células vazias
+
+No passo de verificação, você decide como as células em branco do CSV tratam os dados que já existem:
+
+| Opção | Resultado |
+| --- | --- |
+| **Atualizar com valores vazios** ativada | Uma célula vazia apaga o valor existente. Exemplo: a empresa tem o telefone (555) 123-4567 e a célula do CSV está em branco, então o telefone fica vazio. |
+| **Não atualizar com valores vazios** (Don't update to empty value) | As células vazias são ignoradas e o valor existente é mantido. |
+
+<Warning>
+Em atualizações de rotina, use a opção que **não** atualiza com valores vazios. Assim você evita apagar informações por acidente se o arquivo tiver células em branco.
+</Warning>
+
+## Acompanhar o progresso em Ações em massa
+
+A importação é processada em segundo plano. Para ver como está, entre em **Ações em massa** (Bulk Actions) e procure a importação de empresas. Para cada importação você verá:
+
+- Status e registros processados.
+- **Sucessos**: empresas criadas ou atualizadas corretamente.
+- **Erros**: linhas que não foram importadas por problemas de validação ou do sistema.
+- **Avisos**: linhas importadas com algum detalhe que vale a pena revisar (por exemplo, um campo opcional vazio).
+- Horário de conclusão.
+
+Conforme o status, você pode ver os detalhes, pausar, retomar ou cancelar a importação e baixar o **relatório de erros** ou o **relatório de sucessos**. O relatório detalha linha por linha o que aconteceu e por quê.
+
+## Boas práticas
+
+- **Faça um backup**: exporte suas empresas antes de uma atualização grande.
+- **Teste com uma amostra**: importe primeiro um arquivo de 5 a 20 linhas e revise o resultado.
+- **Divida arquivos muito grandes**: se você tem milhares de registros, importar em lotes facilita encontrar e corrigir erros.
+- **Crie antes os campos personalizados** que vai usar.
+- **Revise a relação de campos** antes de iniciar.
+- **Baixe o relatório de erros** assim que terminar, corrija essas linhas e importe de novo apenas as afetadas.
+- **Abra algumas empresas importadas** para confirmar que os dados ficaram onde você esperava.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Posso importar empresas novas e existentes ao mesmo tempo?">
+Sim. Use o modo **Criar e atualizar empresas**.
+</Accordion>
+<Accordion title="Há um limite de registros por importação?">
+Não há um limite fixo documentado, mas recomendamos dividir arquivos muito grandes em lotes, para que o processamento seja mais ágil e os erros mais fáceis de revisar.
+</Accordion>
+<Accordion title="Preciso incluir o ID da empresa no arquivo?">
+Somente se for atualizar empresas existentes ou quiser detectar duplicados com precisão. Ao criar empresas novas, a Chateea gera o ID automaticamente.
+</Accordion>
+<Accordion title="Posso importar campos personalizados de empresa?">
+Sim. No passo de relação de campos aparecem todos os campos disponíveis, inclusive os personalizados. Eles precisam existir antes de iniciar a importação.
+</Accordion>
+<Accordion title="Posso parar uma importação que já começou?">
+Dependendo do status, você pode pausá-la ou cancelá-la em **Ações em massa**.
+</Accordion>
+<Accordion title="Posso desfazer uma importação?">
+Não. As importações não podem ser revertidas automaticamente. Se algo der errado, você terá de corrigir os registros, importar de novo os dados corrigidos ou excluir as empresas em massa. Por isso vale a pena testar primeiro com uma amostra.
+</Accordion>
+<Accordion title="A importação associa as empresas a contatos ou oportunidades?">
+Não. A importação de empresas só cria ou atualiza registros de empresa. As associações são gerenciadas separadamente.
+</Accordion>
+<Accordion title="Onde baixo o relatório da importação?">
+Em **Ações em massa**, procure a importação concluída e use a opção de download para obter o relatório com o resultado de cada linha.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Exportar empresas para CSV" icon="file-export" href="/pt/crm/exportar-empresas-csv">
+Baixe suas empresas para fazer backup ou usá-las como modelo.
+</Card>
+<Card title="Criar empresas ao importar contatos" icon="users" href="/pt/crm/crear-empresas-al-importar-contactos">
+Gere e associe empresas a partir do nome do negócio dos seus contatos.
+</Card>
+<Card title="Importar registros de objetos personalizados" icon="file-import" href="/pt/crm/importar-registros-de-objetos-personalizados">
+Use o mesmo assistente com seus objetos personalizados.
+</Card>
+<Card title="Excluir empresas em massa" icon="trash" href="/pt/crm/eliminar-empresas-en-bloque">
+Limpe registros de teste ou importados por engano.
+</Card>
+</CardGroup>

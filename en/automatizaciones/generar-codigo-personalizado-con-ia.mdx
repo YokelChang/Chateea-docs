@@ -1,0 +1,157 @@
+---
+title: "Generate custom code with AI in workflows"
+description: "Use Build with AI in the Custom Code action to write, test, and save JavaScript from a description."
+icon: "code"
+---
+
+The **Build with AI** option in the **Custom Code** action writes JavaScript for you from a plain-language description. You explain what you need, say which data to use and what it should return, and the AI generates the code. You review it, test it, and save it.
+
+It's useful when a workflow step needs to transform data, format values, do calculations, prepare an API request, or apply logic no standard action covers.
+
+## Build with AI or AI workflow builder
+
+Chateea has several AI tools for automations. Choose based on what you need:
+
+| Tool | What it's for |
+| --- | --- |
+| **AI workflow builder** | Create or edit an entire workflow: triggers, actions, and structure. |
+| **Build with AI** (inside Custom Code) | Generate the JavaScript for a single workflow step. |
+
+For example, use the AI workflow builder to set up a lead follow-up workflow, and **Build with AI** when one of its steps needs to format a phone number, calculate a discount, or extract an email's domain.
+
+## Before you start
+
+- You need permission to create or edit workflows.
+- Be clear on what data the code will use and which output fields the following steps need.
+- **Custom Code** is a **premium action**: each execution is charged to your account wallet.
+- Always review and test the generated code before publishing the workflow.
+
+## Key concepts
+
+### Input properties
+
+Input properties are the workflow data the code can use. Each one has a **key** (the name the code uses) and a **value** (the assigned workflow data). In the code they're read like this:
+
+```javascript
+inputData.keyName
+// or
+inputData['keyName']
+```
+
+For example, if you create a property with the key `email`, the code reads it as `inputData.email`.
+
+### Code output
+
+The code must return a JavaScript object or an array of objects. Those values are what the following actions can use:
+
+```javascript
+return { emailDomain: domain, formattedPhone: formattedPhone };
+```
+
+- The total response must be **less than 2 MB**.
+- After a successful test, check **Reference output** to see which fields are available.
+
+## How to generate code with AI
+
+<Steps>
+  <Step title="Open the workflow">
+    Go to **Automation → Workflows** and create or open a workflow. To experiment, use a draft workflow.
+  </Step>
+  <Step title="Add the Custom Code action">
+    Click **Add action** at the point where the logic should run and choose **Custom Code**. The settings panel opens on the right.
+  </Step>
+  <Step title="Name it">
+    Use a name that says what it does, such as “Format phone”, “Extract email domain”, “Calculate discount”, or “Prepare data for the API”.
+  </Step>
+  <Step title="Confirm the language">
+    Under **Language**, check that **Javascript** is selected.
+  </Step>
+  <Step title="Add the properties">
+    Under **Property to include in code**, add each piece of data with a clear key (for example `email`, `phone`, `amount`, `fullName`, or `opportunityValue`) and assign it the matching workflow value.
+  </Step>
+  <Step title="Click Build with AI">
+    In the **Code** section, click **Build with AI**.
+  </Step>
+  <Step title="Describe what you need">
+    Explain the goal, which properties to use, which fields to return, the formatting rules, and what to do if data is missing. If the code will call an API, include the endpoint, method, headers, and body.
+  </Step>
+  <Step title="Review the generated code">
+    Check that it uses the right keys, that the output names are what you need, that the calculations are correct, and that it handles empty values well.
+  </Step>
+  <Step title="Format it if needed">
+    Use **Format code** to make it easier to read.
+  </Step>
+  <Step title="Test the code">
+    Click **Test your code** and check that the output has the expected structure. Then look at **Reference output**.
+  </Step>
+  <Step title="Save the action">
+    Click **Save action**. Unsaved changes aren't used in the workflow.
+  </Step>
+  <Step title="Test the whole workflow">
+    Before publishing, run a full test and confirm the following actions receive the output. If something fails, check the **execution logs**.
+  </Step>
+</Steps>
+
+<Note>
+  When you test the code, custom values aren't sent. Use sample values or the workflow's test data to validate the behavior.
+</Note>
+
+## Prompt examples
+
+A good prompt names the input properties and the exact output fields.
+
+| Goal | Sample prompt |
+| --- | --- |
+| Extract the email domain | “Use `inputData.email` to extract the domain. Return it as `emailDomain`. If the email is missing or invalid, return an empty string.” |
+| Format a phone number | “Use `inputData.phone` to format the number as E.164. Return it as `formattedPhone`. If it's missing or invalid, return an empty string.” |
+| Calculate a discount | “Use `inputData.amount` to calculate a 15% discount. Return `discountAmount` and `finalAmount`. If the amount is missing, return 0 for both.” |
+| Split first and last name | “Use `inputData.fullName` to split it into `firstName` and `lastName`. If there's only one name, return it in `firstName` and leave `lastName` empty.” |
+| Call an API | “Send a POST to the given endpoint with `inputData.email`, `inputData.firstName`, and `inputData.lastName`. Return the response status and its ID as `status` and `externalId`.” |
+
+## Checklist before publishing
+
+- The code uses the correct input keys.
+- It safely handles empty or missing values.
+- The output names are clear and consistent.
+- Calculations, dates, and formats are correct.
+- The API endpoint, method, headers, authentication, and body are correct.
+- No sensitive data is written directly into the code unless necessary.
+- Later actions use the correct output fields.
+- You tested the whole workflow with sample records.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Where do I find Build with AI?">
+    In **Automation → Workflows**, open a workflow, add the **Custom Code** action, and click **Build with AI** in the Code section.
+  </Accordion>
+  <Accordion title="What language does the Custom Code action use?">
+    JavaScript.
+  </Accordion>
+  <Accordion title="Can it use data from previous steps?">
+    Yes. Add them as input properties and read them in the code with `inputData.clave` or `inputData['clave']`.
+  </Accordion>
+  <Accordion title="Why doesn't the output show up in the following actions?">
+    Make sure you've tested the code successfully and that it returns the expected fields. Without a successful test, the output can't be referenced.
+  </Accordion>
+  <Accordion title="Can I use it for API requests?">
+    Yes. Include in the prompt the endpoint, method, headers, authentication, body, and the response fields you expect.
+  </Accordion>
+  <Accordion title="What does the 2 MB limit mean?">
+    The total response returned by the Custom Code action must be less than 2 MB.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Custom Code action" icon="code" href="/en/automatizaciones/accion-codigo-personalizado">
+    Everything about the action that runs JavaScript in your workflows.
+  </Card>
+  <Card title="AI workflow builder" icon="robot" href="/en/automatizaciones/constructor-de-flujos-con-ia">
+    Create or edit entire workflows by describing them in your own words.
+  </Card>
+  <Card title="Execution logs" icon="list-check" href="/automatizaciones/registros-de-ejecucion-e-historial-de-inscripcion">
+    Review what happened at each workflow step.
+  </Card>
+</CardGroup>

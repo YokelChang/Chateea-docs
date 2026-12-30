@@ -1,0 +1,123 @@
+---
+title: "Company domain and duplicate prevention"
+description: "How the company domain field works and how to keep a single record per domain."
+icon: "globe"
+---
+
+Each company in your CRM can have a web domain, such as `acme.com`. That detail is what lets you keep a single record per business, and it’s the first thing Chateea checks when it looks for the company a new contact belongs to.
+
+## What the Domain field is for
+
+The **Domain name** field does two jobs:
+
+- **Duplicate prevention.** With this option on, only one company in your account can have a given domain.
+- **Automatic association.** When a contact with a business email arrives, its domain is the first thing checked to find their company.
+
+A company without a domain works normally. It just isn’t protected by duplicate prevention, and contacts can’t be associated with it by domain until you add one.
+
+You’ll see the field in three places:
+
+- On the company record, as **Domain name**, under **Company information**.
+- As a column in your company list.
+- In imports, smart lists, and the Chateea API as `domainname`, next to `companylogo`.
+
+## Add a domain to a company
+
+<Steps>
+  <Step title="Open the company">
+    Go to the company record.
+  </Step>
+  <Step title="Enter the domain">
+    Under **Company information**, fill in **Domain name**.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+Enter only the domain: `acme.com`, not `https://www.acme.com`, and never an email address.
+
+Domains are also filled in automatically in two ways: when Chateea creates a company from a contact’s email, or when it adds a domain to a company that didn’t have one. You can also fill them in bulk for your existing companies (you’ll see how below).
+
+<Note>
+A domain you typed is never overwritten, either by automatic association or by any other process.
+</Note>
+
+## Keep one company per domain
+
+Go to **Settings → Objects → Companies** and, under **Automations**, turn on **Automatically prevent duplicate companies**.
+
+| State | Result |
+| --- | --- |
+| **On (recommended)** | One company per domain. No other company can use a domain that’s already taken, so association always finds exactly one company. |
+| **Off** | Several companies can have the same domain. Association still works, but it has more than one company to choose from. |
+
+If you turn it off, you’ll see a warning, and the change is logged so you can trace it later.
+
+<Warning>
+This option prevents new duplicate domains from being created, but it doesn’t merge the companies you already have. If you have two records for the same business today, they’ll stay separate until you resolve them yourself.
+</Warning>
+
+The match is exact: `acme.com` and `mail.acme.com` count as different domains.
+
+## Fill in domains on existing companies
+
+Companies created before you used domain association usually don’t have a domain. Until they do, contacts can’t be associated with them by domain, and they aren’t protected against duplicates.
+
+When you turn on **Create companies from the contact’s email domain**, Chateea offers you **Fill in domains on existing companies**. This process reviews your companies and adds a domain where it can safely do so: it uses the company website or, if there isn’t one, looks up the domain from the name.
+
+**What gets skipped:**
+
+- Domains you typed. They’re never changed.
+- Free email providers, for example a company whose website says `gmail.com`.
+- Social media and site builder addresses such as Facebook, LinkedIn, Wix, Squarespace, or Linktree, so the same address isn’t assigned to unrelated companies.
+- Values that aren’t domains, such as a phone number typed into the website field.
+- Companies that would end up sharing a domain. If several companies point to the same website, none of them is updated, so you decide which one should keep it.
+
+For example, if four branches list the head office website as their own, instead of giving the domain to the first one found, all four are left unchanged for you to sort out.
+
+The process runs in the background, and how long it takes depends on how many companies you have. You can keep working. If you also chose to apply association to your existing contacts, domains are filled in first, so your contacts join the companies you already have.
+
+<Info>
+This fill-in doesn’t trigger your workflows, webhooks, or integrations. Your automations keep working normally for companies created or updated through the usual routes.
+</Info>
+
+Companies you add later get their domain when a contact is associated with them, or you can type it on the record yourself.
+
+## What to keep in mind
+
+- Domain matching is exact. Subdomains don’t count as the same domain.
+- Each company has only one domain. If a business uses several, keep the main one on the record and manage the rest manually.
+- Duplicate prevention doesn’t merge existing companies.
+- The domain fill-in can’t be undone and never overwrites a domain you typed.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What format should I use for the domain?">
+    Just the domain, for example `acme.com`. No `https://`, no `www`, no paths, and no email addresses.
+  </Accordion>
+  <Accordion title="Can two companies share a domain?">
+    Only if you turn off duplicate prevention. We don’t recommend it, because automatic association would have more than one company to choose from.
+  </Accordion>
+  <Accordion title="Does turning on duplicate prevention merge the companies I already have?">
+    No. It only blocks new duplicate domains. You need to resolve existing duplicates yourself.
+  </Accordion>
+  <Accordion title="Do subdomains match the main domain?">
+    No. The match is exact, so `acme.com` and `mail.acme.com` are different.
+  </Accordion>
+  <Accordion title="Can the domain fill-in overwrite one I entered?">
+    Never.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Automatic company creation and enrichment" icon="building" href="/en/crm/creacion-y-enriquecimiento-automatico-de-empresas">
+    Associate contacts with companies and create companies automatically.
+  </Card>
+  <Card title="Companies" icon="building" href="/en/contactos/empresas">
+    Create and manage the company records in your CRM.
+  </Card>
+</CardGroup>

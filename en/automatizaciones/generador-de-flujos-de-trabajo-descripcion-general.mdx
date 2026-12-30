@@ -1,0 +1,192 @@
+---
+title: "A tour of the workflow builder"
+description: "Get to know the canvas, triggers, actions, stats, testing, version history, and publishing of your workflows."
+icon: "diagram-project"
+---
+
+The workflow builder is the canvas where you put your automations together: you add triggers, chain actions, test the result, and publish it. This guide walks through its main parts and best practices so your workflows are easy to understand and fix.
+
+If you haven't created a workflow yet, start with [Getting started with workflows](/automatizaciones/primeros-pasos-con-flujos-de-trabajo).
+
+## The canvas
+
+The canvas is infinite, so you can see large workflows in full.
+
+- Use the **Fit to screen**, **Zoom in**, and **Zoom out** buttons in the bottom left corner to change the view.
+- Use the **minimap** in the bottom right corner to find your way around a long workflow.
+
+### Move steps on the canvas
+
+In the standard builder you can rearrange steps by dragging them:
+
+1. Hover over a step to see the six-dot handle.
+2. Hold the handle and drag the step.
+3. Drop it where the **Move here** indicator appears.
+
+This way you reorder steps and branches without having to use the right-click menu.
+
+### Keyboard shortcuts
+
+The standard builder has shortcuts to select steps, move between them, copy and paste actions, zoom, open panels, delete steps, and save.
+
+## Switch workflows without leaving the builder
+
+The **workflow switcher** lets you jump to another workflow without going back to the list. Open it from the left panel or with **Shift + W**, and search for or choose the workflow you want to open.
+
+## Add triggers
+
+Triggers are the events that start the workflow.
+
+<Steps>
+  <Step title="Open the trigger list">
+    Click **Add New Trigger**.
+  </Step>
+  <Step title="Choose the trigger">
+    Search or browse by category and select one, for example **Contact created** or **Appointment booked**. Some results show extra information, such as badges or app details, to help you choose.
+  </Step>
+  <Step title="Set it up">
+    Fill in the trigger's settings and filters and save it.
+  </Step>
+</Steps>
+
+<Warning>
+If you add several triggers, any of them starts the workflow when its conditions are met. Check that they all match how you want contacts to enter.
+</Warning>
+
+See all the available ones in the [list of triggers](/automatizaciones/lista-de-disparadores).
+
+## Add actions
+
+Actions are what happens after the trigger.
+
+<Steps>
+  <Step title="Click the plus sign">
+    Press the **+** button on the workflow line where you want the action.
+  </Step>
+  <Step title="Choose the action">
+    Search or browse by category, for example **Send email** or **Assign to user**. The search includes Chateea's tools and the apps in the App Marketplace; some results show details such as price or installation.
+  </Step>
+  <Step title="Set it up">
+    Fill in the action's fields and save it.
+  </Step>
+</Steps>
+
+Besides regular actions, there are more advanced types:
+
+| Type | What it's for |
+| --- | --- |
+| Drip | Controls the pace at which contacts move forward, releasing them in batches. |
+| Conditionals | Evaluate conditions and send each contact down the matching branch. |
+| Goals | Let a contact jump to a later point in the workflow when they reach a goal, without going through the actions in between. |
+
+Give each action a clear name so the workflow can be understood at a glance. You'll find the details of every action in the [list of actions](/automatizaciones/lista-de-acciones). You can also lean on the [workflow AI assistant](/ia/asistente-ia-de-flujos-de-trabajo) to understand a workflow and choose the right actions.
+
+## Integration actions and triggers
+
+Steps that depend on an external integration show their fields from the start, but they stay locked until you connect a valid account.
+
+1. Add the integration's action or trigger.
+2. Review the field preview.
+3. Click **Connect your account**.
+4. Complete the connection in the pop-up window.
+5. Go back to the workflow and choose the connected account, if an account picker appears.
+6. Set up the fields that were unlocked.
+
+Some integrations support several connected accounts: the picker inside the step defines which one it uses. If you switch accounts, the fields that depend on it may reload or be cleared, so check the step before saving. If the chosen account is deleted or stops being valid, the step is locked again until you reconnect it or choose another.
+
+## Stats view
+
+The **stats view** shows you how triggers and communication actions behave without leaving the builder.
+
+1. Open the workflow.
+2. Turn on **Stats** in the top left corner.
+3. Select a trigger or an action.
+
+For triggers you'll see:
+
+| Metric | Meaning |
+| --- | --- |
+| Evaluated | Contacts the trigger checked. |
+| Matched | Contacts that met the conditions. |
+| Not matched | Contacts that didn't meet them. |
+
+Click a metric to see the per-contact detail, search for a specific contact, and find out why they didn't get in. For communication actions you'll see their delivery and engagement metrics, and clicking opens the detailed report.
+
+- You can't edit the workflow while the stats view is on.
+- Trigger stats cover the last 30 days.
+- If you delete a communication action that was already used, its stats are kept in the workflow.
+- You also have workflow-level stats in the workflow list, by expanding the stats column.
+
+## Test the workflow
+
+1. Click **Test workflow** in the top right corner.
+2. Choose a test contact.
+3. Click **Run test**.
+
+Testing with a contact isn't perfect, especially if you reuse the same contact several times. The most reliable way to validate a workflow is to publish it and test it under real conditions with a new contact. If the test fails, check that the triggers and actions are complete.
+
+## Save the workflow
+
+Click **Save** (top right corner) whenever you see the red dot for unsaved changes. If an error appears when saving, check that all the required fields in triggers and actions are filled in.
+
+<Note>
+Saving and publishing are different things. A workflow can be in draft or published, and at the same time have or not have unsaved changes.
+</Note>
+
+## Version history
+
+Click the **History** icon (top right corner) to see earlier versions of the workflow. Use **Back to builder** to keep editing.
+
+### What happens to contacts already inside
+
+Contacts going through the workflow use the changes you make to the steps they haven't reached yet.
+
+- If a contact is in a wait and you change a later action, they'll use the new version when they get to it.
+- If you add a new action after the wait, the contact will run it too.
+- If you change the wait the contact is already in, their current wait doesn't change: they finish the one they had and then continue through the updated workflow.
+
+## Draft and published
+
+With the toggle in the top right corner you switch between **Draft** and **Published**. In draft, the workflow doesn't fire or run real actions; published, it does.
+
+If you move a workflow to draft and then reactivate it, contacts who were on holding steps (such as a wait or a manual action) stay on that same step.
+
+## Best practices
+
+- **Avoid loops:** the builder prevents arrows that go back to an earlier step, but it's still possible to create invisible loops (for example, a workflow that adds a tag that fires another workflow that returns to the first). Check carefully.
+- **Keep workflows small:** try to fit them on one screen. Split complex processes into several workflows so they're easier to fix.
+- **Use clear names:** name triggers and actions descriptively, especially if you work in a team.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What happens to contacts if I put the workflow in draft?">
+    Contacts on holding steps (wait, manual call, manual SMS) stay on that step and continue when you publish again.
+  </Accordion>
+  <Accordion title="Can I put a contact in several workflows?">
+    Yes. Use the **Add to workflow** action to enroll them in another workflow.
+  </Accordion>
+  <Accordion title="How do I send data to another app?">
+    Use the **Webhook** or **Custom webhook** action to send data to external platforms.
+  </Accordion>
+  <Accordion title="What are goals for?">
+    A goal lets the contact move straight to a point in the workflow when they meet a condition, for example, skipping reminders if they already paid. See [how to set up goal events](/en/automatizaciones/como-configurar-los-eventos-de-objetivos-del-flujo-de).
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Workflow settings" icon="gear" href="/en/automatizaciones/configuracion-del-flujo-de-trabajo-descripcion-general">
+    Re-entry, time zone, time window, and sender.
+  </Card>
+  <Card title="List of triggers" icon="bolt" href="/automatizaciones/lista-de-disparadores">
+    All the events that can start a workflow.
+  </Card>
+  <Card title="List of actions" icon="list" href="/automatizaciones/lista-de-acciones">
+    Everything a workflow can do for you.
+  </Card>
+  <Card title="Workflow stats" icon="chart-line" href="/en/automatizaciones/estadisticas-de-flujos">
+    Analyze your automations' performance.
+  </Card>
+</CardGroup>

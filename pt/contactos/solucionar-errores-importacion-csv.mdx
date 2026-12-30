@@ -1,0 +1,137 @@
+---
+title: "Resolver erros ao importar contatos por CSV"
+description: "Revise os erros de uma importação em massa, entenda cada código de erro e corrija seu arquivo CSV."
+icon: "triangle-exclamation"
+---
+
+A importação em massa por CSV é a forma mais rápida de enviar centenas ou milhares de contatos para a Chateea, mas um detalhe de formato pode fazer com que algumas linhas falhem ou que certos campos fiquem vazios. Este guia explica como revisar os erros de uma importação, o que significa cada código e como corrigi-lo.
+
+## Onde ver os erros de uma importação
+
+Cada importação fica registrada como uma ação em massa. Para revisá-la:
+
+<Steps>
+<Step title="Abra Ações em massa">
+Vá em **Contatos** e entre em **Ações em massa**.
+</Step>
+<Step title="Encontre sua importação">
+Localize a importação pela data e pelo nome do arquivo e veja quantos registros foram processados com sucesso e quantos falharam.
+</Step>
+<Step title="Baixe o registro de erros">
+Abra os detalhes e baixe o arquivo de erros. Nele você verá cada linha com problema e o respectivo código de erro.
+</Step>
+<Step title="Corrija e importe novamente">
+Corrija as linhas no arquivo original conforme a tabela abaixo e importe novamente apenas essas linhas.
+</Step>
+</Steps>
+
+## Lista de verificação antes de importar
+
+- O arquivo tem **uma única planilha**.
+- Os campos obrigatórios estão preenchidos e no formato correto.
+- E-mails, telefones e datas seguem um formato uniforme.
+- Cada ID de contato aparece **uma única vez** no arquivo.
+- Os valores de menus suspensos, caixas de seleção e seleção múltipla são **exatamente** iguais às opções do campo.
+- Na coluna de proprietário você usa o e-mail (ou o nome completo) de usuários que existem na sua conta.
+- Você escolheu uma coluna principal confiável, como e-mail ou ID do contato.
+
+## Códigos de erro e como resolvê-los
+
+### Erros de arquivo e formato
+
+| Código | Erro | O que significa | Como resolver |
+| --- | --- | --- | --- |
+| 1001 | Erro desconhecido | Não foi possível processar o arquivo. Nada foi importado. | Confirme que o arquivo cumpre os requisitos. Limpe o cache do navegador ou tente outro navegador e importe novamente. |
+| 1002 | Vários proprietários encontrados | O valor de proprietário corresponde a mais de um usuário (por exemplo, há dois usuários com o mesmo nome). Os registros foram importados sem proprietário. | Use o e-mail do usuário em vez do nome e importe novamente, ou atribua o proprietário manualmente. |
+| 1003 | Quantidade de planilhas inválida | O arquivo tem mais de uma planilha. Nada foi importado. | Deixe apenas uma planilha e importe novamente. |
+| 1004 | Propriedade obrigatória inválida | Um campo obrigatório tem um valor inválido. Essa linha não foi importada. | Verifique o formato exigido por esse campo, corrija o arquivo e importe novamente. |
+| 1005 | Opção inválida | Um valor não corresponde a nenhuma opção de um campo de menu suspenso, caixas de seleção, opção única ou seleção múltipla. O registro foi importado, mas o campo ficou vazio. | Compare o valor com as opções do campo. Corrija o arquivo ou adicione a opção ao campo e importe novamente ou atualize manualmente. |
+| 1006 | ID de contato inválido | Você marcou atualizar por ID de contato, mas o ID não existe na sua conta. Não foi importado. | Exporte seus contatos para obter os IDs corretos. Se você não está atualizando registros existentes, não marque essa opção. |
+| 1007 | Arquivo não encontrado | O arquivo selecionado não foi encontrado. | Verifique se o arquivo está salvo no seu computador e é `.csv`, e envie-o novamente. |
+
+### Erros de duplicados e validação
+
+| Código | Erro | O que significa | Como resolver |
+| --- | --- | --- | --- |
+| 1008 | E-mail inválido | O e-mail não tem um formato válido (nome@dominio.com). O registro não foi criado nem atualizado. | Corrija o e-mail no arquivo e importe novamente. |
+| 1009 | Identificador único vazio | Uma linha não tem valor na coluna principal escolhida. | Preencha o dado ou escolha outra coluna principal e importe novamente. |
+| 1010 | Identificador repetido na sua conta | O valor da coluna principal está em vários contatos da sua conta. Os dados foram aplicados a todos, mas pode haver duplicados. | Escolha outra coluna principal ou limpe os duplicados antes de reimportar. |
+| 1011 | Identificador repetido no arquivo | O mesmo valor único aparece várias vezes no arquivo. Pode haver duplicados e as associações não foram feitas. | Escolha outra coluna como identificador ou corrija as linhas repetidas. |
+| 1012 | ID de contato repetido no arquivo | O mesmo ID aparece em várias linhas. Esses registros não foram atualizados. | Deixe uma única linha por ID, com as informações mais atualizadas, e importe novamente. |
+
+### Outros erros
+
+| Código | Erro | O que significa | Como resolver |
+| --- | --- | --- | --- |
+| 1013 | Não foi possível ler o telefone | O telefone tem caracteres não numéricos ou não segue o formato internacional. O registro foi importado sem telefone. | Corrija o número (por exemplo `+5215512345678`) e importe novamente ou atualize manualmente. |
+| 1014 | Não foi possível ler a data | A data não corresponde ao formato escolhido na importação. O registro foi importado sem essa data. | Use um único formato de data no arquivo inteiro e importe novamente. |
+| 1015 | Proprietário não encontrado | O proprietário não corresponde a nenhum usuário da sua conta. O registro foi importado sem proprietário. | Use o nome completo ou o e-mail de um usuário existente. Se a pessoa ainda não for usuária, adicione-a antes. |
+| 1016 | Opção ambígua | Um valor corresponde a mais de uma opção do campo. O registro foi importado com esse campo vazio. | Ajuste o valor para corresponder a uma única opção. |
+| 1017 | Sua conta não permite duplicados | Os contatos duplicados estão desativados e o registro coincide com um existente. | Revise os casos dos códigos 1010 e 1011. |
+| 1018 | Campo personalizado não compatível | O tipo de campo não aceita importação (por exemplo, arquivos ou assinaturas). | Remova essa coluna do mapeamento. |
+| 1019 | Valor de campo personalizado inválido | O valor não é válido para o campo. | Siga os passos do código 1005. |
+| 1020 | Não foi possível criar o contato | O registro não foi criado. | Revise a linha e importe-a novamente. |
+| 1021 | Faltam dados mínimos | A linha não tem e-mail, telefone nem nome. | Adicione pelo menos um desses dados. |
+| 1022 | Contato não encontrado | Não foi encontrado o contato que se queria atualizar. | Verifique o identificador usado. |
+| 1023 | Não foi possível atualizar o contato | A atualização falhou. | Revise a linha e importe-a novamente. |
+| 1024 | Não foi possível adicionar ao fluxo | O contato foi importado, mas não pôde ser inscrito no fluxo de trabalho ou campanha. | Adicione-o ao fluxo manualmente ou com uma ação em massa. |
+
+## Casos comuns
+
+### Arquivo com contatos mistos (uns com e-mail, outros só com telefone)
+
+Use a **preferência secundária** ao importar. A Chateea busca primeiro pelo campo principal (por exemplo, e-mail) e, se não o encontrar, pelo secundário (por exemplo, telefone). Assim os contatos que só têm telefone também são atualizados.
+
+### Contatos com vários telefones ou e-mails
+
+O ideal é usar colunas de **telefones adicionais** e **e-mails adicionais**, com os valores separados por vírgulas. Se o seu arquivo tiver várias colunas de telefone sem esse formato, passe os números extras para a coluna de telefones adicionais antes de importar.
+
+### Telefones exportados de outro CRM
+
+Alguns sistemas exportam os telefones com parênteses, hifens e espaços, por exemplo `(810) 292-9388`. Limpe a coluna para deixar apenas os dígitos, com o código do país na frente, antes de importar.
+
+### Telefones de outros países
+
+Se o país da sua conta é, por exemplo, o México, os números mexicanos sem código de país são interpretados como locais. Para números de **outros países**, você deve incluir o código internacional (`+1`, `+34`, `+57` etc.). O mais seguro é colocar sempre o código do país em todos os números.
+
+### Coluna DND no arquivo
+
+Se você importar uma coluna de DND, os contatos ficam em **Não perturbe para todos os canais**. Para aplicar o DND a um só canal, crie antes um fluxo que ative o DND desse canal quando uma tag for adicionada (por exemplo `dnd-sms`) e coloque essa tag no arquivo no lugar da coluna DND.
+
+### Notas
+
+Só é possível importar **uma nota por contato**, de até 5.000 caracteres. Se precisar de mais, use um campo personalizado de texto longo. Na exportação, é incluída apenas a última nota, com no máximo 255 caracteres.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Que tipo de arquivo devo enviar?">
+Somente `.csv`. Se você trabalha no Excel ou no Google Sheets, exporte primeiro a planilha como CSV.
+</Accordion>
+<Accordion title="Posso desfazer uma importação?">
+Não há um botão para desfazer, mas você pode adicionar uma tag a todos os contatos durante a importação. Se algo der errado, filtre por essa tag e exclua-os em bloco.
+</Accordion>
+<Accordion title="Qual é o tamanho máximo do arquivo?">
+30 MB. Se o seu arquivo for muito grande, divida-o em vários menores para revisar os erros com mais facilidade.
+</Accordion>
+<Accordion title="Como valido os telefones antes de enviá-los?">
+Use fórmulas da sua planilha ou ferramentas online para deixá-los no formato internacional (E.164): sinal de mais, código do país e número.
+</Accordion>
+<Accordion title="O que uso como coluna principal?">
+Um identificador único que não se repita entre contatos, como o e-mail ou o ID do contato.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Formato do arquivo CSV para importar" icon="file-csv" href="/pt/contactos/formato-csv-para-importar">
+Regras de formato por tipo de campo.
+</Card>
+<Card title="Importar contatos e oportunidades" icon="file-import" href="/pt/contactos/importar-contactos-y-oportunidades-csv">
+Passo a passo da importação.
+</Card>
+<Card title="Importar contatos de um CSV" icon="upload" href="/pt/contactos/importar-contactos-desde-csv">
+Guia básico para enviar sua primeira lista.
+</Card>
+</CardGroup>

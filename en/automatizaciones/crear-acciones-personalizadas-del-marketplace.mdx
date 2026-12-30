@@ -1,0 +1,188 @@
+---
+title: "Create custom actions for the Marketplace"
+description: "Developer guide: set up your own workflow actions in your App Marketplace app."
+icon: "puzzle-piece"
+---
+
+If you develop an app for the **App Marketplace**, you can create **custom workflow actions** that send or retrieve data from your app or your API. These actions appear in the workflow builder of the accounts that install your app, with the fields, icon and description you define.
+
+This article is for developers: it explains how to set up each part of an action from the Marketplace developer portal.
+
+<Info>
+  - Marketplace actions are **premium actions**: each execution is deducted from the wallet of the account that uses it.
+  - An action only appears in an account's action list if that account has the app installed.
+  - Your app must have the `workflows.readonly` permission (scope) enabled to enable actions and triggers.
+  - If you need access to the developer portal, write to Chateea support at **soporte@mail.chateea.com**.
+</Info>
+
+## 1. Action information
+
+| Field | Description |
+| --- | --- |
+| **Icon** | Shown in the workflow next to the action. |
+| **Name** | The action's visible name. |
+| **Key** | Unique identifier to reference the action within the workflow, for example `{{mycustomaction.data.name}}`. **It can't be changed later.** |
+| **Short description** | Appears as the action's subtitle in the workflow. |
+| **Summary** | Detailed explanation of what the action does and why to use it. |
+
+## 2. Action fields
+
+In **Manage fields** you build the form the user will see to collect the data that will be sent to your API.
+
+### Create a field
+
+- **Name:** the field label.
+- **Type:** String, Numeric, Text area, Select, Multi-select, Radio, Toggle, Checkbox, Attachment, Rich text editor, Hidden or Dynamic.
+- **Required:** turn it on if the field is mandatory.
+- **Reference:** unique key the value is associated with, for example `action_a_name`.
+- **Default value:** fixed or assigned value loaded by default in the workflow.
+- **Alters dynamic field:** if on, any change to this field reloads the action's dynamic fields.
+
+### Select, Multi-select and Radio options
+
+You can load options in three ways:
+
+- **Constants:** label and value pairs you define.
+- **Internal reference:** options that come from an internal Chateea module.
+- **External API:** options your endpoint returns via GET. You can add headers. The response must have this structure:
+
+```json
+{
+  "options": [
+    { "label": "Argentina", "value": "AR" },
+    { "label": "Chile", "value": "CL" },
+    { "label": "México", "value": "MX" }
+  ]
+}
+```
+
+### Hidden field
+
+It isn't shown in the settings, but its assigned value is sent in the payload. Use it to send essential data, such as customer or company identifiers, taken from system data or your custom triggers.
+
+### Dynamic field
+
+Builds fields from a call to your API. There can only be **one dynamic field per action**. Chateea sends the form data to your endpoint via POST:
+
+```json
+{
+  "data": {
+    "name": "Juan Pérez",
+    "age": "29",
+    "hobbies": ["sports", "music"],
+    "country": "MX",
+    "profileType": "public",
+    "dataShare": true
+  },
+  "extras": {
+    "locationId": "xyz",
+    "contactId": "abc",
+    "workflowId": "def"
+  },
+  "meta": {
+    "key": "custom_action_key",
+    "version": "1.0"
+  }
+}
+```
+
+Your API must respond with sections and fields. Sections group the fields in the interface:
+
+```json
+{
+  "inputs": [
+    {
+      "section": "Datos personales",
+      "fields": [
+        { "field": "name", "title": "Nombre", "fieldType": "string", "required": true },
+        { "field": "age", "title": "Edad", "fieldType": "numerical", "required": true },
+        {
+          "field": "gender",
+          "title": "Género",
+          "fieldType": "select",
+          "required": true,
+          "options": [
+            { "label": "Masculino", "value": "male" },
+            { "label": "Femenino", "value": "female" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+`fieldType` values supported in dynamic fields: `string`, `numeric`, `textarea`, `select`, `multiselect` (with `options`), `radio` (with `options`), `toggle` and `checkbox`.
+
+### Validation rules
+
+Validation rules check the value the user types before saving it. If it doesn't pass, saving is blocked and your error message is shown. There are three methods:
+
+1. **Predefined rules:** email, phone, URL, numbers and variable syntax detection.
+2. **Regular expressions:** validate against your own pattern.
+3. **Arrow function:** a function that receives the value and returns `true` or `false`.
+
+Each rule needs a **custom error message**.
+
+## 3. Multiple branches (Multi-branch)
+
+Lets the action have several branches so each contact follows the matching path. You can set:
+
+- **Branch section** and its **description**.
+- **Label** and **help text** for the branch name.
+- **Title** and **description** of the warning when deleting a branch.
+- **Allow new branches:** the user can add branches.
+- **Editable predefined branches:** the user can edit the branches you defined.
+- **Show branch section:** shows or hides the section to the user.
+
+Branches are sent inside `data.branches`, each with its `id`, `name` and `fields`.
+
+## 4. Action execution
+
+Choose between calling an **API** or running **custom code**.
+
+### API
+
+Specify the URL (POST) and headers. When the action runs, Chateea sends the form data to your endpoint with the same `data`, `extras` and `meta` structure as the example above.
+
+### Custom code
+
+Write your own logic in the editor. You can insert HTTP requests (GET, PUT, POST, DELETE) with the corresponding button and use custom values with the picker. The output must be a JavaScript object or an array of objects.
+
+- **Testing the code is required:** without a test, the output can't be used in later steps.
+- Click **Test code**. You'll see “Test Result Success” if it works or “Test Result Failed” if something needs fixing.
+- Use **Format code** to tidy it up.
+
+## 5. Pause execution
+
+With the **Pause execution** toggle, the contact stays stopped on the action until your system calls the resume webhook. In that case you must send the `extras` object as the body of the call. The **Show API details** button displays sample responses for successful and failed execution.
+
+- **Synchronous execution** (pause off, with branches): the contact moves to the branch indicated in the `branchId` property of your API response or your code's `return`.
+- **Asynchronous execution:** the `branchId` is sent in the call to the resume webhook, according to the details shown by **Show API details**.
+
+## 6. Response data and custom variables
+
+- In **Response data**, paste a valid example of the JSON your endpoint returns. Arrays are supported, and they can then be used in array functions, custom code and custom webhooks.
+- In **Manage custom variables**, create variables from that example: enter a **name** and choose the **reference** within the response. Users will be able to use them in the following steps of the workflow.
+- For input values, the user can choose between a **standard value** (according to the field type) or the **custom value picker** (for example, data from an inbound webhook or custom fields).
+
+## 7. Publish and maintain the action
+
+- **Submit for review:** each version starts as a draft. When you're done, click **Submit for review** and add the changelog. Once approved, the version is published to all accounts that have your app.
+- **New version:** with **+ New version** a draft is created with the data from the published version.
+- **Delete action:** type the action name to confirm. It's permanently deleted, disappears from the Marketplace and the action list, and workflows that used it will skip that step.
+
+<Warning>
+  Deleting an action can't be undone. If there are accounts using it in active workflows, let them know first so they can replace it.
+</Warning>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Create custom triggers" icon="bolt" href="/en/automatizaciones/crear-disparadores-personalizados-del-marketplace">
+    Send data from your app to start workflows.
+  </Card>
+  <Card title="External connections for apps" icon="link" href="/en/automatizaciones/conexiones-externas-de-apps-del-marketplace">
+    How Marketplace apps connect to third-party services.
+  </Card>
+</CardGroup>

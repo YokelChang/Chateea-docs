@@ -1,0 +1,68 @@
+---
+title: "O que acontece nos fluxos quando um agendamento muda"
+description: "Como os fluxos de agendamento se comportam quando o cliente marca vários, cancela, remarca ou tem agendamentos recorrentes."
+icon: "calendar-check"
+---
+
+Um cliente pode marcar vários agendamentos, cancelá-los ou mudar a data, e cada caso afeta de forma diferente os fluxos de trabalho acionados por agendamentos. Este guia explica o que acontece com o contato em cada cenário para que seus lembretes e acompanhamentos se comportem como você espera.
+
+## Cenário 1: o contato marca vários agendamentos
+
+Com os gatilhos de agendamento, um contato pode entrar no fluxo várias vezes, **mesmo que já esteja dentro dele** e mesmo que **Permitir reentrada** esteja desativado. Como um cliente pode marcar vários agendamentos, cada reserva inicia seu próprio percurso.
+
+## Exemplo para os próximos cenários
+
+Para os cenários 2 e 3, usamos este caso:
+
+| Dado | Valor |
+| --- | --- |
+| Data atual | 20 de junho |
+| Data do agendamento | 25 de junho |
+| Passo do fluxo | O contato está em uma espera de 5 dias. |
+
+## Cenário 2: o cliente cancela o agendamento
+
+**Quando é considerado cancelado:** quando o status do agendamento muda de Novo, Confirmado ou Compareceu para Cancelado, Inválido ou Não compareceu.
+
+**O que acontece:** o contato sai do fluxo e nenhuma outra ação é executada.
+
+**Por quê:** se o agendamento não existe mais, não faz sentido continuar enviando lembretes.
+
+## Cenário 3: o cliente remarca para uma data posterior
+
+O cliente muda o agendamento de 25 para 30 de junho enquanto está na espera de 5 dias.
+
+**Quando é considerado remarcado:** quando o horário de início ou de término do agendamento muda.
+
+**O que acontece:** o contato sai do fluxo. Ele só entra de novo se **todas** estas condições forem cumpridas:
+
+- O fluxo tem um gatilho de status de agendamento configurado para **Remarcado**.
+- O agendamento remarcado cumpre todos os filtros do gatilho (por exemplo, o calendário e o usuário atribuído corretos).
+- **Permitir reentrada** está ativado nas configurações do fluxo.
+
+**Por quê:** a remarcação atualiza o status do agendamento. Se esse novo status cumprir o gatilho e a reentrada for permitida, o contato entra de novo e recebe as comunicações da nova data. Caso contrário, não entra.
+
+<Tip>
+Se quiser que os lembretes se reajustem sozinhos quando um cliente mudar a data, adicione ao seu fluxo de lembretes um gatilho de status de agendamento **Remarcado** com os mesmos filtros e ative **Permitir reentrada**.
+</Tip>
+
+## Cenário 4: agendamentos recorrentes
+
+Os agendamentos recorrentes **não** acionam o gatilho **Cliente marcou um agendamento**. Leve isso em conta se você oferece sessões periódicas e planeje seus lembretes com outro gatilho.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Configurações do fluxo" icon="gear" href="/pt/automatizaciones/configuracion-del-flujo-de-trabajo-descripcion-general">
+    O que faz Permitir reentrada e as demais opções do fluxo.
+  </Card>
+  <Card title="Condição Se/Senão com dados do agendamento" icon="code-branch" href="/pt/automatizaciones/condicion-si-no-con-datos-de-cita">
+    Crie ramificações conforme os dados do agendamento.
+  </Card>
+  <Card title="Agendamentos recorrentes" icon="repeat" href="/pt/calendarios/citas-recurrentes">
+    Como funcionam os agendamentos que se repetem.
+  </Card>
+  <Card title="Lista de gatilhos" icon="bolt" href="/automatizaciones/lista-de-disparadores">
+    Todos os gatilhos de agendamento disponíveis.
+  </Card>
+</CardGroup>

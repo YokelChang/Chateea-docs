@@ -1,0 +1,142 @@
+---
+title: "Ação: Invocar agente gerenciado"
+description: "Use um agente gerenciado de IA dentro de um fluxo e aproveite a resposta nas etapas seguintes."
+icon: "robot"
+---
+
+A ação **Invocar agente gerenciado** (Invoke Managed Agent) permite inserir o raciocínio de um agente de IA em um ponto específico do seu fluxo de trabalho. O fluxo passa ao agente o contato, o contexto necessário e, se preciso, arquivos anexos; o agente faz o trabalho com suas instruções, ferramentas e permissões do CRM e retorna uma resposta que você pode usar nas etapas seguintes. Assim, você combina a estrutura previsível de um fluxo com a flexibilidade da IA.
+
+## Para que serve
+
+- **IA exatamente onde você precisa:** adicione análise, interpretação ou redação na etapa exata do fluxo.
+- **Contexto de cada execução:** envie dados do contato e do fluxo para a tarefa se adaptar a cada caso.
+- **Instruções dinâmicas:** inclua valores variáveis na instrução para personalizar cada execução.
+- **Arquivos anexos:** passe documentos quando eles fizerem parte do que o agente precisa revisar.
+- **Configuração reutilizável:** o agente é configurado uma única vez e você o chama de todos os fluxos que quiser.
+- **Resultados aproveitáveis:** use a resposta para atualizar registros, escolher uma ramificação ou enviar mensagens.
+
+## Como funciona
+
+O fluxo decide **quando** a tarefa é feita e o agente decide **como** fazê-la conforme sua configuração.
+
+1. Um contato entra ou avança no fluxo.
+2. Chega à ação **Invocar agente gerenciado**.
+3. A Chateea envia ao agente o contato, o contexto configurado, os valores dinâmicos e os anexos.
+4. O agente processa a instrução com sua configuração publicada, suas ferramentas e seus recursos do CRM.
+5. O agente retorna a resposta.
+6. O fluxo continua e pode usar essa resposta nas ações seguintes.
+
+Deixe no fluxo o que é fixo e previsível (gatilhos, esperas, mensagens, condições) e delegue ao agente o que exige critério.
+
+## Requisitos do agente
+
+Você só pode escolher agentes gerenciados preparados para receber chamadas de fluxos. Antes de adicionar a ação:
+
+- Abra o agente em **IA → Agent Studio → Agentes gerenciados**.
+- Adicione a ele o gatilho **Invocado por um fluxo de trabalho** (Invoked from a workflow).
+- Confirme que ele tem as instruções, ferramentas, acesso à base de conhecimento e recursos do CRM que a tarefa exige.
+- Teste-o antes de usá-lo em uma automação real.
+- Publique-o.
+
+## Configurar a ação
+
+<Steps>
+  <Step title="Prepare o agente gerenciado">
+    Acesse **IA → Agent Studio** e abra a aba **Agentes gerenciados**. Crie um agente ou abra um existente. Configure instruções, ferramentas, base de conhecimento e recursos do CRM. Nos gatilhos dele, adicione **Invocado por um fluxo de trabalho**. Teste e publique.
+  </Step>
+  <Step title="Adicione a ação ao fluxo">
+    Acesse **Automação → Fluxos de trabalho**, abra ou crie o fluxo, posicione-se no ponto em que o agente deve atuar, clique em **+ Adicionar ação** e escolha **Invocar agente gerenciado**. Selecione o agente publicado.
+  </Step>
+  <Step title="Escreva a instrução">
+    Descreva a tarefa que o agente deve fazer. Adicione dados dinâmicos do contato ou do fluxo quando mudarem entre execuções, dê contexto suficiente para ele entender o resultado esperado e inclua anexos se ele precisar revisar um arquivo.
+  </Step>
+  <Step title="Use a resposta nas etapas seguintes">
+    Adicione a ação que virá depois do agente. No seletor de valores dinâmicos, escolha a resposta da etapa **Invocar agente gerenciado** e use-a onde precisar. Se o resultado precisar mudar o caminho do fluxo, adicione uma condição ou uma atualização de registros.
+  </Step>
+  <Step title="Salve, teste e publique">
+    Salve a ação, revise toda a sequência e teste o fluxo com um contato representativo. Confirme que o agente recebe as informações corretas e que as ações posteriores usam bem a resposta. Publique quando tudo estiver funcionando.
+  </Step>
+</Steps>
+
+<Tip>
+  Se o agente não aparecer na lista, verifique se ele tem o gatilho **Invocado por um fluxo de trabalho** e se está publicado.
+</Tip>
+
+### Como escrever uma boa instrução
+
+- Diga claramente qual tarefa ele deve concluir.
+- Inclua apenas o contexto relevante para essa decisão ou resultado.
+- Descreva o formato ou o tipo de resposta que você espera.
+- Use valores dinâmicos quando a instrução precisar mudar conforme o contato.
+- Anexe arquivos apenas se o agente precisar revisá-los.
+
+Exemplo de instrução:
+
+```text
+Revise as informações do contato e o contexto que este fluxo envia a você. Decida qual é a próxima ação mais adequada para este contato e retorne uma explicação breve que as próximas etapas do fluxo possam usar.
+```
+
+## O que você pode fazer com a resposta
+
+- Atualizar registros do CRM.
+- Decidir qual ramificação do fluxo é executada.
+- Preencher o conteúdo de uma mensagem posterior.
+- Passar informações para outra etapa da automação.
+
+## Quando usar esta ação e quando usar outra opção de IA
+
+A Chateea oferece várias formas de usar IA nos fluxos. Escolha conforme onde você mantém a lógica do agente:
+
+| Opção | Onde a IA é configurada | O que o fluxo faz |
+| --- | --- | --- |
+| **Invocar agente gerenciado** | Agentes gerenciados | Chama um agente gerenciado publicado com o gatilho **Invocado por um fluxo de trabalho** |
+| **Agente de IA** | Dentro do construtor de fluxos | Cria e configura a etapa de IA (instruções, modelo, ferramentas, memória e saída) dentro do próprio fluxo |
+| **Invocar agente do Agent Studio** | Agentes de fluxo do Agent Studio | Chama um agente de fluxo publicado no Agent Studio |
+
+Para criar novos agentes autônomos, recomendam-se os agentes gerenciados; os agentes de fluxo do Agent Studio continuam disponíveis para manter os que você já tem.
+
+## Ideias de uso
+
+- **Análise do contato:** revisar as informações dele e retornar um resumo ou uma classificação.
+- **Escolher o caminho do fluxo:** avaliar o contexto e dar uma resposta que decide a próxima ramificação.
+- **Conteúdo personalizado:** redigir um texto adaptado para uma mensagem ou um registro posterior.
+- **Processar registros:** interpretar informações antes de atualizar campos, observações ou outros registros.
+- **Revisar anexos:** ler um arquivo disponível no fluxo e extrair o necessário para as etapas seguintes.
+- **Tarefas complexas:** delegar uma tarefa com várias etapas de raciocínio enquanto o restante do processo continua no fluxo.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que meu agente gerenciado não aparece na ação?">
+    Verifique se ele tem o gatilho **Invocado por um fluxo de trabalho** e se está publicado. Somente esses agentes podem ser escolhidos.
+  </Accordion>
+  <Accordion title="É o mesmo que Invocar agente do Agent Studio?">
+    Não. **Invocar agente gerenciado** é para agentes gerenciados com o gatilho **Invocado por um fluxo de trabalho**. **Invocar agente do Agent Studio** é para agentes de fluxo do Agent Studio e tem sua própria configuração.
+  </Accordion>
+  <Accordion title="Substitui as ações normais do fluxo?">
+    Não. Funciona junto com elas. Use o agente onde for preciso raciocinar ou agir com flexibilidade e continue depois com ações normais.
+  </Accordion>
+  <Accordion title="O agente pode fazer alterações no CRM quando é chamado por um fluxo?">
+    Sim, ele pode usar as ferramentas e os recursos do CRM que tiver configurados. Revise bem as permissões e instruções antes de publicá-lo.
+  </Accordion>
+  <Accordion title="As regras de negócio ficam no fluxo ou no agente?">
+    Deixe a sequência e as condições fixas no fluxo sempre que puder. Use o agente para tarefas que exigem interpretar, raciocinar, gerar conteúdo ou agir conforme o contexto.
+  </Accordion>
+  <Accordion title="Quão detalhada deve ser a instrução?">
+    O suficiente para o agente entender a tarefa imediata, o contexto e o resultado esperado. A função permanente e os recursos dele devem ficar na configuração do agente, assim você não precisa repeti-los em cada fluxo.
+  </Accordion>
+  <Accordion title="O agente pode continuar usando outros gatilhos?">
+    Sim. Um agente gerenciado pode ter vários gatilhos. **Invocado por um fluxo de trabalho** é apenas mais uma forma de ativá-lo.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Agentes gerenciados no Agent Studio" icon="robot" href="/ia/agentes-gestionados-agent-studio">
+    Crie, teste e publique seus agentes gerenciados.
+  </Card>
+  <Card title="Agentes de fluxo no Agent Studio" icon="diagram-project" href="/ia/agentes-de-flujo-agent-studio">
+    Construa agentes baseados em fluxos visuais.
+  </Card>
+</CardGroup>

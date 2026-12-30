@@ -1,0 +1,78 @@
+---
+title: "Parar ao responder e detecção de correio de voz"
+description: "Como combinar Parar ao responder com a detecção de correio de voz da ação Ligar para priorizar precisão ou velocidade."
+icon: "phone"
+---
+
+Se o seu fluxo de trabalho faz ligações automáticas, dois ajustes decidem o que acontece quando você liga para um contato: **Parar ao responder** (Stop on Response), nas configurações do fluxo, e **Desativar detecção de correio de voz** (Disable Voicemail Detect), dentro da ação **Ligar**. Combiná-los bem permite escolher entre **precisão** (distinguir se quem atendeu foi uma pessoa ou o correio de voz) e **velocidade** (conectar a ligação mais rápido).
+
+## O que cada ajuste faz
+
+### Parar ao responder
+
+É um ajuste geral de todo o fluxo. Quando está ativado, o contato sai automaticamente do fluxo se responder a qualquer comunicação enviada por ele: SMS, e-mail ou ligação. Assim, você evita continuar enviando mensagens automáticas a alguém que já está conversando com você.
+
+### Desativar detecção de correio de voz
+
+É um ajuste avançado da ação **Ligar**. Controla se o sistema de telefonia da Chateea tenta identificar se a ligação foi atendida por uma pessoa ou por um correio de voz. Por padrão, a detecção está ativada.
+
+<Note>
+O que a sua empresa faz na ação **Ligar** não influencia o **Parar ao responder**. Primeiro, a ligação é feita para a sua empresa: se ninguém atender, o fluxo continua; se você atender e depois o contato não atender, o fluxo também continua. Só conta o que acontece com o contato (ou com o correio de voz dele).
+</Note>
+
+## Combinações possíveis
+
+| Parar ao responder | Desativar detecção de correio de voz | Resultado |
+| --- | --- | --- |
+| Ativado | Ativado | O fluxo **para se o correio de voz** do contato atender, porque o sistema não distingue entre pessoa e correio de voz. Configure o tempo de espera da ligação para **menos de 20 segundos** para que ela não chegue ao correio de voz. |
+| Ativado | Desativado | O sistema detecta o correio de voz, então uma ligação que cai no correio de voz **não** conta como resposta e o contato continua no fluxo. |
+| Desativado | Desativado | O fluxo continua, não importa se o contato atende ou se o correio de voz atende. A conexão é um pouco mais lenta, porque a detecção de correio de voz está ativa. |
+| Desativado | Ativado | O fluxo continua, não importa se o contato atende ou se o correio de voz atende. A conexão é um pouco mais rápida, porque não há detecção de correio de voz. |
+
+## Qual combinação escolher
+
+- **Você quer que o fluxo pare somente quando uma pessoa atender:** ative **Parar ao responder** e deixe a detecção de correio de voz ativa (não marque **Desativar detecção de correio de voz**).
+- **Você quer a conexão mais rápida possível e não usa Parar ao responder:** marque **Desativar detecção de correio de voz**.
+- **Você precisa de Parar ao responder e também de conexão rápida:** desative a detecção, mas reduza o tempo de espera da ligação para menos de 20 segundos para evitar que o correio de voz atenda.
+
+## Onde configurar
+
+<Steps>
+<Step title="Parar ao responder">
+Abra o fluxo em **Automação → Fluxos de trabalho**, entre na aba **Configurações** do fluxo e ative ou desative **Parar ao responder**.
+</Step>
+<Step title="Detecção de correio de voz">
+No construtor, abra a ação **Ligar**, vá até as opções avançadas e marque ou desmarque **Desativar detecção de correio de voz**. Ali você também pode ajustar o **tempo de espera da ligação**.
+</Step>
+<Step title="Salve e publique">
+Salve a ação e publique o fluxo. Faça uma ligação de teste para o seu próprio número para confirmar o comportamento.
+</Step>
+</Steps>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Por que meu fluxo para depois de uma ligação mesmo sem ninguém ter atendido?">
+Normalmente acontece quando **Parar ao responder** está ativado no fluxo e **Desativar detecção de correio de voz** está marcado na ação **Ligar**. Se a ligação cair no correio de voz, o sistema a considera uma resposta e para o fluxo. Para evitar isso, configure o tempo de espera dessa ação em 20 segundos ou menos.
+</Accordion>
+<Accordion title="Por que há uma pequena demora na conexão quando a detecção está ativa?">
+Com a detecção ativada (padrão), o sistema espera alguns segundos depois que atendem para analisar o áudio e distinguir entre uma pessoa e uma saudação gravada. Essa análise causa a breve demora.
+</Accordion>
+<Accordion title="Qual tempo de espera é recomendado para evitar o correio de voz?">
+Cerca de 20 segundos. A maioria das operadoras deixa tocar por mais de 20 segundos antes de desviar a ligação para o correio de voz.
+</Accordion>
+<Accordion title="Parar ao responder se aplica às ligações manuais feitas em Conversas?">
+Não. Aplica-se apenas às ações automáticas enviadas por esse fluxo. Comunicações manuais ou de outros fluxos não o acionam.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Solução de problemas de fluxos" icon="circle-question" href="/automatizaciones/solucion-de-problemas">
+Resolva os problemas mais comuns nas suas automações.
+</Card>
+<Card title="Como funcionam os fluxos" icon="diagram-project" href="/automatizaciones/introduccion">
+Revise os conceitos básicos de gatilhos e ações.
+</Card>
+</CardGroup>

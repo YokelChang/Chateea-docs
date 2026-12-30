@@ -1,0 +1,114 @@
+---
+title: "Custom objects in workflows"
+description: "Triggers and actions to automate what happens when a custom object record is created or changed."
+icon: "bolt"
+---
+
+Workflows based on custom objects run on the object record (a house, a car, a pet), not on a contact. That way you can automate what happens when a record is created or changed: update related records, clear fields, leave notes, or send the data to other tools.
+
+<Note>
+Before using an object in a workflow, the object and its fields must be created.
+</Note>
+
+## Create a workflow for a custom object
+
+<Steps>
+  <Step title="Create the workflow">
+    Go to **Automation → Workflows** and click **Create workflow**.
+  </Step>
+  <Step title="Choose the object">
+    Select the workflow based on the object you want to automate (for example, **House**, **Vehicle**, **Policy**, or **Pet**).
+  </Step>
+  <Step title="Add the trigger">
+    Add a trigger and set up its conditions or filters.
+  </Step>
+  <Step title="Add the actions and publish">
+    Add the actions you want to run and click **Publish**.
+  </Step>
+</Steps>
+
+## Available triggers
+
+In the examples we use an object called “House”. In your account you’ll see your object’s name.
+
+| Trigger | What it does |
+| --- | --- |
+| **House created** | Starts the workflow when a record of the object is created. |
+| **House changed** | Starts the workflow when a record is updated. You can filter by the field that changes. |
+| **Inbound webhook** | Starts the workflow when a webhook arrives from an external system. |
+
+## Available actions
+
+### Custom object
+
+| Action | What it does |
+| --- | --- |
+| **Create House or associated record** | Creates a new record of the object or a record associated with it. |
+| **Update House or associated record** | Updates fields on the record or on an associated record. |
+| **Clear House or associated record fields** | Empties the fields you choose on the record or on an associated one. |
+| **Add note** | Adds a note to the record that’s in the workflow. |
+
+### Send data
+
+| Action | What it does |
+| --- | --- |
+| **Custom webhook** | Sends the record data to an external URL. |
+| **Google Sheets** | Logs the record data in a spreadsheet. |
+
+### Internal and AI
+
+You can also combine the object actions with the usual workflow utilities:
+
+- If / else
+- Wait
+- Go to
+- Update custom value
+- Date and time, number, and text formatters
+- Add to workflow and remove from workflow
+- Array functions
+- Drip
+- Custom code
+- GPT AI action
+
+## Example: a sold property
+
+A real estate agency uses a **House** object for its properties. When the **Status** field changes to **Closed** (the house was sold), it wants to automate the following steps.
+
+**Trigger:** House changed, filtered to the **Status** field changing to **Closed**.
+
+**Actions:**
+
+1. **Update associated record:** updates the record of the agent linked to the sold house.
+2. **Google Sheets:** adds a row with the sale data to a central sheet for tracking and reporting.
+3. **Clear fields:** empties temporary fields, such as provisional notes or internal comments, that are no longer needed.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I send custom object data to other platforms?">
+    Yes. With the **Custom webhook** action you send the record data to external tools, useful for reports, syncing inventory, or triggering other services.
+  </Accordion>
+  <Accordion title="Do I have to create the object before using it in a workflow?">
+    Yes. The object and its fields must exist before you can use them in a trigger or action.
+  </Accordion>
+  <Accordion title="Are my existing workflows affected if I create more objects?">
+    No. Workflows recognize new objects automatically; you only have to add the triggers or actions you need.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Your first automation" icon="bolt" href="/en/primeros-pasos/tu-primera-automatizacion">
+    Workflow basics.
+  </Card>
+  <Card title="Import records with associations" icon="link" href="/en/crm/importar-registros-con-asociaciones">
+    Use a workflow to associate imported records.
+  </Card>
+  <Card title="Notes on custom objects" icon="note-sticky" href="/en/crm/notas-en-objetos-personalizados">
+    Add notes by hand or from a workflow.
+  </Card>
+  <Card title="Create and edit custom objects" icon="cubes" href="/en/crm/crear-y-editar-objetos-personalizados">
+    Define the object and its fields.
+  </Card>
+</CardGroup>

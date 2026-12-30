@@ -1,0 +1,75 @@
+---
+title: "Ação de fluxo: criar nota de agendamento"
+description: "Adicione notas internas aos agendamentos automaticamente a partir dos seus fluxos de trabalho."
+icon: "bolt"
+---
+
+A ação **Criar nota de agendamento** (Create Appointment Note), na categoria **Agendamentos** dos fluxos de trabalho, adiciona automaticamente uma nota interna a um agendamento. Ela serve para registrar o que acontece em torno de um agendamento (por exemplo, dados que chegam de outro sistema ou lembretes para sua equipe) sem que ninguém precise escrever à mão.
+
+## Dados usados pela ação
+
+| Campo | Tipo | Quando é obrigatório |
+| --- | --- | --- |
+| ID do agendamento (`appointmentId`) | Texto | Somente se o fluxo começar com um **Webhook de entrada** |
+| Conteúdo da nota (`body`) | Texto, máximo de 5.000 caracteres | Sempre |
+
+## Como funciona
+
+- **Com um gatilho de agendamentos** (por exemplo, **Status do agendamento** ou **Cliente marcou um agendamento**): você não precisa do ID do agendamento. A nota é adicionada ao agendamento que ativou o fluxo.
+- **Com um gatilho de Webhook de entrada:** você precisa enviar o ID do agendamento para que a nota seja adicionada ao agendamento correto.
+
+## Como configurar
+
+<Steps>
+  <Step title="Crie o fluxo">
+    Vá em **Automação → Criar fluxo de trabalho → Começar do zero**.
+  </Step>
+  <Step title="Adicione um gatilho">
+    Escolha um gatilho como **Webhook de entrada**, **Status do agendamento** ou **Cliente marcou um agendamento**.
+  </Step>
+  <Step title="Adicione a ação">
+    Clique em **Adicionar ação → Criar nota de agendamento** e escreva um nome para a ação.
+  </Step>
+  <Step title="Preencha os campos">
+    Preencha o ID do agendamento (se necessário) e o conteúdo da nota, conforme o seu gatilho. Salve a ação.
+  </Step>
+</Steps>
+
+### Se você usa um Webhook de entrada
+
+- **ID do agendamento:** use o valor personalizado `{{inboundWebhookRequest.appointmentId}}`.
+- **Conteúdo da nota:** use o valor personalizado `{{inboundWebhookRequest.body}}`.
+
+O webhook que você envia precisa incluir os campos `appointmentId` e `body`. Por exemplo:
+
+```json
+{
+  "appointmentId": "ID_DO_AGENDAMENTO",
+  "body": "O cliente pediu para trazer os resultados de laboratório."
+}
+```
+
+### Se você usa um gatilho de agendamentos
+
+- **ID do agendamento:** não é necessário.
+- **Conteúdo da nota:** escreva o texto que quiser. Você pode combinar texto fixo com valores personalizados do contato ou do agendamento.
+
+## Onde a nota aparece
+
+As notas criadas com esta ação são notas internas do agendamento. Elas também aparecem no contato, na oportunidade e na conversa relacionados, para que toda a sua equipe veja o mesmo contexto. Se alguém editar ou apagar a nota depois, a mudança se reflete em todos esses lugares.
+
+## Fique atento
+
+- Se você usa webhooks, confirme que o conteúdo enviado inclui tanto `appointmentId` quanto `body`.
+- O conteúdo da nota tem um máximo de **5.000 caracteres**.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Notas dos agendamentos" icon="note-sticky" href="/pt/calendarios/notas-de-citas">
+    Como as notas são criadas, organizadas e sincronizadas.
+  </Card>
+  <Card title="Ação de fluxo: marcar agendamento" icon="calendar-plus" href="/pt/calendarios/accion-agendar-cita-en-flujos">
+    Crie agendamentos automaticamente a partir de um fluxo.
+  </Card>
+</CardGroup>

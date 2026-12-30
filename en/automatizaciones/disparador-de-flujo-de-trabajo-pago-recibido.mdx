@@ -1,0 +1,153 @@
+---
+title: "Trigger: Payment received"
+description: "Automate confirmations, alerts, and payment recovery with every successful or failed payment in your account."
+icon: "credit-card"
+---
+
+The **Payment Received** trigger starts a workflow every time a payment comes into your Chateea account, wherever it comes from: one-time purchases in funnels or websites, subscription charges, invoices, text-to-pay links, or calendar bookings. With its filters you can limit it to a specific product, source, or status (successful or failed payment) and automate confirmations, team alerts, or failed payment recovery.
+
+## What you can use it for
+
+- **Automatic confirmations:** send the customer an email or message as soon as their payment is processed.
+- **Subscription management:** update the customer's status when a recurring charge succeeds or fails.
+- **Recovering failed payments:** alert your team or start a reminder sequence when a payment doesn't go through.
+- **Segmenting customers:** tag those who buy a lot or often so you can offer them promotions.
+- **Tracking your sales:** record every payment to analyze best sellers and trends.
+- **Connecting your accounting:** send payment data to your accounting system with a webhook.
+
+## Set up the trigger
+
+<Steps>
+  <Step title="Add the trigger">
+    In **Automation → Workflows**, open or create a workflow, click **Add trigger**, and choose **Payment Received**.
+  </Step>
+  <Step title="Add filters">
+    Click **Add filter** to choose a filter. Click **Add filter** again to add sub-filters that narrow it down.
+  </Step>
+  <Step title="Save and add actions">
+    Save the trigger, add the actions you want (messages, tags, notifications), and publish the workflow.
+  </Step>
+</Steps>
+
+For example, to fire the workflow only for purchases made on a two-step order form: **Payment source** → **is** → **Funnel / Website**, then **Add filter** → **Sub-source** → **is** → **Two-step order form**.
+
+## Available filters
+
+| Filter | Options | Sub-filter | Sub-filter options |
+| --- | --- | --- | --- |
+| **Payment source** | Invoice | Sub-source | Text-to-pay link (Text2Pay), one-time invoice, recurring template |
+| | Funnel / Website | Sub-source | One-step order form, two-step form, upsell |
+| | | Transaction type | Customer present or first transaction; customer not present or subscription transaction |
+| | Calendar | Calendar | Names of your calendars |
+| **Product** | Products in your catalog | Price | Prices of the chosen product |
+| **Payment status** | Successful, Failed | | |
+
+All filters use the **is** and **is not** operators.
+
+### Transaction types
+
+- **Customer present or first transaction:** the customer is on the page paying at that moment. Includes all one-time purchases and the first payment of a subscription.
+- **Customer not present or subscription transaction:** charges made in the background after the subscription is created.
+
+Trial period example: if a customer buys a recurring product with a 14-day trial, the initial payment of 0 when subscribing is a **customer present** transaction. When the trial ends and the fee is charged automatically, that charge is a **customer not present** transaction. This lets you automate each moment separately.
+
+## If/Else conditions
+
+After setting up the trigger, you can create branches with the **Payment** condition:
+
+| Option | Operators | Values |
+| --- | --- | --- |
+| **Product** | is, is not | Products in your catalog |
+| **Funnel / Website** | is, is not | Names of your funnels or sites |
+| **Calendar** | is, is not | Names of your calendars |
+| **Source** | is, is not | Invoice, Funnel, Website, Calendar |
+| **Payment status** | is, is not | Successful, Failed |
+| **Amount** | Equal to, not equal to, greater than, greater than or equal to, less than, less than or equal to, is empty, is not empty | Amount paid |
+
+## Payment custom values
+
+With this trigger, your actions can use the payment data in emails, SMS, internal notifications, and more.
+
+### Payment
+
+| Data | Variable |
+| --- | --- |
+| Source | `{{payment.source}}` |
+| Currency symbol | `{{payment.currency_symbol}}` |
+| Currency code | `{{payment.currency_code}}` |
+| Subtotal | `{{payment.sub_total_amount}}` |
+| Discount | `{{payment.discount_amount}}` |
+| Coupon code | `{{payment.coupon_code}}` |
+| Taxes | `{{payment.tax_amount}}` |
+| Total | `{{payment.total_amount}}` |
+| Creation date | `{{payment.created_on}}` |
+| Transaction ID | `{{payment.transaction_id}}` |
+| Status | `{{payment.payment_status}}` |
+| Gateway | `{{payment.gateway}}` |
+| Last 4 digits of the card | `{{payment.card.last4}}` |
+| Card brand | `{{payment.card.brand}}` |
+| Payment method | `{{payment.method}}` |
+
+### Customer
+
+| Data | Variable |
+| --- | --- |
+| ID | `{{payment.customer.id}}` |
+| First name | `{{payment.customer.first_name}}` |
+| Last name | `{{payment.customer.last_name}}` |
+| Full name | `{{payment.customer.name}}` |
+| Email | `{{payment.customer.email}}` |
+| Phone | `{{payment.customer.phone}}` |
+| Full address | `{{payment.customer.address}}` |
+| City | `{{payment.customer.city}}` |
+| State or province | `{{payment.customer.state}}` |
+| Country | `{{payment.customer.country}}` |
+| Postal code | `{{payment.customer.postal_code}}` |
+
+### Invoice
+
+| Data | Variable |
+| --- | --- |
+| Name | `{{payment.invoice.name}}` |
+| Number | `{{payment.invoice.number}}` |
+| Issue date | `{{payment.invoice.issue_date}}` |
+| Due date | `{{payment.invoice.due_date}}` |
+| Link | `{{payment.invoice.url}}` |
+| Recorded by | `{{payment.invoice.recorded_by}}` |
+
+## Ways to use it
+
+- **Failed subscription charge:** filter by **Payment status: Failed** and **Transaction type: customer not present** to send a reminder sequence and alert your team.
+- **Welcoming new subscribers:** filter by **customer present** and a recurring product to send access and instructions.
+- **Text payments:** use the text-to-pay link (Text2Pay) sub-source to confirm and say thanks for payments you collect by SMS.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What is the sub-source sub-filter?">
+    It indicates the exact origin of the payment within a source. For example, a funnel payment can come from a one-step order form, a two-step form, or an upsell.
+  </Accordion>
+  <Accordion title="Does it fire on the first payment and on later subscription charges?">
+    Yes. It fires when the customer pays on the order form and also every time the subscription is charged in the background.
+  </Accordion>
+  <Accordion title="How do I set it up only for successful recurring charges?">
+    Use **Payment source: Funnel / Website**, **Transaction type: customer not present or subscription transaction**, and **Payment status: Successful**.
+  </Accordion>
+  <Accordion title="Does it also detect failed payments?">
+    Yes. Without filters, the trigger fires on both successful and failed payments. Use the **Payment status** filter to keep only one of them.
+  </Accordion>
+  <Accordion title="If I filter by a product, does it fire when it's sold anywhere?">
+    It fires when that product is sold in funnels, websites, or invoices. Combine it with the status filter to tell successful purchases from failed ones.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Trigger: Order submitted" icon="cart-shopping" href="/en/automatizaciones/disparador-pedido-enviado">
+    Automate confirmations and upsells after an order.
+  </Card>
+  <Card title="Create and send invoices" icon="file-invoice" href="/en/primeros-pasos/crea-y-envia-facturas">
+    Charge your customers with invoices.
+  </Card>
+</CardGroup>

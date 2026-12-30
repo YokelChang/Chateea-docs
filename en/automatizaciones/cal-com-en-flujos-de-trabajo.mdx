@@ -1,0 +1,137 @@
+---
+title: "Cal.com in workflows"
+description: "Automate Cal.com bookings: start workflows with each booking and create, cancel or reschedule appointments from your workflows."
+icon: "calendar-check"
+---
+
+The Cal.com integration connects your Cal.com schedule to Chateea workflows. Triggers start a workflow when a booking is created, rescheduled, cancelled or ends, and actions let you create, cancel, reschedule or find bookings from an automation. That keeps your contacts, messages and calendar aligned with no custom webhooks or manual follow-up.
+
+The integration works both ways:
+
+- **From Cal.com to Chateea:** events such as bookings created, rescheduled, cancelled, meetings ended or out-of-office periods start workflows.
+- **From Chateea to Cal.com:** workflow actions create, cancel, reschedule or find bookings.
+
+## What it's for
+
+- **The whole booking lifecycle:** automate every moment, from booking until the meeting ends.
+- **Response in seconds:** triggers work with webhooks and fire almost instantly.
+- **Bookings from the workflow:** schedule meetings with data from a form or a qualified lead.
+- **Cleaner field mapping:** use a real booking as a reference for the following steps.
+- **Complete data:** every booking brings URL, title, start, end, notes, event type, attendees and organizer.
+- **A single connection:** connect Cal.com once and use it in all your workflows.
+
+## Connect your Cal.com account
+
+- **From the workflow:** in **Automation → Workflows**, add any Cal.com trigger or action. If it isn't connected, click **Connect now** and authenticate with your Cal.com API key (or with OAuth if available). Then authorize the workspace and the event types Chateea can access.
+- **From settings:** go to **Settings → Integrations → Cal.com → Connect**.
+
+## Triggers
+
+| Trigger | When it fires |
+| --- | --- |
+| **Booking created** | When a new booking is created. Returns the full booking data. |
+| **Booking rescheduled** | When a booking changes time. Returns the previous and new time. |
+| **Booking cancelled** | When the attendee, organizer or system cancels it. Includes the reason if one was given. |
+| **Meeting ended** | At the booking's scheduled end time. If the booking is rescheduled, it adjusts to the new time. |
+| **Out of office created or updated** | When an out-of-office period is created or modified in Cal.com. |
+
+## Actions
+
+| Action | What it's for |
+| --- | --- |
+| **Create booking** | Creates a booking for an event type. Required fields: event type, attendee name, attendee email and start time. |
+| **Cancel booking** | Cancels a booking by its ID, with an optional reason. |
+| **Reschedule booking** | Moves a booking to a new time. Cal.com updates the invite and notifies attendees. |
+| **Find booking** | Locates a booking by ID, attendee email or other filters and returns its data. |
+
+<Note>
+  All four Cal.com actions are **premium**: each execution is deducted from your account's wallet. Check current rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios).
+</Note>
+
+## Test a trigger
+
+<Steps>
+  <Step title="Add the trigger">
+    In the workflow, click **Add trigger**, go into the **Apps** tab, search for **Cal.com** and choose, for example, **Booking created**.
+  </Step>
+  <Step title="Set it up">
+    Give it a clear name (for example “New discovery call booking”). If you like, add filters by event type, host, location or another booking detail so unrelated bookings don't get in. Also check the **webhook status**: if it shows as inactive, reconnect the integration.
+  </Step>
+  <Step title="Find test records">
+    Under **Test your trigger**, click **Fetch new records**. The most recent matching bookings are pulled in.
+  </Step>
+  <Step title="Set the reference">
+    In **Records: select mapping reference**, choose one of the bookings. That sets the fields available for the following steps.
+  </Step>
+  <Step title="Check the data and save">
+    Confirm that the response includes the fields you'll use (URL, title, start, end, notes, event type, attendees, organizer) and click **Save trigger**.
+  </Step>
+</Steps>
+
+## Create a booking from a workflow
+
+For example, to schedule a call as soon as a high-intent lead fills out a form:
+
+<Steps>
+  <Step title="Add the action">
+    Click **Add**, open the **Apps** tab, select **Cal.com** and choose **Create booking**.
+  </Step>
+  <Step title="Fill in the fields">
+    - **Event type** (required): the Cal.com event type to be booked.
+    - **Attendee name** (required): for example `{{contact.full_name}}`.
+    - **Attendee email** (required): for example `{{contact.email}}`.
+    - **Attendee time zone**: in IANA format, such as `America/Mexico_City` or `Europe/Madrid`. If left empty, your account's time zone is used.
+    - **Start time** (required): in the suggested format (for example `12-21-2026 08:30 AM`) or ISO 8601 (`2026-12-21T08:30:00`).
+  </Step>
+  <Step title="Save and use the result">
+    Click **Save action**. The booking's ID and data are available for the following steps: confirm the appointment by email or SMS, or use the ID later to cancel or reschedule it.
+  </Step>
+</Steps>
+
+## Usage examples
+
+- **New booking, contact and welcome:** Booking created, create or update the contact using the attendee email, tag it with the event type, send a preparation email and a reminder the day before.
+- **Recover no-shows:** Meeting ended, **Find booking** to see whether the attendee didn't show up and, if so, send them a link to rebook. If they don't book within 48 hours, tag them for follow-up.
+- **Retain cancellations:** Booking cancelled, branch by reason: send a rescheduling link to anyone with a scheduling conflict; if they lost interest, hand the case to your team with full context.
+- **Schedule from a form:** Form submitted with the preferred time, **Create booking** on the assigned salesperson's calendar and send the confirmation.
+- **Share recordings:** where available, when a recording is ready, summarize it with AI, send the link and summary to the attendee and log it on the contact record.
+
+## Best practices
+
+- Always specify the **attendee time zone** if you book for leads in different regions.
+- Use the suggested time format or ISO 8601. Ambiguous formats can shift the appointment by several hours.
+- Before cancelling or rescheduling, use **Find booking** to confirm it exists and is in the expected status.
+- For post-meeting follow-ups, use **Meeting ended** rather than **Booking created**: it schedules itself and adjusts if the booking changes.
+- Watch the **webhook status** in the trigger panel and reconnect if it shows as inactive.
+- Test the trigger first to set the reference, then build the actions on that sample.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Does Cancel booking notify the attendee?">
+    Yes. Cal.com sends its standard cancellation email, with the reason if you gave one.
+  </Accordion>
+  <Accordion title="Does Reschedule booking send updated invites?">
+    Yes. Cal.com cancels the original calendar event and sends the invite with the new time.
+  </Accordion>
+  <Accordion title="Does Booking created fire again on rescheduling?">
+    No. Rescheduling has its own trigger, **Booking rescheduled**.
+  </Accordion>
+  <Accordion title="Does it work with Cal.com installed on my own server?">
+    Yes, it supports the same webhooks, although some self-hosted installations may have problems with meeting start or end events. Test with a real booking before using it in production.
+  </Accordion>
+  <Accordion title="Can I use workflow variables in the Cal.com fields?">
+    Yes. You can use them in the attendee name and email, the start time and the other action fields.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Set up your booking calendar" icon="calendar" href="/en/primeros-pasos/configura-tu-calendario-de-reservas">
+    If you'd rather use Chateea's native calendars.
+  </Card>
+  <Card title="Test integration actions" icon="flask" href="/automatizaciones/probar-acciones-de-integraciones">
+    Validate each action with real data before publishing.
+  </Card>
+</CardGroup>

@@ -1,0 +1,128 @@
+---
+title: "Ação: Atualizar campo do contato"
+description: "Grave, esvazie ou calcule valores em campos do contato a partir de um fluxo, incluindo campos de data e valores dinâmicos."
+icon: "pen-to-square"
+---
+
+A ação **Atualizar campo do contato** (Update Contact Field) grava um novo valor em um campo padrão ou personalizado do contato, ou esvazia um campo personalizado, no momento exato em que o fluxo de trabalho chega a essa etapa. É a forma mais comum de manter os dados dos seus contatos em dia para personalizar mensagens, segmentar listas, gerar relatórios e tomar decisões em etapas posteriores do fluxo. Todas as alterações ficam registradas no **Histórico de execução** do fluxo.
+
+## Adicionar a ação
+
+<Steps>
+  <Step title="Abra o fluxo">
+    Acesse **Automação → Fluxos de trabalho** e abra ou crie um fluxo.
+  </Step>
+  <Step title="Adicione a ação">
+    Clique em **+** no ponto em que quer a ação e escolha **Atualizar campo do contato**.
+  </Step>
+  <Step title="Dê um nome">
+    Use um nome descritivo para reconhecê-la facilmente na tela e no histórico de execução.
+  </Step>
+  <Step title="Escolha o tipo de ação">
+    Selecione **Atualizar dados do campo** ou **Limpar dados do campo**. Conforme a escolha, você verá opções diferentes.
+  </Step>
+</Steps>
+
+## Tipos de ação
+
+| Tipo | O que faz | Campos aceitos |
+| --- | --- | --- |
+| **Atualizar dados do campo** (Update field data) | Grava um novo valor que substitui o atual | Padrão e personalizados |
+| **Limpar dados do campo** (Clear field data) | Deixa o campo vazio | Apenas personalizados |
+
+### Atualizar dados do campo
+
+1. Selecione o campo do contato que quer alterar.
+2. Digite o valor como **valor fixo** ou escolha um **valor dinâmico** (dados em tempo real do fluxo ou do contato).
+3. Quando o fluxo chegar a essa etapa, o novo valor substituirá o anterior.
+
+### Limpar dados do campo
+
+1. Escolha **Limpar dados do campo** como tipo de ação.
+2. Selecione um ou vários campos personalizados.
+3. Na execução, esses campos ficam vazios.
+
+<Warning>
+  Esvaziar um campo pode mudar quem entra nas suas listas inteligentes, como seus filtros funcionam e qual ramificação uma condição segue em outros fluxos. Verifique o que depende desse campo antes de publicar.
+</Warning>
+
+## Usar valores dinâmicos
+
+Os valores dinâmicos permitem preencher um campo com a saída de uma etapa anterior do fluxo ou com outro campo já salvo do contato, sem digitar o valor manualmente. Eles são calculados no momento da execução, para cada contato.
+
+Tipos de campo compatíveis com valores dinâmicos nesta ação:
+
+- **Numérico:** pontuações, contagens.
+- **Seleção / Lista suspensa:** você não precisa do ID da opção (diferentemente das condições Se/Então, em que ele é exigido).
+- **Monetário:** totais, valores.
+
+Para usá-los:
+
+1. Escolha **Atualizar dados do campo** e selecione o campo de destino.
+2. No valor, mude para **Valor dinâmico**.
+3. Escolha a saída de uma etapa anterior ou um campo salvo do contato.
+4. Salve e publique o fluxo.
+
+Por exemplo: quando um paciente confirma um agendamento, o fluxo coleta o tipo de confirmação (“Retorno” ou “Primeira consulta”) e o salva em um campo personalizado do contato. Assim o registro fica correto e a próxima mensagem é a adequada.
+
+## Campos do tipo data
+
+Quando o campo que você atualiza é do tipo data, há três opções:
+
+| Opção | O que salva |
+| --- | --- |
+| **Data personalizada** | Uma data a partir de um valor ou campo personalizado. Use um dos formatos recomendados: `MM-DD-YYYY` (por exemplo, 12-21-2021) ou `DD-MMM-YYYY` (por exemplo, 21-OCT-2021) |
+| **Data atual** | A data do dia em que a ação é executada |
+| **Data específica** | Uma data exata que você escolhe no calendário |
+
+<Tip>
+  A opção **Data atual** é muito útil para registrar marcos, como “Data da última compra” ou “Data de cadastro”, e depois usá-los em filtros ou em esperas baseadas em datas.
+</Tip>
+
+## Atualizar vários campos de uma vez
+
+Em uma mesma ação, você pode alterar vários campos: clique em **Adicionar campo** para incluir mais linhas. Se preferir um registro mais claro, separe em ações diferentes o que você atualiza e o que esvazia.
+
+## Formatos e validação
+
+Para evitar erros, o valor precisa corresponder ao tipo de campo:
+
+| Tipo de campo | O que verificar |
+| --- | --- |
+| Texto ou número | Use o formato adequado |
+| Data | Use datas válidas ou valores dinâmicos do tipo data |
+| Lista suspensa, caixas de seleção ou botões de opção | O valor precisa corresponder a uma opção existente |
+| E-mail ou telefone | Use valores com o formato correto |
+
+A ação não cria campos novos: o campo precisa existir antes na sua conta.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso atualizar campos padrão como e-mail ou telefone?">
+    Sim. **Atualizar dados do campo** funciona com campos padrão e personalizados.
+  </Accordion>
+  <Accordion title="Posso esvaziar um campo padrão?">
+    Não. **Limpar dados do campo** funciona apenas com campos personalizados.
+  </Accordion>
+  <Accordion title="Qual é a diferença entre valores dinâmicos e variáveis?">
+    As variáveis (por exemplo `{{contact.first_name}}`) continuam funcionando, mas os valores dinâmicos permitem escolher em uma lista a saída de etapas anteriores ou campos salvos, sem digitá-las nem mapeá-las manualmente.
+  </Accordion>
+  <Accordion title="O que acontece se eu usar um formato incorreto?">
+    A atualização pode falhar na validação. Verifique o tipo de campo e consulte o histórico de execução do fluxo para ver os detalhes.
+  </Accordion>
+  <Accordion title="Esvaziar um valor afeta minhas listas inteligentes ou fluxos?">
+    Sim. Pode mudar quem pertence a uma lista e qual caminho uma condição segue.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Como os fluxos funcionam" icon="diagram-project" href="/automatizaciones/introduccion">
+    Conceitos básicos de gatilhos e ações.
+  </Card>
+  <Card title="Ação: Atualizar valor personalizado" icon="pen-to-square" href="/pt/automatizaciones/accion-actualizar-valor-personalizado">
+    Altere valores personalizados da sua conta a partir de um fluxo.
+  </Card>
+</CardGroup>

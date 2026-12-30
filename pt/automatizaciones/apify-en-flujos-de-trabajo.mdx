@@ -1,0 +1,119 @@
+---
+title: "Apify em fluxos de trabalho"
+description: "Execute atores e tarefas do Apify, traga os dados extraídos e reaja quando uma execução terminar."
+icon: "spider"
+---
+
+O Apify é uma plataforma para extrair dados de sites por meio de atores (programas de extração) e tarefas (configurações salvas de um ator). Ao conectá-lo aos seus fluxos de trabalho da Chateea, você pode disparar extrações, trazer os dados resultantes e reagir quando uma execução terminar, sem webhooks próprios nem conectores externos. É útil para conseguir leads, enriquecer contatos ou monitorar a concorrência.
+
+## Para que serve
+
+- **Coleta automática de dados:** você dispara trabalhos do Apify a partir de um fluxo, sem exportações manuais.
+- **Enriquecimento mais rápido:** use dados de sites ou negócios para completar contatos e segmentar melhor.
+- **Reação imediata:** inicie um fluxo quando um ator ou uma tarefa terminar para agir com dados atualizados.
+- **Flexibilidade:** você escolhe se um evento da Chateea dispara a extração ou se o fim da extração dispara ações na Chateea.
+
+## Antes de começar
+
+- Acesso a **Automação → Fluxos de trabalho** na sua conta.
+- Uma conta do Apify com uma **chave de API** válida.
+- Acesso a **Configurações → Integrações**, se preferir conectar o Apify por lá.
+
+<Note>
+  Os gatilhos e as ações do Apify são **premium**: cada execução é descontada da carteira da sua conta. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios). O uso do Apify é cobrado pelo Apify na sua conta do Apify.
+</Note>
+
+## Conectar sua conta do Apify
+
+- **Pelo fluxo:** em **Automação → Fluxos de trabalho**, adicione qualquer gatilho ou ação do Apify. Se não estiver conectado, clique em **Conectar agora** e cole sua chave de API. Se já estiver, os campos carregam na hora.
+- **Pelas configurações:** acesse **Configurações → Integrações**, busque **Apify** e clique em **Conectar**.
+
+## Gatilhos (do Apify para a Chateea)
+
+| Gatilho | Quando é ativado |
+| --- | --- |
+| **Execução de ator concluída** | Quando termina a execução de um ator do Apify. |
+| **Execução de tarefa concluída** | Quando termina a execução de uma tarefa do Apify. |
+
+## Ações (da Chateea para o Apify)
+
+| Ação | O que faz |
+| --- | --- |
+| **Executar uma tarefa** | Executa uma tarefa do Apify já configurada. |
+| **Executar um ator** | Inicia um ator com os dados de entrada que você passar pelo fluxo. |
+| **Extrair uma URL** | Extrai dados estruturados de uma única página da web. |
+| **Obter itens do conjunto de dados** | Traz os dados resultantes de uma execução. |
+| **Localizar última execução de tarefa** | Retorna os detalhes da execução mais recente de uma tarefa. |
+| **Localizar última execução de ator** | Retorna os detalhes da execução mais recente de um ator. |
+
+## Configurar o Apify em um fluxo
+
+<Steps>
+  <Step title="Abra um fluxo">
+    Acesse **Automação → Fluxos de trabalho** e crie um fluxo ou abra um existente.
+  </Step>
+  <Step title="Conecte o Apify">
+    Adicione uma etapa do Apify e conecte sua conta com a chave de API, ou faça isso antes em **Configurações → Integrações**.
+  </Step>
+  <Step title="Escolha o sentido do fluxo">
+    - **Começa no Apify:** use um gatilho do Apify se o fluxo precisar iniciar quando uma extração terminar.
+    - **Começa na Chateea:** use uma ação do Apify se um evento da Chateea precisar disparar a extração.
+  </Step>
+  <Step title="Configure o gatilho ou a ação">
+    Por exemplo, **Execução de ator concluída** para reagir ao fim de um ator, **Executar uma tarefa** para disparar uma tarefa salva ou **Extrair uma URL** para obter dados de uma página.
+  </Step>
+  <Step title="Adicione uma espera antes de pedir resultados">
+    Se o fluxo dispara um ator ou uma tarefa e depois precisa dos dados, adicione uma etapa de **Espera** antes de **Localizar última execução** ou **Obter itens do conjunto de dados**, para que a execução tenha tempo de terminar.
+  </Step>
+  <Step title="Teste e publique">
+    Faça um teste pequeno, confirme que os dados chegam corretamente e publique o fluxo.
+  </Step>
+</Steps>
+
+## Exemplos de uso
+
+### Leads locais a partir do Google Maps
+
+- **Gatilho:** Execução de ator concluída (um ator de extração do Google Maps).
+- **Ações:** Obter itens do conjunto de dados, Criar ou atualizar contato e adicionar o contato a um fluxo com uma campanha de e-mail ou SMS.
+
+Por exemplo, você extrai os dentistas de uma cidade e, ao terminar, cada um entra como contato e recebe sua sequência de acompanhamento.
+
+<Warning>
+  Se você usar dados extraídos para enviar mensagens, certifique-se de cumprir as leis de privacidade e consentimento do seu país e as políticas de cada canal antes de contatar essas pessoas.
+</Warning>
+
+### Monitoramento da concorrência com avisos
+
+- **Gatilho:** Execução de tarefa concluída (uma tarefa que verifica sites ou preços de concorrentes).
+- **Ações:** Obter itens do conjunto de dados, Enviar notificação interna e Criar tarefa.
+
+Quando algo muda no site ou nos preços de um concorrente, sua equipe de marketing recebe o aviso e uma tarefa para responder.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Como lido com conjuntos de dados grandes?">
+    Adicione uma etapa de **Espera** depois de disparar o ator ou a tarefa, use **Obter itens do conjunto de dados** e processe os resultados em etapas gerenciáveis.
+  </Accordion>
+  <Accordion title="Usar o Apify tem custo?">
+    Sim. O Apify cobra conforme a sua conta do Apify e, além disso, cada execução de uma etapa premium é descontada da carteira da sua conta da Chateea.
+  </Accordion>
+  <Accordion title="Onde conecto o Apify?">
+    Em uma etapa do Apify em **Automação → Fluxos de trabalho** ou em **Configurações → Integrações**.
+  </Accordion>
+  <Accordion title="O que faço se os dados não chegarem?">
+    Confirme que a execução terminou corretamente no Apify, verifique se você está usando a ação correta, adicione uma espera antes de pedir resultados e teste de novo com uma amostra pequena.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Browse AI em fluxos de trabalho" icon="globe" href="/pt/automatizaciones/browse-ai-en-flujos-de-trabajo">
+    Outra forma de extrair e monitorar dados de sites.
+  </Card>
+  <Card title="Testar ações de integrações" icon="flask" href="/automatizaciones/probar-acciones-de-integraciones">
+    Valide cada ação com dados reais antes de publicar.
+  </Card>
+</CardGroup>

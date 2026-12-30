@@ -1,0 +1,83 @@
+---
+title: "Gatilho: Erro de mensagem SMS"
+description: "Inicie um fluxo quando um SMS não for entregue e reaja conforme o código de erro para limpar sua lista."
+icon: "triangle-exclamation"
+---
+
+O gatilho **Erro de mensagem: SMS** (Messaging Error - SMS) inicia um fluxo de trabalho sempre que um SMS não é entregue e retorna um código de erro. Ele serve para reagir automaticamente a números inválidos, fixos, descadastrados ou com problemas de registro, limpar sua lista de contatos e melhorar a taxa de entrega das suas campanhas.
+
+## Como configurar
+
+<Steps>
+  <Step title="Adicione o gatilho">
+    No seu fluxo de trabalho, clique em **Adicionar gatilho** e escolha **Erro de mensagem: SMS** na lista.
+  </Step>
+  <Step title="Dê um nome">
+    Escreva um nome descritivo para identificá-lo facilmente dentro do fluxo, por exemplo “SMS devolvido por número inválido”.
+  </Step>
+  <Step title="Filtre por código de erro (opcional)">
+    Adicione o filtro **Código de erro é** e escolha um ou vários códigos da tabela abaixo. Se não adicionar filtros, o gatilho será acionado com qualquer um deles.
+  </Step>
+  <Step title="Salve e adicione ações">
+    Salve o gatilho e adicione as ações que quiser executar: adicionar tag, atualizar um campo, criar uma tarefa, marcar o contato como Não perturbe etc.
+  </Step>
+</Steps>
+
+## Códigos de erro disponíveis
+
+| Código | O que significa |
+| --- | --- |
+| 30007 | Bloqueado pela operadora (violação de conteúdo ou filtragem) |
+| 30034 | Registro A2P pendente no número de envio |
+| 30032 | Número gratuito (toll-free) sem verificação |
+| 30005 | Usuário inativo ou o número não existe |
+| 30003 | Número inacessível ou fora de serviço |
+| 30004 | O destinatário não quer receber SMS ou está com o Não perturbe ativo |
+| 30006 | Telefone fixo ou número que não pode receber SMS |
+| 30023 | A2P 10DLC nos EUA: o limite diário de mensagens foi atingido |
+| 21408 | Envio de SMS não habilitado para essa região |
+| 30008 | Erro desconhecido |
+| 21606 | Número de envio (“De”) inválido |
+| 21211 | Número de destino (“Para”) inválido |
+| 21614 | O número de destino não é um celular válido |
+| 21610 | O contato respondeu STOP (cancelou a inscrição) |
+| 30011 | MMS não compatível com o número ou a região do destinatário |
+| 30033 | Campanha A2P suspensa ou excluída |
+| 21661 | O número de envio não aceita SMS |
+| 21635 | O número de destino não pode ser um telefone fixo |
+| 30037 | Envio de mensagens desativado |
+| 30002 | Conta suspensa |
+
+## Exemplo: limpar sua lista depois de uma campanha
+
+Imagine que você envia uma campanha de SMS para divulgar um produto novo. Você quer separar os contatos que provavelmente também não vão receber a próxima mensagem, ou marcá-los para tentar de novo mais tarde.
+
+1. **Gatilho:** Erro de mensagem: SMS.
+2. **Nome:** “Erro de SMS em campanha”.
+3. **Filtro:** Código de erro é **30007: Bloqueado pela operadora**.
+4. **Ação:** adicione uma tag como `sms-filtrado` para revisar o conteúdo ou tentar mais tarde por outro canal.
+
+Se precisar tratar cada erro de forma diferente, deixe o gatilho sem filtro e adicione uma ação **Se/Senão** que divida o caminho por código. Por exemplo:
+
+- **21610 (STOP):** não envie mais SMS e respeite o cancelamento.
+- **30005, 21211, 21614:** marque o número como inválido e peça outro dado de contato por e-mail.
+- **30006, 21635 (fixo):** adicione uma tag ao contato para ligar em vez de escrever.
+- **30034, 30033, 30032:** notifique sua equipe para revisar o registro A2P ou a verificação do número.
+
+<Tip>
+  Combine este gatilho com uma lista inteligente de contatos com tags para revisar periodicamente os números problemáticos e manter sua base limpa. Uma lista limpa melhora sua reputação de envio.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O que acontece se eu não adicionar nenhum filtro?">
+    O gatilho é acionado com qualquer SMS não entregue que retorne um dos códigos da tabela. Use os filtros para ficar apenas com os erros que interessam.
+  </Accordion>
+  <Accordion title="Posso escolher vários códigos no mesmo gatilho?">
+    Sim. Você pode adicionar vários códigos no filtro ou criar gatilhos separados se quiser ações diferentes para cada um.
+  </Accordion>
+  <Accordion title="O que faço se receber muitos erros de registro A2P?">
+    Verifique o status do seu registro A2P 10DLC ou a verificação do seu número gratuito. Se tiver dúvidas, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+  </Accordion>
+</AccordionGroup>

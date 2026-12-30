@@ -1,0 +1,96 @@
+---
+title: "Conexões Ir para a partir dos gatilhos no construtor avançado"
+description: "Escolha em qual ação começa o caminho de cada gatilho para ter várias entradas em um mesmo fluxo."
+icon: "diagram-project"
+---
+
+No construtor avançado de fluxos de trabalho, você pode decidir em qual ação começa o caminho de cada gatilho. Com as **conexões Ir para** (Go-To) dos gatilhos, você arrasta uma linha do gatilho até a ação onde esse caminho deve começar. Assim, um mesmo fluxo pode ter várias entradas diferentes, sem duplicar fluxos nem montar grandes cadeias de Se/Senão.
+
+<Note>
+  Para conectar um nó a outro, clique no pequeno ponto conector do gatilho, arraste-o até o ponto conector da ação e solte.
+</Note>
+
+## O que são as conexões Ir para
+
+São conectores especiais, desenhados com **linha tracejada e ponta de seta**, que unem um gatilho à sua primeira ação. Quando o gatilho é ativado, o contato pula direto para essa ação e o fluxo continua a partir dali. Os caminhos sequenciais normais continuam sendo exibidos com linha contínua.
+
+<Warning>
+  - **Somente no construtor avançado.** Este recurso não está disponível no construtor padrão.
+  - **Cada gatilho precisa se conectar a uma ação.** Os gatilhos sem atribuição se conectam automaticamente à ação raiz (a primeira), mas o ideal é você escolher a ação inicial correta.
+  - **Uma única inscrição por vez por contato.** Um contato não percorre em paralelo vários caminhos do mesmo fluxo.
+  - **Voltar ao construtor padrão.** Antes de mudar de visualização, remova os recursos exclusivos do avançado: conexões Ir para de gatilhos, nós desvinculados e nós desativados.
+</Warning>
+
+## Benefícios
+
+- **Um gatilho, um caminho:** desenhe várias entradas dentro de um único fluxo.
+- **Lógica mais limpa:** menos ramificações Se/Senão e uma tela fácil de ler.
+- **Execução mais direta:** os contatos pulam etapas desnecessárias e começam onde devem.
+- **Manutenção simples:** para mudar o ponto de início, basta arrastar a linha tracejada para outra ação.
+
+## Como usar
+
+<Steps>
+  <Step title="Abra o fluxo no construtor avançado">
+    Vá em **Automação → Fluxos de trabalho**, abra seu fluxo e mude para o construtor avançado.
+  </Step>
+  <Step title="Posicione gatilhos e ações">
+    Adicione seus gatilhos e as ações de cada caminho na tela.
+  </Step>
+  <Step title="Conecte cada gatilho">
+    A partir de cada gatilho, arraste a conexão tracejada até a ação onde o caminho dele deve começar.
+  </Step>
+  <Step title="Reatribua quando precisar">
+    Para mudar o início, arraste o mesmo conector para outra ação.
+  </Step>
+  <Step title="Salve e publique">
+    Salve o fluxo e publique-o quando estiver pronto.
+  </Step>
+</Steps>
+
+### Exemplo
+
+Um fluxo de boas-vindas tem dois gatilhos: **Formulário enviado** e **Agendamento feito**. Você conecta o formulário à ação "Enviar guia de preços" e o agendamento a "Enviar confirmação e preparação da reunião". Os dois caminhos compartilham as etapas finais (adicionar tags e notificar a equipe), sem precisar de dois fluxos separados.
+
+## Regras de conexão
+
+- **Conexões um a um:** cada gatilho se conecta a uma única ação seguinte, e cada ação pode ter uma única conexão de entrada (de um gatilho ou da ação anterior).
+- **Sem bifurcar a partir de uma ação:** uma ação tem apenas um "próximo passo". Se ela já aponta para outra ação e você a conecta a uma nova, a conexão anterior é substituída.
+- **Regra para salvar:** todos os gatilhos precisam estar conectados a exatamente uma ação para que o fluxo possa ser salvo.
+
+## Como os contatos entram
+
+- **Um gatilho por inscrição:** cada entrada no fluxo é atribuída ao único gatilho que foi ativado. A narração e as estatísticas do gatilho refletem esse gatilho.
+- Se vários gatilhos puderem ser atendidos quase ao mesmo tempo, o fluxo registra **uma única** inscrição para aquele momento, vinculada a um gatilho.
+- Se o seu fluxo **permite reentrada** (conforme a configuração), o mesmo contato pode entrar de novo mais adiante quando outro gatilho for ativado. Cada execução é sempre iniciada por um único gatilho.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Um gatilho pode ter mais de uma conexão Ir para?">
+    Não. Cada gatilho se conecta a uma única ação para que a execução seja previsível. O que você pode é ter vários gatilhos, cada um com a própria ação inicial.
+  </Accordion>
+  <Accordion title="O que acontece se eu excluir a ação para a qual um gatilho aponta?">
+    A conexão deixa de ser válida e o gatilho volta a se conectar automaticamente à ação raiz até você definir um novo destino.
+  </Accordion>
+  <Accordion title="Os contatos que já estão no fluxo seguem a nova rota?">
+    Não. As mudanças de rota se aplicam somente aos contatos que entrarem depois de publicar a atualização.
+  </Accordion>
+  <Accordion title="Funciona no construtor padrão?">
+    Não. Você precisa usar o construtor avançado ou remover as conexões tracejadas antes de mudar para o padrão.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Construtor padrão e avançado" icon="diagram-project" href="/pt/automatizaciones/constructor-estandar-y-avanzado">
+    Diferenças entre os dois construtores e como mudar de um para outro.
+  </Card>
+  <Card title="Ramificações independentes" icon="code-branch" href="/automatizaciones/ramas-independientes-en-el-constructor-avanzado">
+    Organize caminhos separados dentro do construtor avançado.
+  </Card>
+  <Card title="Narração e estatísticas de gatilhos" icon="chart-simple" href="/automatizaciones/narracion-y-estadisticas-de-disparadores">
+    Entenda qual gatilho inscreveu cada contato.
+  </Card>
+</CardGroup>

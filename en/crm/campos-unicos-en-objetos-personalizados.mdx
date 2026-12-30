@@ -1,0 +1,132 @@
+---
+title: "Unique fields in custom objects"
+description: "Prevent repeated values in identifiers such as case or chassis numbers by marking fields as unique."
+icon: "fingerprint"
+---
+
+Unique fields ensure a value isn’t repeated across a custom object’s records. They’re ideal for identifiers such as case number, vehicle identification number (VIN), patient ID or employee code: Chateea blocks any new or edited record that tries to use a value that already exists, so you avoid duplicates from the start.
+
+## Benefits
+
+- **No duplicates:** the rule applies on create and update, from the interface, forms, workflows, imports and the API.
+- **Reliable reports:** each identifier corresponds to a single record, so your dashboards and metrics reflect reality.
+- **Safe automations:** imports and workflow actions don’t accidentally create duplicate records.
+
+## Rules and limits
+
+| Rule | Detail |
+| --- | --- |
+| When it’s set | When creating the field, or when creating the object for the primary field. |
+| Maximum | 10 unique fields per object. |
+| Scope | Your whole account. Other accounts can have the same value. |
+| Where it applies | Interface, workflows, forms, imports and API. |
+| Supported types | Single-line text, multi-line text, number and phone. |
+| Removing uniqueness | Possible, but **irreversible**: you won’t be able to mark it as unique again. |
+
+## Mark a field as unique
+
+### Option 1: when creating a custom field
+
+<Steps>
+  <Step title="Open custom fields">
+    Go to **Settings → Custom fields**.
+  </Step>
+  <Step title="Add a field">
+    Click **+ Add field** and choose a compatible type: single-line text, multi-line text, number or phone.
+  </Step>
+  <Step title="Fill in the details">
+    Enter the field name and choose the object and group.
+  </Step>
+  <Step title="Mark it as unique">
+    Check **Mark field as unique** and click **Save**.
+  </Step>
+</Steps>
+
+### Option 2: the primary field when creating the object
+
+<Steps>
+  <Step title="Create the object">
+    Go to **Settings → Objects** and click **+ Add custom object**.
+  </Step>
+  <Step title="Set the name and primary field">
+    Enter the object name and the primary display field.
+  </Step>
+  <Step title="Mark it as unique">
+    Turn on **Mark primary field as unique** and click **Create custom object**. That way, for example, no case or vehicle can repeat its number.
+  </Step>
+</Steps>
+
+## Remove uniqueness from a field
+
+<Warning>
+If you make a unique field non-unique, you won’t be able to make it unique again.
+</Warning>
+
+<Steps>
+  <Step title="Find the field">
+    Go to **Settings → Custom fields** and find the unique field.
+  </Step>
+  <Step title="Edit it">
+    Select the field and click **Bulk actions → Edit**.
+  </Step>
+  <Step title="Uncheck the option">
+    Uncheck **Mark field as unique** and save.
+  </Step>
+</Steps>
+
+## What happens in each case
+
+| Situation | Result |
+| --- | --- |
+| You save a record with a primary field value that already exists | Error: “A record with the same value already exists.” |
+| You import records with a repeated value in a unique field that isn’t the primary one | Partial success: duplicate rows are skipped with a warning. |
+| You try to delete a field marked as unique | Warning: the field can’t be deleted. |
+| You remove uniqueness from a field | Allowed, but irreversible. |
+| You update a record through the API with a repeated value | The API returns a validation error. |
+
+## Best practices
+
+- Use unique fields for identifiers or keys: patient ID, case number, employee code.
+- Don’t mark as unique text fields that change often.
+- Before importing, remove duplicates from your file to avoid skipped rows.
+- Decide from the start which fields will be unique: uniqueness can’t be turned back on later.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does uniqueness apply to the whole account?">
+    Yes. It’s checked across all records of the object within your account.
+  </Accordion>
+  <Accordion title="Is it also checked on update, not just on create?">
+    Yes. Both creating and updating are blocked if the value already exists.
+  </Accordion>
+  <Accordion title="What message does the user see for a duplicate?">
+    A notice saying a record with the same value in that field already exists.
+  </Accordion>
+  <Accordion title="Can I mark an email field or a drop-down as unique?">
+    No. For now only single-line text, multi-line text, number and phone are supported.
+  </Accordion>
+  <Accordion title="What happens in a CSV import with duplicates?">
+    The import finishes, but rows with repeated values in a unique field fail.
+  </Accordion>
+  <Accordion title="Does validation slow down bulk API inserts?">
+    No. Validation is optimized and its performance impact is minimal, even on large batches.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Create and edit custom objects" icon="cubes" href="/en/crm/crear-y-editar-objetos-personalizados">
+    Define your object and its primary field.
+  </Card>
+  <Card title="Create and update records" icon="pen-to-square" href="/en/crm/crear-y-actualizar-registros-de-objetos">
+    Manage and import records.
+  </Card>
+  <Card title="Import records with associations" icon="link" href="/en/crm/importar-registros-con-asociaciones">
+    Use unique identifiers to associate records.
+  </Card>
+  <Card title="Custom objects in workflows" icon="bolt" href="/en/crm/objetos-personalizados-en-flujos-de-trabajo">
+    Automate on your records.
+  </Card>
+</CardGroup>

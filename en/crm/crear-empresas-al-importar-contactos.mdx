@@ -1,0 +1,127 @@
+---
+title: "Create and associate companies when importing contacts"
+description: "Turn on the company name automation to create companies and link them to your contacts when you import or update them."
+icon: "users"
+---
+
+Contacts and companies are imported separately, but you don’t have to create and link companies by hand. If you turn on the company name automation, Chateea uses each contact’s **Business Name** field to create the company if it doesn’t exist and associate it with the contact automatically. It works when importing contacts, when creating or editing them, and also with the contacts you already have.
+
+## What it solves
+
+This automation covers the most common scenarios:
+
+- You have contacts and companies, but they aren’t associated.
+- You have contacts, but don’t have companies yet.
+- You have neither contacts nor companies and you’re going to import everything from scratch.
+- You have companies, but haven’t loaded contacts yet.
+
+In all cases, it’s enough for each contact to have their company’s name.
+
+## Benefits
+
+- **Companies created automatically** from your contacts’ company names.
+- **Association included**: each contact is linked to their company as soon as they’re created or updated.
+- **Works for bulk loads and day-to-day use**: it runs on imports and on every contact update.
+- **Consistent data**: by using a single field as the source, you reduce duplicates and misspelled names.
+- **Less manual work**: you don’t have to create companies or link contacts one by one.
+
+## Step 1: turn on the automation
+
+<Steps>
+<Step title="Open the Companies object">
+Go to **Settings → Objects** and, in the list of standard objects, open **Companies**.
+</Step>
+<Step title="Turn on the option">
+Check the box to automatically create and associate companies from contacts’ company names.
+</Step>
+<Step title="Save">
+Save your changes. The automation only starts working after you save.
+</Step>
+</Steps>
+
+<Info>
+When you turn it on, it also applies retroactively: contacts that already have a company name are associated with their company, which is created if it didn’t exist. There’s no need to re-import them.
+</Info>
+
+## Step 2: prepare your contacts CSV file
+
+Your file must include a column named exactly **Business Name**. That’s the data that triggers company creation and association. The other columns are your contacts’ usual data; you don’t need company-specific columns.
+
+```text
+First Name,Last Name,Email,Phone,Business Name
+Ana,López,ana@ejemplo.com,+5215512345678,Comercial del Norte
+Luis,Pérez,luis@ejemplo.com,+5215587654321,Comercial del Norte
+Marta,Ruiz,marta@ejemplo.com,+5215511112222,Grupo Andino
+```
+
+In this example two companies would be created, “Comercial del Norte” (with Ana and Luis associated) and “Grupo Andino” (with Marta).
+
+<Warning>
+The column name must match exactly. Other variants of the name don’t trigger the automation. Also check that the same customer is always written the same way in every row, or different companies will be created.
+</Warning>
+
+## Step 3: import the contacts
+
+<Steps>
+<Step title="Start the import">
+Go to **Contacts** and click **Import**.
+</Step>
+<Step title="Choose Contacts as the object">
+On the first screen, select **Contacts**. The automation only runs when contacts are created or updated, so this step is important.
+</Step>
+<Step title="Upload the file">
+Select your CSV or drag it to the upload area. Make sure it includes the **Business Name** column.
+</Step>
+<Step title="Choose how to import">
+Select **Create and update contacts**. That way the automation applies to both new and existing contacts that bring a company name.
+</Step>
+<Step title="Map the fields">
+Confirm that the CSV’s **Business Name** column is mapped to the contact’s **Business Name** field. If it’s mapped to another field, the automation won’t work.
+</Step>
+<Step title="Finish the import">
+Review the summary and start the import.
+</Step>
+</Steps>
+
+## Step 4: check the result
+
+- **On the contact record**: open an imported contact and check the **Companies** section within associations. If you see a company marked as primary, the automation worked.
+- **In Companies**: open **Contacts → Companies** and check that the companies appear with the names from your file.
+
+## Complete the company data
+
+The automation creates companies with only their name. If you want to add more information (industry, website, custom fields), export the created companies, fill in the missing columns in the file and re-import it in update mode. The exported file includes each company’s ID, so rows will match the right companies.
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Can this be used to import companies directly?">
+No. Companies are created or updated only when contacts with a company name are created or updated. To import companies with all their data, use the company import from CSV.
+</Accordion>
+<Accordion title="Which field triggers creation and association?">
+The contact’s **Business Name** field. In the CSV, the column must be named exactly **Business Name**.
+</Accordion>
+<Accordion title="Does it work with the contacts I already have?">
+Yes. When you turn it on, companies are created and associated for existing contacts that already have a company name, with no need to re-import them.
+</Accordion>
+<Accordion title="How do I confirm it worked?">
+Open a contact and check the **Companies** section in their associations, or go to **Contacts → Companies** and look for the names from your file.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Import contacts from CSV" icon="file-import" href="/en/contactos/importar-contactos-desde-csv">
+Everything about importing contacts.
+</Card>
+<Card title="Import companies with a CSV file" icon="building" href="/en/crm/importar-empresas-csv">
+Create or update companies with all their data.
+</Card>
+<Card title="Export companies to CSV" icon="file-export" href="/en/crm/exportar-empresas-csv">
+Download your companies to complete and re-import them.
+</Card>
+<Card title="Company workflows" icon="bolt" href="/en/crm/flujos-de-trabajo-de-empresas">
+Create associated companies from automations too.
+</Card>
+</CardGroup>

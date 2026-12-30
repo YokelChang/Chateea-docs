@@ -1,0 +1,109 @@
+---
+title: "Workflow action: book appointment"
+description: "Create appointments automatically from a workflow when a trigger fires."
+icon: "calendar-plus"
+---
+
+The **Book Appointment** action lets a workflow automatically create an appointment on the calendar you choose when a trigger fires. Use it to book follow-ups without manual work from events such as a form submission, an inbound webhook or a change in the CRM.
+
+## How it works
+
+- You always choose a **calendar** that will receive the appointment.
+- The team member can be the **calendar default** (for example, with round-robin distribution) or a **specific person**.
+- The date and time can be fixed or taken from the trigger data (a form field, webhook content or a custom value).
+- If no one is available at that time and you didn’t turn on the option to ignore availability, the appointment isn’t created.
+
+<Warning>
+  Calendars with **recurring** appointments turned on can’t be selected in this action.
+</Warning>
+
+## What it’s good for
+
+- **Faster follow-ups:** book automatically from forms, chats or webhooks.
+- **More conversions:** secure the time slot while the customer’s interest is fresh.
+- **Flexible assignment:** use the calendar rules or send the appointment to a specific person.
+- **Reliable logic:** you can branch the workflow depending on whether the appointment was created.
+
+## How to set up the action
+
+<Steps>
+  <Step title="Create the workflow and choose the trigger">
+    Go to **Automation → Create workflow → Start from scratch** and add a trigger, for example **Form submitted** or **Inbound webhook**.
+  </Step>
+  <Step title="Add the action">
+    Click **Add action → Book appointment** and give it a clear name, such as “Book demo with sales”.
+  </Step>
+  <Step title="Choose the calendar and team member">
+    - **Calendar:** the calendar that will receive the appointment.
+    - **Team member:** **Calendar default** to follow its assignment rules (for example, round robin), or a specific person.
+  </Step>
+  <Step title="Set the date and time">
+    - **Standard:** a fixed date and time for all appointments this workflow creates.
+    - **Dynamic:** the date and time are taken from the trigger data (form field, webhook or custom value).
+  </Step>
+  <Step title="Decide whether to respect availability">
+    Review the **Override availability** option and save the action.
+  </Step>
+</Steps>
+
+### Date formats for the dynamic option
+
+For the dynamic date to work, the incoming data must be in a supported format, for example:
+
+| Format | Example |
+| --- | --- |
+| `MM-DD-YYYY HH:MM` | `12-21-2021 08:30 AM` |
+| `DD-MMM-YYYY HH:MM` | `21-OCT-2021 08:30 AM` |
+
+If your data arrives in another format, add a **Date Time Formatter** action first to convert it.
+
+### Override availability
+
+| Option | What it does |
+| --- | --- |
+| Off | The system checks availability before booking. If there’s no free slot, it doesn’t create the appointment. |
+| On | Books without checking availability. Use it carefully so you don’t create overlapping appointments. |
+
+## What to do after the action
+
+Add an **If/Else** action and use the **Appointment booked successfully** condition (true or false) to decide the next step:
+
+- **True:** send a confirmation or a reminder.
+- **False:** notify your team, create a task or try another time.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does the action respect calendar availability?">
+    Yes, unless you turn on **Override availability**.
+  </Accordion>
+  <Accordion title="Can I branch the workflow depending on whether the appointment was created?">
+    Yes. Add an **If/Else** action with the **Appointment booked successfully** condition.
+  </Accordion>
+  <Accordion title="Which date formats does the dynamic option accept?">
+    Formats such as `MM-DD-YYYY HH:MM` or `DD-MMM-YYYY HH:MM`. If yours is different, use the **Date Time Formatter** first.
+  </Accordion>
+  <Accordion title="Can I assign appointments round robin?">
+    Yes. Choose **Calendar default** to follow the calendar’s assignment rules.
+  </Accordion>
+  <Accordion title="What do I do if the booking fails?">
+    Use the false branch to notify the team, create a task or try another time.
+  </Accordion>
+  <Accordion title="Does it have any limitations?">
+    Calendars with recurring appointments turned on can’t be selected in this action.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Workflow action: create appointment note" icon="note-sticky" href="/en/calendarios/accion-crear-nota-de-cita">
+    Add notes to appointments from a workflow.
+  </Card>
+  <Card title="Action: generate one-time link" icon="link" href="/en/calendarios/accion-generar-enlace-de-un-solo-uso">
+    Send personalized booking links from your workflows.
+  </Card>
+  <Card title="Book appointments manually" icon="calendar-plus" href="/en/calendarios/agendar-citas-manualmente">
+    Create appointments on behalf of your customers.
+  </Card>
+</CardGroup>

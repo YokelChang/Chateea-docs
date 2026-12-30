@@ -1,0 +1,110 @@
+---
+title: "Ação Código personalizado em fluxos"
+description: "Execute seu próprio JavaScript dentro de um fluxo para transformar dados, fazer cálculos ou chamar APIs, ou gere o código com IA."
+icon: "code"
+---
+
+A ação **Código personalizado** permite escrever sua própria lógica em JavaScript dentro de um fluxo de trabalho. Use-a quando as ações prontas não forem suficientes: transformar dados, fazer cálculos, conectar-se a um serviço externo por HTTP ou tomar decisões com regras próprias. Se você não programa, a opção **Criar com IA** escreve o código a partir de uma descrição.
+
+<Note>
+É uma ação premium: cada execução é descontada da **carteira** da sua conta. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios).
+</Note>
+
+## Configurar a ação
+
+<Steps>
+  <Step title="Adicione a ação">
+    No fluxo, clique em **+** e busque **Código personalizado**.
+  </Step>
+  <Step title="Linguagem">
+    O código é escrito em JavaScript, que vem selecionado por padrão.
+  </Step>
+  <Step title="Defina as propriedades de entrada">
+    Se você precisar de dados de etapas anteriores (o gatilho ou outras ações), adicione-os como propriedades. Digite um nome em **Chave** e atribua um valor com o seletor de valores personalizados. Use **Adicionar propriedade** para incluir mais.
+  </Step>
+  <Step title="Escreva o código">
+    O editor traz um exemplo de referência. O resultado precisa ser retornado pelo próprio código e tem que ser um objeto JavaScript ou uma lista (array) de objetos.
+  </Step>
+  <Step title="Teste o código">
+    Clique em **Testar seu código**. É obrigatório: se você não testar, as etapas seguintes não poderão usar o resultado.
+  </Step>
+</Steps>
+
+### Usar as propriedades no código
+
+As propriedades ficam em um objeto chamado `inputData`. Se você criou uma propriedade com a chave `nombre`, pode lê-la assim:
+
+```javascript
+const nombre = inputData.nombre;
+// o también
+const mismoNombre = inputData['nombre'];
+
+return { saludo: `Hola, ${nombre}` };
+```
+
+## Ferramentas do editor
+
+| Ferramenta | Para que serve |
+| --- | --- |
+| **Console** | Registra tudo o que você imprimir com `console.log`, para depurar e monitorar seu código. |
+| **Solicitação HTTP** | Insere no final do editor um modelo de requisição externa com o método que você escolher: GET, POST, PUT, PATCH, DELETE, HEAD ou OPTIONS. |
+| **Formatar código** | Organiza recuos, espaços e quebras de linha para o código ficar mais legível. |
+| **Resposta direta** | Você pode retornar a resposta diretamente pelo código, o que simplifica o tratamento de operações assíncronas. |
+
+## Testar o código
+
+1. Clique em **Testar seu código**. Uma janela de teste é aberta.
+2. Se você adicionou propriedades, digite valores de exemplo na aba **Configuração de teste**. Caso contrário, pode executar o teste direto.
+3. Execute o teste. Se não houver erros, você verá **Teste bem-sucedido**; se algo falhar, verá **Teste com falha** e terá que revisar o código.
+
+Depois de executar o fluxo, você pode conferir os valores de entrada que a ação recebeu nos registros de execução: abra a execução e clique em **Mais detalhes**.
+
+## Criar código com IA
+
+Se você não quer escrever o código do zero, a IA faz isso a partir de uma descrição em linguagem natural. Ela também detecta e incorpora as propriedades de entrada necessárias.
+
+<Steps>
+  <Step title="Abra o assistente">
+    Na ação **Código personalizado**, clique em **Criar com IA**.
+  </Step>
+  <Step title="Descreva o que você precisa">
+    Seja o mais específico possível. Por exemplo: “Tenho uma API que retorna a data no formato MM-DD-AAAA. Converta para AAAA-MM-DD”.
+  </Step>
+  <Step title="Gere e ajuste">
+    Clique em **Gerar**. Se quiser mudanças, descreva-as na caixa de texto e clique em **Gerar novamente**.
+  </Step>
+  <Step title="Use o código">
+    Revise o resultado e clique em **Usar código** para inseri-lo na ação. Depois teste-o como qualquer outro código.
+  </Step>
+</Steps>
+
+### Ideias de uso
+
+- **Formatar dados:** telefones ou datas no formato que você preferir.
+- **Integrar uma API:** chamar um serviço externo por HTTP.
+- **Cálculos:** juros, percentuais de desconto ou outras fórmulas.
+- **Manipular texto:** extrair um e-mail ou um código de um texto.
+- **Lógica condicional:** regras próprias, como distribuir contatos conforme vários critérios.
+
+## Tenha em mente
+
+- Durante o teste, apenas as informações do contato são enviadas. Os valores personalizados e outras propriedades não chegam no teste; use valores de exemplo em **Configuração de teste**.
+- Testar o código é obrigatório. Sem o teste, o resultado não ficará disponível nas ações seguintes.
+- Dê nomes de chave claros às suas propriedades e acesse-as com `inputData.clave` ou `inputData['clave']`.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Ações premium" icon="bolt" href="/pt/automatizaciones/acciones-premium-y-planes-de-ejecuciones">
+    Como as ações premium são cobradas.
+  </Card>
+  <Card title="Registros de execução" icon="clock-rotate-left" href="/automatizaciones/registros-de-ejecucion-e-historial-de-inscripcion">
+    Veja o que cada ação fez com cada contato.
+  </Card>
+  <Card title="Funções de lista" icon="table-list" href="/pt/automatizaciones/accion-premium-funciones-de-matriz">
+    Trabalhe com listas de dados sem escrever código.
+  </Card>
+  <Card title="Lista de ações" icon="list" href="/automatizaciones/lista-de-acciones">
+    Todas as ações disponíveis nos fluxos.
+  </Card>
+</CardGroup>

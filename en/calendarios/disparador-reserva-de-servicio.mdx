@@ -1,0 +1,158 @@
+---
+title: "Service Booking trigger in workflows"
+description: "Automate confirmations and tasks just once per service booking, even when it includes several services."
+icon: "bolt"
+---
+
+The **Service Booking** trigger starts a workflow every time a service booking is created or updated. It works on the whole booking rather than on each appointment: if a customer books a haircut, a facial, and a massage in the same checkout, the workflow runs only once, not three times. That way you avoid duplicate messages and have all the booking details in one place.
+
+## What it’s for
+
+- **Avoid repeated messages**: a single run per booking, even if it includes several services.
+- **Clearer communication**: you can send the customer the service, date, time, duration, staff member, add-ons, and time zone.
+- **Better segmentation**: filter by status, service, category, tag, location, or who created or modified the booking.
+- **Multi-service summaries**: a single confirmation can list all the booked services and their add-ons.
+
+## When it fires
+
+The workflow starts when a new service booking is created from:
+
+- **The booking page**, when the customer books on their own.
+- **A user on your team**, when they create the booking manually.
+
+## Difference from the appointment status trigger
+
+| | Appointment status | Service Booking |
+| --- | --- | --- |
+| **Works with** | Calendar appointments (meetings) | Service bookings |
+| **Level** | Each individual appointment | The whole booking |
+| **Booking with 5 services** | May run for each appointment | Runs only once |
+
+For example, if the workflow action is **Send email**, the customer receives a single email with all the booked services, as long as you use the service booking custom values (see below).
+
+## Available filters
+
+- **Appointment status**: unconfirmed, confirmed, showed, no-show, cancelled, or invalid.
+- **Created by** / **Modified by**.
+- **Has tag**.
+- **In service**: a specific service.
+- **In service category**.
+- **In service location**.
+
+## When it’s available
+
+The trigger only appears if your account has the **Services** module turned on. If Services is turned off:
+
+- **In new workflows**: you won’t be able to select this trigger.
+- **In existing workflows that already use it**: new bookings don’t fire it, but if the status of an existing booking changes, the workflow does run.
+
+## Service bookings and the order submitted trigger
+
+Every service booking automatically generates an **order**. To avoid duplicate automations, the **Order Submitted** trigger doesn’t fire for orders created by service bookings.
+
+If you want your order workflows to run for these bookings too, add the **Order source = Calendar** filter to the **Order Submitted** trigger.
+
+## Supported appointment actions
+
+| Action | Supported? | Notes |
+| --- | --- | --- |
+| **Update appointment status** | Yes | Uses the service booking ID. |
+| **Create appointment note** | Yes | The note applies to the whole booking. |
+| **Book appointment** | No | |
+| **Conversation AI bot booking** | No | |
+
+## Show the booking details in your messages
+
+You can automatically include the details of each booked service in emails, SMS, or reminders. For each service you have:
+
+- **Service name**, for example “Haircut” or “Massage”.
+- **Price**.
+- **Duration**, for example 60 minutes.
+- **Date and time** of the appointment.
+- The customer’s **time zone**.
+- **Assigned staff**.
+- The chosen **add-ons**, with their price.
+
+If the customer booked several services, they’re listed one after another.
+
+### Sample template
+
+Copy this block into your email or message template:
+
+```text
+{{#each serviceBooking.services}}
+  {{this.name}} - {{this.duration}} | Price: {{this.price}}
+  Date: {{this.startDate}} at {{this.startTime}} ({{this.timezone}})
+  With: {{this.assignedUser}}
+
+  {{#if addOns}}
+    Add-ons:
+    {{#each addOns}}
+      - {{this.addonName}} ({{this.addonPrice}})
+    {{/each}}
+  {{/if}}
+{{/each}}
+```
+
+How it works:
+
+- Everything between `{{#each serviceBooking.services}}` and `{{/each}}` repeats once for each service. If the customer booked 3 services, the block appears 3 times.
+- Add-ons, if any, are listed below the service they belong to.
+
+### Add more information
+
+To show another piece of data, such as the full name of the staff member, place the cursor inside the block and add the matching placeholder:
+
+```text
+{{#each serviceBooking.services}}
+  {{this.name}} - {{this.duration}} | Price: {{this.price}}
+  Your provider: {{this.user.name}}
+  Date: {{this.startDate}} at {{this.startTime}} ({{this.timezone}})
+{{/each}}
+```
+
+<Tip>
+  Send a test to your own email before you turn on the workflow to check that the list of services looks right when there’s more than one.
+</Tip>
+
+## How to set up the trigger
+
+<Steps>
+  <Step title="Create or open a workflow">
+    Go to **Automation** in the side menu. Click the name of an existing workflow, or click **Create workflow** to start a new one.
+  </Step>
+  <Step title="Add the trigger">
+    Click **Add trigger** and search for **Service Booking**.
+  </Step>
+  <Step title="Set up the filters">
+    Add the filters you need (status, service, category, location, tags) and click **Save trigger**.
+  </Step>
+  <Step title="Add the actions and publish">
+    Add the workflow’s actions, for example a confirmation email with the template above, and publish the workflow.
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="I can’t find the Service Booking trigger">
+    Check that the Services module is turned on in your account. If it isn’t, the trigger doesn’t appear in new workflows. If you need help turning it on, write to **soporte@mail.chateea.com**.
+  </Accordion>
+  <Accordion title="Can I include staff details in confirmations?">
+    Yes. Use the booking’s custom values to show the assigned person, price, date, location, and other details.
+  </Accordion>
+  <Accordion title="Why doesn’t my order workflow run for service bookings?">
+    Because the Order Submitted trigger ignores orders created by bookings by default. Add the Order source = Calendar filter if you want to include them.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Global service settings" icon="gear" href="/en/calendarios/configuracion-global-de-servicios">
+    Notifications, payments, and shared rules for your services.
+  </Card>
+  <Card title="Custom values in calendars" icon="code" href="/en/calendarios/valores-personalizados-en-calendarios">
+    Dynamic data you can use in your messages.
+  </Card>
+</CardGroup>

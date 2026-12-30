@@ -1,0 +1,150 @@
+---
+title: "Criar e atualizar várias linhas no Google Sheets"
+description: "Grave ou modifique várias linhas de uma planilha em uma única execução do fluxo com a ação premium do Google Sheets."
+icon: "table"
+---
+
+A ação do Google Sheets nos fluxos de trabalho pode criar ou atualizar **várias linhas** de uma planilha em uma única execução. É útil quando um fluxo recebe dados agrupados (por exemplo, os produtos de um pedido ou uma lista de registros enviada por outro sistema) e você quer salvar tudo de uma vez, sem repetir a ação linha por linha.
+
+<Note>
+É uma ação premium: cada execução é descontada da **carteira** da sua conta. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios).
+</Note>
+
+## O que você ganha
+
+- **Registro mais rápido:** várias linhas em um só passo, em vez de repetir a mesma ação.
+- **Dados organizados:** os registros relacionados ficam juntos na planilha.
+- **Menos trabalho manual:** você não precisa adicionar nem corrigir linhas na mão depois.
+- **Menos erros:** cada coluna é atribuída diretamente a um dado do fluxo.
+- **Atualizações flexíveis:** você pode mudar valores em um intervalo de linhas existentes.
+
+## Antes de começar
+
+- Conecte sua conta do Google na Chateea.
+- Confirme em qual unidade do Google Drive está a planilha.
+- Coloque cabeçalhos claros na **primeira linha** da planilha: o fluxo os usa como nomes de coluna.
+- Verifique o nome da aba que você vai usar.
+- Sempre que adicionar, renomear ou reordenar colunas, use **Atualizar cabeçalhos** dentro da ação.
+
+## Criar várias linhas
+
+Use **Criar várias linhas** quando o fluxo deve adicionar registros novos, não modificar os existentes.
+
+<Steps>
+  <Step title="Abra o fluxo">
+    Vá em **Automação → Fluxos de trabalho** e crie ou edite um fluxo. Adicione o gatilho adequado, por exemplo **Webhook de entrada**.
+  </Step>
+  <Step title="Adicione a ação do Google Sheets">
+    Clique em **+**, procure **Google Sheets** e conecte sua conta do Google, se ainda não tiver feito isso.
+  </Step>
+  <Step title="Escolha o tipo de ação">
+    No menu suspenso de ações, selecione **Criar várias linhas** (Create Multiple Spreadsheet Rows).
+  </Step>
+  <Step title="Selecione conta, unidade, planilha e aba">
+    Escolha uma das contas do Google conectadas, a unidade do Drive, a planilha e a aba onde os dados serão gravados.
+  </Step>
+  <Step title="Defina as colunas">
+    Selecione **Coluna inicial** e **Coluna final**. A primeira linha é tratada como cabeçalho e cada coluna é identificada pelo cabeçalho. Se você mudou a planilha, clique em **Atualizar cabeçalhos**.
+  </Step>
+  <Step title="Atribua os dados e salve">
+    Atribua a cada coluna o dado correspondente do fluxo e clique em **Salvar ação**.
+  </Step>
+</Steps>
+
+### Como as linhas são geradas
+
+A ação só cria várias linhas quando a execução do fluxo recebe os dados como uma **lista (array) de objetos**:
+
+- Cada objeto da lista vira uma linha.
+- Se a execução tiver apenas os dados de um registro (por exemplo, um contato que entrou no fluxo), é criada uma única linha, como na ação de linha única.
+- A ação **não espera nem agrupa** contatos que entram no fluxo em momentos diferentes. Ela grava a lista que existir naquela execução específica.
+
+Exemplo de lista que cria três linhas:
+
+```json
+[
+  { "Nombre": "Sam", "Email": "sam@test.com", "Estado": "Nuevo" },
+  { "Nombre": "Arjun", "Email": "arjun@example.com", "Estado": "En proceso" },
+  { "Nombre": "Meera", "Email": "meera@example.com", "Estado": "Completado" }
+]
+```
+
+### Como fazer uma lista chegar ao fluxo
+
+O fluxo precisa começar com uma lista de linhas ou montá-la em algum passo anterior. As formas mais comuns:
+
+- Um gatilho **Webhook de entrada** que recebe um JSON com uma lista de linhas.
+- Uma integração baseada em webhook cujo passo anterior retorna uma lista que você atribui a esta ação.
+
+<Warning>
+Se você quiser despejar milhares de contatos que já tem no CRM, inscrevê-los no fluxo um por um gera uma execução por contato, e eles não são agrupados automaticamente. Cada execução criará sua própria linha.
+</Warning>
+
+**Casos de uso comuns:** registrar resultados repetidos de um fluxo, salvar entradas agrupadas de uma mesma automação e armazenar vários dados relacionados para acompanhamento ou relatórios.
+
+## Atualizar várias linhas
+
+Use **Atualizar várias linhas** quando as linhas já existem e o fluxo precisa mudar os valores dentro de um intervalo, sem criar duplicados.
+
+<Steps>
+  <Step title="Adicione a ação">
+    No fluxo, adicione **Google Sheets** e, no menu suspenso, escolha **Atualizar várias linhas** (Update Multiple Spreadsheet Rows).
+  </Step>
+  <Step title="Selecione conta, unidade, planilha e aba">
+    Escolha a conta do Google, a unidade do Drive, a planilha e a aba.
+  </Step>
+  <Step title="Indique a partir de qual linha atualizar">
+    Digite o número da linha a partir da qual a planilha será atualizada.
+  </Step>
+  <Step title="Defina as colunas">
+    Selecione **Coluna inicial** e **Coluna final**. Use **Atualizar cabeçalhos** se a planilha mudou.
+  </Step>
+  <Step title="Salve">
+    Atribua os dados e clique em **Salvar ação**.
+  </Step>
+</Steps>
+
+Use-a quando a linha já existe, quando precisa atualizar valores de registros atuais ou quando quer evitar linhas duplicadas do mesmo conjunto de dados.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Qual é a diferença entre criar e atualizar várias linhas?">
+    **Criar várias linhas** adiciona registros novos. **Atualizar várias linhas** muda valores em linhas que já existem.
+  </Accordion>
+  <Accordion title="Qual é a diferença em relação à ação de criar uma única linha?">
+    Ela pode gravar muitas linhas em uma única execução, mas só se receber uma lista de objetos. Se a execução tiver apenas um registro, cria uma linha.
+  </Accordion>
+  <Accordion title="A ação agrupa os contatos que entram no fluxo?">
+    Não. Os fluxos não juntam contatos para enviá-los como um lote. Para gravar várias linhas de uma vez, a execução já precisa trazer a lista, normalmente de um webhook de entrada.
+  </Accordion>
+  <Accordion title="Preciso de cabeçalhos na planilha?">
+    Sim. Os cabeçalhos da primeira linha são os nomes de coluna que você verá ao atribuir os dados.
+  </Accordion>
+  <Accordion title="Uma coluna nova não aparece na ação">
+    A ação ainda está usando a estrutura anterior da planilha. Clique em **Atualizar cabeçalhos**.
+  </Accordion>
+  <Accordion title="O que acontece se eu escolher a aba errada?">
+    Os dados podem ser gravados no lugar errado ou as colunas não serão atribuídas corretamente. Confira a aba antes de salvar.
+  </Accordion>
+  <Accordion title="Posso limitar as colunas usadas?">
+    Sim. **Coluna inicial** e **Coluna final** definem o intervalo disponível para atribuir dados.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Gatilho Webhook de entrada" icon="plug" href="/pt/automatizaciones/activador-premium-webhook-entrante">
+    Receba dados de outros sistemas para iniciar um fluxo.
+  </Card>
+  <Card title="Funções de lista" icon="table-list" href="/pt/automatizaciones/accion-premium-funciones-de-matriz">
+    Filtre, transforme e calcule valores de listas de dados.
+  </Card>
+  <Card title="Ações premium" icon="bolt" href="/pt/automatizaciones/acciones-premium-y-planes-de-ejecuciones">
+    Como as ações premium são cobradas.
+  </Card>
+  <Card title="Um tour pelo construtor" icon="diagram-project" href="/pt/automatizaciones/generador-de-flujos-de-trabajo-descripcion-general">
+    Conheça as partes do construtor de fluxos.
+  </Card>
+</CardGroup>

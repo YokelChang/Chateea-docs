@@ -1,0 +1,191 @@
+---
+title: "Calendly in workflows: triggers and actions"
+description: "Connect Calendly to automate bookings, cancellations and no-shows, and create meetings from your workflows."
+icon: "calendar-check"
+---
+
+If your team schedules sales calls, demos or interviews with Calendly, you can connect it to your Chateea workflows. That way, every booking, cancellation or no-show in Calendly fires an automation instantly, and your workflows can also create meetings, cancel events or update contacts in Calendly without anyone having to do it by hand.
+
+## How the integration works
+
+The integration has two parts:
+
+- **Triggers (from Calendly to Chateea):** five triggers covering bookings, cancellations (by the invitee or by the host), no-shows and routing form submissions. Four are instant and one checks Calendly every 5 minutes.
+- **Actions (from Chateea to Calendly):** nine actions to create one-off meetings, book on behalf of an invitee, find and cancel events, mark no-shows, manage contacts and find users.
+
+<Note>
+  All Calendly triggers and actions are **premium actions**: each execution is deducted from your account's wallet. Check current rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios). Your Calendly plan usage (active users, paid event types, integrations) is billed by Calendly directly on your Calendly account.
+</Note>
+
+## Connect your Calendly account
+
+Before using any trigger or action, you need to authorize the connection with Calendly.
+
+### From the workflow builder (recommended)
+
+<Steps>
+  <Step title="Open a workflow">
+    Go to **Automation → Workflows** and open or create a workflow.
+  </Step>
+  <Step title="Find Calendly">
+    Add a trigger or an action, switch to the **Apps** tab and search for **Calendly**. Choose any trigger or action.
+  </Step>
+  <Step title="Start the connection">
+    In the side panel, click **Connect your account**.
+  </Step>
+  <Step title="Name the connection">
+    In the setup window, enter a **Name** that's easy to recognize (for example “Calendly Sales” or “Calendly Support”) and the **Email** associated with that account. Both appear in the **Connected account** drop-down of every trigger and action. Click **Continue**.
+  </Step>
+  <Step title="Authorize in Calendly">
+    Calendly shows you the permissions being requested. Review them and click **Allow**. When you return to the builder, the panel will show **Connected**.
+  </Step>
+</Steps>
+
+### From Settings
+
+You can also go to **Settings → Integrations**, search for **Calendly**, click **Connect** and complete the same process (name, email and authorization).
+
+<Tip>
+  If you connect several Calendly accounts (by team, brand or country), use clear names. That way you avoid a workflow step pointing to the wrong account.
+</Tip>
+
+## Available triggers
+
+| Trigger | Type | When it fires |
+| --- | --- | --- |
+| **Invitee created** | Instant | Someone books a meeting with a Calendly link |
+| **Invitee canceled** | Instant | An invitee's booking is canceled |
+| **Invitee no show created** | Instant | The invitee is marked as a no-show |
+| **New routing form submission** | Instant | Someone completes a Calendly routing form |
+| **Event cancelled** | Checked every 5 minutes | The host cancels an event |
+
+The **Event cancelled** trigger isn't instant because Calendly doesn't send an automatic notice when the host cancels, so the integration checks it every 5 minutes.
+
+## Available actions
+
+### Events
+
+| Action | What it's for |
+| --- | --- |
+| **Create one-off meeting** | Creates a single-use Calendly event type with a host, duration (maximum 720 minutes), availability window (dates in `YYYY-MM-DD` format) and optional time zone. Returns the booking link |
+| **Book a meeting for an invitee** | Schedules the meeting on the invitee's behalf with their details and an event type, without going through the booking page |
+| **Find event** | Locates an event by its ID or URI and returns its data (type, host, time and invitees) |
+| **Cancel an event** | Cancels a scheduled event. Accepts an optional reason that the invitee sees |
+
+### Invitees
+
+| Action | What it's for |
+| --- | --- |
+| **Mark invitee as no-show** | Marks the invitee as not having shown up. This in turn fires the **Invitee no show created** trigger |
+
+### Contacts and users
+
+| Action | What it's for |
+| --- | --- |
+| **Create contact** | Creates a contact in Calendly and returns its ID |
+| **Find contact** | Finds a Calendly contact by email or phone |
+| **Update contact** | Updates an existing contact by ID or email |
+| **Find user** | Finds a Calendly user by email or URI. Returns name, email, time zone, scheduling link and role in the organization |
+
+## Example: set up the “Invitee created” trigger
+
+This example starts a workflow every time someone books with a link from the connected account. The **Invitee canceled**, **Invitee no show created** and **New routing form submission** triggers are set up the same way.
+
+<Steps>
+  <Step title="Add the trigger">
+    In the workflow, click **Add trigger**, open the **Apps** tab, search for **Calendly** and choose **Invitee created**.
+  </Step>
+  <Step title="Set it up">
+    - **Connected account:** the Calendly account you want to monitor.
+    - **Trigger name:** something descriptive, such as “New discovery call”.
+    - **Subscription scope:** choose **User** to listen only to the connected user's events or **Organization** to listen to all users in your Calendly organization.
+    - **Filters (optional):** limit the trigger by event type, invitee email domain or answers to custom questions.
+  </Step>
+  <Step title="Test it">
+    In the **Test your trigger** panel, click **Find new records**. If nothing appears, make a test booking with a link from the connected account and search again. Select the returned record as the reference and click **Save trigger**.
+  </Step>
+</Steps>
+
+## Example: set up the “Create one-off meeting” action
+
+This action generates a Calendly link valid for a single booking, ideal for sending to a specific contact.
+
+<Steps>
+  <Step title="Add the action">
+    Click **+** at the point in the workflow where you want the action, open the **Apps** tab, choose **Calendly** and then **Create one-off meeting**.
+  </Step>
+  <Step title="Fill in the fields">
+    - **Connected account:** the account that will host.
+    - **Action name:** for example “Follow-up call link”.
+    - **Event name** (required): what the invitee will see.
+    - **Host user** (required): who takes the meeting. If the host changes by contact, use the **Find user** action first.
+    - **Duration in minutes** (required): maximum 720 (12 hours).
+    - **Time zone** (optional): IANA name, such as `America/Mexico_City`. If left empty, the host's is used.
+    - **Start date** and **End date** (required): the availability window, in `YYYY-MM-DD` format.
+  </Step>
+  <Step title="Test and save">
+    Click **Test action**. The test creates a real event type in Calendly and the booking link appears in the response. Save the action and test the full workflow before publishing it.
+  </Step>
+</Steps>
+
+## How to test triggers and actions
+
+Always test before publishing: the test sets the data structure and gives you a real record to use in later steps.
+
+- **Instant triggers:** click **Find new records**. If there are no results, perform the action in Calendly (book, cancel or submit a routing form) and search again.
+- **Event cancelled:** cancel an event in Calendly as the host (not as the invitee), wait up to 5 minutes for the next check cycle and search again.
+- **Actions:** click **Test action**. It runs on your real Calendly account, so confirm the result there (a new one-off event, a booking on the host's calendar, an updated contact, etc.).
+
+## Rescheduling
+
+Calendly doesn't send a specific “rescheduled” notice. When an invitee changes the time, Calendly sends a cancellation of the previous appointment followed by a new booking. In your workflows you'll see it as two firings: **Invitee canceled** and then **Invitee created**.
+
+So your cancellation workflow doesn't run with every reschedule, add a wait (for example, 30 minutes) after the **Invitee canceled** trigger and then a condition that checks whether the contact rebooked in that time. If they did, end the workflow; if not, treat it as a real cancellation.
+
+## Usage ideas
+
+<AccordionGroup>
+  <Accordion title="New booking: sync the contact and prep the call">
+    **Invitee created** trigger → **Find contact** action by email → if they don't exist, create them; if they do, update them with the booking data → send an SMS or email beforehand with the agenda and host information. For example, when a prospect schedules a 30-minute call, the workflow adds the tag “Source: Calendly”, saves the date in a custom field and sends them preparation material.
+  </Accordion>
+  <Accordion title="Cancellation: recover the appointment">
+    **Invitee canceled** trigger → 30-minute wait → condition: did they rebook? If not, **Create one-off meeting** with the same host and a 7-day window → send a friendly message with the new link.
+  </Accordion>
+  <Accordion title="No-show: recovery sequence">
+    **Invitee no show created** trigger → add the tag “Recover no-show” → send a “we missed you” message with a new link → wait a few days and, if they don't book, create a task for an advisor to contact them personally.
+  </Accordion>
+  <Accordion title="Tailored link when reaching a stage">
+    Trigger on a business milestone (for example, an opportunity moving to “Proposal sent”) → **Find user** to get the assigned host → **Create one-off meeting** of 45 minutes with 5 days of availability → send the link by SMS or email.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Which triggers are instant and which aren't?">
+    **Invitee created**, **Invitee canceled**, **Invitee no show created** and **New routing form submission** are instant. **Event cancelled** (cancellation by the host) is checked every 5 minutes.
+  </Accordion>
+  <Accordion title="Why am I asked for a name and email when connecting?">
+    They identify the connection in the **Connected account** drop-down. If you have several Calendly accounts connected, they help you choose the right one in each step.
+  </Accordion>
+  <Accordion title="What does the Create one-off meeting action return?">
+    The single-use booking link and the event data (host, duration and availability window). Share it with a single invitee: they can book within that window without seeing the host's general availability.
+  </Accordion>
+  <Accordion title="What's the difference between the Cancel an event action and the invitee canceling?">
+    **Cancel an event** is equivalent to the host canceling in Calendly and generates the same cancellation notification for each invitee. If the invitee cancels directly in Calendly, that same notification is generated. In both cases, the **Invitee canceled** trigger detects it.
+  </Accordion>
+  <Accordion title="What happens if Calendly is slow to notify?">
+    Notices usually arrive within seconds, but there can be occasional delays. Instant triggers fire as soon as the notice arrives. If Calendly never sent it, the trigger wouldn't run, so in critical processes it's wise to plan a periodic check.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="How workflows work" icon="diagram-project" href="/automatizaciones/introduccion">
+    Basic concepts of triggers and actions.
+  </Card>
+  <Card title="Workflow troubleshooting" icon="circle-question" href="/automatizaciones/solucion-de-problemas">
+    What to check when a workflow doesn't behave as you expect.
+  </Card>
+</CardGroup>

@@ -1,0 +1,147 @@
+---
+title: "Ação: Operação matemática"
+description: "Calcule com campos numéricos, monetários e de data nos seus fluxos: pontuações, renovações, comissões e mais."
+icon: "calculator"
+---
+
+A ação **Operação matemática** (Math Operation) faz cálculos automáticos com campos numéricos, monetários e de data dentro de um fluxo de trabalho e salva o resultado no campo que você escolher. Com ela, você pode somar pontos a um prospect a cada interação, calcular a data de renovação de uma assinatura ou descontar unidades vendidas do estoque, sem fazer contas à mão e sem erros.
+
+## Para que serve
+
+Alguns exemplos reais de negócio:
+
+| Caso | Como resolver |
+| --- | --- |
+| **Renovação de assinaturas** | Some 1 ano à data de vencimento atual para programar lembretes a tempo |
+| **Pontuação de prospects** | Some pontos cada vez que o contato ligar, abrir um e-mail ou visitar seu site |
+| **Vencimento de assinaturas** | Some a duração contratada à data de ativação |
+| **Prazos de projetos** | Some ou subtraia dias da data de início e programe avisos para a equipe |
+| **Comissões de vendas** | Multiplique o valor vendido pelo percentual de comissão |
+| **Preços com desconto ou impostos** | Multiplique o preço pelo percentual correspondente |
+| **Programa de fidelidade** | Some pontos a cada compra e avise quando o cliente atingir um limite |
+| **Estoque** | Subtraia as unidades vendidas do estoque para saber quando repor |
+| **Garantias** | Some o período de garantia à data de compra |
+| **Multas por atraso** | Multiplique a taxa diária pelos dias de atraso |
+
+## Como configurar
+
+<Steps>
+  <Step title="Abra o fluxo">
+    Acesse **Automação → Fluxos de trabalho** e crie ou abra o fluxo em que quer fazer o cálculo.
+  </Step>
+  <Step title="Adicione a ação">
+    Clique em **+ Adicionar ação** e escolha **Operação matemática**.
+  </Step>
+  <Step title="Escolha o campo de entrada">
+    Em **Selecionar campo**, escolha o campo numérico, monetário ou de data sobre o qual quer calcular. Pode ser um campo padrão, um campo personalizado ou um valor que vem do gatilho.
+  </Step>
+  <Step title="Escolha a operação e o valor">
+    - Para campos **numéricos ou monetários**: soma, subtração, multiplicação ou divisão.
+    - Para campos de **data**: somar ou subtrair dias, meses ou anos.
+
+    Em **Valor**, digite a quantidade (por exemplo, `10` para somar 10) ou escolha um campo ou valor do gatilho para usar como operando.
+  </Step>
+  <Step title="Escolha onde salvar o resultado">
+    Em **Atualizar campo**, selecione o campo que vai receber o resultado. Você pode escolher entre campos padrão, campos personalizados e valores personalizados.
+  </Step>
+  <Step title="Salve e publique">
+    Clique em **Salvar** e publique o fluxo. O cálculo será feito automaticamente cada vez que um contato chegar a essa etapa.
+  </Step>
+</Steps>
+
+Resumindo: **campo de entrada** (numérico, monetário ou data) → **operação e valor** → **campo de saída** onde o resultado é salvo.
+
+<Note>
+  - Somente campos do tipo numérico, monetário e data são aceitos.
+  - O campo de entrada e o de saída podem ser o mesmo ou diferentes, mas precisam ser do **mesmo tipo**.
+  - Se o resultado for negativo, é salvo como zero.
+</Note>
+
+## Tipos de campo compatíveis
+
+### Numérico
+
+Armazena números inteiros ou decimais: contagens, quantidades, percentuais, pontuações ou taxas de conversão. Aceita soma, subtração, multiplicação e divisão.
+
+### Monetário
+
+Armazena valores em uma moeda: preços, custos, receitas, comissões. Tem precisão fixa para os centavos. Aceita as mesmas quatro operações do numérico e o valor mínimo é 0.
+
+### Data
+
+Armazena datas (e às vezes horários) de eventos, vencimentos ou marcos. Você pode:
+
+| Operação | Exemplos de uso |
+| --- | --- |
+| **Somar ou subtrair dias** | Data de acompanhamento, fim de um período de teste, prazo de uma tarefa |
+| **Somar ou subtrair meses** | Próxima data de cobrança, evento mensal recorrente, fim de um contrato |
+| **Somar ou subtrair anos** | Renovação anual, aniversários, fim de uma licença |
+
+### Data atual
+
+Você também pode calcular a partir da **data atual**, que corresponde ao dia e à hora conforme o fuso horário da sua conta. É útil para definir datas relativas a hoje: “daqui a 30 dias”, “no próximo mês” ou “daqui a um ano”.
+
+<Warning>
+  Valores negativos não são aceitos em operações com campos de data nem com a data atual. Para voltar no tempo, use a operação de subtrair.
+</Warning>
+
+## Resultados negativos
+
+- **Campos monetários:** se um desconto deixar o preço abaixo de 0, o resultado é salvo como 0. Assim você nunca terá uma cobrança negativa. Se quiser controlar isso, adicione antes uma condição **Se/Então** que verifique o resultado.
+- **Campos numéricos:** podem armazenar valores negativos como dado (por exemplo, um prejuízo), mas tenha em mente que o resultado desta ação é salvo como zero se ficar negativo. Se precisar registrar negativos, verifique o comportamento com um teste antes de publicar.
+
+## Combinar com outras ações e condições
+
+A operação matemática fica mais poderosa quando combinada com condições **Se/Então** e outras ações:
+
+<AccordionGroup>
+  <Accordion title="Priorizar prospects">
+    Some pontos a cada interação. Depois, uma condição separa os contatos em quentes, mornos e frios: os quentes vão para um vendedor para contato imediato e os demais recebem uma sequência de e-mails.
+  </Accordion>
+  <Accordion title="Lembretes de renovação">
+    Calcule a data de renovação somando a duração da assinatura à data de início. Uma condição verifica se faltam menos de duas semanas e, nesse caso, envia o lembrete.
+  </Accordion>
+  <Accordion title="Comissões e reconhecimento">
+    Calcule a comissão de cada vendedor. Se ultrapassar um limite, envie um e-mail de parabéns com os detalhes da comissão.
+  </Accordion>
+  <Accordion title="Acompanhamento de prazos">
+    Some a duração do projeto à data de início. Se o prazo estiver próximo ou já tiver passado, envie um lembrete à equipe ou encaminhe o caso a um responsável.
+  </Accordion>
+  <Accordion title="Programa de fidelidade">
+    Some pontos a cada compra. Quando o cliente atingir o limite, envie um aviso com a recompensa.
+  </Accordion>
+</AccordionGroup>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso fazer várias operações em uma mesma etapa?">
+    Não. Cada ação faz uma única operação. Para cálculos mais complexos, encadeie várias ações **Operação matemática** no mesmo fluxo.
+  </Accordion>
+  <Accordion title="Como os decimais são tratados?">
+    A precisão decimal é gerenciada automaticamente. Em campos monetários, usa-se a precisão fixa da moeda.
+  </Accordion>
+  <Accordion title="Funciona com campos de data personalizados?">
+    Sim. Você pode somar ou subtrair dias, meses ou anos em qualquer campo personalizado do tipo data.
+  </Accordion>
+  <Accordion title="Há limites nos valores?">
+    Depende do tipo de campo. Nos campos monetários, o mínimo é 0. Em datas, não são aceitos valores negativos.
+  </Accordion>
+  <Accordion title="Posso usar o resultado em uma condição Se/Então?">
+    Sim. Depois de salvo em um campo, você pode usá-lo em condições para enviar o contato por caminhos diferentes, por exemplo conforme a pontuação, o gasto total ou os dias que faltam para uma data.
+  </Accordion>
+  <Accordion title="Posso calcular com dados que vêm de outro aplicativo?">
+    Sim, se esses dados chegarem a um campo da sua conta ou fizerem parte do gatilho (por exemplo, um webhook de entrada). Nesse caso, você pode usá-los como campo de entrada ou como valor da operação.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Ação: Atualizar campo do contato" icon="pen-to-square" href="/pt/automatizaciones/accion-actualizar-el-campo-de-contacto">
+    Grave ou esvazie campos do contato a partir de um fluxo.
+  </Card>
+  <Card title="Ação: Atualizar valor personalizado" icon="sliders" href="/pt/automatizaciones/accion-actualizar-valor-personalizado">
+    Altere valores personalizados da sua conta a partir de um fluxo.
+  </Card>
+</CardGroup>

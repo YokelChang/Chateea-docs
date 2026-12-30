@@ -1,0 +1,75 @@
+---
+title: "Workflow action: create appointment note"
+description: "Add internal notes to appointments automatically from your workflows."
+icon: "bolt"
+---
+
+The **Create Appointment Note** action, in the **Appointments** category of workflows, automatically adds an internal note to an appointment. It helps you keep a record of what happens around an appointment (for example, data coming from another system or reminders for your team) without anyone having to type it by hand.
+
+## Data the action uses
+
+| Field | Type | When it’s required |
+| --- | --- | --- |
+| Appointment ID (`appointmentId`) | Text | Only if the workflow starts with an **Inbound webhook** |
+| Note content (`body`) | Text, maximum 5,000 characters | Always |
+
+## How it works
+
+- **With an appointment trigger** (for example, **Appointment status** or **Customer booked appointment**): you don’t need the appointment ID. The note is added to the appointment that triggered the workflow.
+- **With an Inbound webhook trigger:** you must send the appointment ID so the note is added to the right appointment.
+
+## How to set it up
+
+<Steps>
+  <Step title="Create the workflow">
+    Go to **Automation → Create workflow → Start from scratch**.
+  </Step>
+  <Step title="Add a trigger">
+    Choose a trigger such as **Inbound webhook**, **Appointment status** or **Customer booked appointment**.
+  </Step>
+  <Step title="Add the action">
+    Click **Add action → Create appointment note** and enter a name for the action.
+  </Step>
+  <Step title="Fill in the fields">
+    Fill in the appointment ID (if needed) and the note content, according to your trigger. Save the action.
+  </Step>
+</Steps>
+
+### If you use an Inbound webhook
+
+- **Appointment ID:** use the custom value `{{inboundWebhookRequest.appointmentId}}`.
+- **Note content:** use the custom value `{{inboundWebhookRequest.body}}`.
+
+The webhook you send must include the `appointmentId` and `body` fields. For example:
+
+```json
+{
+  "appointmentId": "APPOINTMENT_ID",
+  "body": "The customer asked to bring their lab results."
+}
+```
+
+### If you use an appointment trigger
+
+- **Appointment ID:** not needed.
+- **Note content:** write any text you want. You can combine fixed text with custom values from the contact or the appointment.
+
+## Where the note shows up
+
+Notes created with this action are internal appointment notes. They also appear in the related contact, opportunity and conversation, so your whole team sees the same context. If someone edits or deletes it later, the change is reflected in all those places.
+
+## Keep in mind
+
+- If you use webhooks, confirm that the content you send includes both `appointmentId` and `body`.
+- The note content has a maximum of **5,000 characters**.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Appointment notes" icon="note-sticky" href="/en/calendarios/notas-de-citas">
+    How notes are created, organized and synced.
+  </Card>
+  <Card title="Workflow action: book appointment" icon="calendar-plus" href="/en/calendarios/accion-agendar-cita-en-flujos">
+    Create appointments automatically from a workflow.
+  </Card>
+</CardGroup>

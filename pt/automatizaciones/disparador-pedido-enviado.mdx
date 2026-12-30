@@ -1,0 +1,119 @@
+---
+title: "Gatilho: Pedido enviado"
+description: "Inicie fluxos a cada compra em formulários de pedido e upsells, com filtros e dados do pedido."
+icon: "cart-shopping"
+---
+
+O gatilho **Pedido enviado** (Order Submitted) inicia um fluxo de trabalho sempre que um cliente compra por um formulário de pedido de uma ou duas etapas, e também quando compra uma oferta adicional (upsell). É ideal para enviar confirmações de compra com o detalhe dos produtos, oferecer produtos complementares ou liberar acesso conforme o que foi comprado.
+
+## Quando é acionado
+
+O gatilho é executado em dois momentos:
+
+1. Quando um formulário de pedido de 1 ou 2 etapas é enviado (compra do produto principal e, se houver, da oferta de última hora ou *bump*).
+2. Quando o cliente compra um upsell.
+
+Em cada ocasião, ele leva as informações dos produtos comprados. Por exemplo, se o cliente compra os produtos A e B no formulário e depois o produto C em um upsell, o fluxo é acionado **duas vezes**: uma por A e B, e outra por C.
+
+<Note>
+  Este gatilho só funciona com funis da versão mais recente do construtor. Se o seu funil for de uma versão anterior, atualize-o nas configurações do funil.
+</Note>
+
+<Warning>
+  **Permita entrar de novo no fluxo.** Se quiser que o fluxo seja acionado novamente para o mesmo contato quando ele comprar um upsell logo depois do produto principal, ative **Permitir múltiplas** (Allow Multiple) nas configurações do fluxo.
+
+  **Cuidado com as esperas.** Se o fluxo tiver um passo de espera e o contato continuar dentro dele pela primeira compra, a compra do upsell não conseguirá colocá-lo de novo. Evite esperas neste fluxo, a menos que você não venda upsells nem bumps desse produto.
+</Warning>
+
+## Diferenças em relação ao gatilho “Formulário de pedido enviado”
+
+| Aspecto | Pedido enviado | Formulário de pedido enviado |
+| --- | --- | --- |
+| Vários produtos na mesma compra | É acionado **uma única vez** com o pedido inteiro | É acionado várias vezes |
+| Filtrar por produto e preço do catálogo | Sim | Não |
+| Valores personalizados do pedido (cliente, totais, cupom, gateway) | Sim | Não |
+| Condições Se/Então com dados do pedido | Sim | Não |
+
+Os valores personalizados do pedido **só aparecem** no seletor se **Pedido enviado** for um dos gatilhos do fluxo.
+
+O gatilho **Formulário de pedido enviado** continua funcionando igual; não é afetado. Mesmo assim, recomendamos usar **Pedido enviado** para aproveitar os dados do pedido, do cupom e de cada produto.
+
+## Filtros do gatilho
+
+| Filtro | Operadores | Opções |
+| --- | --- | --- |
+| **Produto** | é, não é | Produto do catálogo |
+| **Preço** | é, não é | Nome do preço |
+| **Origem do pedido** | é, não é | Formulário de pedido |
+| **Tipo de envio** | é, não é | Principal, Bump, Upsell |
+| **Funil** | é, não é | Nome do funil |
+| **Página** | é, não é | Página dentro do funil |
+| **Produto do funil** | é, não é | Produtos configurados no funil |
+
+### Como funciona o filtro “Tipo de envio”
+
+- **Principal:** é acionado se qualquer produto principal for comprado no formulário.
+- **Bump:** é acionado somente se o produto bump do formulário for comprado. Se não for comprado, não é acionado.
+- **Upsell:** é acionado somente com compras de upsell. Não é acionado com o envio do formulário de pedido (produto principal ou bump).
+
+## Condições Se/Então disponíveis
+
+| Condição | Operadores | Opções |
+| --- | --- | --- |
+| **Origem do pedido** | é, não é | Formulário de pedido |
+| **Produto** | é, não é | Produto do catálogo |
+| **Gateway de pagamento** | é, não é | Stripe, PayPal |
+| **Total do pedido** | Operadores numéricos | Um valor |
+| **Tipo de envio** | é, não é | Principal, Bump, Upsell |
+| **Funil** | é, não é | Nome do funil |
+
+Com elas, você pode direcionar o fluxo conforme o valor do carrinho, os produtos comprados ou o funil de origem.
+
+## Valores personalizados do pedido
+
+| Categoria | Valores |
+| --- | --- |
+| **Pedido** | Símbolo da moeda, código da moeda, total do carrinho, total do pedido, código do cupom, desconto total, data de criação, hora de criação, ID do pedido, gateway de pagamento |
+| **Pedido → Cliente** | ID, nome, sobrenome, nome completo, e-mail, telefone, endereço completo, cidade, estado, país, CEP |
+
+## Enviar uma confirmação de pedido com os produtos
+
+Você pode enviar um e-mail de confirmação que mostra automaticamente o que o cliente comprou:
+
+<Steps>
+  <Step title="Prepare o modelo">
+    No construtor de e-mails, crie um modelo e adicione o elemento **Carrinho de compras** (Shopping Cart). Esse elemento mostra cada produto com quantidade, imagem e preço.
+  </Step>
+  <Step title="Use-o no fluxo">
+    No seu fluxo com o gatilho **Pedido enviado**, adicione a ação **Enviar e-mail** e escolha esse modelo. Assim, os dados do pedido são preenchidos corretamente.
+  </Step>
+</Steps>
+
+<Tip>
+  O carrinho usa as imagens que você adicionou em **Pagamentos → Produtos**. Se um produto não tiver imagem, uma imagem genérica é exibida, então recomendamos carregar imagens próprias para cada produto.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que o fluxo não é acionado com a compra do upsell?">
+    Verifique se **Permitir múltiplas** está ativado nas configurações do fluxo e se o contato não continua parado em um passo de espera por causa da compra anterior.
+  </Accordion>
+  <Accordion title="Por que não vejo os valores personalizados do pedido?">
+    Eles só aparecem quando **Pedido enviado** é um dos gatilhos do fluxo.
+  </Accordion>
+  <Accordion title="Este gatilho muda meus fluxos com Formulário de pedido enviado?">
+    Não. Os fluxos existentes continuam funcionando igual.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Gatilho: Pagamento recebido" icon="credit-card" href="/pt/automatizaciones/disparador-de-flujo-de-trabajo-pago-recibido">
+    Automatize ações quando receber um pagamento.
+  </Card>
+  <Card title="Lance seu primeiro funil" icon="filter" href="/pt/primeros-pasos/lanza-tu-primer-embudo">
+    Crie um funil com formulário de pedido.
+  </Card>
+</CardGroup>

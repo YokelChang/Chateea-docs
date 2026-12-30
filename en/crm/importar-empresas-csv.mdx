@@ -1,0 +1,183 @@
+---
+title: "Bulk import companies with a CSV file"
+description: "Create or update hundreds of companies at once with a CSV: import modes, field mapping, duplicates, and tracking the result."
+icon: "file-import"
+---
+
+If you have your companies in a spreadsheet or another CRM, there’s no need to create them one by one. With bulk import you upload a CSV file and Chateea creates new companies, updates existing ones, or does both in a single operation. A guided wizard walks you through uploading the file, mapping columns to fields, detecting duplicates, and reviewing everything before processing.
+
+## What it’s useful for
+
+- **Migrating from another CRM** without entering data by hand again.
+- **Bulk updating** phone numbers, addresses, or custom fields for hundreds of companies.
+- **Syncing** periodically the information you receive from another system (for example, a monthly export with new customers and changes to existing ones).
+- **Quality control**: the wizard validates the file, detects duplicates, and gives you success and error reports at the end.
+
+## Before you start
+
+Check that these requirements are met:
+
+- Your user has permission to access **Companies**.
+- The file is saved in `.csv` format, ideally with UTF-8 encoding so accented characters and the ñ display correctly.
+- The first row contains the column headers.
+- You include the company’s required fields (at minimum, the name).
+- The company custom fields you want to import data into **already exist**. Chateea doesn’t create custom fields automatically during import.
+- If you’re going to update existing companies, your file includes the **company ID** (Record ID) on each row.
+
+<Note>
+If you don’t see the **Import** button under **Contacts → Companies**, go to **Settings → Labs** and turn on Company and Custom Object Import. If it doesn’t appear there either, email Chateea support at **soporte@mail.chateea.com**.
+</Note>
+
+<Tip>
+Don’t have your company IDs handy? Export your companies from Chateea first: the downloaded file includes each one’s ID, and you can use it as a template for the update.
+</Tip>
+
+### Common mistakes when preparing the CSV
+
+Almost all import failures come from the file. Before uploading it, avoid:
+
+- Blank headers or columns with the same name.
+- Empty required fields.
+- Different date formats within the same column.
+- Extra spaces at the start or end of important values.
+- Misspelled emails or phone numbers.
+- Unsupported special characters.
+- Duplicate rows and empty columns you won’t use.
+- Text in numeric fields or values longer than the field allows.
+
+## Import modes
+
+Choose the mode based on what you want to do with each row in the file:
+
+| Mode | What it does | When to use it |
+| --- | --- | --- |
+| **Create companies** | Only creates new records. | You’re migrating companies to Chateea for the first time. |
+| **Update companies** | Only changes companies that already exist. Needs a reliable identifier, such as the company ID. | You want to correct phone numbers or addresses without creating new records. |
+| **Create and update companies** | Updates the ones that exist and creates the ones that don’t. | You receive a mixed file with new customers and changes to current ones. |
+
+<Warning>
+In **Create companies** mode, no matches are looked up for updating, so if the file contains companies that already exist in your account you could create duplicates.
+</Warning>
+
+## How to import companies
+
+<Steps>
+<Step title="Start the import">
+Go to **Contacts → Companies** and click **Import**. If you’re asked to choose the object type, select **Companies**.
+</Step>
+<Step title="Choose the import mode">
+Select **Create companies**, **Update companies**, or **Create and update companies** and click **Next**.
+</Step>
+<Step title="Upload your CSV file">
+Drag the file onto the upload area or click to select it. Chateea validates the file before moving to the next step. If you’re updating records, choose **company ID** as the criterion for detecting duplicates.
+</Step>
+<Step title="Map columns to fields">
+Chateea tries to match each CSV column to a company field and shows you preview data from your file. Check each column: confirm the detected field, correct it if needed, ignore the columns you don’t need, and make sure custom fields are mapped correctly.
+</Step>
+<Step title="Verify the setup">
+Before processing, review the summary: import mode, number of records, field mapping, duplicate criterion, and the empty values option (explained below). If everything is correct, click **Start Bulk Import**.
+</Step>
+</Steps>
+
+<Note>
+Take your time checking the field mapping. If a column ends up in the wrong field, the data will show up in the wrong place and you’ll have to fix it by hand or import again.
+</Note>
+
+## Company ID and duplicate detection
+
+The company ID (Record ID) uniquely identifies each record in Chateea. Using it in update imports ensures the right company is changed even if several have similar names.
+
+| Company | Company ID |
+| --- | --- |
+| ABC Manufacturing | 672918 |
+| XYZ Logistics | 918234 |
+
+Depending on the mode you choose, Chateea compares each row with your companies using the company ID or the configured unique fields. The result for each row can be:
+
+- A new company was created.
+- An existing company was updated.
+- A duplicate was detected.
+- A validation error was generated.
+
+If you don’t have the IDs, set up a unique company field to serve as the matching criterion whenever possible.
+
+## What happens with empty cells
+
+In the verification step you decide how blank CSV cells treat existing data:
+
+| Option | Result |
+| --- | --- |
+| **Update with empty values** turned on | An empty cell clears the existing value. Example: the company has the phone number (555) 123-4567 and the CSV cell is blank, so the phone number is left empty. |
+| **Don’t update to empty value** | Empty cells are ignored and the existing value is kept. |
+
+<Warning>
+For routine updates, use the option that does **not** update with empty values. That way you avoid erasing information by accident if your file has blank cells.
+</Warning>
+
+## Track progress in Bulk Actions
+
+The import is processed in the background. To see how it’s going, go to **Bulk Actions** and find the company import. For each import you’ll see:
+
+- Status and records processed.
+- **Successes**: companies created or updated correctly.
+- **Errors**: rows that weren’t imported due to validation or system problems.
+- **Warnings**: rows imported with a detail worth checking (for example, an empty optional field).
+- Completion time.
+
+Depending on the status, you can view details, pause, resume, or cancel the import, and download the **error report** or the **success report**. The report details row by row what happened and why.
+
+## Best practices
+
+- **Back up**: export your companies before a big update.
+- **Test with a sample**: import a file of 5 to 20 rows first and check the result.
+- **Split very large files**: if you have thousands of records, importing in batches makes it easier to find and fix errors.
+- **Create the custom fields** you’ll use beforehand.
+- **Check the field mapping** before starting.
+- **Download the error report** as soon as it finishes, fix those rows, and re-import only the affected ones.
+- **Open a few imported companies** to confirm the data ended up where you expected.
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Can I import new and existing companies at once?">
+Yes. Use **Create and update companies** mode.
+</Accordion>
+<Accordion title="Is there a record limit per import?">
+There’s no documented fixed limit, but it’s best to split very large files into batches so processing is faster and errors are easier to review.
+</Accordion>
+<Accordion title="Do I need to include the company ID in the file?">
+Only if you’re updating existing companies or want precise duplicate detection. When you create new companies, Chateea generates the ID automatically.
+</Accordion>
+<Accordion title="Can I import company custom fields?">
+Yes. All available fields appear in the field mapping step, including custom ones. They must exist before you start the import.
+</Accordion>
+<Accordion title="Can I stop an import that has already started?">
+Depending on its status, you can pause or cancel it from **Bulk Actions**.
+</Accordion>
+<Accordion title="Can I undo an import?">
+No. Imports can’t be reverted automatically. If something goes wrong, you’ll have to correct the records, re-import corrected data, or bulk delete the companies. That’s why it’s worth testing with a sample first.
+</Accordion>
+<Accordion title="Does the import associate companies with contacts or opportunities?">
+No. Company import only creates or updates company records. Associations are managed separately.
+</Accordion>
+<Accordion title="Where do I download the import report?">
+In **Bulk Actions**, find the finished import and use the download option to get the report with the result for each row.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Export companies to CSV" icon="file-export" href="/en/crm/exportar-empresas-csv">
+Download your companies to back them up or use as a template.
+</Card>
+<Card title="Create companies when importing contacts" icon="users" href="/en/crm/crear-empresas-al-importar-contactos">
+Generate and associate companies from your contacts’ business name.
+</Card>
+<Card title="Import custom object records" icon="file-import" href="/en/crm/importar-registros-de-objetos-personalizados">
+Use the same wizard with your custom objects.
+</Card>
+<Card title="Bulk delete companies" icon="trash" href="/en/crm/eliminar-empresas-en-bloque">
+Clean up test records or ones imported by mistake.
+</Card>
+</CardGroup>

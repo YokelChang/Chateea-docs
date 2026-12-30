@@ -1,0 +1,137 @@
+---
+title: "Fix errors when importing contacts via CSV"
+description: "Review the errors from a bulk import, understand each error code, and fix your CSV file."
+icon: "triangle-exclamation"
+---
+
+Bulk CSV import is the fastest way to upload hundreds or thousands of contacts to Chateea, but a formatting detail can cause some rows to fail or certain fields to be left empty. This guide explains how to review an import’s errors, what each code means, and how to fix it.
+
+## Where to see an import’s errors
+
+Each import is recorded as a bulk action. To review it:
+
+<Steps>
+<Step title="Open Bulk actions">
+Go to **Contacts** and into **Bulk actions**.
+</Step>
+<Step title="Find your import">
+Locate the import by date and file name, and check how many records were processed successfully and how many failed.
+</Step>
+<Step title="Download the error log">
+Open the details and download the error file. There you’ll see each problem row and its error code.
+</Step>
+<Step title="Fix and import again">
+Fix the rows in your original file according to the table below and import only those rows again.
+</Step>
+</Steps>
+
+## Pre-import checklist
+
+- The file has **a single sheet**.
+- Required fields are complete and correctly formatted.
+- Emails, phone numbers, and dates follow a consistent format.
+- Each contact ID appears **only once** in the file.
+- Values for drop-downs, checkboxes, and multiple select match the field options **exactly**.
+- In the owner column you use the email (or full name) of users that exist in your account.
+- You chose a reliable primary column, such as email or contact ID.
+
+## Error codes and how to resolve them
+
+### File and format errors
+
+| Code | Error | What it means | How to fix it |
+| --- | --- | --- | --- |
+| 1001 | Unknown error | The file couldn’t be processed. Nothing was imported. | Confirm the file meets the requirements. Clear your browser cache or try another browser and import again. |
+| 1002 | Multiple owners found | The owner value matches more than one user (for example, two users have the same name). Records were imported without an owner. | Use the user’s email instead of the name and import again, or assign the owner manually. |
+| 1003 | Invalid number of sheets | The file has more than one sheet. Nothing was imported. | Leave a single sheet and import again. |
+| 1004 | Invalid required property | A required field has an invalid value. That row wasn’t imported. | Check the format that field requires, fix the file, and import again. |
+| 1005 | Invalid option | A value doesn’t match any option of a drop-down, checkbox, single-option, or multiple-select field. The record was imported, but that field was left empty. | Compare the value with the field options. Fix the file or add the option to the field, then import again or update manually. |
+| 1006 | Invalid contact ID | You chose to update by contact ID, but the ID doesn’t exist in your account. It wasn’t imported. | Export your contacts to get the correct IDs. If you’re not updating existing records, don’t check that option. |
+| 1007 | File not found | The selected file wasn’t found. | Check that the file is saved on your computer and is `.csv`, and upload it again. |
+
+### Duplicate and validation errors
+
+| Code | Error | What it means | How to fix it |
+| --- | --- | --- | --- |
+| 1008 | Invalid email | The email doesn’t have a valid format (nombre@dominio.com). The record wasn’t created or updated. | Fix the email in the file and import again. |
+| 1009 | Empty unique identifier | A row has no value in the chosen primary column. | Fill in the data or choose another primary column and import again. |
+| 1010 | Identifier repeated in your account | The primary column value is on several contacts in your account. The data was applied to all of them, but there may be duplicates. | Choose another primary column or clean up duplicates before re-importing. |
+| 1011 | Identifier repeated in the file | The same unique value appears several times in the file. There may be duplicates and associations weren’t made. | Choose another column as identifier or fix the repeated rows. |
+| 1012 | Contact ID repeated in the file | The same ID appears in several rows. Those records weren’t updated. | Leave a single row per ID, with the most up-to-date information, and import again. |
+
+### Other errors
+
+| Code | Error | What it means | How to fix it |
+| --- | --- | --- | --- |
+| 1013 | Couldn’t read the phone number | The phone has non-numeric characters or doesn’t follow the international format. The record was imported without a phone. | Fix the number (for example `+5215512345678`) and import again or update manually. |
+| 1014 | Couldn’t read the date | The date doesn’t match the format chosen during import. The record was imported without that date. | Use a single date format throughout the file and import again. |
+| 1015 | Owner not found | The owner doesn’t match any user in your account. The record was imported without an owner. | Use the full name or email of an existing user. If the person isn’t a user yet, add them first. |
+| 1016 | Ambiguous option | A value matches more than one field option. The record was imported with that field empty. | Change the value so it matches only one option. |
+| 1017 | Your account doesn’t allow duplicates | You have duplicate contacts turned off and the record matches an existing one. | Review the cases for codes 1010 and 1011. |
+| 1018 | Unsupported custom field | The field type doesn’t support import (for example files or signatures). | Remove that column from the mapping. |
+| 1019 | Invalid custom field value | The value isn’t valid for the field. | Follow the steps for code 1005. |
+| 1020 | Couldn’t create the contact | The record wasn’t created. | Check the row and import it again. |
+| 1021 | Minimum data missing | The row has no email, phone, or name. | Add at least one of those. |
+| 1022 | Contact not found | The contact to be updated wasn’t found. | Check the identifier used. |
+| 1023 | Couldn’t update the contact | The update failed. | Check the row and import it again. |
+| 1024 | Couldn’t add to the workflow | The contact was imported, but couldn’t be enrolled in the workflow or campaign. | Add it to the workflow manually or with a bulk action. |
+
+## Common cases
+
+### File with mixed contacts (some with email, others only with phone)
+
+Use the **secondary preference** when importing. Chateea searches first by the primary field (for example email) and, if it doesn’t find it, by the secondary one (for example phone). That way contacts that only have a phone are updated too.
+
+### Contacts with several phones or emails
+
+Ideally, use **additional phones** and **additional emails** columns, with the values separated by commas. If your file has several phone columns without that format, move the extra numbers to the additional phones column before importing.
+
+### Phone numbers exported from another CRM
+
+Some systems export phone numbers with parentheses, dashes, and spaces, for example `(810) 292-9388`. Clean up the column so only digits remain, with the country code in front, before importing.
+
+### Phone numbers from other countries
+
+If your account’s country is, for example, Mexico, Mexican numbers without a country code are read as local. For numbers from **other countries** you must include the international code (`+1`, `+34`, `+57`, etc.). The safest approach is to always include the country code on all numbers.
+
+### DND column in the file
+
+If you import a DND column, contacts are set to **Do not disturb on all channels**. To apply DND to just one channel, first create a workflow that turns on DND for that channel when a tag is added (for example `dnd-sms`) and put that tag in the file instead of the DND column.
+
+### Notes
+
+Only **one note per contact** can be imported, up to 5,000 characters. If you need more, use a long text custom field. When exporting, only the latest note is included, with a maximum of 255 characters.
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="What type of file should I upload?">
+`.csv` only. If you work in Excel or Google Sheets, export the sheet as CSV first.
+</Accordion>
+<Accordion title="Can I undo an import?">
+There’s no undo button, but you can add a tag to all contacts during the import. If something goes wrong, filter by that tag and delete them in bulk.
+</Accordion>
+<Accordion title="What is the maximum file size?">
+30 MB. If your file is very large, split it into several smaller ones to review errors more easily.
+</Accordion>
+<Accordion title="How do I validate phone numbers before uploading them?">
+Use spreadsheet formulas or online tools to put them in international format (E.164): plus sign, country code, and number.
+</Accordion>
+<Accordion title="What should I use as the primary column?">
+A unique identifier that isn’t repeated across contacts, such as email or contact ID.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="CSV file format for importing" icon="file-csv" href="/en/contactos/formato-csv-para-importar">
+Formatting rules by field type.
+</Card>
+<Card title="Import contacts and opportunities" icon="file-import" href="/en/contactos/importar-contactos-y-oportunidades-csv">
+Step-by-step import.
+</Card>
+<Card title="Import contacts from CSV" icon="upload" href="/en/contactos/importar-contactos-desde-csv">
+Basic guide to uploading your first list.
+</Card>
+</CardGroup>

@@ -1,0 +1,144 @@
+---
+title: "Workflow action: log external call"
+description: "Record calls made with another phone system in the contact’s history using a workflow action."
+icon: "phone-arrow-down-left"
+---
+
+The **Log External Call** workflow action adds to a contact’s history the calls your team made or received with another phone system. The call is saved in the contact’s conversation with its direction, date, numbers, status, and, if available, the recording. That way you have all customer activity in Chateea even if not every call goes through the Chateea phone system.
+
+## What it’s for
+
+- **Full history:** external calls are linked to the right contact, alongside the rest of their messages.
+- **Visibility into other systems:** bring the information from your external calling provider into Chateea.
+- **Details for each call:** save direction, date, origin and destination numbers, and status.
+- **Access to recordings:** you can include the recording reference to listen to it from the conversation.
+- **Flexibility:** the action uses any data available in the workflow, including data that arrives by webhook.
+
+## How it works
+
+The action takes the call data the workflow has and records it on a contact. So you need two things: the call data has to reach the workflow, and the workflow has to identify the right contact.
+
+The most common setup is this:
+
+```text
+Sistema de llamadas externo → Webhook entrante → identificar o crear el contacto → Registrar llamada externa → conversación del contacto
+```
+
+For example, your calling provider sends the data to Chateea’s **Inbound Webhook** when a call ends. The workflow determines whether it was inbound or outbound, identifies the contact, and logs the call.
+
+<Note>
+  The inbound webhook is the most common way to receive the data, but it isn’t required. The action can use any value available in the workflow context.
+</Note>
+
+## Action fields
+
+| Field | What it represents | What to map |
+| --- | --- | --- |
+| **Direction** | Whether the call was inbound or outbound | The direction value your system sends |
+| **Date** | When the call happened | The date and time of the call |
+| **To** | The destination number | The number that was called |
+| **From** | The origin number | The number the call was made from |
+| **Call status** | The outcome recorded by the system | The value that indicates the call outcome |
+| **Attachment** | The call recording | The supported recording reference, if there is one |
+
+<Warning>
+  The **Direction**, **Date**, **Call status**, and **Attachment** values must be in the format the action supports. Don’t assume that a custom status or disposition from your provider translates on its own to the equivalent Chateea field.
+</Warning>
+
+For contacts to match properly, use numbers in E.164 international format whenever you can, for example `+15551234567`.
+
+## Setup with an inbound webhook
+
+<Steps>
+  <Step title="Create the workflow and add the webhook">
+    Go to **Automation → Workflows**, create a new workflow or open an existing one, and add the **Inbound Webhook** trigger. Copy the URL Chateea gives you and set it up in your calling system so it sends the data for each call there.
+
+    The payload must include, at a minimum: call direction, origin number, destination number, date and time, status, and, if there is one, the recording reference.
+  </Step>
+  <Step title="Send test data">
+    Have your system send a sample call to the webhook, with the same fields it will send in normal operation. Confirm that Chateea received it and that you see all the fields you need.
+  </Step>
+  <Step title="Separate inbound and outbound calls">
+    After the trigger, add an **If/Else** action with a condition on the call direction value. Create one branch for inbound calls and another for outbound ones.
+  </Step>
+  <Step title="Identify or create the contact">
+    In each branch, add an action that identifies the contact using the other person’s number:
+
+    | Direction | Number that identifies the contact | Why |
+    | --- | --- | --- |
+    | Inbound | **From** (origin number) | The customer called your business |
+    | Outbound | **To** (destination number) | Your business called the customer |
+
+    Use **Create Contact** if you want the workflow to create the contact or match it with an existing one according to your duplicate rules. Use **Find Contact** if you’d rather control what happens when the contact does or doesn’t exist, with **Contact Found** and **Contact Not Found** branches.
+  </Step>
+  <Step title="Add the Log External Call action">
+    In each branch, after identifying the contact, add **Log External Call**. In each field, open the custom value picker, choose the data that arrived through the webhook, and save.
+  </Step>
+</Steps>
+
+<Tip>
+  In **Call status**, map the technical outcome of the call (answered, not answered, busy, etc.), not the disposition the agent chooses, unless your integration explicitly translates one into the other.
+</Tip>
+
+<Warning>
+  Contact matching depends on the data you send and on your duplicate settings. Test the workflow with representative records before processing real calls.
+</Warning>
+
+## Test and verify
+
+The webhook receiving the data doesn’t guarantee the call lands on the right contact. Before publishing:
+
+1. Send an inbound test call and confirm the inbound branch runs.
+2. Check that the **From** number identified the right contact and that the call was logged on them.
+3. Send an outbound test call and confirm the outbound branch runs.
+4. Check that the **To** number identified the right contact.
+5. Open the contact and check the call in their conversation: direction, date and time, numbers, status, and recording.
+6. Publish the workflow when the results are as expected.
+
+If the call doesn’t appear or appears wrong, check the workflow execution history and confirm that:
+
+- The webhook received the expected data.
+- The If/Else condition chose the right branch.
+- The right contact was found or created.
+- The mapped values had content when the action ran.
+- The structure of the data your provider sends didn’t change. If it did, send a sample again and review the mapping.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I need an inbound webhook to use this action?">
+    It isn’t required. It’s the most common way to receive data from an external system, but the action uses any value available in the workflow.
+  </Accordion>
+  <Accordion title="Does the action need a contact?">
+    Yes. The call is logged in a contact’s activity, so the workflow must identify them first. If the data arrives by webhook, use an action to find or create the contact first.
+  </Accordion>
+  <Accordion title="Should I use Create Contact or Find Contact?">
+    Create Contact creates or matches the contact according to your matching rules. Find Contact gives you explicit control to decide what to do if it exists or doesn’t.
+  </Accordion>
+  <Accordion title="How do I avoid creating duplicate contacts?">
+    Always send numbers in the same format, review your duplicate settings, and test with real contacts. Find Contact helps you check whether it already exists before creating one.
+  </Accordion>
+  <Accordion title="Can I include the recording?">
+    Yes. Map the supported recording reference your provider gives you into the **Attachment** field and check that it can be played from the conversation.
+  </Accordion>
+  <Accordion title="Why doesn’t the call appear in Conversations?">
+    Check the workflow execution: that the webhook received the data, the right branch ran, the contact was identified, and the fields had values. If your provider changed the data format, update the mapping.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Inbound Webhook trigger" icon="plug" href="/en/automatizaciones/activador-premium-webhook-entrante">
+    Receive data from external systems in your workflows.
+  </Card>
+  <Card title="How workflows work" icon="bolt" href="/automatizaciones/introduccion">
+    Triggers, actions, and branches.
+  </Card>
+  <Card title="Phone and SMS" icon="phone" href="/telefonia/introduccion">
+    Calls from the Chateea phone system.
+  </Card>
+  <Card title="The unified inbox" icon="inbox" href="/en/conversaciones/bandeja-unificada">
+    Where you see logged calls.
+  </Card>
+</CardGroup>

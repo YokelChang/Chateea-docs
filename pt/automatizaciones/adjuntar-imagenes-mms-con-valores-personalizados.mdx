@@ -1,0 +1,76 @@
+---
+title: "Anexar imagens a MMS com valores personalizados"
+description: "Envie imagens por SMS nos seus fluxos usando valores personalizados, com limites de tamanho e formatos."
+icon: "image"
+---
+
+Se você envia a mesma imagem por SMS em vários fluxos de trabalho (um cupom, um flyer, um mapa do seu estabelecimento), pode salvar o link dela em um **valor personalizado** e anexá-la a partir dele. Quando trocar a imagem, basta atualizar o valor personalizado e todos os fluxos que o usam enviam a versão nova, sem precisar editar cada mensagem.
+
+## Passo 1: crie o valor personalizado com a URL
+
+<Steps>
+  <Step title="Abra os valores personalizados">
+    Acesse **Configurações → Valores personalizados** e clique em **+ Adicionar valor personalizado**.
+  </Step>
+  <Step title="Cole a URL da imagem">
+    Dê um nome claro (por exemplo, “Imagem promoção MMS”) e, como valor, cole a URL pública do arquivo. Salve.
+  </Step>
+</Steps>
+
+<Tip>
+  Você pode enviar a imagem para **Mídias** e copiar de lá o link público.
+</Tip>
+
+## Passo 2: anexe-a no seu fluxo
+
+<Steps>
+  <Step title="Abra a ação de SMS">
+    Acesse **Automação → Fluxos de trabalho**, abra o fluxo e a ação **Enviar SMS** em que quer enviar a imagem.
+  </Step>
+  <Step title="Adicione o anexo">
+    Na seção de anexos, copie e cole a variável do valor personalizado que você criou (por exemplo, `{{custom_values.imagen_promocion_mms}}`).
+  </Step>
+  <Step title="Salve e teste">
+    Salve a ação e envie um teste para você mesmo para confirmar que a imagem chega.
+  </Step>
+</Steps>
+
+<Warning>
+  As operadoras impõem limites rígidos ao tamanho dos MMS. Se a imagem for grande demais, a mensagem pode não ser entregue ou chegar sem o anexo. Confira a tabela de limites mais abaixo.
+</Warning>
+
+## Tamanho máximo de MMS por operadora
+
+Esses limites são definidos pelas operadoras dos Estados Unidos, não pela Chateea:
+
+| Operadora | Número padrão (long code) | Número gratuito (toll-free) | Código curto (short code) |
+| --- | --- | --- | --- |
+| AT&T | 0,6 MB | 0,6 MB | 0,6 MB |
+| Sprint | 1,4 MB | 0,6 MB | 1,4 MB |
+| T-Mobile | 1,5 MB | 0,6 MB | 1,0 MB |
+| Verizon | 0,675 MB | 0,6 MB | 1,2 MB |
+
+Para não correr risco, mantenha suas imagens abaixo de 0,6 MB: assim elas funcionam com qualquer operadora e tipo de número.
+
+## Formatos aceitos
+
+- JPEG
+- PNG
+- GIF
+
+## Solução de problemas
+
+<AccordionGroup>
+  <Accordion title="O valor personalizado não funciona quando a mensagem é enviada">
+    Verifique estes dois pontos:
+
+    1. **Se a URL não tem espaços.** Uma forma rápida de conferir é colar o valor personalizado em uma página de teste de um funil e visualizá-la. Se a imagem aparecer, o valor personalizado está certo.
+    2. **Se o arquivo respeita o limite de tamanho** da operadora e do tipo de número que você usa (veja a tabela acima).
+  </Accordion>
+  <Accordion title="Quais tipos de arquivo posso enviar por MMS?">
+    Imagens JPEG, PNG e GIF.
+  </Accordion>
+  <Accordion title="Qual é o tamanho máximo recomendado?">
+    Depende da operadora e do tipo de número, mas com menos de 0,6 MB você garante que o MMS chegue em todos os casos.
+  </Accordion>
+</AccordionGroup>

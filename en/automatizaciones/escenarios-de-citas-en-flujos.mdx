@@ -1,0 +1,68 @@
+---
+title: "What happens in workflows when an appointment changes"
+description: "How appointment workflows behave when a customer books several, cancels, reschedules, or has recurring appointments."
+icon: "calendar-check"
+---
+
+A customer can book several appointments, cancel them, or change their date, and each case affects the appointment-triggered workflows differently. This guide explains what happens to the contact in each scenario so your reminders and follow-ups behave as you expect.
+
+## Scenario 1: the contact books several appointments
+
+With appointment triggers, a contact can enter the workflow several times, **even if they're already in it** and even if **Allow re-entry** is turned off. Since a customer can book several appointments, each booking starts its own journey.
+
+## Example for the following scenarios
+
+For scenarios 2 and 3 we use this case:
+
+| Data | Value |
+| --- | --- |
+| Current date | June 20 |
+| Appointment date | June 25 |
+| Workflow step | The contact is in a 5-day wait. |
+
+## Scenario 2: the customer cancels the appointment
+
+**When it counts as canceled:** when the appointment status changes from New, Confirmed, or Showed to Canceled, Invalid, or No-show.
+
+**What happens:** the contact leaves the workflow and no more actions run.
+
+**Why:** if the appointment no longer exists, there's no point in sending more reminders.
+
+## Scenario 3: the customer reschedules to a later date
+
+The customer moves their appointment from June 25 to June 30 while in the 5-day wait.
+
+**When it counts as rescheduled:** when the appointment's start time or end time changes.
+
+**What happens:** the contact leaves the workflow. They re-enter only if **all** of these conditions are met:
+
+- The workflow has an appointment status trigger set to **Rescheduled**.
+- The rescheduled appointment meets all the trigger filters (for example, the right calendar and assigned user).
+- **Allow re-entry** is turned on in the workflow settings.
+
+**Why:** rescheduling updates the appointment status. If that new status meets the trigger and re-entry is allowed, the contact re-enters and receives the communications for the new date. If not, they don't re-enter.
+
+<Tip>
+If you want reminders to adjust on their own when a customer changes the date, add a **Rescheduled** appointment status trigger with the same filters to your reminder workflow and turn on **Allow re-entry**.
+</Tip>
+
+## Scenario 4: recurring appointments
+
+Recurring appointments do **not** fire the **Customer booked an appointment** trigger. Keep this in mind if you offer periodic sessions, and plan your reminders with another trigger.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Workflow settings" icon="gear" href="/en/automatizaciones/configuracion-del-flujo-de-trabajo-descripcion-general">
+    What Allow re-entry and the other workflow options do.
+  </Card>
+  <Card title="If/Else condition with appointment data" icon="code-branch" href="/en/automatizaciones/condicion-si-no-con-datos-de-cita">
+    Create branches based on appointment data.
+  </Card>
+  <Card title="Recurring appointments" icon="repeat" href="/en/calendarios/citas-recurrentes">
+    How repeating appointments work.
+  </Card>
+  <Card title="List of triggers" icon="bolt" href="/automatizaciones/lista-de-disparadores">
+    All the available appointment triggers.
+  </Card>
+</CardGroup>

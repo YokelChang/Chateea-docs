@@ -1,0 +1,177 @@
+---
+title: "IVR guide: triggers and actions"
+description: "Create an automated phone menu with workflows: greeting, keypad options, transfers, and voicemail."
+icon: "phone-volume"
+---
+
+An **IVR** (interactive voice response) is an automated phone menu: it greets callers with a recorded or text-to-speech message, asks them to press an option, and routes them to the right area, a voicemail box, or another action, without anyone on your team having to answer first. In Chateea, the IVR is built with workflows, using a trigger and actions specific to calls.
+
+This guide explains the pieces of an IVR and two ways to set it up: with the prebuilt recipe or from scratch.
+
+## Parts of an IVR
+
+| Component | Role | Example |
+| --- | --- | --- |
+| **Start IVR trigger** | Activates the IVR when a call comes in to an assigned number. | A customer calls your number and the workflow starts. |
+| **Say or play message action** | Plays an audio file or a text-to-speech message. | “Welcome to Business Name. Press 1 for sales or 2 for support.” |
+| **Gather input on call action** | Collects the keys the caller presses. | The customer presses 1 or 2. |
+| **Condition based on the key pressed** | Sends the call down one path or another based on the option. | If they press 1, they go to sales; if 2, to support. |
+| **Connect call action** | Transfers to a user, an area, or an external number. | After pressing 1, the call goes to a salesperson. |
+| **Record voicemail action** | Lets the caller leave a message if no one can answer. | If no one is available, they're offered to leave a message. |
+| **Condition based on call status** | Decides what to do depending on whether the call was answered, missed, or cut off. | If no one answers, it plays a message and offers a callback. |
+
+## Benefits
+
+- **Better call handling:** each person reaches the right area and waits less.
+- **More efficiency:** your team stops screening calls by hand.
+- **Available 24/7:** it handles inquiries even outside business hours.
+- **Tailored interactions:** text-to-speech, routing, voicemail, and data collection based on what each person presses.
+- **Integrated with your automations:** trigger follow-ups, appointments, or tags from the same workflow.
+
+## Method 1: use the IVR recipe (fastest)
+
+<Steps>
+  <Step title="Create the workflow from a recipe">
+    Go to **Automation**, click **Create workflow**, and choose **Select a recipe**. Pick the **IVR** recipe, which already includes the trigger, actions, and routing logic.
+  </Step>
+  <Step title="Choose the phone number">
+    In the trigger, select the number or numbers the IVR will use. If no number is assigned, the IVR won't work.
+  </Step>
+  <Step title="Customize the messages">
+    Change the text-to-speech or upload your own audio files for the greeting, menu options, and instructions.
+  </Step>
+  <Step title="Adjust the routing">
+    Check the conditions for each key so every option leads to the right area, person, or voicemail box.
+  </Step>
+  <Step title="Save and publish">
+    Save the workflow and publish it to activate the IVR.
+  </Step>
+</Steps>
+
+## Method 2: create the IVR from scratch
+
+<Steps>
+  <Step title="Open the builder">
+    Go to **Automation**, click **+ Create workflow**, and choose **Start from scratch**.
+  </Step>
+  <Step title="Add the Start IVR trigger">
+    Click **+ Add trigger** and search for **Start IVR**.
+  </Step>
+  <Step title="Assign the number">
+    In the trigger settings, choose the IVR's phone number and click **Save**. Each number can only be assigned to one IVR workflow at a time.
+  </Step>
+  <Step title="Set up the actions">
+    Add the IVR actions described below and connect them with conditions based on what the caller presses.
+  </Step>
+  <Step title="Save and publish">
+    Test by calling your number and publish the workflow.
+  </Step>
+</Steps>
+
+## IVR actions
+
+### Gather input on call
+
+Collects the keys the caller presses to navigate the menu. Options:
+
+- **Say or play message:** choose **Say message** to type text that will be turned into speech, or **Play message** to upload an audio file. For example: “Press 1 to check your balance or 2 to speak with an advisor.”
+- **Text to say:** the message heard before pressing a key.
+- **Language and voice:** with text-to-speech, the default language is English (US) and you can choose a male or female voice.
+- **Number of repeats:** how many times the message repeats before it stops waiting for a response.
+
+**Match Conditions.** When you turn them on, you create a branch for each key:
+
+- **Branch name:** a descriptive label, such as “Pressed 1”.
+- **On key press:** the key that leads to that branch.
+- **None branch:** what happens if the person presses an invalid key, for example repeating the menu or transferring to an agent.
+
+**Advanced settings:**
+
+| Option | What it does |
+| --- | --- |
+| **Stop gathering after (seconds)** | Maximum time to press a key, between 5 and 30 seconds. |
+| **Stop gathering on key press** | If on, collection ends as soon as a key is pressed. If not, it waits for the time or digit limit. |
+| **Stop gathering after (digits)** | How many digits are expected. When they're reached, the response is submitted. |
+
+### Say or play message
+
+Gives instructions or information with text-to-speech or a recorded audio file.
+
+- **Say or play:** type the text or upload the audio file.
+- **Recommended format:** use **.wav** files; **.mp3** files aren't always supported.
+- **Language:** text-to-speech is available in English (US).
+- **Voice:** male or female.
+- **Number of repeats:** how many times it repeats before moving to the next step (1 by default).
+
+<Tip>
+  If your audience speaks Spanish, record your messages as a .wav file and use **Play message**. That way you control your brand's language, accent, and tone.
+</Tip>
+
+### Connect call
+
+Transfers the call to the right party.
+
+- **Connect to:** choose users in your account or add a custom external number. You can add up to **10 numbers** so the call rings on several lines.
+- **Detect voicemail:** identifies whether a person or a voicemail answered. It may add a short delay and generate extra charges.
+- **Record call:** records the connected call for quality control or compliance.
+- **Timeout (seconds):** how long to wait for an answer before redirecting or ending. 10 seconds by default; supports 1 to 600.
+- **Time limit (seconds):** maximum length of the connected call. No limit by default; you can set up to 24 hours.
+
+### End call
+
+Hangs up the IVR call. By default it ends immediately, but you can turn on **Add voice instructions** to say or play a closing message before hanging up (with the same text, .wav audio, voice, and repeat options).
+
+### Record voicemail
+
+Lets the caller leave a message when no one can answer.
+
+| Option | What it does |
+| --- | --- |
+| **Play beep** | A beep sounds to signal that recording is starting. |
+| **Stop recording after (seconds of silence)** | Cuts the recording after that silence. 5 seconds by default. |
+| **Stop recording on key press** | Lets the caller finish by pressing 0 to 9, star, or pound. No key is assigned by default. |
+| **Maximum duration** | Between 1 and 14,400 seconds (4 hours). 3,600 seconds (1 hour) by default. |
+| **Add voice instructions** | Plays a message before recording starts. |
+
+## Branches with the If/Else condition
+
+Besides match conditions, you can use an **If/Else condition** with **Gather input on call** as the source:
+
+1. Add **Gather input on call** with a message such as “Press 1 for services or 2 to book an appointment.”
+2. Add an **If/Else condition** and choose the IVR response as the condition source.
+3. Define the paths: if they press 1, play service information; if 2, connect with an agent to book.
+4. Prepare a fallback for when they press nothing: repeat the message or send to voicemail.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What happens if the person hangs up in the middle of the IVR?">
+    The contact keeps moving through the workflow, but IVR-specific actions (such as transfers or voicemail recordings) are skipped. Other actions, such as tagging or sending follow-up messages, run normally.
+  </Accordion>
+  <Accordion title="Can I use the same number in several IVR workflows?">
+    No. Each phone number can only be assigned to one IVR workflow at a time.
+  </Accordion>
+  <Accordion title="Can I transfer calls to external numbers?">
+    Yes. The Connect call action lets you transfer to users in your account or to external numbers.
+  </Accordion>
+  <Accordion title="What happens if the person doesn't press a key in time?">
+    Set the timeout in Gather input on call and define a fallback: repeat the message or send the call to voicemail.
+  </Accordion>
+  <Accordion title="Where do I find voicemail recordings?">
+    In **Conversations**, where you can listen to, download, and manage them.
+  </Accordion>
+  <Accordion title="Can I do blind or attended transfers within an IVR call?">
+    No. When an IVR call is routed to the web app, blind and attended transfers aren't available.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="IVR End call action" icon="phone-slash" href="/en/automatizaciones/accion-finalizar-llamada-ivr">
+    How to close IVR calls with a final message.
+  </Card>
+  <Card title="Receive IVR calls in the app" icon="mobile" href="/automatizaciones/recibir-llamadas-ivr-en-la-app">
+    Answer calls coming from your IVR in the app.
+  </Card>
+</CardGroup>

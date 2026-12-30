@@ -1,0 +1,163 @@
+---
+title: "Import opportunities from a CSV file"
+sidebarTitle: "Import opportunities from CSV"
+description: "Create or update opportunities in bulk with a CSV: requirements, field mapping, errors and troubleshooting."
+icon: "file-import"
+---
+
+With CSV import you can create many opportunities at once or update the ones you already have: pipeline, stage, status, value and custom fields. It’s the fastest way to migrate your deals from another CRM or to add opportunities to contacts already in Chateea.
+
+Every opportunity must be associated with a contact. If the contacts already exist in your account, run an **opportunities only** import using their contact ID. If you also need to create the contacts, use a **contacts and opportunities** import.
+
+<Info>
+In an opportunities-only import, each row must include a valid **contact ID**, the **opportunity name** and the **pipeline**.
+</Info>
+
+## Before you import
+
+- Save the file in **CSV** format.
+- Keep the file under **30 MB**.
+- Create in Chateea the **pipelines** you’re going to use and their **stages**. The import doesn’t create pipelines.
+- Create the **custom opportunity fields** you want to map.
+- Check that each row has a valid **contact ID** (in opportunities-only imports).
+- Include the **opportunity ID** if you’re going to update existing opportunities.
+- Make sure there are no empty or incorrect values.
+- Run a test with a small file before importing a large volume.
+
+<Warning>
+A completed import can’t be undone in one click. Check the mapping carefully and test with a few records first.
+</Warning>
+
+## Which import type to choose
+
+| Type | When to use it |
+| --- | --- |
+| **Opportunities only** | The contacts already exist in Chateea and you have their contact IDs. |
+| **Contacts and opportunities** | You need to create the contacts and associate their opportunities from the same CSV rows. |
+
+In an opportunities-only import you don’t need the contact’s name, email or phone format, because it’s associated by ID. In a contacts-and-opportunities import, the contact import requirements do apply.
+
+## Required and optional fields
+
+| Field | Requirement | What it’s for |
+| --- | --- | --- |
+| **Contact ID** | Required in opportunities-only imports | Associates the opportunity with an existing contact. |
+| **Opportunity name** | Required | Sets the deal name. |
+| **Pipeline** | Required | Assigns the opportunity to an existing pipeline. |
+| **Pipeline stage** | Recommended | Places the opportunity in the right stage. |
+| **Opportunity ID** | Required to update | Identifies the existing opportunity to update. |
+| **Opportunity value** | Optional | Stores the deal’s monetary value. |
+| **Status** | Optional | Sets the opportunity status. |
+| **Custom opportunity fields** | Optional | Imports additional deal information. |
+
+**Supported statuses:** Open, Won, Lost and Abandoned. If your previous CRM uses other names, convert them to these before importing.
+
+**Custom fields:** opportunity fields are different from contact fields. Create them for the **Opportunity** object before you start.
+
+## Import opportunities step by step
+
+<Steps>
+  <Step title="Start the import">
+    Go to **Opportunities**, click **Import** and choose **Opportunities** or **Contacts and opportunities**.
+  </Step>
+  <Step title="Upload the CSV">
+    Select or drag the file, confirm it loads correctly and review the initial warnings.
+  </Step>
+  <Step title="Choose the behavior">
+    Specify whether you’re creating new records or updating existing ones. To update, the CSV must include the correct **opportunity ID**.
+  </Step>
+  <Step title="Map the columns">
+    Match each column to its field in Chateea. Map the required ones first (contact ID, opportunity name and pipeline), then the optional ones: stage, opportunity ID, value, status and custom fields. If a column shouldn’t be imported, leave it unmapped and confirm **Don’t import data from unmapped columns**.
+  </Step>
+  <Step title="Decide what to do with empty cells">
+    When updating, turn on **Don’t update empty values** if you want an empty CSV cell to leave the existing value in Chateea untouched instead of erasing it.
+  </Step>
+  <Step title="Review and import">
+    Check the mapping, that required fields are mapped, the warnings, the empty-value setting and that unwanted columns are excluded. Then start the import.
+  </Step>
+</Steps>
+
+## Create or update: how Chateea decides
+
+**To create new opportunities**, include contact ID, opportunity name and pipeline. Add stage, status, value and custom fields if you need them. No opportunity ID is needed.
+
+**To update existing opportunities:**
+
+1. Include the **opportunity ID** in the CSV and map it.
+2. Map only the fields you want to update.
+3. Decide whether empty cells should overwrite current values.
+4. Run a test with a few rows first.
+
+<Warning>
+If the opportunity ID is missing or wrong, the importer may create a new opportunity instead of updating the one you meant.
+</Warning>
+
+## Import contacts and opportunities together
+
+Use this when the contacts don’t exist in Chateea yet. Each CSV row carries the contact’s data and its opportunity’s data:
+
+| Contact data | Opportunity data |
+| --- | --- |
+| First name | Opportunity name |
+| Last name | Pipeline |
+| Email | Stage |
+| Phone | Value |
+| Custom contact fields | Status |
+| | Custom opportunity fields |
+
+Select **Contacts and opportunities**, upload the file, map the contact columns to contact fields and the opportunity columns to opportunity fields, review both mappings and complete the import. The contact import requirements apply, such as valid identifying data and phone format.
+
+## Check results and fix errors
+
+1. Go to **Bulk actions** and find the import.
+2. Check its status and click **Show Stats**.
+3. If there are failures, open the **Error** tab and download the error log.
+4. Fix the failed rows in your CSV.
+5. Re-import only the corrected rows.
+
+<Tip>
+Don’t re-import the whole original file if only some rows failed: the ones already imported would create duplicate opportunities.
+</Tip>
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| The opportunity isn’t linked to the right contact | That the contact ID is correct and mapped as contact ID. |
+| A new opportunity was created instead of updating | That row’s opportunity ID. |
+| The pipeline isn’t accepted | That the pipeline exists in Chateea with that name. Create it before importing. |
+| The opportunity ended up in the wrong stage | That the stage exists within the specified pipeline. |
+| Existing data was erased | Whether **Don’t update empty values** was on when updating. |
+| A custom field is missing when mapping | That the field exists, belongs to the **Opportunity** object and not Contact, and that you map the column to the right field. |
+| Some rows imported and others didn’t | Open **Bulk actions → Show Stats → Error**, download the log, fix and re-import those rows. |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I import opportunities without importing contacts?">
+    Yes, if the contacts already exist in your account. Each opportunity must include a valid contact ID.
+  </Accordion>
+  <Accordion title="Do my pipelines and stages need to exist beforehand?">
+    Yes. Create pipelines and stages before importing. The pipeline value in the CSV must match an existing one and the stage must belong to that pipeline.
+  </Accordion>
+  <Accordion title="Can I import custom opportunity fields?">
+    Yes. Create them for the Opportunity object before you start and map the columns during the import.
+  </Accordion>
+  <Accordion title="Can I undo an import?">
+    Not in one click. Test with a small file first and check the mapping carefully.
+  </Accordion>
+  <Accordion title="Where do I see the rows that failed?">
+    In **Bulk actions**: find the import, click **Show Stats** and open the **Error** tab to download the log.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Import contacts from CSV" icon="file-import" href="/en/contactos/importar-contactos-desde-csv">
+    Requirements and steps to import contacts.
+  </Card>
+  <Card title="Opportunity custom fields" icon="list-check" href="/en/oportunidades/campos-personalizados-de-oportunidades">
+    Create the fields before importing.
+  </Card>
+</CardGroup>

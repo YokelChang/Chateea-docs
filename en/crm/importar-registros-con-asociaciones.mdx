@@ -1,0 +1,125 @@
+---
+title: "Import records with automatic associations"
+description: "Import custom object records from a CSV and have them associate themselves with contacts, companies, or other objects."
+icon: "link"
+---
+
+When you migrate data from another system, you don’t just need to import the records: you also have to link them to their contacts, companies, or opportunities. In Chateea you can do this automatically by combining custom object record import with the **Associate records** workflow action.
+
+For example, when importing pets you include the owner’s email in the CSV. Each time a pet is created, a workflow looks for the contact with that email and associates the pet with its owner. That way you avoid associating each record by hand.
+
+<Warning>
+Create and **publish** the workflow before you start the import. Records imported before it’s published won’t be associated.
+</Warning>
+
+## Before you start
+
+Make sure that:
+
+- The custom object and its fields already exist.
+- There’s an association between the custom object and the target object (for example, Pet and Contact).
+- The CSV has a value that identifies the target record.
+- The workflow is created and published.
+
+### Choose a good field for matching
+
+The object you import must have a field that can be compared with a field on the target record. The most recommended are:
+
+- Email
+- Phone
+- Customer ID
+- Account number
+- Source system ID
+
+Whenever you can, use a unique, stable identifier. Avoid using only the name, because several records can share it.
+
+### Association limits are respected
+
+The **Associate records** action respects the limits set on the association between the two objects. If you choose to associate all matching records, check that the limit allows the number of associations you expect.
+
+## How it works
+
+1. The CSV import creates a custom object record.
+2. The new record enters the object’s workflow.
+3. The **Associate records** action uses an imported value to find the matching record.
+4. The workflow creates the association with the label you chose.
+
+**Example:** a pets CSV includes Name: Milo, Species: Dog, Owner email: `alex@example.com`. The workflow looks for a contact whose **Email** equals the pet’s **Owner email**. Result: Milo is associated with Alex with the **Owner** label.
+
+## Step by step
+
+<Steps>
+  <Step title="Create the association">
+    Go to **Settings → Objects**, open the custom object, and go to **Associations**. Create the association with the target object. For example: object **Pet**, associated object **Contact**, label **Owner**.
+  </Step>
+  <Step title="Prepare the CSV">
+    Include the data to create the record and the value the workflow will use to find the associated record. For pets, for example: Name, Species, Breed, Date of birth, and Owner email. Create an **Owner email** field on the Pet object to map that column during import.
+  </Step>
+  <Step title="Create the workflow">
+    Go to **Automation → Workflows** and create a workflow based on the object you’re going to import. For the example:
+
+    1. Create a **Pet** workflow.
+    2. Add the **Pet created** trigger.
+    3. Add the **Associate records** action.
+    4. Under **Create association with**, choose **Contact**.
+    5. Add the matching filter: **Contact email** is **Owner email**.
+    6. Choose what to do if several records match.
+    7. Select the **Owner** association label.
+    8. Publish the workflow.
+  </Step>
+  <Step title="Import the records">
+    With the workflow published, open the custom object, click **Import**, upload the CSV, map the columns to the object’s fields, review the mapping, and start the import. You can follow progress in **Bulk Actions**.
+  </Step>
+  <Step title="Verify the associations">
+    When it finishes, open a few imported records, check their associated records, and confirm the right label was applied. For records that weren’t associated, check the workflow’s **execution logs**.
+  </Step>
+</Steps>
+
+### Use several filters
+
+If a single value isn’t reliable enough, add more than one filter. For example:
+
+- Contact email is Owner email
+- Contact phone is Owner phone
+
+With several filters, the target record must meet **all** the conditions.
+
+## Use cases
+
+| Records you import | Matching value | Associated with |
+| --- | --- | --- |
+| Policies | Policyholder email or ID | Contact |
+| Properties | Owner email or account number | Contact or company |
+| Vehicles | Customer ID | Contact |
+| Event registrations | Attendee email | Contact |
+| Assets | Company account number | Company |
+| Transactions | Email, phone, or customer ID | Contact |
+
+## Best practices
+
+- **Test with a small CSV first.** Check that the workflow creates the expected associations before importing everything.
+- **Use stable identifiers.** Email, phone, customer ID, account number, or external ID are better than names.
+- **Combine filters when needed** to reduce wrong matches.
+- **Check association limits** so they allow the number you’re going to create.
+- **Check both results:** the import and the workflow are separate processes.
+
+<Note>
+An import can finish successfully even if the workflow doesn’t find a matching record. That’s why it’s worth checking the workflow’s execution logs too.
+</Note>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Import custom object records" icon="file-import" href="/en/crm/importar-registros-de-objetos-personalizados">
+    Complete guide to importing from CSV.
+  </Card>
+  <Card title="Custom objects in workflows" icon="bolt" href="/en/crm/objetos-personalizados-en-flujos-de-trabajo">
+    Available triggers and actions.
+  </Card>
+  <Card title="Create and update records" icon="pen-to-square" href="/en/crm/crear-y-actualizar-registros-de-objetos">
+    Manage and associate records manually.
+  </Card>
+  <Card title="Unique fields" icon="fingerprint" href="/en/crm/campos-unicos-en-objetos-personalizados">
+    Use identifiers that don’t repeat.
+  </Card>
+</CardGroup>

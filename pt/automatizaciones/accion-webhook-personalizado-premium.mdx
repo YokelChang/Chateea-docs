@@ -1,0 +1,91 @@
+---
+title: "Ação: Webhook personalizado"
+description: "Envie dados dos seus fluxos para qualquer URL com o método, a autorização e os cabeçalhos que precisar."
+icon: "code"
+---
+
+A ação **Webhook personalizado** (Custom Webhook) envia dados do seu fluxo de trabalho para qualquer URL em tempo real. Com ela, você conecta a Chateea a outros aplicativos e serviços sem programar nem manter um servidor: pode escolher o método HTTP, a autorização, os cabeçalhos, os parâmetros de consulta e a estrutura exata dos dados enviados.
+
+<Note>
+  **Webhook personalizado** é uma ação premium: cada execução é descontada da carteira da sua conta. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios).
+</Note>
+
+## Para que serve
+
+- **Integrações precisas:** substitui a cópia manual de dados entre sistemas, que é lenta e sujeita a erros.
+- **Flexibilidade total:** você escolhe método, autorização, cabeçalhos e parâmetros para se adaptar ao que o outro aplicativo pede.
+- **Atualizações na hora:** a outra ferramenta recebe os dados assim que o contato chega à etapa.
+- **Cresce com você:** funciona igual com 10 ou com 10.000 contatos, desde que o servidor de destino aguente.
+
+É especialmente útil se você tem uma equipe de marketing, um desenvolvedor ou um fornecedor de sistemas que precisa levar os dados dos seus contatos para outras plataformas.
+
+## Configurar a ação
+
+<Steps>
+  <Step title="Adicione a ação">
+    Em **Automação → Fluxos de trabalho**, abra o fluxo, clique em **+** onde quer a ação e escolha **Webhook personalizado**.
+  </Step>
+  <Step title="Digite a URL">
+    Cole a URL de destino para a qual quer enviar os dados.
+  </Step>
+  <Step title="Escolha o método">
+    Selecione o método HTTP que o serviço de destino pede: **POST**, **GET**, **PUT** ou **DELETE**.
+  </Step>
+  <Step title="Escolha o tipo de autorização">
+    Selecione o método de autorização exigido pelo serviço de destino e preencha os dados (por exemplo, um token ou usuário e senha dessa API).
+  </Step>
+  <Step title="Adicione cabeçalhos e parâmetros (opcional)">
+    - **Cabeçalhos:** informações adicionais sobre a requisição, como credenciais, tipo de conteúdo ou controle de cache.
+    - **Parâmetros de consulta:** valores adicionados à URL para filtrar ou modificar a resposta do serviço.
+  </Step>
+  <Step title="Configure os dados enviados">
+    Monte o corpo da requisição com a estrutura que precisar. A caixa de texto sugere automaticamente todos os valores personalizados disponíveis, incluindo os dados que chegaram por um **Webhook de entrada**, para que o mapeamento seja mais rápido e sem erros.
+  </Step>
+  <Step title="Salve e teste">
+    Salve a ação e teste o fluxo com um contato de teste antes de publicá-lo.
+  </Step>
+</Steps>
+
+Exemplo de corpo de requisição:
+
+```json
+{
+  "nombre": "{{contact.first_name}}",
+  "correo": "{{contact.email}}",
+  "telefono": "{{contact.phone}}",
+  "origen": "Chateea"
+}
+```
+
+## Solução de problemas
+
+A ação depende de o serviço de destino responder corretamente:
+
+- **Se o serviço retornar um erro**, ele aparece na execução do fluxo do contato: a ação pode ser marcada como **Com falha** (e é ignorada) ou **repetida** com esperas cada vez maiores entre as tentativas.
+- **Respeite os limites do servidor de destino.** A ação é executada assim que cada contato chega à etapa. Se você adicionar muitos contatos ao fluxo de uma vez, o servidor pode atingir o limite de requisições e retornar erros. Adicione os contatos de forma escalonada se o destino tiver limites baixos.
+- **Revise o histórico de execução** do fluxo para ver a resposta do serviço e o motivo do erro.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Quais métodos HTTP posso usar?">
+    **POST**, **GET**, **PUT** e **DELETE**.
+  </Accordion>
+  <Accordion title="Posso enviar dados que chegaram por um webhook de entrada?">
+    Sim. Os valores do gatilho **Webhook de entrada** aparecem nas sugestões da caixa de dados, junto com os campos do contato e demais valores personalizados.
+  </Accordion>
+  <Accordion title="O que acontece se o serviço de destino estiver fora do ar?">
+    A ação receberá um erro e, conforme o caso, será marcada como com falha ou repetida. Revise o histórico de execução para ver os detalhes.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Gatilho: Webhook de entrada" icon="plug" href="/pt/automatizaciones/activador-premium-webhook-entrante">
+    Receba dados de outros aplicativos para iniciar seus fluxos.
+  </Card>
+  <Card title="Ação do Slack" icon="slack" href="/pt/automatizaciones/accion-workflow-premium-de-slack">
+    Envie avisos ao Slack a partir dos seus fluxos.
+  </Card>
+</CardGroup>

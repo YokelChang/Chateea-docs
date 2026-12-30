@@ -1,0 +1,153 @@
+---
+title: "Gatilho: Pagamento recebido"
+description: "Automatize confirmações, avisos e recuperação de pagamentos a cada pagamento aprovado ou recusado na sua conta."
+icon: "credit-card"
+---
+
+O gatilho **Pagamento recebido** (Payment Received) inicia um fluxo de trabalho sempre que entra um pagamento na sua conta da Chateea, venha de onde vier: compras únicas em funis ou sites, cobranças de assinaturas, faturas, links de pagamento por mensagem ou reservas de calendário. Com os filtros, você pode limitá-lo a um produto, uma origem ou um status específico (pagamento aprovado ou recusado) e automatizar confirmações, avisos à equipe ou a recuperação de pagamentos recusados.
+
+## Para que serve
+
+- **Confirmações automáticas:** envie ao cliente um e-mail ou mensagem assim que o pagamento for processado.
+- **Gestão de assinaturas:** atualize o status do cliente quando uma cobrança recorrente der certo ou falhar.
+- **Recuperar pagamentos recusados:** avise sua equipe ou inicie uma sequência de lembretes quando um pagamento não passar.
+- **Segmentar clientes:** adicione tags a quem compra muito ou com frequência para oferecer promoções.
+- **Acompanhar suas vendas:** registre cada pagamento para analisar produtos mais vendidos e tendências.
+- **Conectar sua contabilidade:** envie os dados do pagamento ao seu sistema contábil com um webhook.
+
+## Configurar o gatilho
+
+<Steps>
+  <Step title="Adicione o gatilho">
+    Em **Automação → Fluxos de trabalho**, abra ou crie um fluxo, clique em **Adicionar gatilho** e escolha **Pagamento recebido**.
+  </Step>
+  <Step title="Adicione filtros">
+    Clique em **Adicionar filtro** para escolher um filtro. Clique em **Adicionar filtro** novamente para incluir subfiltros que o refinem.
+  </Step>
+  <Step title="Salve e adicione ações">
+    Salve o gatilho, adicione as ações que quiser (mensagens, tags, notificações) e publique o fluxo.
+  </Step>
+</Steps>
+
+Por exemplo, para que o fluxo seja acionado só com compras feitas em um formulário de pedido de duas etapas: **Origem do pagamento** → **é** → **Funil / Site**, depois **Adicionar filtro** → **Suborigem** → **é** → **Formulário de pedido de duas etapas**.
+
+## Filtros disponíveis
+
+| Filtro | Opções | Subfiltro | Opções do subfiltro |
+| --- | --- | --- | --- |
+| **Origem do pagamento** | Fatura | Suborigem | Link de pagamento por mensagem (Text2Pay), fatura única, modelo recorrente |
+| | Funil / Site | Suborigem | Formulário de pedido de uma etapa, formulário de duas etapas, upsell |
+| | | Tipo de transação | Cliente presente ou primeira transação; cliente não presente ou transação de assinatura |
+| | Calendário | Calendário | Nomes dos seus calendários |
+| **Produto** | Produtos do seu catálogo | Preço | Preços do produto escolhido |
+| **Status do pagamento** | Aprovado, Recusado | | |
+
+Todos os filtros usam os operadores **é** e **não é**.
+
+### Tipos de transação
+
+- **Cliente presente ou primeira transação:** o cliente está na página pagando naquele momento. Inclui todas as compras únicas e o primeiro pagamento de uma assinatura.
+- **Cliente não presente ou transação de assinatura:** cobranças feitas em segundo plano depois que a assinatura é criada.
+
+Exemplo com período de teste: se um cliente contrata um produto recorrente com 14 dias de teste, o pagamento inicial de 0 na assinatura é uma transação com **cliente presente**. Quando o teste termina e a parcela é cobrada automaticamente, essa cobrança é uma transação com **cliente não presente**. Assim, você pode automatizar cada momento separadamente.
+
+## Condições Se/Então
+
+Depois de configurar o gatilho, você pode criar ramificações com a condição **Pagamento**:
+
+| Opção | Operadores | Valores |
+| --- | --- | --- |
+| **Produto** | é, não é | Produtos do seu catálogo |
+| **Funil / Site** | é, não é | Nomes dos seus funis ou sites |
+| **Calendário** | é, não é | Nomes dos seus calendários |
+| **Origem** | é, não é | Fatura, Funil, Site, Calendário |
+| **Status do pagamento** | é, não é | Aprovado, Recusado |
+| **Valor** | Igual a, diferente de, maior que, maior ou igual a, menor que, menor ou igual a, está vazio, não está vazio | Valor pago |
+
+## Valores personalizados do pagamento
+
+Com este gatilho, suas ações podem usar os dados do pagamento em e-mails, SMS, notificações internas e mais.
+
+### Pagamento
+
+| Dado | Variável |
+| --- | --- |
+| Origem | `{{payment.source}}` |
+| Símbolo da moeda | `{{payment.currency_symbol}}` |
+| Código da moeda | `{{payment.currency_code}}` |
+| Subtotal | `{{payment.sub_total_amount}}` |
+| Desconto | `{{payment.discount_amount}}` |
+| Código do cupom | `{{payment.coupon_code}}` |
+| Impostos | `{{payment.tax_amount}}` |
+| Total | `{{payment.total_amount}}` |
+| Data de criação | `{{payment.created_on}}` |
+| ID da transação | `{{payment.transaction_id}}` |
+| Status | `{{payment.payment_status}}` |
+| Gateway | `{{payment.gateway}}` |
+| Últimos 4 dígitos do cartão | `{{payment.card.last4}}` |
+| Bandeira do cartão | `{{payment.card.brand}}` |
+| Forma de pagamento | `{{payment.method}}` |
+
+### Cliente
+
+| Dado | Variável |
+| --- | --- |
+| ID | `{{payment.customer.id}}` |
+| Nome | `{{payment.customer.first_name}}` |
+| Sobrenome | `{{payment.customer.last_name}}` |
+| Nome completo | `{{payment.customer.name}}` |
+| E-mail | `{{payment.customer.email}}` |
+| Telefone | `{{payment.customer.phone}}` |
+| Endereço completo | `{{payment.customer.address}}` |
+| Cidade | `{{payment.customer.city}}` |
+| Estado | `{{payment.customer.state}}` |
+| País | `{{payment.customer.country}}` |
+| CEP | `{{payment.customer.postal_code}}` |
+
+### Fatura
+
+| Dado | Variável |
+| --- | --- |
+| Nome | `{{payment.invoice.name}}` |
+| Número | `{{payment.invoice.number}}` |
+| Data de emissão | `{{payment.invoice.issue_date}}` |
+| Data de vencimento | `{{payment.invoice.due_date}}` |
+| Link | `{{payment.invoice.url}}` |
+| Registrada por | `{{payment.invoice.recorded_by}}` |
+
+## Ideias de uso
+
+- **Cobrança de assinatura recusada:** filtre por **Status do pagamento: Recusado** e **Tipo de transação: cliente não presente** para enviar uma sequência de lembretes e avisar sua equipe.
+- **Boas-vindas a novos assinantes:** filtre por **cliente presente** e um produto recorrente para enviar o acesso e as instruções.
+- **Pagamentos por mensagem:** use a suborigem de link de pagamento por mensagem (Text2Pay) para confirmar e agradecer os pagamentos cobrados por SMS.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O que é o subfiltro de suborigem?">
+    Indica a origem exata do pagamento dentro de uma fonte. Por exemplo, um pagamento de um funil pode vir de um formulário de pedido de uma etapa, de um de duas etapas ou de um upsell.
+  </Accordion>
+  <Accordion title="Ele é acionado no primeiro pagamento e nas próximas cobranças de uma assinatura?">
+    Sim. É acionado quando o cliente paga no formulário de pedido e também a cada vez que a assinatura é cobrada em segundo plano.
+  </Accordion>
+  <Accordion title="Como configuro apenas para cobranças recorrentes aprovadas?">
+    Use **Origem do pagamento: Funil / Site**, **Tipo de transação: cliente não presente ou transação de assinatura** e **Status do pagamento: Aprovado**.
+  </Accordion>
+  <Accordion title="Ele também detecta pagamentos recusados?">
+    Sim. Sem filtros, o gatilho é acionado com pagamentos aprovados e recusados. Use o filtro **Status do pagamento** para ficar só com um dos dois.
+  </Accordion>
+  <Accordion title="Se eu filtrar por um produto, ele é acionado quando o produto é vendido em qualquer lugar?">
+    É acionado quando esse produto é vendido em funis, sites ou faturas. Combine com o filtro de status para distinguir compras aprovadas de recusadas.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Gatilho: Pedido enviado" icon="cart-shopping" href="/pt/automatizaciones/disparador-pedido-enviado">
+    Automatize confirmações e upsells após um pedido.
+  </Card>
+  <Card title="Crie e envie faturas" icon="file-invoice" href="/pt/primeros-pasos/crea-y-envia-facturas">
+    Cobre seus clientes com faturas.
+  </Card>
+</CardGroup>

@@ -1,0 +1,128 @@
+---
+title: "Action: Update contact field"
+description: "Write, clear, or calculate values in contact fields from a workflow, including date fields and dynamic values."
+icon: "pen-to-square"
+---
+
+The **Update contact field** action writes a new value to a standard or custom contact field, or clears a custom field, at the moment the workflow reaches that step. It’s the most common way to keep your contact data up to date to personalize messages, segment lists, pull reports, and make decisions in later workflow steps. All changes are recorded in the workflow’s **Execution history**.
+
+## Add the action
+
+<Steps>
+  <Step title="Open the workflow">
+    Go to **Automation → Workflows** and open or create a workflow.
+  </Step>
+  <Step title="Add the action">
+    Click **+** where you want the action and choose **Update contact field**.
+  </Step>
+  <Step title="Name it">
+    Use a descriptive name so you can easily recognize it on the canvas and in the execution history.
+  </Step>
+  <Step title="Choose the action type">
+    Select **Update field data** or **Clear field data**. Depending on your choice, you’ll see different options.
+  </Step>
+</Steps>
+
+## Action types
+
+| Type | What it does | Supported fields |
+| --- | --- | --- |
+| **Update field data** | Writes a new value that replaces the current one | Standard and custom |
+| **Clear field data** | Leaves the field empty | Custom only |
+
+### Update field data
+
+1. Select the contact field you want to change.
+2. Enter the value as a **fixed value** or choose a **dynamic value** (live data from the workflow or the contact).
+3. When the workflow reaches this step, the new value will replace the previous one.
+
+### Clear field data
+
+1. Choose **Clear field data** as the action type.
+2. Select one or more custom fields.
+3. When it runs, those fields are left empty.
+
+<Warning>
+  Clearing a field can change who enters your smart lists, how your filters work, and which branch a condition takes in other workflows. Check what depends on that field before publishing.
+</Warning>
+
+## Use dynamic values
+
+Dynamic values let you fill a field with the output of a previous workflow step or with another field already saved on the contact, without typing the value by hand. They’re calculated at run time for each contact.
+
+Field types that support dynamic values in this action:
+
+- **Numeric:** scores, counts.
+- **Selection / Drop-down list:** you don’t need the option ID (unlike If/Else conditions, where it’s required).
+- **Monetary:** totals, amounts.
+
+To use them:
+
+1. Choose **Update field data** and select the target field.
+2. In the value, switch to **Dynamic value**.
+3. Choose the output of a previous step or a saved contact field.
+4. Save and publish the workflow.
+
+For example: when a patient confirms an appointment, the workflow captures the confirmation type (“Follow-up” or “First visit”) and saves it in a custom contact field. That way the record is correct and the next message is the right one.
+
+## Date fields
+
+When the field you’re updating is a date field, you can choose from three options:
+
+| Option | What it saves |
+| --- | --- |
+| **Custom date** | A date from a custom value or field. Use one of the recommended formats: `MM-DD-YYYY` (for example, 12-21-2021) or `DD-MMM-YYYY` (for example, 21-OCT-2021) |
+| **Current date** | The date of the day the action runs |
+| **Specific date** | A particular date you pick on the calendar |
+
+<Tip>
+  The **Current date** option is very useful for recording milestones, such as “Last purchase date” or “Signup date”, and then using them in filters or date-based waits.
+</Tip>
+
+## Update several fields at once
+
+You can change several fields in the same action: click **Add field** to add more rows. If you prefer a clearer record, you can put what you update and what you clear in separate actions.
+
+## Formats and validation
+
+To avoid errors, the value must match the field type:
+
+| Field type | What to check |
+| --- | --- |
+| Text or number | Use the appropriate format |
+| Date | Use valid dates or date-type dynamic values |
+| Drop-down, checkboxes, or radio buttons | The value must match an existing option |
+| Email or phone | Use properly formatted values |
+
+The action doesn’t create new fields: the field must already exist in your account.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I update standard fields such as email or phone?">
+    Yes. **Update field data** works with standard and custom fields.
+  </Accordion>
+  <Accordion title="Can I clear a standard field?">
+    No. **Clear field data** only works with custom fields.
+  </Accordion>
+  <Accordion title="How are dynamic values different from variables?">
+    Variables (for example `{{contact.first_name}}`) still work, but dynamic values let you pick the output of previous steps or saved fields from a list, without typing or mapping them by hand.
+  </Accordion>
+  <Accordion title="What happens if I use the wrong format?">
+    The update may fail validation. Check the field type and look at the workflow’s execution history for details.
+  </Accordion>
+  <Accordion title="Does clearing a value affect my smart lists or workflows?">
+    Yes. It can change who belongs to a list and which path a condition takes.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="How workflows work" icon="diagram-project" href="/automatizaciones/introduccion">
+    Basic concepts of triggers and actions.
+  </Card>
+  <Card title="Action: Update custom value" icon="pen-to-square" href="/en/automatizaciones/accion-actualizar-valor-personalizado">
+    Change your account’s custom values from a workflow.
+  </Card>
+</CardGroup>

@@ -1,0 +1,83 @@
+---
+title: "Os dados do agendamento não aparecem nas suas mensagens"
+description: "O que fazer se o horário ou outros valores do agendamento saem vazios em e-mails, SMS ou lembretes."
+icon: "circle-question"
+---
+
+Os valores personalizados de agendamento, como `{{appointment.start_time}}`, permitem incluir a data, a hora, o local ou os links de um agendamento nos seus e-mails e SMS. Se eles aparecem vazios nas mensagens, se os lembretes não são enviados na hora certa ou se os links para adicionar o agendamento ao Google Calendar ou ao iCal/Outlook não funcionam, a causa quase sempre é a mesma: a mensagem não sabe de qual agendamento se trata.
+
+## Sintomas comuns
+
+- `{{appointment.start_time}}` ou outros valores de agendamento saem em branco no e-mail ou SMS.
+- O lembrete do agendamento não é enviado com base no horário de início.
+- Os links **Adicionar ao Google Calendar** ou **Adicionar ao iCal/Outlook** não funcionam em um e-mail de teste.
+
+## Por que acontece
+
+Os valores de agendamento são preenchidos com os dados de **um agendamento específico**. Para isso, a automação precisa ter sido iniciada por um evento de agendamento. Se o fluxo começa por outro motivo (por exemplo, uma mudança de etapa no pipeline), a Chateea não sabe qual agendamento usar e deixa os valores vazios.
+
+## Como resolver
+
+### Use um gatilho de agendamentos
+
+No fluxo de trabalho que envia a confirmação ou os lembretes, use como gatilho um destes:
+
+- **Status do agendamento** (Appointment Status): é ativado quando um agendamento é criado ou muda de status.
+- **Cliente reservou um agendamento** (Customer Booked Appointment): é ativado quando o cliente reserva pelo seu calendário.
+
+<Warning>
+  Evite gatilhos como **Mudança de etapa do pipeline** para mensagens que usam dados do agendamento. Mesmo que o contato tenha um agendamento, o fluxo não sabe a qual se referir.
+</Warning>
+
+### Teste com um agendamento real
+
+Um e-mail ou SMS de teste enviado pelo editor não está associado a nenhum agendamento, então os valores saem vazios e os links para adicionar ao calendário não funcionam. Para testar de verdade:
+
+<Steps>
+  <Step title="Reserve um agendamento de teste">
+    Abra o link do seu calendário e reserve um horário com um contato de teste (por exemplo, seu próprio e-mail e telefone).
+  </Step>
+  <Step title="Deixe o fluxo ser ativado">
+    A reserva ativa o gatilho de agendamentos e o fluxo envia a mensagem com os dados reais.
+  </Step>
+  <Step title="Revise a mensagem recebida">
+    Confira se a data, a hora, o local e os links aparecem corretamente.
+  </Step>
+</Steps>
+
+## Reagendar sem quebrar os lembretes
+
+- **Se você reagenda:** mude o horário do agendamento pelo calendário ou pela aba de agendamentos na ficha do contato, em vez de criar um novo. Se seus lembretes saem de um fluxo com o gatilho **Status do agendamento**, o contato entra novamente com o novo horário e os lembretes são recalculados.
+- **Se você quer que o cliente reagende:** inclua nos lembretes o link de reagendamento, que você encontra entre os valores personalizados de agendamento. O cliente escolhe um novo horário e os dados são atualizados sozinhos.
+
+<Tip>
+  Use o seletor de valores personalizados do editor de mensagens para inserir os valores de agendamento. Assim você evita erros de digitação em nomes como `{{appointment.start_time}}` ou `{{appointment.location}}`.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que o valor sai vazio se o contato tem um agendamento?">
+    Porque o valor depende do evento que iniciou o fluxo, não dos agendamentos que o contato tenha. Se o fluxo não começou com um gatilho de agendamentos, não há agendamento associado.
+  </Accordion>
+  <Accordion title="Posso testar os valores de agendamento com o botão de envio de teste?">
+    Não. O envio de teste não tem um agendamento associado. Reserve um agendamento real de teste para verificar os valores e os links.
+  </Accordion>
+  <Accordion title="Se eu adicionar um contato manualmente a um fluxo de lembretes, funciona?">
+    Só se o fluxo conseguir saber qual agendamento usar. O mais confiável é o contato entrar no fluxo pelo gatilho de agendamentos, ao criar ou reservar o agendamento.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Lembretes e faltas" icon="bell" href="/pt/calendarios/recordatorios">
+    Configure lembretes automáticos para seus agendamentos.
+  </Card>
+  <Card title="Valores personalizados em calendários" icon="code" href="/pt/calendarios/valores-personalizados-en-calendarios">
+    Insira dados da sua empresa nos calendários.
+  </Card>
+  <Card title="Política de cancelamento e reagendamento" icon="calendar-xmark" href="/pt/calendarios/politica-de-cancelacion-y-reprogramacion">
+    Defina quando seus clientes podem cancelar ou reagendar.
+  </Card>
+</CardGroup>

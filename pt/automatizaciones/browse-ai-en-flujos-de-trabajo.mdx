@@ -1,0 +1,124 @@
+---
+title: "Browse AI em fluxos de trabalho"
+description: "Execute robôs do Browse AI, recupere os dados extraídos e inicie fluxos quando uma tarefa terminar."
+icon: "globe"
+---
+
+O Browse AI é uma plataforma sem código para extrair e monitorar dados de sites. Funciona com **robôs** (extratores treinados para uma página); cada execução de um robô é uma **tarefa**, e uma **execução em massa** dispara várias tarefas do mesmo robô de uma vez. Ao conectá-lo aos seus fluxos de trabalho da Chateea, você pode reagir quando uma extração termina e também acionar robôs a partir de um fluxo e trazer os dados capturados.
+
+## Como funciona a integração
+
+- **Gatilho (do Browse AI para a Chateea):** **Nova tarefa concluída**, instantâneo, é ativado quando um robô termina uma tarefa.
+- **Ações (da Chateea para o Browse AI):** quatro ações para executar tarefas individuais ou em massa e recuperar os resultados.
+
+<Note>
+  O gatilho e as ações do Browse AI são **premium**: cada execução é descontada da carteira da sua conta. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios). O uso do Browse AI (créditos de robôs e tarefas) é cobrado pelo Browse AI na sua conta.
+</Note>
+
+## Conectar o Browse AI
+
+A conexão é feita com uma chave de API. Para gerá-la, entre no Browse AI, vá em **Settings → API Keys**, clique em **Create new API key**, dê um nome a ela (por exemplo, "Fluxos da Chateea") e copie o valor.
+
+<Steps>
+  <Step title="Adicione uma etapa do Browse AI">
+    Vá em **Automação → Fluxos de trabalho**, abra ou crie um fluxo e procure **Browse AI** na aba **Aplicativos**. Escolha qualquer gatilho ou ação.
+  </Step>
+  <Step title="Conecte sua conta">
+    Clique em **Conectar sua conta**, cole a chave de API e clique em **Salvar**. O painel mostrará **Conectado**.
+  </Step>
+</Steps>
+
+Você também pode conectar em **Configurações → Integrações**: procure **Browse AI**, clique em **Conectar**, cole a chave e salve.
+
+Se você conectar mais de uma conta do Browse AI, cada etapa mostra um seletor de **Conta conectada** para escolher com qual trabalhar. Se tiver apenas uma, ela é selecionada automaticamente.
+
+## Gatilho
+
+| Gatilho | Quando é ativado |
+| --- | --- |
+| **Nova tarefa concluída** | Quando um robô termina uma tarefa (por padrão, as concluídas com sucesso). Pode ser filtrado por robô e com condições adicionais. É instantâneo, é ativado segundos depois que a tarefa termina. |
+
+## Ações
+
+| Ação | Para que serve |
+| --- | --- |
+| **Executar tarefa** | Aciona um robô uma vez, com parâmetros de entrada opcionais. |
+| **Execução em massa de tarefas** | Coloca na fila várias execuções do mesmo robô, uma para cada linha de dados de entrada. |
+| **Obter tarefa** | Recupera uma tarefa pelo ID, com os dados capturados quando estiverem prontos. |
+| **Obter execução em massa** | Recupera uma execução em massa pelo ID, com os resultados de todas as tarefas. |
+
+## Exemplo: gatilho Nova tarefa concluída
+
+<Steps>
+  <Step title="Adicione o gatilho">
+    No fluxo, clique em **Adicionar gatilho**, entre em **Aplicativos**, procure **Browse AI** e escolha **Nova tarefa concluída**.
+  </Step>
+  <Step title="Configure">
+    Escolha a conta conectada, dê um nome claro (por exemplo, "Nova extração de página do concorrente") e, em **Filtros → Robô**, escolha o robô que você quer monitorar. Se um robô roda com muitas entradas diferentes, use os filtros adicionais para ficar somente com as que interessam (por status, valor capturado ou entrada).
+  </Step>
+  <Step title="Teste">
+    Clique em **Buscar novos registros**, escolha um em **Registros: selecionar referência de mapeamento** para fixar os campos capturados e clique em **Salvar gatilho**.
+  </Step>
+</Steps>
+
+Se nenhuma tarefa aparecer, execute o robô manualmente no Browse AI para gerar uma amostra e busque de novo.
+
+## Exemplo: ação Executar tarefa
+
+<Steps>
+  <Step title="Adicione a ação">
+    No fluxo, clique em **Adicionar**, entre em **Aplicativos**, escolha **Browse AI** e depois **Executar tarefa**. Se for a primeira vez, conecte sua conta com a chave de API.
+  </Step>
+  <Step title="Configure">
+    Dê um nome (por exemplo, "Extrair URL enviada pelo cliente"), escolha o **robô** e preencha os **parâmetros de entrada**. Cada robô define os seus (uma URL, uma busca etc.); você pode usar variáveis do fluxo, como a URL que chegou em um formulário.
+  </Step>
+  <Step title="Continue com o resultado">
+    **Executar tarefa** retorna um ID de tarefa. Você tem duas opções:
+    - **Esperar com um gatilho:** salve o ID no contato e encerre o fluxo. Outro fluxo com o gatilho **Nova tarefa concluída** retoma o processo quando a extração terminar.
+    - **Esperar com uma pausa:** se a extração costuma ser rápida, adicione uma **Espera** (por exemplo, 30 segundos) e depois **Obter tarefa** com o ID retornado.
+  </Step>
+  <Step title="Teste">
+    Clique em **Testar ação**, confirme no Browse AI que a tarefa aparece no histórico do robô, salve a ação e teste o fluxo completo antes de publicá-lo.
+  </Step>
+</Steps>
+
+## Exemplos de uso
+
+### Monitoramento da concorrência com avisos
+
+- **Gatilho:** Nova tarefa concluída (robô da página de preços de um concorrente).
+- **Ações:** condição sobre um campo capturado (preço, título ou status) e notificação interna se houve mudança.
+
+### Extração sob demanda de uma URL enviada por um cliente
+
+- **Fluxo 1:** Formulário enviado com uma URL, **Executar tarefa** com essa URL e salvar o ID da tarefa no contato.
+- **Fluxo 2:** Nova tarefa concluída, buscar o contato pelo ID da tarefa, atualizar os campos dele com os dados capturados e enviar o acompanhamento.
+
+### Enriquecimento de leads em massa
+
+Com uma lista de sites ou empresas, use **Execução em massa de tarefas** (uma tarefa por linha), espere terminar, recupere tudo com **Obter execução em massa** e atualize os campos personalizados de cada contato.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O gatilho é instantâneo?">
+    Sim. Funciona com webhook e é ativado segundos depois que o robô termina a tarefa.
+  </Accordion>
+  <Accordion title="Como consigo a chave de API do Browse AI?">
+    No Browse AI, vá em **Settings → API Keys**, clique em **Create new API key**, dê um nome e copie o valor. Cole-o na tela de conexão.
+  </Accordion>
+  <Accordion title="Posso usar robôs prontos?">
+    Sim. O Browse AI oferece centenas de robôs prontos para usar, além dos que você treinar.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Apify em fluxos de trabalho" icon="spider" href="/pt/automatizaciones/apify-en-flujos-de-trabajo">
+    Execute atores e tarefas de extração do Apify.
+  </Card>
+  <Card title="Testar ações de integrações" icon="flask" href="/automatizaciones/probar-acciones-de-integraciones">
+    Valide cada ação com dados reais antes de publicar.
+  </Card>
+</CardGroup>

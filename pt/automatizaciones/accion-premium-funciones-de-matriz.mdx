@@ -1,0 +1,168 @@
+---
+title: "Ação premium de funções de array"
+sidebarTitle: "Funções de array"
+description: "Guia completo da ação premium Funções de array e seus cinco tipos: Localizar, Filtrar, Localizar por índice, Itens de linha e Matemática."
+icon: "brackets-square"
+---
+
+A ação premium **Funções de array** (Array Functions) permite trabalhar com listas de dados (matrizes ou arrays) dentro de um fluxo de trabalho: buscar um elemento, filtrar a lista, pegar uma posição específica, reorganizar campos ou fazer cálculos.
+
+É muito útil em fluxos que recebem vários elementos de uma vez, como os produtos de um pedido, a resposta de um webhook com vários registros ou qualquer estrutura que retorne mais de um objeto. Se você só precisa de uma visão rápida, consulte a [versão resumida](/pt/automatizaciones/accion-premium-funciones-de-matriz-resumen).
+
+## Como adicionar a ação
+
+<Steps>
+  <Step title="Adicione a ação">
+    No seu fluxo de trabalho, clique em **+** para adicionar uma ação. Busque **Funções de array** ou role até encontrá-la na lista de ações. Ela é identificada como ação premium.
+  </Step>
+  <Step title="Escolha o tipo de ação">
+    No menu suspenso **Tipo de ação** (Action Type), selecione uma das cinco opções explicadas abaixo.
+  </Step>
+</Steps>
+
+## Tipos de ação
+
+| Tipo de ação | O que retorna | Quando usar |
+| --- | --- | --- |
+| **Localizar** (Find) | O objeto que corresponde ao par chave-valor indicado | Verificar se um produto específico faz parte do pedido |
+| **Localizar por índice** (Find by index) | O objeto que ocupa a posição indicada no array | Pegar sempre o primeiro item do carrinho (índice 0) |
+| **Filtrar** (Filter) | Um array com todos os objetos que correspondem à chave-valor | Ficar apenas com os produtos de uma categoria antes de enviá-los por webhook |
+| **Itens de linha** (Line Items) | Um array novo reconstruído com chaves personalizadas | Adaptar a estrutura à esperada por um sistema externo ou pelo carrinho do criador de e-mails |
+| **Matemática** (Math Functions) | Cálculos sobre o array: soma, mínimo, máximo, média e contagem | Calcular o subtotal ou a quantidade total de itens do carrinho |
+
+**Exemplo:** para saber quantas unidades há em um pedido, use **Matemática** com a operação **Soma** na chave `quantity`. Para saber se um produto específico está no pedido, use **Localizar**.
+
+### De onde vêm os arrays
+
+Em **Selecionar campo** (Select Field) aparecem todos os campos do tipo array disponíveis no fluxo. Eles vêm de:
+
+- os gatilhos do **Shopify**,
+- o gatilho de **webhook de entrada**,
+- as respostas das ações de **webhook personalizado**.
+
+## Localizar
+
+Encontra, dentro de uma lista de objetos, aquele que corresponde a um ou vários pares chave-valor e o retorna completo.
+
+Neste exemplo, usa-se o gatilho de **pedido realizado do Shopify** para verificar se o produto com ID `zGhad23wfadfa` faz parte dos itens do pedido.
+
+<Steps>
+  <Step title="Selecione o campo de array">
+    Em **Selecionar campo**, abra o grupo **Shopify** e escolha **Itens de linha** (Line Items).
+  </Step>
+  <Step title="Defina o filtro">
+    No bloco **Filtros**, escolha a chave (**Key**) e digite o valor (**Value**). Por exemplo, chave `id` e valor `zGhad23wfadfa`.
+  </Step>
+  <Step title="Adicione mais condições (opcional)">
+    Se precisar refinar a busca, clique em **Adicionar outro item** (Add another item) e inclua outro par chave-valor.
+  </Step>
+</Steps>
+
+Estas são as chaves disponíveis nos itens de linha do Shopify:
+
+| Chave | O que contém |
+| --- | --- |
+| `id` | Identificador do produto na linha |
+| `title` | Nome do produto |
+| `price` | Preço unitário |
+| `quantity` | Quantidade pedida desse produto |
+| `image` | Imagem do produto |
+| `line_price` | Valor total da linha (preço vezes quantidade) |
+
+Com a chave `id` e o valor `zGhad23wfadfa`, a ação retorna o objeto completo desse produto, com `title`, `price`, `quantity` e as demais chaves.
+
+A partir daí, você pode usar esses dados como valores em e-mails, SMS, condições **Se/Senão** (if/else) e outras ações. No menu de valores personalizados, eles aparecem no grupo **Funções de array**, com o número da etapa que os gerou (por exemplo, `#2 Array Functions`).
+
+## Filtrar
+
+Filtra o array e retorna uma lista nova apenas com os objetos que atendem aos pares chave-valor indicados.
+
+**Caso de uso:** filtrar os produtos de um pedido por grupo e enviar apenas esses por um **webhook personalizado**.
+
+<Steps>
+  <Step title="Selecione o campo de array">
+    Em **Selecionar campo**, escolha por exemplo **Shopify → Itens de linha**.
+  </Step>
+  <Step title="Escolha a chave">
+    Selecione a chave pela qual quer filtrar. Você verá a lista de chaves do campo escolhido.
+  </Step>
+  <Step title="Digite o valor">
+    Pode ser um valor fixo ou uma variável, como `{{user.name}}`.
+  </Step>
+  <Step title="Adicione mais condições (opcional)">
+    Inclua outros pares chave-valor se precisar de um filtro mais preciso.
+  </Step>
+</Steps>
+
+<Tip>
+  A diferença para **Localizar**: **Localizar** retorna **um** objeto e **Filtrar** retorna **um array** com todos os objetos que atendem à condição.
+</Tip>
+
+## Localizar por índice
+
+Retorna o objeto que está em uma posição específica do array.
+
+1. Em **Selecionar campo**, escolha por exemplo **Shopify → Itens de linha**.
+2. Digite em **Índice** (Index) a posição que quer recuperar.
+
+<Warning>
+  Os índices começam em **0**: o primeiro elemento é o índice `0`, o segundo é o `1`, e assim por diante. Se o índice não existir no array, nenhum objeto é retornado.
+</Warning>
+
+## Itens de linha
+
+Reconstrói o array com **chaves personalizadas**, para que tenha a estrutura que outro sistema precisa.
+
+**Casos de uso:**
+
+- Ajustar a estrutura antes de enviá-la por um webhook personalizado.
+- Preparar o array antes de salvá-lo no Google Sheets com a ação **Criar linhas**.
+- Adaptá-lo à estrutura do bloco de carrinho de compras do criador de e-mails.
+
+<Steps>
+  <Step title="Selecione o campo de array">
+    Em **Selecionar campo**, escolha por exemplo **Shopify → Itens de linha**.
+  </Step>
+  <Step title="Defina as chaves personalizadas">
+    No bloco **Campos** (Fields), digite o nome da nova chave em **Chave** (Key) e escolha em **Valor** (Value) o dado de origem.
+  </Step>
+  <Step title="Adicione mais pares (opcional)">
+    Inclua quantos pares chave-valor a estrutura de destino precisar.
+  </Step>
+</Steps>
+
+Exemplo de reconstrução:
+
+| Chave personalizada | Valor de origem | Resultado |
+| --- | --- | --- |
+| `product_id` | `id` | O novo array mostra o identificador com o nome que o sistema de destino espera |
+
+Se o sistema externo espera receber `product_id` e não `id`, essa ação faz a conversão sem que você precise mudar nada na origem.
+
+## Matemática
+
+Calcula soma, mínimo, máximo, média e contagem sobre uma chave do array.
+
+**Caso de uso:** calcular o subtotal do pedido, as linhas do carrinho ou o total de itens.
+
+<Steps>
+  <Step title="Selecione o campo de array">
+    Em **Selecionar campo**, escolha por exemplo **Shopify → Itens de linha**.
+  </Step>
+  <Step title="Escolha a chave">
+    Selecione a chave sobre a qual o cálculo será feito, por exemplo `quantity`.
+  </Step>
+  <Step title="Marque as operações">
+    No bloco **Operações** (Operations), marque ou desmarque as que precisar.
+  </Step>
+</Steps>
+
+| Operação | O que retorna | Exemplo sobre `quantity` |
+| --- | --- | --- |
+| **Soma** (Sum) | A soma de todos os valores da chave | Total de unidades do pedido |
+| **Mínimo** (Min) | O menor valor | A linha com menos unidades |
+| **Máximo** (Max) | O maior valor | A linha com mais unidades |
+| **Média** (Average) | A média dos valores | Média de unidades por linha |
+| **Contagem** (Count) | A quantidade de elementos | Número de linhas diferentes do carrinho |
+
+**Exemplo:** em um pedido com 3 linhas de 2, 1 e 5 unidades, **Soma** retorna 8, **Mínimo** 1, **Máximo** 5, **Média** 2,67 e **Contagem** 3.

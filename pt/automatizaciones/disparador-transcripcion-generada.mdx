@@ -1,0 +1,93 @@
+---
+title: "Gatilho: Transcrição gerada"
+description: "Inicie fluxos assim que uma ligação da IA de voz, da URA ou do seu telefone da Chateea for transcrita."
+icon: "file-lines"
+---
+
+O gatilho **Transcrição gerada** (Transcript Generated) inicia um fluxo de trabalho assim que a transcrição de uma ligação fica disponível. Funciona com ligações da **IA de voz**, da **URA (IVR)** e do **sistema de telefonia da Chateea**, e permite automatizar acompanhamentos, atualizar o CRM, criar tarefas ou aproveitar o que foi dito na conversa sem trabalho manual.
+
+## Como funciona
+
+Quando a Chateea termina de transcrever uma ligação gravada, o gatilho é acionado e envia ao fluxo um conjunto de dados da ligação: a transcrição completa, a duração, a direção (recebida ou efetuada), a localização de quem liga, os horários da ligação e o usuário, entre outros. Com esses dados, você pode disparar ações logo depois de desligar.
+
+| Tipo de ligação | Requisito de transcrição |
+| --- | --- |
+| IA de voz | Ativada por padrão. |
+| Ligações do sistema de telefonia da Chateea | Você precisa ativar a transcrição nas configurações de telefone. |
+| URA (IVR) | Você precisa ativar a transcrição nas configurações da URA. |
+
+### Transcrição e resumo traduzidos
+
+Se o seu agente de IA de voz estiver com a tradução ativada, os fluxos iniciados depois da ligação também recebem a **transcrição traduzida** e o **resumo traduzido**. Use-os para enviar notificações internas no seu idioma, gerar acompanhamentos localizados ou salvar resultados padronizados no CRM. Se a tradução não estiver ativada, o fluxo usa a transcrição e o resumo originais.
+
+## Benefícios
+
+- **Acompanhamento imediato:** dispare ações segundos depois do fim da ligação.
+- **Personalização com IA:** passe a transcrição a ações de IA (por exemplo, o tomador de decisões com IA) para decidir o próximo passo conforme a intenção, o sentimento ou frases-chave.
+- **Dados úteis no CRM:** salve intenção de compra, objeções ou palavras-chave na ficha do contato.
+- **Lógica precisa:** use a duração, a direção, a localização e o usuário da ligação como condições.
+- **Menos trabalho administrativo:** sua equipe se concentra em conversar, não em tomar notas.
+
+## Como configurar
+
+<Steps>
+  <Step title="Crie ou abra um fluxo">
+    Vá em **Automação → Fluxos de trabalho** e clique em **Criar fluxo de trabalho**. Comece do zero ou abra um fluxo existente.
+  </Step>
+  <Step title="Adicione o gatilho">
+    Clique em **Adicionar gatilho** e escolha **Transcrição gerada**.
+  </Step>
+  <Step title="Ative a transcrição">
+    Para a IA de voz, ela já está ativa. Para ligações comuns ou da URA, use o link que aparece dentro da configuração do gatilho para ir às configurações de telefone ou da URA e ativá-la. Se a transcrição não estiver ativa, o gatilho mostrará um aviso para você fazer isso.
+  </Step>
+  <Step title="Aplique filtros">
+    Defina quando o fluxo deve ser acionado:
+    - **Tipo de ligação:** IA de voz, URA ou ligações comuns.
+    - **Direção da ligação** (opcional): recebida ou efetuada.
+    - **Duração da ligação** (opcional): por exemplo, mais de 30 segundos para descartar ligações curtas ou incompletas.
+  </Step>
+  <Step title="Salve e publique">
+    Clique em **Salvar gatilho**, adicione as ações de que precisar e mude o fluxo de **Rascunho** para **Publicado**.
+  </Step>
+</Steps>
+
+## Ideias de uso
+
+- Enviar um resumo da ligação por e-mail ao vendedor responsável.
+- Criar uma tarefa de acompanhamento se a transcrição mencionar “orçamento” ou “cotação”.
+- Salvar objeções frequentes em um campo personalizado para analisar depois.
+- Mover a oportunidade de etapa quando o cliente confirmar interesse.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O que acontece se a transcrição falhar ou o áudio estiver incompleto?">
+    Se a ligação não puder ser transcrita (por exemplo, por má qualidade de áudio ou um trecho de gravação faltando), o gatilho não é acionado: ele só dispara quando uma transcrição gerada é confirmada. Se a transcrição for parcial, o fluxo é executado normalmente, mas os trechos que faltam aparecem em branco no valor personalizado da transcrição completa.
+  </Accordion>
+  <Accordion title="Vários fluxos podem usar a mesma transcrição?">
+    Sim. O mesmo evento pode iniciar vários fluxos se cada um tiver suas próprias condições. Evite filtros que se sobreponham sem necessidade para não enviar, por exemplo, e-mails duplicados.
+  </Accordion>
+  <Accordion title="Como as transcrições são armazenadas e protegidas?">
+    São armazenadas com segurança na Chateea e associadas apenas à ficha do contato correspondente. O acesso depende das permissões de cada usuário. A transcrição não é compartilhada fora da Chateea, a menos que você a envie por uma ação do fluxo, como um e-mail ou um webhook.
+  </Accordion>
+  <Accordion title="Funciona com ligações importadas ou de sistemas externos?">
+    Não. Só funciona com ligações gravadas e transcritas dentro da Chateea. Registros de ligações importados ou transcrições de sistemas externos não acionam este gatilho.
+  </Accordion>
+  <Accordion title="O que acontece se um contato tiver várias transcrições seguidas?">
+    Cada ligação gera seu próprio evento, e eles são processados em ordem cronológica, um após o outro. Assim, as ações (como adicionar tags ou atualizar campos) são executadas de forma consistente.
+  </Accordion>
+  <Accordion title="Há um limite de tamanho para a transcrição?">
+    Sim. Se você salvar a transcrição em um campo personalizado, o limite é de **16 KB**. Para conversas longas, salve-a em uma nota ou envie como arquivo por um webhook para evitar cortes. O fluxo pode usar a transcrição completa mesmo que você não a salve em um campo.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Tradução de transcrições na IA de voz" icon="language" href="/ia/traduccion-transcripcion-ia-de-voz">
+    Receba transcrições e resumos traduzidos.
+  </Card>
+  <Card title="Ações durante e depois da ligação" icon="phone" href="/ia/acciones-durante-y-despues-de-la-llamada">
+    Automatize o que acontece em cada ligação da IA de voz.
+  </Card>
+</CardGroup>

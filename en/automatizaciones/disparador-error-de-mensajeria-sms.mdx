@@ -1,0 +1,83 @@
+---
+title: "Trigger: SMS messaging error"
+description: "Start a workflow when an SMS isn't delivered and react based on the error code to clean up your list."
+icon: "triangle-exclamation"
+---
+
+The **Messaging Error - SMS** trigger starts a workflow every time an SMS ends up undelivered and returns an error code. Use it to react automatically to invalid numbers, landlines, unsubscribed numbers, or registration problems, clean up your contact list, and improve your campaigns' delivery rate.
+
+## How to set it up
+
+<Steps>
+  <Step title="Add the trigger">
+    In your workflow, click **Add trigger** and choose **Messaging Error - SMS** from the list.
+  </Step>
+  <Step title="Name it">
+    Enter a descriptive name so you can identify it easily within the workflow, for example “SMS bounced due to invalid number”.
+  </Step>
+  <Step title="Filter by error code (optional)">
+    Add the **Error code is** filter and choose one or more codes from the table below. If you don't add filters, the trigger will fire on any of them.
+  </Step>
+  <Step title="Save and add actions">
+    Save the trigger and add the actions you want to run: tag, update a field, create a task, mark the contact as Do Not Disturb, and so on.
+  </Step>
+</Steps>
+
+## Available error codes
+
+| Code | What it means |
+| --- | --- |
+| 30007 | Blocked by the carrier (content violation or filtering) |
+| 30034 | A2P registration pending on the sending number |
+| 30032 | Toll-free number not verified |
+| 30005 | Inactive user or the number doesn't exist |
+| 30003 | Number unreachable or out of service |
+| 30004 | The recipient doesn't want SMS or has Do Not Disturb on |
+| 30006 | Landline or a number that can't receive SMS |
+| 30023 | A2P 10DLC in the US: daily message limit reached |
+| 21408 | SMS sending not enabled for that region |
+| 30008 | Unknown error |
+| 21606 | Invalid sending (“From”) number |
+| 21211 | Invalid destination (“To”) number |
+| 21614 | The destination number isn't a valid mobile |
+| 21610 | The contact replied STOP (unsubscribed) |
+| 30011 | MMS not supported by the recipient's number or region |
+| 30033 | A2P campaign suspended or deleted |
+| 21661 | The sending number doesn't support SMS |
+| 21635 | The destination number can't be a landline |
+| 30037 | Outbound messaging disabled |
+| 30002 | Account suspended |
+
+## Example: clean up your list after a campaign
+
+Imagine you send an SMS campaign to promote a new product. You want to set aside the contacts who probably won't get the next message either, or mark them to try again later.
+
+1. **Trigger:** Messaging Error - SMS.
+2. **Name:** “SMS error in campaign”.
+3. **Filter:** Error code is **30007: Blocked by the carrier**.
+4. **Action:** add a tag such as `sms-filtrado` to review the content or retry later through another channel.
+
+If you need to handle each error differently, leave the trigger unfiltered and add an **If/Else** action that splits the path by code. For example:
+
+- **21610 (STOP):** don't send SMS again and respect the opt-out.
+- **30005, 21211, 21614:** mark the number as invalid and ask for other contact details by email.
+- **30006, 21635 (landline):** tag the contact to call them instead of texting.
+- **30034, 30033, 30032:** notify your team to check the A2P registration or number verification.
+
+<Tip>
+  Combine this trigger with a smart list of tagged contacts to regularly review problem numbers and keep your database clean. A clean list improves your sending reputation.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What happens if I don't add any filter?">
+    The trigger fires on any undelivered SMS that returns one of the codes in the table. Use filters to keep only the errors you care about.
+  </Accordion>
+  <Accordion title="Can I choose several codes in the same trigger?">
+    Yes. You can add several codes in the filter or create separate triggers if you want different actions for each one.
+  </Accordion>
+  <Accordion title="What do I do if I get many A2P registration errors?">
+    Check the status of your A2P 10DLC registration or your toll-free number verification. If you have questions, write to Chateea support at **soporte@mail.chateea.com**.
+  </Accordion>
+</AccordionGroup>

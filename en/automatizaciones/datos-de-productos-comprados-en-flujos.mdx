@@ -1,0 +1,142 @@
+---
+title: "Use purchased products in your workflows"
+description: "Extract and format an order's products in your workflows with the list formatter or with pluck and join."
+icon: "cart-shopping"
+---
+
+When a customer places an order, the product information reaches the workflow as a **list** (one product for each item purchased). To use that data in a message, a Google Sheets spreadsheet or another platform, you need to turn it into text. Chateea gives you two ways to do it: the list formatter in the custom value picker and the `pluck` and `join` helpers.
+
+## When you need it
+
+- Log in Google Sheets which products each customer bought.
+- Send your team an internal alert with the order details.
+- Send the products to an external system with a webhook.
+- Personalize a thank-you email with the names of what was bought.
+
+It works with any trigger that brings a list of data, for example **Order Submitted**, **Payment received** or **Inbound webhook**.
+
+## Option 1: format the list from the custom value picker
+
+It's the simplest way and doesn't require writing expressions.
+
+<Steps>
+<Step title="Open the custom value picker">
+In a supported text field of your action (for example, an email body or a Google Sheets column), open the **Custom values** picker.
+</Step>
+<Step title="Choose the list">
+Select the list-type value, such as the order items.
+</Step>
+<Step title="Choose the field to extract">
+Specify which piece of data to take from each item, for example the product title.
+</Step>
+<Step title="Choose the format">
+Select how values will be shown: **comma-separated**, **bulleted list**, **numbered list** or with a **custom separator**.
+</Step>
+<Step title="Set a fallback text (optional)">
+Define what to show if the list arrives empty.
+</Step>
+<Step title="Review and insert">
+Check the result in the preview and click **Insert** to add it at the cursor position.
+</Step>
+</Steps>
+
+## Option 2: use the pluck and join helpers
+
+If you need more control, you can write the expressions by hand:
+
+- `pluck` extracts a specific field from each item in the list (for example, each product's title).
+- `join` joins those values into a single text with the separator you choose.
+
+Extract the titles of the order's products:
+
+```text
+{{ pluck order.line_items "title" }}
+```
+
+Join the titles into a single comma-separated text:
+
+```text
+{{ join (pluck order.line_items "title") ", " }}
+```
+
+If your trigger is a payment one, the list is called `payment.line_items`:
+
+```text
+{{ pluck payment.line_items "title" }}
+{{ pluck payment.line_items "line_subtotal" }}
+{{ pluck payment.line_items "meta.product_id" }}
+```
+
+To extract another piece of data, change the field name in quotes.
+
+### Fields available on each item
+
+| Field | What it contains |
+| --- | --- |
+| `title` | Product name |
+| `image` | Product image |
+| `price` | Unit price |
+| `quantity` | Quantity purchased |
+| `line_subtotal` | Line subtotal |
+| `line_discount` | Discount applied to the line |
+| `line_price` | Total line price |
+| `meta.product_id` | Product ID |
+| `meta.price_id` | Price ID |
+| `meta.order_id` or `meta.invoice_id` | Order or invoice ID |
+
+## Example: log orders in Google Sheets
+
+You want to save each order's name, email and products in a spreadsheet.
+
+<Steps>
+<Step title="Add the trigger">
+Use the **Order Submitted** trigger.
+</Step>
+<Step title="Add the Google Sheets action">
+Choose **Create row in Google Sheets** and connect your spreadsheet.
+</Step>
+<Step title="Map the columns">
+- **Name:** `{{ contact.first_name }}`
+- **Email:** `{{ contact.email }}`
+- **Products:** `{{ join (pluck order.line_items "title") ", " }}`
+</Step>
+<Step title="Test and publish">
+Place a test order and confirm the row appears correctly before publishing the workflow.
+</Step>
+</Steps>
+
+Result in the spreadsheet:
+
+| Name | Email | Products |
+| --- | --- | --- |
+| Ana | ana@ejemplo.com | Basic course, Sales template |
+| Luis | luis@ejemplo.com | Consulting session |
+
+<Tip>
+Before publishing, always test with a real test order or by sending sample data to the webhook. That way you confirm the list name (`order` or `payment`) and the fields are right for your trigger.
+</Tip>
+
+## FAQ
+
+<AccordionGroup>
+<Accordion title="Can I still use pluck and join if the formatter exists?">
+Yes. Both options coexist. The formatter is faster for showing the list as text, and `pluck` and `join` give you full control over the expression.
+</Accordion>
+<Accordion title="Does it work with data from an inbound webhook?">
+Yes, as long as the webhook sends a list. Use the list and field names exactly as they arrive in the webhook data.
+</Accordion>
+<Accordion title="What if the order has only one product?">
+The result will be just that product, with no separators.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Multiple rows in Google Sheets" icon="table" href="/en/automatizaciones/google-sheets-varias-filas">
+Create or update several rows at once from a workflow.
+</Card>
+<Card title="List of triggers" icon="bolt" href="/automatizaciones/lista-de-disparadores">
+Find the order and payment triggers.
+</Card>
+</CardGroup>

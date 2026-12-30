@@ -1,0 +1,155 @@
+---
+title: "Gatilhos e ações do ClickUp em fluxos"
+description: "Conecte o ClickUp para criar tarefas, listas, espaços e documentos a partir dos seus fluxos e iniciar fluxos com eventos do ClickUp."
+icon: "list-check"
+---
+
+A integração nativa com o **ClickUp** conecta seus fluxos de trabalho ao seu gerenciador de projetos sem ferramentas intermediárias. Os **gatilhos** escutam o que acontece no ClickUp (uma tarefa nova, uma mudança de status) para iniciar fluxos na Chateea, e as **ações** criam ou atualizam tarefas, espaços, listas e documentos no ClickUp a partir dos seus fluxos. Assim, seu CRM e a execução dos seus projetos ficam sempre sincronizados.
+
+## O que você ganha
+
+- **Sem digitação dupla:** os dados de clientes e projetos passam sozinhos entre a Chateea e o ClickUp.
+- **Inícios mais rápidos:** espaços, pastas, listas e tarefas são criados assim que um negócio chega à etapa-chave.
+- **Documentos com IA:** gere conteúdo com as etapas de IA dos seus fluxos e salve direto no ClickUp Docs.
+- **Repasses mais claros:** os comentários e status ficam onde sua equipe trabalha.
+- **Menos ferramentas:** substitua webhooks e conectores externos por etapas nativas que você pode auditar.
+
+## Antes de começar
+
+- Você precisa de acesso a **Fluxos de trabalho** e **Integrações** na sua conta da Chateea.
+- O usuário do ClickUp que você conectar precisa ter permissão para criar e editar itens no espaço de trabalho. As ações respeitam as permissões do ClickUp.
+- Os gatilhos e ações do ClickUp são **premium** e cobrados por execução. Consulte [Ações premium e planos de execuções](/pt/automatizaciones/acciones-premium-y-planes-de-ejecuciones).
+
+## Conectar sua conta do ClickUp
+
+A conexão usa a autorização oficial do ClickUp (OAuth).
+
+- **A partir de um fluxo:** adicione qualquer gatilho ou ação do ClickUp. Se não estiver conectado, clique em **Conectar agora**, entre no ClickUp e aprove o acesso. Se já estiver, os campos carregam na hora.
+- **A partir das configurações:** vá em **Configurações → Integrações → ClickUp → Conectar**.
+
+## Gatilhos (do ClickUp para a Chateea)
+
+São ativados quando o ClickUp envia um evento. Use filtros para limitá-los a um espaço de trabalho ou lista e evitar ruído.
+
+| Gatilho | É ativado quando |
+| --- | --- |
+| **Nova tarefa** | Uma tarefa é criada. |
+| **Alterações em uma tarefa** | Uma tarefa é atualizada (status, data de vencimento etc.). |
+| **Nova lista** | Uma lista é criada. |
+| **Nova pasta** | Uma pasta é criada. |
+| **Novo comentário em uma tarefa** | Alguém comenta em uma tarefa. |
+| **Novo anexo em uma tarefa** | Um arquivo é adicionado a uma tarefa. |
+| **Nova reação em uma mensagem do chat** | Alguém reage a uma mensagem de um canal público. |
+| **Nova reação em um comentário** | Alguém reage ao comentário de uma tarefa. |
+| **Novo registro de tempo** | Tempo é registrado em uma tarefa. |
+
+## Ações (da Chateea para o ClickUp)
+
+| Ação | Para que serve |
+| --- | --- |
+| **Criar tarefa** | Cria uma tarefa com nome, data de vencimento, responsável etc. |
+| **Atualizar tarefa** | Altera status, data de vencimento ou prioridade. |
+| **Arquivar ou excluir tarefa** | Arquiva a tarefa ou a exclui permanentemente. |
+| **Criar espaço** | Cria um espaço de trabalho. |
+| **Criar pasta** | Adiciona uma pasta para organizar listas. |
+| **Criar lista** | Cria uma lista de tarefas. |
+| **Publicar comentário em tarefa** | Adiciona um comentário a uma tarefa. |
+| **Publicar anexo** | Envia arquivos para uma tarefa. |
+| **Criar documento** | Cria um documento no ClickUp. |
+| **Editar página de documento** | Atualiza uma página existente. |
+| **Criar página de documento** | Adiciona uma página a um documento. |
+| **Buscar tarefa por ID** | Localiza uma tarefa pelo ID. |
+| **Buscar documentos** | Busca documentos. |
+| **Buscar campos personalizados** | Localiza um campo personalizado. |
+| **Buscar todas as tarefas** | Retorna as tarefas de um espaço ou lista. |
+| **Buscar usuário por nome ou e-mail** | Localiza um usuário do ClickUp. |
+
+## Como configurar
+
+<Steps>
+  <Step title="Abra um fluxo">
+    Vá em **Automação → Fluxos de trabalho** e crie um fluxo novo ou abra um existente.
+  </Step>
+  <Step title="Conecte o ClickUp">
+    Adicione uma etapa do ClickUp e clique em **Conectar agora**, ou conecte em **Configurações → Integrações**.
+  </Step>
+  <Step title="Escolha a direção">
+    - **Do ClickUp para a Chateea:** adicione um gatilho do ClickUp (por exemplo, **Nova tarefa** ou **Alterações em uma tarefa**) para iniciar o fluxo.
+    - **Da Chateea para o ClickUp:** adicione uma ação do ClickUp (por exemplo, **Criar tarefa**, **Criar lista** ou **Criar documento**), escolha o espaço ou a lista de destino e mapeie os campos com dados do contato, da oportunidade ou do formulário.
+  </Step>
+  <Step title="Organize e proteja o fluxo">
+    - Use condições **Se/Senão** para separar por etapa do pipeline, tipo de serviço ou tag.
+    - Adicione esperas quando um item precisa existir antes da próxima etapa (por exemplo, depois de **Criar lista** e antes de criar tarefas nela).
+    - Se você criar muitos itens de uma vez, espace as ações para não ultrapassar os limites da API do ClickUp.
+  </Step>
+  <Step title="Teste">
+    Para gatilhos, crie um evento de teste no ClickUp. Para ações, execute o fluxo com um contato de teste. Consulte os registros de execução para ver os dados enviados, as respostas e os IDs retornados.
+  </Step>
+  <Step title="Publique">
+    Clique em **Publicar** e acompanhe as primeiras execuções.
+  </Step>
+</Steps>
+
+<Info>
+  Os gatilhos do ClickUp não são associados a um contato. Se você precisar vincular o fluxo a um, adicione a ação **Buscar contato** e use o e-mail que chega nos dados do gatilho, ou **Criar contato** se for alguém novo.
+</Info>
+
+## Casos de uso
+
+### Criar tarefas a partir de formulários
+
+- **Gatilho:** Formulário enviado (filtro: formulário "Cadastro de cliente").
+- **Ações:** Criar tarefa no ClickUp e Publicar comentário em tarefa.
+- **Resultado:** quando um cliente envia o formulário com os requisitos, uma tarefa é criada na lista "Configuração de clientes" e um comentário é adicionado com o que ele espera.
+
+### Propostas geradas com IA
+
+- **Gatilho:** Mudança de status da oportunidade (filtro: etapa "Solicitação de proposta").
+- **Ações:** uma ação de IA gera o conteúdo da proposta e **Criar documento** a salva no ClickUp, na pasta de documentos de vendas.
+- **Resultado:** sua equipe recebe um rascunho de proposta personalizado para revisar, com um título como `Proposta para {{contact.name}}`.
+
+### Espaços de projeto conforme o serviço
+
+- **Gatilho:** Mudança de etapa do pipeline (por exemplo, para "Contrato assinado").
+- **Ação:** Criar espaço no ClickUp com o nome do cliente.
+- **Ramificações:** uma condição **Se/Senão** conforme o serviço contratado. Em cada ramificação, são criadas a lista e a primeira tarefa correspondente (por exemplo, "Pesquisa de palavras-chave" para SEO) e é enviada uma notificação interna à equipe responsável. Se nenhuma ramificação corresponder, o fluxo termina.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="De qual plano do ClickUp eu preciso?">
+    Funciona com os planos gratuitos e pagos do ClickUp. Alguns recursos, como o registro de tempo ou certos campos personalizados, podem exigir um plano pago do ClickUp.
+  </Accordion>
+  <Accordion title="Quantos espaços de trabalho do ClickUp posso conectar?">
+    Conecte o espaço de trabalho que corresponde à sua conta. As ações e permissões seguem a autorização desse espaço.
+  </Accordion>
+  <Accordion title="Posso usar datas de vencimento dinâmicas?">
+    Sim. Use cálculos relativos como `+7 days` no campo de data de vencimento.
+  </Accordion>
+  <Accordion title="Onde vejo os erros?">
+    Nos registros de execução e no histórico de inscrição do fluxo, você vê os dados de entrada, as respostas e qualquer mensagem de erro.
+  </Accordion>
+  <Accordion title="Há limite de fluxos com o ClickUp?">
+    Não há um limite próprio da integração, além dos limites de uso da API do ClickUp.
+  </Accordion>
+  <Accordion title="Essas ações têm custo?">
+    Sim. São ações premium e cobradas por execução conforme o seu plano de execuções.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Ações premium e planos" icon="bolt" href="/pt/automatizaciones/acciones-premium-y-planes-de-ejecuciones">
+    Como as execuções premium são cobradas.
+  </Card>
+  <Card title="Registros de execução" icon="list-check" href="/automatizaciones/registros-de-ejecucion-e-historial-de-inscripcion">
+    Revise entradas e saídas de cada etapa.
+  </Card>
+  <Card title="Airtable em fluxos" icon="table" href="/pt/automatizaciones/airtable-en-flujos-de-trabajo">
+    Sincronize registros do Airtable.
+  </Card>
+  <Card title="Notion em fluxos" icon="book" href="/automatizaciones/notion-en-flujos-de-trabajo">
+    Crie páginas e registros no Notion.
+  </Card>
+</CardGroup>

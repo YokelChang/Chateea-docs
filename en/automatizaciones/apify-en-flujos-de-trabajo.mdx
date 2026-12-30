@@ -1,0 +1,119 @@
+---
+title: "Apify in workflows"
+description: "Run Apify actors and tasks, bring in the scraped data, and react when a run finishes."
+icon: "spider"
+---
+
+Apify is a platform for extracting data from websites through actors (scraping programs) and tasks (saved configurations of an actor). By connecting it to your Chateea workflows, you can launch scrapes, bring in the resulting data, and react when a run finishes, without your own webhooks or external connectors. It’s useful for getting leads, enriching contacts, or monitoring competitors.
+
+## What it’s for
+
+- **Automatic data collection:** launch Apify jobs from a workflow, without manual exports.
+- **Faster enrichment:** use data from websites or businesses to complete contacts and segment better.
+- **Immediate reaction:** start a workflow when an actor or task finishes to act on fresh data.
+- **Flexibility:** choose whether a Chateea event launches the scrape or whether the end of the scrape launches actions in Chateea.
+
+## Before you start
+
+- Access to **Automation → Workflows** in your account.
+- An Apify account with a valid **API key**.
+- Access to **Settings → Integrations** if you prefer to connect Apify from there.
+
+<Note>
+  Apify triggers and actions are **premium**: each execution is deducted from your account wallet. Check current rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios). Apify usage is charged by Apify to your Apify account.
+</Note>
+
+## Connect your Apify account
+
+- **From the workflow:** in **Automation → Workflows**, add any Apify trigger or action. If it isn’t connected, click **Connect now** and paste your API key. If it already is, the fields load instantly.
+- **From settings:** go to **Settings → Integrations**, find **Apify**, and click **Connect**.
+
+## Triggers (from Apify to Chateea)
+
+| Trigger | When it fires |
+| --- | --- |
+| **Actor run finished** | When an Apify actor run ends. |
+| **Task run finished** | When an Apify task run ends. |
+
+## Actions (from Chateea to Apify)
+
+| Action | What it does |
+| --- | --- |
+| **Run a task** | Runs an already configured Apify task. |
+| **Run an actor** | Starts an actor with the input data you pass from the workflow. |
+| **Scrape a URL** | Extracts structured data from a single web page. |
+| **Get dataset items** | Brings in the data resulting from a run. |
+| **Find last task run** | Returns the details of a task’s most recent run. |
+| **Find last actor run** | Returns the details of an actor’s most recent run. |
+
+## Set up Apify in a workflow
+
+<Steps>
+  <Step title="Open a workflow">
+    Go to **Automation → Workflows** and create a workflow or open an existing one.
+  </Step>
+  <Step title="Connect Apify">
+    Add an Apify step and connect your account with the API key, or do it beforehand from **Settings → Integrations**.
+  </Step>
+  <Step title="Choose the workflow direction">
+    - **Starts in Apify:** use an Apify trigger if the workflow should start when a scrape finishes.
+    - **Starts in Chateea:** use an Apify action if a Chateea event should launch the scrape.
+  </Step>
+  <Step title="Configure the trigger or action">
+    For example, **Actor run finished** to react at the end of an actor, **Run a task** to launch a saved task, or **Scrape a URL** to pull data from a page.
+  </Step>
+  <Step title="Add a wait before requesting results">
+    If the workflow launches an actor or task and then needs the data, add a **Wait** step before **Find last run** or **Get dataset items**, so the run has time to finish.
+  </Step>
+  <Step title="Test and publish">
+    Run a small test, confirm that the data arrives correctly, and publish the workflow.
+  </Step>
+</Steps>
+
+## Usage examples
+
+### Local leads from Google Maps
+
+- **Trigger:** Actor run finished (a Google Maps scraping actor).
+- **Actions:** Get dataset items, Create or update contact, and add the contact to a workflow with an email or SMS campaign.
+
+For example, you scrape the dentists in a city and, when it finishes, each one comes in as a contact and receives your follow-up sequence.
+
+<Warning>
+  If you use scraped data to send messages, make sure you comply with your country’s privacy and consent laws and each channel’s policies before contacting those people.
+</Warning>
+
+### Competitor monitoring with alerts
+
+- **Trigger:** Task run finished (a task that checks competitor websites or prices).
+- **Actions:** Get dataset items, Send internal notification, and Create task.
+
+When something changes on a competitor’s website or prices, your marketing team gets the alert and a task to respond.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="How do I handle large datasets?">
+    Add a **Wait** step after launching the actor or task, use **Get dataset items**, and process the results in manageable steps.
+  </Accordion>
+  <Accordion title="Does using Apify cost money?">
+    Yes. Apify charges according to your Apify account and, in addition, each execution of a premium step is deducted from your Chateea account wallet.
+  </Accordion>
+  <Accordion title="Where do I connect Apify?">
+    From an Apify step in **Automation → Workflows** or from **Settings → Integrations**.
+  </Accordion>
+  <Accordion title="What do I do if no data arrives?">
+    Confirm that the run finished successfully in Apify, check that you’re using the correct action, add a wait before requesting results, and test again with a small sample.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Browse AI in workflows" icon="globe" href="/en/automatizaciones/browse-ai-en-flujos-de-trabajo">
+    Another way to extract and monitor website data.
+  </Card>
+  <Card title="Test integration actions" icon="flask" href="/automatizaciones/probar-acciones-de-integraciones">
+    Validate each action with real data before publishing.
+  </Card>
+</CardGroup>

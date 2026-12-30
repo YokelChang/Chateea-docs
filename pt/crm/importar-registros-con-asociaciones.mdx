@@ -1,0 +1,125 @@
+---
+title: "Importar registros com associações automáticas"
+description: "Importe registros de objetos personalizados de um CSV e associe-os automaticamente a contatos, empresas ou outros objetos."
+icon: "link"
+---
+
+Quando você migra dados de outro sistema, não basta importar os registros: também é preciso vinculá-los aos contatos, empresas ou oportunidades correspondentes. Na Chateea, você pode fazer isso automaticamente, combinando a importação de registros de objetos personalizados com a ação de fluxo de trabalho **Associar registros**.
+
+Por exemplo, ao importar pets, você inclui no CSV o e-mail do tutor. Cada vez que um pet é criado, um fluxo busca o contato com esse e-mail e associa o pet ao tutor. Assim você evita associar cada registro à mão.
+
+<Warning>
+Crie e **publique** o fluxo de trabalho antes de iniciar a importação. Os registros importados antes da publicação não serão associados.
+</Warning>
+
+## Antes de começar
+
+Certifique-se de que:
+
+- O objeto personalizado e os campos dele já estão criados.
+- Existe uma associação entre o objeto personalizado e o objeto de destino (por exemplo, Pet e Contato).
+- O CSV tem um dado que permite identificar o registro de destino.
+- O fluxo de trabalho está criado e publicado.
+
+### Escolha um bom campo para buscar correspondências
+
+O objeto que você importa precisa ter um campo que possa ser comparado com um campo do registro de destino. Os mais recomendados são:
+
+- E-mail
+- Telefone
+- ID do cliente
+- Número da conta
+- ID do sistema de origem
+
+Sempre que puder, use um identificador único e estável. Evite usar apenas o nome, porque vários registros podem ter o mesmo.
+
+### Os limites de associação são respeitados
+
+A ação **Associar registros** respeita os limites configurados na associação entre os dois objetos. Se você optar por associar todos os registros que corresponderem, confira se esse limite comporta a quantidade de associações que você espera.
+
+## Como funciona
+
+1. A importação do CSV cria um registro do objeto personalizado.
+2. O registro novo entra no fluxo de trabalho do objeto.
+3. A ação **Associar registros** usa um valor importado para buscar o registro correspondente.
+4. O fluxo cria a associação com o rótulo que você escolheu.
+
+**Exemplo:** um CSV de pets inclui Nome: Milo, Espécie: Cachorro, E-mail do tutor: `alex@example.com`. O fluxo busca um contato cujo **E-mail** seja igual ao **E-mail do tutor** do pet. Resultado: Milo fica associado a Alex com o rótulo **Tutor**.
+
+## Passo a passo
+
+<Steps>
+  <Step title="Crie a associação">
+    Vá em **Configurações → Objetos**, abra o objeto personalizado e entre em **Associações**. Crie a associação com o objeto de destino. Por exemplo: objeto **Pet**, objeto associado **Contato**, rótulo **Tutor**.
+  </Step>
+  <Step title="Prepare o CSV">
+    Inclua os dados para criar o registro e o valor que o fluxo vai usar para encontrar o registro associado. Para pets, por exemplo: Nome, Espécie, Raça, Data de nascimento e E-mail do tutor. Crie no objeto Pet um campo **E-mail do tutor** para mapear essa coluna durante a importação.
+  </Step>
+  <Step title="Crie o fluxo de trabalho">
+    Vá em **Automação → Fluxos de trabalho** e crie um fluxo baseado no objeto que você vai importar. Para o exemplo:
+
+    1. Crie um fluxo de **Pet**.
+    2. Adicione o gatilho **Pet criado**.
+    3. Adicione a ação **Associar registros**.
+    4. Em **Criar associação com**, escolha **Contato**.
+    5. Adicione o filtro de correspondência: **E-mail do contato** é **E-mail do tutor**.
+    6. Escolha o que fazer se houver vários registros correspondentes.
+    7. Selecione o rótulo de associação **Tutor**.
+    8. Publique o fluxo.
+  </Step>
+  <Step title="Importe os registros">
+    Com o fluxo publicado, abra o objeto personalizado, clique em **Importar**, envie o CSV, mapeie as colunas com os campos do objeto, revise o mapeamento e inicie a importação. Você pode acompanhar o andamento em **Ações em massa**.
+  </Step>
+  <Step title="Verifique as associações">
+    Quando terminar, abra alguns registros importados, confira os registros associados e confirme que o rótulo correto foi aplicado. Para os registros que não foram associados, revise os **registros de execução** do fluxo.
+  </Step>
+</Steps>
+
+### Usar vários filtros
+
+Se um único dado não for confiável o bastante, adicione mais de um filtro. Por exemplo:
+
+- E-mail do contato é E-mail do tutor
+- Telefone do contato é Telefone do tutor
+
+Com vários filtros, o registro de destino precisa atender a **todas** as condições.
+
+## Casos de uso
+
+| Registros que você importa | Dado de correspondência | São associados a |
+| --- | --- | --- |
+| Apólices | E-mail ou ID do segurado | Contato |
+| Imóveis | E-mail ou número da conta do proprietário | Contato ou empresa |
+| Veículos | ID do cliente | Contato |
+| Inscrições em eventos | E-mail do participante | Contato |
+| Ativos | Número da conta da empresa | Empresa |
+| Transações | E-mail, telefone ou ID do cliente | Contato |
+
+## Boas práticas
+
+- **Teste primeiro com um CSV pequeno.** Confira se o fluxo cria as associações esperadas antes de importar tudo.
+- **Use identificadores estáveis.** E-mail, telefone, ID do cliente, número da conta ou ID externo são melhores que nomes.
+- **Combine filtros quando necessário** para reduzir correspondências erradas.
+- **Revise os limites de associação** para que comportem a quantidade que você vai criar.
+- **Revise os dois resultados:** a importação e o fluxo são processos separados.
+
+<Note>
+Uma importação pode terminar com sucesso mesmo que o fluxo não encontre um registro correspondente. Por isso vale a pena revisar também os registros de execução do fluxo.
+</Note>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Importar registros de objetos personalizados" icon="file-import" href="/pt/crm/importar-registros-de-objetos-personalizados">
+    Guia completo de importação por CSV.
+  </Card>
+  <Card title="Objetos personalizados em fluxos de trabalho" icon="bolt" href="/pt/crm/objetos-personalizados-en-flujos-de-trabajo">
+    Gatilhos e ações disponíveis.
+  </Card>
+  <Card title="Criar e atualizar registros" icon="pen-to-square" href="/pt/crm/crear-y-actualizar-registros-de-objetos">
+    Gerencie e associe registros manualmente.
+  </Card>
+  <Card title="Campos únicos" icon="fingerprint" href="/pt/crm/campos-unicos-en-objetos-personalizados">
+    Use identificadores que não se repitam.
+  </Card>
+</CardGroup>

@@ -1,0 +1,175 @@
+---
+title: "Automatic company creation and enrichment"
+description: "Associate contacts with their company by name or email domain, create new companies and fill in their name and logo."
+icon: "building"
+---
+
+Chateea can associate each contact with the right company without you doing it by hand. To find it, it uses the contact’s company name, the domain of their business email or both. If there’s no matching company, it can create one and fill in its domain, name and logo.
+
+That way your CRM stays organized: each new contact is linked to their company, existing records are reused and duplicates are avoided.
+
+<Warning>
+Turning these options off stops automatic processing from that moment, but doesn’t undo anything: companies, associations, domains and logos already created remain. If an association or company is wrong, fix it manually.
+</Warning>
+
+## What the automation can do
+
+Depending on the options you turn on, Chateea can:
+
+- Associate a contact with an existing company.
+- Add the contact’s email domain to an existing company that doesn’t have a domain yet.
+- Create a company when none matches.
+- Fill in the new company’s name and logo.
+- Apply all of the above to the contacts and companies already in your account.
+
+A contact already associated with a company is **never** moved to another one automatically.
+
+## Before you start
+
+- If your account requires it, turn on the feature in **Settings → Labs**.
+- The automation is set up in **Settings → Objects → Companies**, **Automations** section.
+- To use the email domain, contacts need a business email address.
+- Free email domains (Gmail, Yahoo, Outlook, iCloud and similar) are always excluded.
+- Domain matching is exact: `acme.com` and `mail.acme.com` are different domains.
+- Each company can have only one domain.
+- Name matching ignores upper and lower case, but spelling, spaces, punctuation and legal suffixes do count (for example, “Acme” and “Acme S.A.” are different).
+- Name and logo enrichment is “best effort”: if no information is found, the company is created anyway.
+
+## Set up automatic company creation
+
+<Steps>
+  <Step title="Turn on the feature if needed">
+    Go to **Settings → Labs** and turn on automatic company creation and association, if it appears there.
+  </Step>
+  <Step title="Open Companies settings">
+    Go to **Settings → Objects → Companies**.
+  </Step>
+  <Step title="Choose the automations">
+    Under **Automations**, check the options you want to use:
+
+    - **Automatically create and associate companies from the contact’s company name**: uses the contact’s Company name field.
+    - **Create companies from the contact’s email domain**: uses the domain that appears after the `@` in the email.
+    - **Automatically enrich companies**: tries to fill in the company’s name and logo.
+    - **Automatically prevent duplicate companies**: stops two companies from using the same domain.
+  </Step>
+  <Step title="Save">
+    Click **Save changes**.
+  </Step>
+</Steps>
+
+<Tip>
+**Recommended setup:** turn on **Create companies from the email domain**, **Automatically enrich companies** and **Automatically prevent duplicate companies**. Leave the company name option off if you want the domain to be the main method: domains vary much less than hand-typed names.
+</Tip>
+
+## Process your existing contacts and companies
+
+When you turn on creation by email domain, Chateea offers two options for your existing data. Both are checked by default:
+
+| Option | What it does |
+| --- | --- |
+| **Fill in domains of existing companies** | Adds a domain to companies that don’t have one yet, when it can do so safely. |
+| **Apply to existing contacts** | Associates your current contacts with their companies and creates the company if it doesn’t exist. |
+
+If you check both, domains are filled in first and then contacts are processed. That way contacts are more likely to join companies that already have opportunities, notes or history, instead of creating new records.
+
+Domain filling **skips**:
+
+- Domains you entered manually (they’re never overwritten).
+- Free email domains.
+- Social network or website builder addresses, such as Facebook, LinkedIn, Wix, Squarespace or Linktree.
+- Values that aren’t a valid domain.
+- Companies that would end up sharing the same domain.
+
+The process runs in the background and takes time depending on the number of records. You can keep working meanwhile.
+
+## How a contact’s company is found
+
+Chateea checks the data in this order and stops at the first match:
+
+1. **Existing association:** if the contact already has a company, nothing changes.
+2. **Company name:** if the name automation is on, it uses or creates the company with that name.
+3. **Existing domain:** if a company already has the domain of the contact’s email, it associates them with it.
+4. **Existing company without a domain:** if the domain matches the name of an existing company, it reuses that company and saves the domain to it.
+5. **No matches:** it creates a new company with that domain.
+
+<Note>
+If name matching resolves the company first, the domain steps no longer run. In that case the domain isn’t added to the company and it stays outside domain-based duplicate prevention.
+</Note>
+
+## Enrichment: name and logo
+
+- If enrichment works, the new company gets its name and logo from the domain.
+- If the domain isn’t recognized, the company is created anyway, with its domain.
+- If there’s no enriched name available, the name is taken from the domain.
+- A missing logo doesn’t stop the company from being created.
+- To enrich companies you already had a single time, turn off **Automatically enrich companies**, save, turn it back on and save again.
+
+## Exclude domains
+
+Exclude your own domain, your partners’ domains, test domains or any other that shouldn’t create or associate companies. For example, if your team signs up as contacts with your business email, you won’t want them all associated with your own company.
+
+<Steps>
+  <Step title="Open settings">
+    Go to **Settings → Objects → Companies**.
+  </Step>
+  <Step title="Open the exclusion list">
+    Below **Create companies from the contact’s email domain**, select **Exclude domains from automatic association**.
+  </Step>
+  <Step title="Add the domain">
+    Type only the domain, for example `acme.com`, and add it to the list.
+  </Step>
+  <Step title="Save">
+    Click **Save changes**.
+  </Step>
+</Steps>
+
+<Note>
+Exclusions only affect domain matching. If you also have the company name automation on, a company can be created from the name even if the domain is excluded.
+</Note>
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| No company was created | That the contact has a business email, that the domain isn’t excluded or free and that the contact didn’t already have a company. |
+| A company was created with an excluded domain | Whether the name automation is on: the company may have been created from the name, not the domain. |
+| A duplicate company was created | The domain and name of the existing company. Differences in spaces, punctuation, legal suffixes or domain prevent a match. |
+| The company has no logo | That the domain was recognized, that enrichment is on or whether the company existed before you turned it on. |
+| A company still has no domain after filling | Whether it has no usable website, uses a free, social or website builder domain, or would conflict with another company. |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I need a workflow to create companies from email?">
+    No. Once the Companies automations are on, matching and creation work on their own.
+  </Accordion>
+  <Accordion title="Should I use the company name or the email domain?">
+    The email domain, because it varies much less between contacts and leaves cleaner data. The name option is still available if you need it.
+  </Accordion>
+  <Accordion title="What happens if the contact has a company name and a business email?">
+    If the name automation is on and finds or creates the company, that match takes priority and the domain lookup doesn’t run.
+  </Accordion>
+  <Accordion title="Does it work with Gmail, Yahoo or other personal emails?">
+    No. Free email domains are permanently excluded.
+  </Accordion>
+  <Accordion title="Does duplicate prevention merge the companies I already have?">
+    No. It only prevents new duplicate domains. You need to review and resolve existing duplicate companies yourself.
+  </Accordion>
+  <Accordion title="Does domain filling overwrite a domain I entered by hand?">
+    No. Manually entered domains are always kept.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Company domain and duplicate prevention" icon="globe" href="/en/crm/dominio-de-empresa-y-prevencion-de-duplicados">
+    How the domain field works and how to keep one company per domain.
+  </Card>
+  <Card title="Companies" icon="building" href="/en/contactos/empresas">
+    Create and manage company records in your CRM.
+  </Card>
+  <Card title="Company fields in custom values" icon="building" href="/en/crm/campos-de-empresa-en-valores-personalizados">
+    Personalize messages and documents with company data.
+  </Card>
+</CardGroup>

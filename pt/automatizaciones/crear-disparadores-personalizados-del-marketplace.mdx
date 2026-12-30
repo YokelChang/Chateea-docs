@@ -1,0 +1,172 @@
+---
+title: "Criar gatilhos personalizados para o Marketplace"
+description: "Guia para desenvolvedores: configure gatilhos de fluxo de trabalho próprios no seu aplicativo do Marketplace de aplicativos."
+icon: "bolt"
+---
+
+Se você desenvolve um aplicativo para o **Marketplace de aplicativos**, pode criar **gatilhos personalizados de fluxo de trabalho**: seu aplicativo envia dados e esses dados iniciam fluxos nas contas que o têm instalado. O usuário escolhe seu gatilho no construtor, filtra conforme as necessidades dele e usa os dados recebidos nas ações seguintes.
+
+Este artigo é para desenvolvedores: explica como se configura cada parte de um gatilho no portal de desenvolvedores do Marketplace.
+
+<Info>
+  - Os gatilhos do Marketplace são **premium**: cada execução é descontada da carteira da conta que o usa.
+  - Um gatilho só aparece na lista de gatilhos de uma conta se essa conta tiver o aplicativo instalado.
+  - Seu aplicativo precisa ter a permissão (scope) `workflows.readonly` ativada para habilitar ações e gatilhos.
+  - Se você precisar de acesso ao portal de desenvolvedores, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+</Info>
+
+## 1. Informações do gatilho
+
+| Campo | Descrição |
+| --- | --- |
+| **Ícone** | É exibido no fluxo ao lado do gatilho. |
+| **Nome** | O nome visível do gatilho. |
+| **Chave** (Key) | Identificador único para referenciar o gatilho dentro do fluxo, por exemplo `{{trigger_a.custom_variable}}`. **Não pode ser alterada depois.** |
+| **Descrição curta** | Aparece como subtítulo do gatilho no fluxo. |
+| **Resumo** | Explicação detalhada do que o gatilho faz e por que usá-lo. |
+
+## 2. Dados do gatilho
+
+Em **Dados do gatilho**, cole um exemplo válido do JSON que seu aplicativo vai enviar. Esse exemplo é usado para configurar os filtros e as variáveis personalizadas.
+
+## 3. Filtros
+
+Em **Gerenciar filtros**, você cria os filtros que o usuário verá ao configurar o gatilho no fluxo dele.
+
+- **Nome:** o rótulo do filtro.
+- **Tipo:** String, Seleção, Seleção múltipla ou Dinâmico.
+- **Obrigatório:** ative se o filtro for obrigatório.
+- **Referência:** a chave dos dados de exemplo à qual o filtro é associado, por exemplo `trigger_a_name`.
+- **Altera filtro dinâmico:** se estiver ativo, qualquer mudança neste filtro recarrega os filtros dinâmicos.
+
+### Opções de Seleção e Seleção múltipla
+
+- **Constantes:** pares de rótulo e valor que você define.
+- **Referência interna:** opções que vêm de um módulo interno da Chateea.
+- **API externa:** opções retornadas pelo seu endpoint via GET, com os cabeçalhos necessários. Estrutura da resposta:
+
+```json
+{
+  "options": [
+    { "label": "Argentina", "value": "AR" },
+    { "label": "Chile", "value": "CL" },
+    { "label": "México", "value": "MX" }
+  ]
+}
+```
+
+### Filtro dinâmico
+
+Monta filtros a partir de uma chamada à sua API. Só pode haver **um filtro dinâmico por gatilho**. A Chateea envia os dados do formulário via POST:
+
+```json
+{
+  "data": {
+    "name": "Juan Pérez",
+    "country": "MX",
+    "profileType": "public"
+  },
+  "extras": {
+    "locationId": "xyz",
+    "contactId": "abc",
+    "workflowId": "def"
+  },
+  "meta": {
+    "key": "custom_trigger_key",
+    "version": "1.0"
+  }
+}
+```
+
+Sua API deve responder com a lista de filtros:
+
+```json
+{
+  "filters": [
+    { "field": "name", "title": "Nombre", "fieldType": "string", "required": true },
+    {
+      "field": "gender",
+      "title": "Género",
+      "fieldType": "select",
+      "required": true,
+      "options": [
+        { "label": "Masculino", "value": "male" },
+        { "label": "Femenino", "value": "female" }
+      ]
+    }
+  ]
+}
+```
+
+Valores de `fieldType` aceitos em filtros: `string`, `select` e `multiselect` (estes dois com `options`).
+
+## 4. Variáveis personalizadas
+
+Em **Gerenciar variáveis personalizadas**, crie variáveis a partir dos dados do gatilho: dê um **nome** e escolha a **referência** dentro dos dados de exemplo. Os usuários poderão usá-las nas ações do fluxo.
+
+## 5. URL de assinatura
+
+A **URL de assinatura** permite saber quando um usuário configura seu gatilho. Informe seu endpoint (POST) e os cabeçalhos necessários. Cada vez que o gatilho é **criado**, **atualizado** ou **excluído** em um fluxo, a Chateea envia a configuração dele:
+
+```json
+{
+  "triggerData": {
+    "id": "def",
+    "key": "trigger_a",
+    "filters": [
+      {
+        "field": "country",
+        "id": "country",
+        "operator": "==",
+        "title": "Country",
+        "type": "select",
+        "value": "MX"
+      }
+    ],
+    "eventType": "UPDATED",
+    "targetUrl": "https://<url-de-ejecucion-del-disparador>"
+  },
+  "meta": {
+    "key": "trigger_a",
+    "version": "2.4"
+  },
+  "extras": {
+    "locationId": "ghj",
+    "workflowId": "qwe",
+    "companyId": "asd"
+  }
+}
+```
+
+- `eventType` pode ser `CREATED`, `UPDATED` ou `DELETED`. Em `CREATED`, a lista `filters` costuma chegar vazia.
+- `targetUrl` é a URL única para a qual seu aplicativo deve enviar os dados para executar esse gatilho. Guarde-a junto com o `id` e os filtros e deixe de usá-la quando receber `DELETED`.
+
+## 6. Publicar e manter o gatilho
+
+- **Enviar para revisão:** cada versão começa como rascunho. Quando terminar, clique em **Enviar para revisão** e adicione o registro de alterações. Ao ser aprovada, a versão é publicada para todas as contas que têm seu aplicativo.
+- **Nova versão:** com **+ Nova versão**, é criado um rascunho com os dados da versão publicada.
+- **Excluir gatilho:** digite o nome do gatilho para confirmar. Ele é excluído permanentemente, desaparece do Marketplace e da lista de gatilhos, e os fluxos que o usavam deixarão de ser executados por ele.
+
+<Warning>
+  Excluir um gatilho não pode ser desfeito. Avise antes as contas que o usam em fluxos ativos.
+</Warning>
+
+## O fluxo pode ser executado sem um contato?
+
+Sim. Os fluxos iniciados por gatilhos do Marketplace podem funcionar **sem contato**, então você pode enviar qualquer tipo de dado e usá-lo no fluxo.
+
+- Use ações que não dependam de um contato, como Webhook personalizado, Google Sheets, Slack, ChatGPT e as ferramentas internas.
+- Se você precisar de um contato, adicione as ações **Criar ou atualizar contato** ou **Buscar contato** para trazê-lo ao fluxo.
+
+**Exemplo:** você envia os dados de um pedido ao gatilho, adiciona-os a uma planilha do Google Sheets, usa uma condição Se/Senão para classificar o pedido por valor e manda um aviso pelo Slack. Se necessário, recupera o cliente com **Buscar contato** usando o ID dele.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Criar ações personalizadas" icon="puzzle-piece" href="/pt/automatizaciones/crear-acciones-personalizadas-del-marketplace">
+    Envie ou traga dados do seu aplicativo a partir dos fluxos.
+  </Card>
+  <Card title="Conexões externas dos apps" icon="link" href="/pt/automatizaciones/conexiones-externas-de-apps-del-marketplace">
+    Como os apps do Marketplace se conectam a serviços de terceiros.
+  </Card>
+</CardGroup>

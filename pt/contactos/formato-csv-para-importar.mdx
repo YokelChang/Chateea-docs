@@ -1,0 +1,193 @@
+---
+title: "Formato do arquivo CSV para importar"
+description: "Prepare seu arquivo CSV com o formato correto de colunas, datas, telefones, países e fusos horários antes de importar."
+icon: "file-csv"
+---
+
+Antes de importar contatos ou oportunidades para a Chateea, vale a pena preparar bem o arquivo CSV. Um arquivo limpo e no formato correto é mapeado quase sozinho, evita erros de carregamento, permite detectar duplicados e poupa horas de limpeza depois. Este guia reúne todas as regras de formato de que você precisa.
+
+## O que é um arquivo CSV
+
+CSV significa “valores separados por vírgulas”. É um arquivo de texto em que cada linha é um registro (um contato ou oportunidade) e cada coluna é um dado, separado por vírgulas. É o formato mais usado para mover dados entre sistemas.
+
+- A extensão do arquivo é `.csv`.
+- Você pode criá-lo ou editá-lo no Excel, no Google Sheets ou em qualquer editor de texto.
+- O arquivo deve ter **uma única planilha**. Se você exportar do Excel ou do Sheets, exporte apenas a aba que vai importar.
+
+## Estrutura do arquivo
+
+A primeira linha é a **linha de cabeçalhos** e é obrigatória: cada cabeçalho indica qual dado a coluna contém e é usado para mapeá-la a um campo padrão ou personalizado da Chateea. Depois, cada linha é um contato ou oportunidade.
+
+Exemplo de arquivo:
+
+```text
+First Name,Last Name,Email,Phone,Company,Tags,Created Date,Additional Phone
+Juan,Pérez,juan@ejemplo.com,+5215512345678,Comercial Pérez,"VIP, Lead",01/15/2024,+5215598765432
+Ana,Gómez,ana@ejemplo.com,+573001234567,Estudio Gómez,Cliente,02/02/2024,+573009876543
+```
+
+<Tip>
+Os cabeçalhos podem estar em espanhol ou em inglês. O importante é que, durante a importação, você mapeie cada coluna para o campo correto. Se usar os mesmos nomes que os campos têm na Chateea, o mapeamento é quase automático.
+</Tip>
+
+## Campos obrigatórios
+
+Para **criar** um contato, você precisa de pelo menos um destes dados:
+
+- Nome
+- E-mail
+- Telefone
+
+Para **atualizar** contatos existentes, o arquivo deve incluir um identificador único (ID do contato, e-mail ou telefone), de acordo com a forma como a detecção de duplicados está configurada. Em oportunidades, inclua o **ID da oportunidade** se quiser atualizá-la: sem esse ID, é criada uma nova oportunidade.
+
+| Ação | Campos necessários | Observações |
+| --- | --- | --- |
+| Criar contato | Nome, e-mail ou telefone | Pelo menos um |
+| Atualizar contato | ID do contato, e-mail ou telefone | Depende da sua configuração de duplicados |
+| Linha de cabeçalhos | Obrigatória | Cada cabeçalho deve ser mapeado para um campo existente ou personalizado |
+
+## Requisitos do arquivo
+
+| Requisito | Detalhe |
+| --- | --- |
+| Formato | Somente `.csv` |
+| Planilhas | Uma por arquivo |
+| Tamanho máximo | 30 MB |
+
+## Formato por tipo de campo
+
+| Tipo de campo | Formatos aceitos | Exemplo |
+| --- | --- | --- |
+| Data | MM/DD/AAAA, AAAA/MM/DD, MM-DD-AAAA ou AAAA-MM-DD | `04/16/2025`, `2025-04-16` |
+| Caixas de seleção ou seleção múltipla | Valores separados por vírgula, ponto e vírgula ou ponto. Barras não funcionam | `VIP, Lead` ou `Oro; Plata` |
+| Opção única (menu suspenso) | Um só valor, igual a uma das opções do campo | `Azul` |
+| Tags | Separadas por vírgula, ponto e vírgula ou ponto | `Azul, Amarillo` |
+| Telefone | Formato internacional E.164 (recomendado) | `+5215512345678` |
+| E-mail | Formato padrão com arroba e domínio | `nombre@ejemplo.com` |
+| Números | Com ou sem casas decimais | `1.23`, `1234`, `.123` |
+| Valores monetários | Com ou sem separador de milhar | `1234`, `1,234,234.33` |
+| Proprietário do contato | Nome e sobrenome do usuário | `Laura Méndez` |
+| Seguidores do contato | Nomes de usuários separados por vírgulas | `Laura Méndez, Carlos Ruiz` |
+| E-mails adicionais | Em uma coluna separada, separados por vírgulas | `ana@ejemplo.com, ana.trabajo@ejemplo.com` |
+| Telefones adicionais | Em uma coluna separada, separados por vírgulas | `+5215511111111, +5215522222222` |
+
+### Telefones: o que pode e o que não pode
+
+- Use sempre o formato internacional com o sinal de mais e o código do país, por exemplo `+573001234567`. É a forma mais segura para qualquer país.
+- Os formatos locais dos Estados Unidos, como `123-456-7890` ou `(123) 456-7890`, são aceitos, mas apenas para números desse país.
+- Números incompletos (`1234567`) ou com letras (`abc1234567`) são rejeitados.
+
+### Datas
+
+Escolha um único formato de data e use-o no arquivo inteiro. Misturar formatos (por exemplo, dia primeiro em algumas linhas e mês primeiro em outras) faz com que algumas datas sejam salvas errado ou rejeitadas.
+
+<Warning>
+Se você for importar dados em campos personalizados, crie esses campos na Chateea **antes** de importar, com o tipo de dado correto (data, número, menu suspenso etc.). Em menus suspensos e caixas de seleção, os valores do arquivo devem ser exatamente iguais às opções do campo.
+</Warning>
+
+## Países aceitos
+
+Se o arquivo incluir uma coluna de país, cada valor deve ser **exatamente** igual a um dos nomes aceitos (em inglês, respeitando maiúsculas e ortografia) ou ao código ISO de duas letras (por exemplo `MX`, `CO`, `ES`, `US`). `United States` ou `US` funcionam; `USA` ou `U.S.` geram erro. Se você usar um campo personalizado de país, convém seguir a mesma lista.
+
+```text
+Afghanistan, Albania, Algeria, Andorra, Angola, Antigua and Barbuda, Argentina, Armenia,
+Australia, Austria, Azerbaijan, Bahamas, Bahrain, Bangladesh, Barbados, Belarus, Belgium,
+Belize, Benin, Bhutan, Bolivia, Bosnia and Herzegovina, Botswana, Brazil, Brunei, Bulgaria,
+Burkina Faso, Burundi, Cabo Verde, Cambodia, Cameroon, Canada, Central African Republic,
+Chad, Chile, China, Colombia, Comoros, Congo, Congo (Kinshasa), Costa Rica, Croatia, Cuba,
+Cyprus, Czech Republic, Denmark, Djibouti, Dominica, Dominican Republic, East Timor,
+Ecuador, Egypt, El Salvador, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Fiji,
+Finland, France, Gabon, Gambia, Georgia, Germany, Ghana, Greece, Grenada, Guatemala,
+Guinea, Guinea-Bissau, Guyana, Haiti, Honduras, Hungary, Iceland, India, Indonesia, Iran,
+Iraq, Ireland, Israel, Italy, Jamaica, Japan, Jordan, Kazakhstan, Kenya, Kiribati,
+Korea, North, Korea, South, Kosovo, Kuwait, Kyrgyzstan, Laos, Latvia, Lebanon, Lesotho,
+Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Malaysia,
+Maldives, Mali, Malta, Marshall Islands, Mauritania, Mauritius, Mexico, Micronesia,
+Moldova, Monaco, Mongolia, Montenegro, Morocco, Mozambique, Myanmar, Namibia, Nauru, Nepal,
+Netherlands, New Zealand, Nicaragua, Niger, Nigeria, North Macedonia, Norway, Oman,
+Pakistan, Palau, Panama, Papua New Guinea, Paraguay, Peru, Philippines, Poland, Portugal,
+Qatar, Romania, Russia, Rwanda, Saint Kitts and Nevis, Saint Lucia,
+Saint Vincent and the Grenadines, Samoa, San Marino, Sao Tome and Principe, Saudi Arabia,
+Senegal, Serbia, Seychelles, Sierra Leone, Singapore, Slovakia, Slovenia, Solomon Islands,
+Somalia, South Africa, South Sudan, Spain, Sri Lanka, Sudan, Suriname, Sweden, Switzerland,
+Syria, Taiwan, Tajikistan, Tanzania, Thailand, Togo, Tonga, Trinidad and Tobago, Tunisia,
+Turkey, Turkmenistan, Tuvalu, Uganda, Ukraine, United Arab Emirates, United Kingdom,
+United States, Uruguay, Uzbekistan, Vanuatu, Vatican City, Venezuela, Vietnam, Yemen,
+Zambia, Zimbabwe
+```
+
+<Note>
+“Korea, North” e “Korea, South” são escritos assim, com a vírgula incluída. Se a sua coluna de país tiver vírgulas dentro do valor, coloque-o entre aspas no CSV.
+</Note>
+
+## Fusos horários aceitos
+
+Se você importar o fuso horário do contato, use um destes valores exatamente como estão (há distinção entre maiúsculas e minúsculas):
+
+```text
+Etc/GMT+12, Pacific/Midway, Pacific/Honolulu, America/Juneau, US/Alaska, America/Dawson,
+America/Los_Angeles, America/Phoenix, America/Tijuana, US/Arizona, America/Belize,
+America/Boise, America/Chihuahua, America/Denver, America/Edmonton, America/Guatemala,
+America/Managua, America/Regina, Canada/Saskatchewan, US/Mountain, America/Bahia_Banderas,
+America/Bogota, America/Cancun, America/Chicago, America/Mexico City, US/Central,
+America/Caracas, America/Detroit, America/Indiana/Indianapolis, America/Louisville,
+America/Manaus, America/New_York, America/Santiago, America/Santo_Domingo, America/Toronto,
+US/East-Indiana, US/Eastern, America/Argentina/Buenos_Aires, America/Glace_Bay,
+America/Montevideo, America/Sao_Paulo, Canada/Atlantic, America/St_Johns,
+Canada/Newfoundland, America/Godthab, America/Noronha, Etc/GMT+2, Atlantic/Cape_Verde,
+Atlantic/Azores, UTC, Africa/Algiers, Africa/Casablanca, Africa/Lagos, Atlantic/Canary,
+Europe/London, Africa/Cairo, Africa/Harare, Europe/Amsterdam, Europe/Belgrade,
+Europe/Brussels, Europe/Madrid, Europe/Oslo, Europe/Sarajevo, Africa/Nairobi, Asia/Amman,
+Asia/Baghdad, Asia/Jerusalem, Asia/Kuwait, Asia/Qatar, Europe/Athens, Europe/Bucharest,
+Europe/Helsinki, Europe/Moscow, Asia/Baku, Asia/Dubai, Asia/Kabul, Asia/Tehran,
+Asia/Karachi, Asia/Yekaterinburg, Asia/Colombo, Asia/Kolkata, Asia/Calcutta,
+Asia/Kathmandu, Asia/Almaty, Asia/Dhaka, Asia/Rangoon, Asia/Bangkok, Asia/Krasnoyarsk,
+Asia/Irkutsk, Asia/Kuala_Lumpur, Asia/Shanghai, Asia/Taipei, Australia/Perth, Asia/Seoul,
+Asia/Tokyo, Asia/Yakutsk, Australia/Adelaide, Australia/Darwin, Asia/Vladivostok,
+Australia/Brisbane, Australia/Canberra, Australia/Hobart, Australia/Sydney, Pacific/Guam,
+Asia/Magadan, Pacific/Auckland, Pacific/Fiji, Pacific/Tongatapu
+```
+
+## Lista de verificação antes de importar
+
+- O arquivo é `.csv`, tem uma única planilha e pesa menos de 30 MB.
+- A primeira linha tem cabeçalhos e não há colunas sem nome.
+- Não há linhas nem colunas em branco no final do arquivo.
+- Cada linha tem pelo menos nome, e-mail ou telefone.
+- Os telefones estão no formato internacional.
+- As datas usam um único formato.
+- Os campos personalizados já existem na sua conta com o tipo correto.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Posso importar contatos com vários telefones ou e-mails?">
+Sim. Use colunas separadas para telefones adicionais e e-mails adicionais, e separe os valores dentro de cada célula com vírgulas.
+</Accordion>
+<Accordion title="O que acontece com uma coluna que não existe como campo na Chateea?">
+Ela é ignorada, a menos que durante a importação você a mapeie para um campo padrão ou para um campo personalizado (você pode criá-lo antes de importar).
+</Accordion>
+<Accordion title="A Chateea detecta duplicados ao importar?">
+Sim. De acordo com a sua configuração de detecção de duplicados, ela procura correspondências por ID do contato, e-mail ou telefone e atualiza o contato existente ou o ignora.
+</Accordion>
+<Accordion title="Posso atualizar contatos com uma importação?">
+Sim. Inclua no arquivo o dado que você usa para detectar duplicados (ID do contato, e-mail ou telefone) e escolha a opção de atualizar ao importar.
+</Accordion>
+<Accordion title="Preciso apagar linhas e colunas vazias?">
+Sim. Remova tudo o que não for necessário para evitar comportamentos inesperados durante a importação.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Importar contatos e oportunidades" icon="file-import" href="/pt/contactos/importar-contactos-y-oportunidades-csv">
+Passo a passo da importação por CSV.
+</Card>
+<Card title="Resolver erros ao importar" icon="triangle-exclamation" href="/pt/contactos/solucionar-errores-importacion-csv">
+O que fazer quando uma importação falha.
+</Card>
+<Card title="Importar contatos de um CSV" icon="upload" href="/pt/contactos/importar-contactos-desde-csv">
+Guia básico para enviar sua primeira lista.
+</Card>
+</CardGroup>

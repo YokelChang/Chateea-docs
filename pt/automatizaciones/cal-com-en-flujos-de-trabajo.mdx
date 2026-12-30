@@ -1,0 +1,137 @@
+---
+title: "Cal.com em fluxos de trabalho"
+description: "Automatize reservas do Cal.com: inicie fluxos a cada reserva e crie, cancele ou reagende agendamentos a partir dos seus fluxos."
+icon: "calendar-check"
+---
+
+A integração com o Cal.com conecta sua agenda do Cal.com aos fluxos de trabalho da Chateea. Os gatilhos iniciam um fluxo quando uma reserva é criada, reagendada, cancelada ou termina, e as ações permitem criar, cancelar, reagendar ou buscar reservas a partir de uma automação. Assim, seus contatos, suas mensagens e sua agenda ficam alinhados sem webhooks próprios nem acompanhamento manual.
+
+A integração funciona nos dois sentidos:
+
+- **Do Cal.com para a Chateea:** eventos como reservas criadas, reagendadas, canceladas, reuniões encerradas ou ausências iniciam fluxos.
+- **Da Chateea para o Cal.com:** as ações do fluxo criam, cancelam, reagendam ou buscam reservas.
+
+## Para que serve
+
+- **Todo o ciclo da reserva:** você automatiza cada momento, desde a reserva até o fim da reunião.
+- **Resposta em segundos:** os gatilhos funcionam com webhooks e são ativados quase instantaneamente.
+- **Reservas a partir do fluxo:** agende reuniões com dados de um formulário ou de um lead qualificado.
+- **Mapeamento de campos mais limpo:** você usa uma reserva real como referência para as etapas seguintes.
+- **Dados completos:** cada reserva traz URL, título, início, fim, notas, tipo de evento, participantes e organizador.
+- **Uma única conexão:** conecte o Cal.com uma vez e use em todos os seus fluxos.
+
+## Conectar sua conta do Cal.com
+
+- **A partir do fluxo:** em **Automação → Fluxos de trabalho**, adicione qualquer gatilho ou ação do Cal.com. Se não estiver conectado, clique em **Conectar agora** e autentique-se com sua chave de API do Cal.com (ou com OAuth, se disponível). Depois, autorize o espaço de trabalho e os tipos de evento que a Chateea poderá acessar.
+- **A partir das configurações:** vá em **Configurações → Integrações → Cal.com → Conectar**.
+
+## Gatilhos
+
+| Gatilho | Quando é ativado |
+| --- | --- |
+| **Reserva criada** | Quando uma nova reserva é criada. Retorna os dados completos da reserva. |
+| **Reserva reagendada** | Quando uma reserva muda de horário. Retorna o horário anterior e o novo. |
+| **Reserva cancelada** | Quando o participante, o organizador ou o sistema a cancela. Inclui o motivo, se informado. |
+| **Reunião encerrada** | No horário de término programado da reserva. Se a reserva for reagendada, ajusta-se ao novo horário. |
+| **Ausência criada ou atualizada** | Quando um período de ausência (fora do escritório) é criado ou modificado no Cal.com. |
+
+## Ações
+
+| Ação | Para que serve |
+| --- | --- |
+| **Criar reserva** | Cria uma reserva para um tipo de evento. Campos obrigatórios: tipo de evento, nome do participante, e-mail do participante e horário de início. |
+| **Cancelar reserva** | Cancela uma reserva pelo ID, com um motivo opcional. |
+| **Reagendar reserva** | Move uma reserva para um novo horário. O Cal.com atualiza o convite e avisa os participantes. |
+| **Buscar reserva** | Localiza uma reserva por ID, e-mail do participante ou outros filtros e retorna os dados. |
+
+<Note>
+  As quatro ações do Cal.com são **premium**: cada execução é descontada da carteira da sua conta. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios).
+</Note>
+
+## Testar um gatilho
+
+<Steps>
+  <Step title="Adicione o gatilho">
+    No fluxo, clique em **Adicionar gatilho**, entre na aba **Aplicativos**, procure **Cal.com** e escolha, por exemplo, **Reserva criada**.
+  </Step>
+  <Step title="Configure">
+    Dê um nome claro (por exemplo, "Nova reserva de ligação de descoberta"). Se quiser, adicione filtros por tipo de evento, anfitrião, local ou outro dado da reserva para que não entrem reservas de fora. Confira também o **status do webhook**: se aparecer inativo, reconecte a integração.
+  </Step>
+  <Step title="Busque registros de teste">
+    Em **Teste seu gatilho**, clique em **Buscar novos registros**. São trazidas as reservas mais recentes que correspondem.
+  </Step>
+  <Step title="Fixe a referência">
+    Em **Registros: selecionar referência de mapeamento**, escolha uma das reservas. Assim ficam fixados os campos disponíveis para as etapas seguintes.
+  </Step>
+  <Step title="Revise os dados e salve">
+    Confirme que a resposta inclui os campos que você vai usar (URL, título, início, fim, notas, tipo de evento, participantes, organizador) e clique em **Salvar gatilho**.
+  </Step>
+</Steps>
+
+## Criar uma reserva a partir de um fluxo
+
+Por exemplo, para agendar uma ligação assim que um lead de alta intenção preencher um formulário:
+
+<Steps>
+  <Step title="Adicione a ação">
+    Clique em **Adicionar**, abra a aba **Aplicativos**, selecione **Cal.com** e escolha **Criar reserva**.
+  </Step>
+  <Step title="Preencha os campos">
+    - **Tipo de evento** (obrigatório): o tipo de evento do Cal.com que será reservado.
+    - **Nome do participante** (obrigatório): por exemplo `{{contact.full_name}}`.
+    - **E-mail do participante** (obrigatório): por exemplo `{{contact.email}}`.
+    - **Fuso horário do participante**: no formato IANA, como `America/Mexico_City` ou `Europe/Madrid`. Se você deixar vazio, é usado o fuso horário da sua conta.
+    - **Horário de início** (obrigatório): no formato sugerido (por exemplo `12-21-2026 08:30 AM`) ou em ISO 8601 (`2026-12-21T08:30:00`).
+  </Step>
+  <Step title="Salve e use o resultado">
+    Clique em **Salvar ação**. O ID e os dados da reserva ficam disponíveis para as etapas seguintes: confirme o agendamento por e-mail ou SMS, ou use o ID mais tarde para cancelar ou reagendar.
+  </Step>
+</Steps>
+
+## Exemplos de uso
+
+- **Nova reserva, contato e boas-vindas:** Reserva criada, criar ou atualizar o contato usando o e-mail do participante, marcá-lo com a tag do tipo de evento, enviar um e-mail de preparação e um lembrete no dia anterior.
+- **Recuperar faltas:** Reunião encerrada, **Buscar reserva** para ver se o participante não compareceu e, nesse caso, enviar um link para reservar novamente. Se não reservar em 48 horas, marque-o para acompanhamento.
+- **Reter cancelamentos:** Reserva cancelada, ramificar conforme o motivo: a quem teve um conflito de agenda, envie um link para reagendar; se perdeu o interesse, passe o caso para sua equipe com todo o contexto.
+- **Agendar a partir de um formulário:** Formulário enviado com o horário preferido, **Criar reserva** no calendário do vendedor atribuído e enviar a confirmação.
+- **Compartilhar gravações:** onde estiver disponível, quando uma gravação estiver pronta, resuma-a com IA, envie o link e o resumo ao participante e registre na ficha do contato.
+
+## Boas práticas
+
+- Informe sempre o **fuso horário do participante** se você reserva para leads de regiões diferentes.
+- Use o formato de horário sugerido ou ISO 8601. Formatos ambíguos podem deslocar o agendamento em várias horas.
+- Antes de cancelar ou reagendar, use **Buscar reserva** para confirmar que ela existe e está no status esperado.
+- Para acompanhamentos depois da reunião, use **Reunião encerrada** e não **Reserva criada**: ele se programa sozinho e se ajusta se a reserva mudar.
+- Fique de olho no **status do webhook** no painel do gatilho e reconecte se aparecer inativo.
+- Teste primeiro o gatilho para fixar a referência e depois construa as ações sobre essa amostra.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Cancelar reserva avisa o participante?">
+    Sim. O Cal.com envia o e-mail de cancelamento padrão, com o motivo, se você informou.
+  </Accordion>
+  <Accordion title="Reagendar reserva envia convites atualizados?">
+    Sim. O Cal.com cancela o evento original do calendário e envia o convite com o novo horário.
+  </Accordion>
+  <Accordion title="Reserva criada é ativado de novo ao reagendar?">
+    Não. O reagendamento tem seu próprio gatilho, **Reserva reagendada**.
+  </Accordion>
+  <Accordion title="Funciona com o Cal.com instalado no meu próprio servidor?">
+    Sim, ele aceita os mesmos webhooks, embora algumas instalações próprias possam ter problemas com os eventos de início ou fim de reunião. Teste com uma reserva real antes de usar em produção.
+  </Accordion>
+  <Accordion title="Posso usar variáveis do fluxo nos campos do Cal.com?">
+    Sim. Você pode usá-las no nome e no e-mail do participante, no horário de início e nos demais campos da ação.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Configure seu calendário de reservas" icon="calendar" href="/pt/primeros-pasos/configura-tu-calendario-de-reservas">
+    Se você preferir usar os calendários nativos da Chateea.
+  </Card>
+  <Card title="Testar ações de integrações" icon="flask" href="/automatizaciones/probar-acciones-de-integraciones">
+    Valide cada ação com dados reais antes de publicar.
+  </Card>
+</CardGroup>

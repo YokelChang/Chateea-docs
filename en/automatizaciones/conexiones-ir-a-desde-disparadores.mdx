@@ -1,0 +1,96 @@
+---
+title: "Go-To connections from triggers in the advanced builder"
+description: "Choose which action each trigger's path starts on to have multiple entry points in a single workflow."
+icon: "diagram-project"
+---
+
+In the advanced workflow builder you can decide which action each trigger's path starts on. With triggers' **Go-To** connections, you drag a line from the trigger to the action where that path should begin. That way a single workflow can have several different entry points, without duplicating workflows or building long If/Else chains.
+
+<Note>
+  To connect one node to another, click the small connector dot on the trigger, drag it to the connector dot on the action and release it.
+</Note>
+
+## What Go-To connections are
+
+They're special connectors, drawn with a **dashed line and arrowhead**, that link a trigger to its first action. When the trigger fires, the contact jumps straight to that action and the workflow continues from there. Normal sequential paths are still shown with a solid line.
+
+<Warning>
+  - **Advanced builder only.** This feature isn't available in the standard builder.
+  - **Each trigger must be connected to an action.** Unassigned triggers connect automatically to the root action (the first), but it's best that you choose the correct starting action yourself.
+  - **One enrollment at a time per contact.** A contact doesn't go through several paths of the same workflow in parallel.
+  - **Returning to the standard builder.** Before switching views, remove the advanced-only features: trigger Go-To connections, unlinked nodes and disabled nodes.
+</Warning>
+
+## Benefits
+
+- **One trigger, one path:** design several entry points within a single workflow.
+- **Cleaner logic:** fewer If/Else branches and an easy-to-read canvas.
+- **More direct execution:** contacts skip unnecessary steps and start where they belong.
+- **Easy maintenance:** to change the starting point, just drag the dashed line to another action.
+
+## How to use them
+
+<Steps>
+  <Step title="Open the workflow in the advanced builder">
+    Go to **Automation → Workflows**, open your workflow and switch to the advanced builder.
+  </Step>
+  <Step title="Place triggers and actions">
+    Add your triggers and the actions for each path on the canvas.
+  </Step>
+  <Step title="Connect each trigger">
+    From each trigger, drag the dashed connection to the action where its path should begin.
+  </Step>
+  <Step title="Reassign when needed">
+    To change the start, drag the same connector to another action.
+  </Step>
+  <Step title="Save and publish">
+    Save the workflow and publish it when it's ready.
+  </Step>
+</Steps>
+
+### Example
+
+A welcome workflow has two triggers: **Form submitted** and **Appointment booked**. You connect the form to the “Send pricing guide” action and the appointment to “Send confirmation and meeting prep”. Both paths share the final steps (tag and notify the team), with no need for two separate workflows.
+
+## Connection rules
+
+- **One-to-one connections:** each trigger connects to a single next action, and each action can have a single incoming connection (from a trigger or from the previous action).
+- **No branching from an action:** an action only has one “next step”. If it already points to another action and you connect it to a new one, the previous connection is replaced.
+- **Rule for saving:** all triggers must be connected to exactly one action to be able to save the workflow.
+
+## How contacts enter
+
+- **One trigger per enrollment:** each entry into the workflow is attributed to the single trigger that fired. The trigger narration and statistics reflect that trigger.
+- If several triggers could be met almost at the same time, the workflow records **a single** enrollment for that moment, linked to one trigger.
+- If your workflow **allows re-entry** (per its settings), the same contact can enter again later when another trigger fires. Each execution is always started by a single trigger.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can a trigger have more than one Go-To connection?">
+    No. Each trigger connects to a single action so execution is predictable. What you can do is have several triggers, each with its own starting action.
+  </Accordion>
+  <Accordion title="What happens if I delete the action a trigger points to?">
+    The connection is no longer valid and the trigger automatically reconnects to the root action until you assign it a new destination.
+  </Accordion>
+  <Accordion title="Do contacts already in the workflow follow the new route?">
+    No. Route changes apply only to contacts who enter after you publish the update.
+  </Accordion>
+  <Accordion title="Does it work in the standard builder?">
+    No. You have to use the advanced builder or remove the dashed connections before switching to the standard one.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Standard and advanced builder" icon="diagram-project" href="/en/automatizaciones/constructor-estandar-y-avanzado">
+    Differences between the two builders and how to switch between them.
+  </Card>
+  <Card title="Independent branches" icon="code-branch" href="/automatizaciones/ramas-independientes-en-el-constructor-avanzado">
+    Organize separate paths within the advanced builder.
+  </Card>
+  <Card title="Trigger narration and statistics" icon="chart-simple" href="/automatizaciones/narracion-y-estadisticas-de-disparadores">
+    Understand which trigger enrolled each contact.
+  </Card>
+</CardGroup>

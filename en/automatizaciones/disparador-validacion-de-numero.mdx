@@ -1,0 +1,134 @@
+---
+title: "Number Validation trigger"
+description: "Start workflows based on the result of validating a contact's phone number before their first SMS."
+icon: "phone"
+---
+
+The **Number Validation** trigger starts a workflow based on the result of validating a contact's phone number. This validation checks whether the destination number is valid and can receive SMS before the first outbound SMS is sent to it.
+
+Number validation is part of **Number Intelligence**, a feature that also includes spam detection and caller name lookup. Using its result in your workflows helps you route each contact down the right path and avoid SMS attempts to numbers that are invalid or can't receive messages.
+
+<Warning>
+  Number validation doesn't tell you whether the contact agreed to receive messages. Keep meeting your opt-in obligations and the messaging rules that apply.
+</Warning>
+
+## What it's for
+
+- **Fewer failed SMS:** identify numbers that shouldn't stay in an SMS-based process.
+- **Automatic routing:** send each contact down a different path based on the result.
+- **Better contact data:** flag contacts whose phone number needs fixing.
+- **Team alerts:** notify someone when a number needs attention.
+- **Multichannel follow-up:** move the contact to another suitable channel when SMS isn't an option.
+
+## Requirement: turn on Number Intelligence
+
+Validation only works if **Number Intelligence** is turned on in your account:
+
+<Steps>
+  <Step title="Open the phone settings">
+    Go to **Settings → Phone system**.
+  </Step>
+  <Step title="Go to the additional settings">
+    Open **Additional Settings**.
+  </Step>
+  <Step title="Turn on the feature">
+    Find **Number Intelligence** and turn it on.
+  </Step>
+</Steps>
+
+<Note>
+  Number validation, spam detection, and caller name lookup are part of Number Intelligence and are turned on or off together.
+</Note>
+
+## How it works
+
+Validation does **not** run just because you create or import a contact. It runs when Chateea prepares the first outbound SMS to that number:
+
+**An outbound SMS is prepared → validation runs → the result is generated → the Number Validation workflow fires → the SMS is sent or blocked based on the result.**
+
+That's why a contact that already existed can also go through validation when you send them their first SMS.
+
+<Info>
+  This trigger is based on the Number Intelligence result. It doesn't fire because an SMS later gets a delivery error from the carrier. To react to those errors, use the messaging error trigger.
+</Info>
+
+## How to set up the trigger
+
+<Steps>
+  <Step title="Open your workflow">
+    Go to **Automation → Workflows** and create or open a workflow.
+  </Step>
+  <Step title="Add the trigger">
+    Click **Add trigger**, search for and select **Number Validation**.
+  </Step>
+  <Step title="Add the filter">
+    Add the **Number is** filter and choose the validation result that should fire the workflow from the options the builder shows.
+  </Step>
+  <Step title="Save and add actions">
+    Save the trigger and add the actions that should run for that result.
+  </Step>
+  <Step title="Test and publish">
+    Test the workflow and publish it once it behaves as you expect.
+  </Step>
+</Steps>
+
+## Common uses
+
+### Route based on SMS capability
+
+- **SMS-capable number:** the contact continues in your SMS workflow.
+- **Number that shouldn't receive SMS:** the contact moves to an alternative follow-up, for example by email or WhatsApp if you have their permission.
+
+### Alert the team
+
+Send an internal notification when the result shows the phone number needs review, so someone can fix it.
+
+### Segment contacts
+
+Use actions to add a tag, update a custom field, or move the contact to another workflow. This way your team can easily spot the numbers that need review.
+
+### Ask for updated data
+
+When the number doesn't work for SMS, take the contact to a process to get a correct phone number, using another channel if you have their permission.
+
+<Warning>
+  Don't automatically delete a contact just because their number came back invalid or not SMS-capable. They may have useful information or be reachable through another channel.
+</Warning>
+
+## Number validation vs. messaging errors
+
+| Trigger | Use it to |
+| --- | --- |
+| **Number Validation** | React to the Number Intelligence result before the first outbound SMS. |
+| **Messaging Error / SMS** | React to an error that happens during or after an SMS delivery attempt. |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="When does validation run?">
+    Before the first outbound SMS is sent to that number. Creating or importing a contact doesn't run it.
+  </Accordion>
+  <Accordion title="Is the number validated on every SMS?">
+    No. Validation is meant for the first outbound SMS to that number, not for every message.
+  </Accordion>
+  <Accordion title="Does it fire if an SMS returns a delivery error?">
+    No. For those cases, use the messaging error trigger.
+  </Accordion>
+  <Accordion title="Does it work with contacts that already existed?">
+    Yes. An existing contact goes through validation when their first outbound SMS is prepared.
+  </Accordion>
+  <Accordion title="If the number is valid, do I already have permission to send SMS to it?">
+    No. Validation checks whether the number is valid and can receive SMS, but it doesn't confirm that the contact gave their consent.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="SMS messaging error trigger" icon="triangle-exclamation" href="/en/automatizaciones/disparador-error-de-mensajeria-sms">
+    React when an SMS isn't delivered.
+  </Card>
+  <Card title="Set up email, phone, and SMS" icon="phone" href="/en/primeros-pasos/configura-correo-telefono-y-sms">
+    Get your channels ready before automating.
+  </Card>
+</CardGroup>

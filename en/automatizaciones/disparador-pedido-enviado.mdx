@@ -1,0 +1,119 @@
+---
+title: "Trigger: Order submitted"
+description: "Start workflows with every purchase on order forms and upsells, with filters and order data."
+icon: "cart-shopping"
+---
+
+The **Order Submitted** trigger starts a workflow every time a customer buys through a one-step or two-step order form, and also when they buy an additional offer (upsell). It's ideal for sending purchase confirmations with product details, offering complementary products, or granting access based on what was bought.
+
+## When it fires
+
+The trigger runs at two moments:
+
+1. When a 1-step or 2-step order form is submitted (purchase of the main product and, if there is one, the last-minute offer or *bump*).
+2. When the customer buys an upsell.
+
+Each time, it carries the information about the products purchased. For example, if the customer buys products A and B on the form and then product C in an upsell, the workflow fires **twice**: once for A and B, and again for C.
+
+<Note>
+  This trigger only works with funnels from the latest version of the builder. If your funnel is from an earlier version, upgrade it from the funnel settings.
+</Note>
+
+<Warning>
+  **Allow re-entry into the workflow.** If you want the workflow to fire again for the same contact when they buy an upsell right after the main product, turn on **Allow Multiple** in the workflow settings.
+
+  **Be careful with waits.** If the workflow has a wait step and the contact is still in it because of the first purchase, the upsell purchase won't be able to enroll them again. Avoid waits in this workflow, unless you don't sell upsells or bumps for that product.
+</Warning>
+
+## How it differs from the “Order form submitted” trigger
+
+| Aspect | Order Submitted | Order form submitted |
+| --- | --- | --- |
+| Several products in the same purchase | Fires **only once** with the whole order | Fires several times |
+| Filter by catalog product and price | Yes | No |
+| Order custom values (customer, totals, coupon, gateway) | Yes | No |
+| If/Else conditions with order data | Yes | No |
+
+The order custom values **only appear** in the picker if **Order Submitted** is one of the workflow's triggers.
+
+The **Order form submitted** trigger keeps working the same way; it isn't affected. Even so, we recommend using **Order Submitted** to take advantage of the order, coupon, and per-product data.
+
+## Trigger filters
+
+| Filter | Operators | Options |
+| --- | --- | --- |
+| **Product** | is, is not | Catalog product |
+| **Price** | is, is not | Price name |
+| **Order source** | is, is not | Order form |
+| **Submission type** | is, is not | Main, Bump, Upsell |
+| **Funnel** | is, is not | Funnel name |
+| **Page** | is, is not | Page within the funnel |
+| **Funnel product** | is, is not | Products set up in the funnel |
+
+### How the “Submission type” filter works
+
+- **Main:** fires if any main product is bought on the form.
+- **Bump:** fires only if the form's bump product is bought. If it isn't, it doesn't fire.
+- **Upsell:** fires only on upsell purchases. It doesn't fire on the order form submission (main product or bump).
+
+## Available If/Else conditions
+
+| Condition | Operators | Options |
+| --- | --- | --- |
+| **Order source** | is, is not | Order form |
+| **Product** | is, is not | Catalog product |
+| **Payment gateway** | is, is not | Stripe, PayPal |
+| **Order total** | Numeric operators | An amount |
+| **Submission type** | is, is not | Main, Bump, Upsell |
+| **Funnel** | is, is not | Funnel name |
+
+With them you can route the workflow based on cart value, products purchased, or source funnel.
+
+## Order custom values
+
+| Category | Values |
+| --- | --- |
+| **Order** | Currency symbol, currency code, cart total, order total, coupon code, total discount, creation date, creation time, order ID, payment gateway |
+| **Order → Customer** | ID, first name, last name, full name, email, phone, full address, city, state, country, postal code |
+
+## Send an order confirmation with the products
+
+You can send a confirmation email that automatically shows what the customer bought:
+
+<Steps>
+  <Step title="Prepare the template">
+    In the email builder, create a template and add the **Shopping Cart** element. This element shows each product with its quantity, image, and price.
+  </Step>
+  <Step title="Use it in the workflow">
+    In your workflow with the **Order Submitted** trigger, add the **Send email** action and choose that template. This way the order data is filled in correctly.
+  </Step>
+</Steps>
+
+<Tip>
+  The cart uses the images you added in **Payments → Products**. If a product has no image, a generic one is shown, so we recommend uploading your own images for each product.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why doesn't the workflow fire on the upsell purchase?">
+    Check that **Allow Multiple** is turned on in the workflow settings and that the contact isn't still held in a wait step from the previous purchase.
+  </Accordion>
+  <Accordion title="Why don't I see the order custom values?">
+    They only appear when **Order Submitted** is one of the workflow's triggers.
+  </Accordion>
+  <Accordion title="Does this trigger change my workflows with Order form submitted?">
+    No. Existing workflows keep working the same way.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Trigger: Payment received" icon="credit-card" href="/en/automatizaciones/disparador-de-flujo-de-trabajo-pago-recibido">
+    Automate actions when you get paid.
+  </Card>
+  <Card title="Launch your first funnel" icon="filter" href="/en/primeros-pasos/lanza-tu-primer-embudo">
+    Create a funnel with an order form.
+  </Card>
+</CardGroup>

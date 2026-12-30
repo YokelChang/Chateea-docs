@@ -1,0 +1,116 @@
+---
+title: "Ação Verificação de e-mail em fluxos"
+description: "Verifique o e-mail dos contatos antes de enviar mensagens para reduzir bounces e proteger sua reputação de envio."
+icon: "envelope-circle-check"
+---
+
+A ação **Verificação de e-mail** (Email Verification) analisa o endereço de e-mail de um contato dentro de um fluxo de trabalho antes de você enviar um e-mail a ele. Assim você evita enviar para endereços inválidos ou arriscados, reduz bounces (devoluções) e protege a reputação do seu domínio de envio.
+
+Você pode colocá-la em qualquer ponto do fluxo, mas o habitual é colocá-la logo antes de uma ação **Enviar e-mail** e, depois, usar uma condição para decidir o que fazer conforme o resultado.
+
+## O que ela analisa
+
+A verificação pode analisar sinais como:
+
+- Se a sintaxe do endereço está correta.
+- Se o domínio é válido.
+- Se a caixa postal existe.
+- Indicadores de risco, como e-mails descartáveis, inativos ou de baixa qualidade.
+
+## Para que serve
+
+- **Menos bounces:** você não tenta entregar a endereços que não existem.
+- **Melhor reputação de envio:** você evita endereços arriscados que prejudicam seu domínio.
+- **Melhor entregabilidade:** você envia para endereços com mais chance de receber suas mensagens.
+- **Decisões dentro do fluxo:** conforme o resultado, você continua, muda de caminho ou interrompe os envios.
+
+## Requisitos
+
+- A **verificação de e-mail precisa estar ativada na sua conta**. Se você não a vê disponível, escreva para o suporte da Chateea em **soporte@mail.chateea.com**. O consumo é descontado da carteira da sua conta; consulte as tarifas em **Configurações → Faturamento**.
+- O contato **não deve estar excluído da verificação**. Se estiver, a ação é ignorada.
+- O fluxo precisa ter acesso ao endereço de e-mail do contato.
+- A ação precisa vir antes das etapas que enviam e-mail, e qualquer condição Sim/Não precisa vir depois dela.
+
+## Resultados possíveis
+
+| Resultado | O que significa | O que fazer |
+| --- | --- | --- |
+| **Válido** | O endereço passou na verificação e é mais seguro para enviar. | Continue para o envio do e-mail. |
+| **Arriscado** | Pode receber e-mails, mas tem sinais que afetam a entregabilidade ou a reputação. | Envie-o para um caminho separado ou para revisão, principalmente em envios em massa. |
+| **Inválido** | Não passou na verificação. | Exclua-o dos envios de e-mail. |
+
+A ação por si só não interrompe o fluxo. O que acontece depois depende de como você configura as etapas seguintes.
+
+## Ordem recomendada no fluxo
+
+1. O gatilho inicia o fluxo.
+2. Ação **Verificação de e-mail**.
+3. **Condição Sim/Não** baseada no resultado da verificação.
+4. Envie o e-mail apenas aos contatos que atendem aos seus critérios.
+5. Leve os contatos arriscados ou inválidos para outro caminho: uma tag, uma notificação interna, ativar Não perturbe (DND) para e-mail ou a saída do fluxo.
+
+Por exemplo, na condição você pode usar o resultado `isEmailVerified = true` para que esses contatos sigam para **Enviar e-mail**, enquanto os demais vão para outra ramificação.
+
+## Como configurar
+
+<Steps>
+  <Step title="Abra o seu fluxo">
+    Acesse **Automação → Fluxos de trabalho** e abra um fluxo existente ou crie um novo.
+  </Step>
+  <Step title="Adicione um gatilho">
+    Por exemplo, **Contato criado**.
+  </Step>
+  <Step title="Adicione a verificação">
+    Clique em **+**, busque **Verificação de e-mail**, selecione-a e clique em **Salvar ação**. Coloque-a antes de qualquer **Enviar e-mail**.
+  </Step>
+  <Step title="Adicione uma condição">
+    Abaixo, inclua uma **Condição Sim/Não** que use o resultado da verificação.
+  </Step>
+  <Step title="Defina os caminhos">
+    Envie os contatos verificados para os seus e-mails e os arriscados ou inválidos para um caminho alternativo, como ativar Não perturbe para e-mail ou encerrar o fluxo.
+  </Step>
+  <Step title="Teste e publique">
+    Teste o fluxo com contatos de exemplo para confirmar que cada um segue o caminho esperado. Depois salve e publique.
+  </Step>
+</Steps>
+
+## Boas práticas
+
+- Coloque a verificação antes de cada envio de e-mail importante.
+- Separe com uma condição os contatos verificados dos arriscados ou inválidos.
+- Não envie e-mails de marketing nem automáticos para endereços inválidos.
+- Trate com cuidado os resultados arriscados, principalmente em campanhas de alto volume.
+- Use tags, observações ou caminhos alternativos para identificar contatos com e-mails problemáticos.
+- Revise o histórico de execução do fluxo quando testar a lógica.
+- Lembre-se de que a verificação é só uma parte da sua estratégia de entregabilidade: ela não garante a chegada à caixa de entrada.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Onde coloco a ação no fluxo?">
+    Antes de qualquer ação Enviar e-mail ou etapa relacionada a e-mail, para validar o endereço antes do envio.
+  </Accordion>
+  <Accordion title="A verificação interrompe o fluxo automaticamente?">
+    Não. Depende do que você configurar depois: pode deixar o contato continuar, dividi-lo com uma condição ou interromper os envios de e-mail se o endereço for arriscado ou inválido.
+  </Accordion>
+  <Accordion title="O que significa um e-mail arriscado?">
+    Que ele pode receber a mensagem, mas tem sinais que podem afetar sua taxa de bounce, sua reputação ou sua entregabilidade. É melhor enviá-lo para um caminho separado do que mandar e-mails automaticamente.
+  </Accordion>
+  <Accordion title="A verificação é em tempo real?">
+    Sim. O endereço é analisado no momento em que o contato chega a essa ação.
+  </Accordion>
+  <Accordion title="Ela garante que meus e-mails cheguem à caixa de entrada?">
+    Não. Ajuda a não enviar para endereços de má qualidade, mas a chegada à caixa também depende da sua reputação, do seu conteúdo, da configuração do seu domínio e da interação dos contatos.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Modelos na ação Enviar e-mail" icon="envelope" href="/automatizaciones/plantillas-de-correo-en-accion-enviar-correo">
+    Use seus modelos de e-mail dentro dos fluxos.
+  </Card>
+  <Card title="Lista de ações" icon="list" href="/automatizaciones/lista-de-acciones">
+    Todas as ações disponíveis nos fluxos de trabalho.
+  </Card>
+</CardGroup>

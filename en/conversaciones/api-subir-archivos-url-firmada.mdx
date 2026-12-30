@@ -1,0 +1,111 @@
+---
+title: "API: upload attachments with a signed URL"
+description: "Upload attachments through the API with a signed URL to send messages faster and with larger files."
+icon: "cloud-arrow-up"
+---
+
+If your technical team uses the Chateea API to send messages with attachments, this guide explains how to upload those files with a **signed URL**. Instead of passing the file through the application servers, your system sends it straight to cloud storage through a secure, temporary URL. The result: faster, more stable uploads and support for larger files, **up to 100 MB on WhatsApp**.
+
+<Note>
+  This guide is for developers who integrate external systems with Chateea. To get your API credentials and base URL, write to Chateea support at **soporte@mail.chateea.com**.
+</Note>
+
+## Benefits
+
+| Benefit | Details |
+| --- | --- |
+| Stability | The file is never held in server memory, which eliminates out-of-memory failures. |
+| Larger files | Up to 100 MB on WhatsApp and up to 5 MB on other channels. |
+| Performance | The transfer goes straight from the client to storage, with fewer hops and lower latency. |
+| Reliability | Signed URLs expire after 15 minutes, with clear errors if they do. |
+| Security | Path validation, access control, and content type verification at several stages. |
+
+## The three-step flow
+
+<Steps>
+  <Step title="Initiate">
+    Send the file metadata (name, size, and content type) to request a signed URL and the object path.
+
+    ```text
+    POST /conversations/messages/upload/initiate
+    ```
+  </Step>
+  <Step title="Upload">
+    Your client uploads the file directly to the signed URL with a `PUT` request, before it expires.
+
+    ```text
+    PUT <url-firmada-recibida-en-el-paso-1>
+    Content-Type: <tipo-de-contenido-del-archivo>
+    ```
+  </Step>
+  <Step title="Complete">
+    Confirm the upload. Chateea verifies the stored file and returns the **public URL** you’ll use in the message.
+
+    ```text
+    POST /conversations/messages/upload/complete
+    ```
+  </Step>
+</Steps>
+
+## Size limits by channel
+
+| Channel | Maximum size |
+| --- | --- |
+| WhatsApp | 100 MB |
+| All other channels | 5 MB |
+
+Files over the limit are rejected **before** the upload starts, so no time or data is wasted.
+
+## Content type validation
+
+The content type (MIME) is validated twice to block disguised files or files with the wrong extension:
+
+- **On initiate:** checks that the declared type matches the file extension.
+- **On complete:** checks that the stored type matches the file name.
+
+## Security and access control
+
+- It confirms that the conversation exists and belongs to your account.
+- It verifies that the user has access to that account.
+- It validates that the file path has the expected format for the account and conversation.
+- Signed URLs last 15 minutes to reduce the risk of misuse.
+
+## Common errors and how to fix them
+
+| Error | What to do |
+| --- | --- |
+| The URL expired | Repeat the **Initiate** step to get a new URL. |
+| File too large | Reduce the file or send it through a channel with more capacity, such as WhatsApp. |
+| Content type mismatch | Make sure the extension and the `Content-Type` header match the actual file. |
+| Permission or path error | Check account access and the conversation identifiers. |
+
+## Implementation tips
+
+- Call **Initiate** right before uploading, to get the full 15 minutes.
+- Always send an explicit `Content-Type` header in the `PUT` that matches the file.
+- Log the object path returned by **Initiate**. It will help you troubleshoot.
+- With large files, such as videos for WhatsApp, avoid unnecessary retries. If the upload stalls close to expiration, initiate again.
+- Validate size and type in your own system before initiating, to show errors to your users faster.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Is the Complete step required?">
+    Yes. It verifies the stored file and returns the final URL to use in the message.
+  </Accordion>
+  <Accordion title="What happens if the URL expires halfway through the upload?">
+    Restart the flow: call Initiate again, upload the file, and complete.
+  </Accordion>
+  <Accordion title="Is the file public once completed?">
+    The Complete step returns a public URL to use in messages. Follow your business’s data handling policies when sharing it.
+  </Accordion>
+  <Accordion title="Can I upload any type of file if it meets the size limit?">
+    No. If the extension and content type don’t match, validation blocks it.
+  </Accordion>
+  <Accordion title="Do channels other than WhatsApp accept 100 MB?">
+    No. Other channels have a 5 MB limit.
+  </Accordion>
+  <Accordion title="Can I reuse a signed URL for several files?">
+    No. Each call to Initiate creates a URL for a specific file, path, and time period.
+  </Accordion>
+</AccordionGroup>

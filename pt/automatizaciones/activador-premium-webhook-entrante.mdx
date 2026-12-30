@@ -1,0 +1,112 @@
+---
+title: "Gatilho: Webhook de entrada"
+description: "Receba dados de outros aplicativos em uma URL exclusiva para iniciar fluxos e usar esses dados nas suas ações."
+icon: "plug"
+---
+
+O gatilho **Webhook de entrada** (Inbound Webhook) dá ao seu fluxo de trabalho uma URL exclusiva para a qual outros sistemas podem enviar dados. Quando algo acontece em outra ferramenta (uma venda na sua loja virtual, um ticket de suporte, uma inscrição em um evento), essa ferramenta envia uma requisição HTTP para a URL e seu fluxo começa na hora com esses dados. Assim você conecta a Chateea a quase qualquer aplicativo sem copiar informações manualmente.
+
+<Note>
+  **Webhook de entrada** é um gatilho premium: cada execução é descontada da carteira da sua conta. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios).
+</Note>
+
+## Ideias de uso
+
+| Caso | O que o outro sistema envia | O que seu fluxo faz |
+| --- | --- | --- |
+| **Pedidos da sua loja virtual** | Nome, e-mail, telefone e valor do pedido | Cria ou atualiza o contato e salva o pedido no registro dele |
+| **Sistema de tickets de suporte** | E-mail do cliente, título e descrição do ticket | Associa o ticket ao contato para sua equipe vê-lo na Chateea |
+| **Inscrição em eventos** | Dados do participante e nome do evento | Cria ou atualiza o contato e envia as informações do evento |
+| **Formulários externos** | Nome, e-mail e telefone do prospect | Cria o prospect e avisa o time de vendas para um acompanhamento rápido |
+
+## Configurar o gatilho
+
+<Steps>
+  <Step title="Adicione o gatilho e copie a URL">
+    Em **Automação → Fluxos de trabalho**, abra ou crie um fluxo, clique em **Adicionar gatilho** e escolha **Webhook de entrada**. Copie a URL do webhook exibida e cole-a no aplicativo ou sistema que vai enviar os dados.
+  </Step>
+  <Step title="Envie uma requisição de teste">
+    No seu aplicativo, envie dados para a URL com um método compatível (**POST**, **GET** ou **PUT**). Depois clique em **Testar gatilho** (Test Trigger).
+  </Step>
+  <Step title="Escolha a referência de mapeamento">
+    A Chateea mostra as requisições recebidas; a mais recente aparece sempre no topo e, com **Carregar mais**, você vê as anteriores. Para encontrar a sua, copie o ID retornado na resposta da requisição e procure-o na lista. Selecione a referência correta, verifique se o corpo de dados é o esperado e salve o gatilho.
+  </Step>
+  <Step title="Crie ou atualize o contato (opcional)">
+    Ao salvar, o fluxo leva você à ação **Criar ou atualizar contato**. Mapeie os campos que chegaram no webhook para os campos do contato. Para criar ou encontrar um contato, você precisa enviar um **e-mail ou um telefone**. Se seus dados não incluem nenhum dos dois, exclua essa ação e o fluxo continuará funcionando sem contato.
+  </Step>
+</Steps>
+
+A referência que você salva funciona como uma amostra da estrutura dos seus dados. Graças a ela, cada campo recebido aparece como valor personalizado que você pode usar no restante do fluxo, igual a um campo do contato.
+
+## Usar os dados no fluxo
+
+Depois de salvo o gatilho, os dados do webhook ficam disponíveis em todas as ações:
+
+- **Em mensagens:** insira os valores no texto de um e-mail, SMS ou WhatsApp, por exemplo para confirmar o número do pedido.
+- **Em condições Se/Então:** crie ramificações conforme um valor recebido, como o valor do pedido ou o tipo de ticket.
+- **Em outras ações:** envie-os ao Google Sheets, ao Slack ou a outro webhook.
+
+## Fluxos sem contato
+
+O fluxo pode ser executado sem nenhum contato associado. Isso permite enviar qualquer tipo de dado e usá-lo em ações que não dependem de um contato, como **Webhook personalizado**, **Google Sheets**, **Slack**, as ações de IA e as ferramentas internas.
+
+Exemplos:
+
+- Receber os dados de um pedido, adicioná-los a uma planilha do Google Sheets, classificá-los com uma condição conforme o valor e enviar um aviso ao Slack.
+- Receber um ID de contato e usar a ação **Localizar contato** para trazer os dados dele para o fluxo quando precisar.
+
+## Requisitos de formato
+
+- Use sempre um método compatível: **POST**, **GET** ou **PUT**.
+- Envie os dados como um objeto **JSON**. É o único formato aceito.
+- As chaves precisam ser uma única palavra, sem espaços. Use formatos como `camelCase` ou `snake_case` (por exemplo, `orderTotal` ou `order_total`, não `order total`).
+- Se quiser criar ou atualizar um contato, inclua o e-mail ou o telefone dele nos dados.
+- As listas ou arrays que chegarem no webhook podem ser usados nos campos de texto compatíveis. Ao escolher uma lista no seletor de valores personalizados, abre-se um formatador em que você escolhe qual campo extrair e como exibir os valores.
+
+Exemplo de dados válidos:
+
+```json
+{
+  "first_name": "Ana",
+  "email": "ana@ejemplo.com",
+  "phone": "+525512345678",
+  "order_total": 1250,
+  "items": [
+    { "name": "Crema facial", "qty": 2 },
+    { "name": "Protector solar", "qty": 1 }
+  ]
+}
+```
+
+## Boas práticas e segurança
+
+- **Se a estrutura dos seus dados mudar**, selecione novamente a referência de mapeamento no gatilho para que os campos novos ou renomeados fiquem disponíveis nas demais ações.
+- **Se a sua URL vazar** ou você receber requisições indesejadas, exclua o gatilho e adicione um novo. Será gerada uma URL diferente; atualize-a nas suas integrações. A partir desse momento, as requisições para a URL antiga não entram mais no fluxo.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Quais métodos HTTP são aceitos?">
+    **POST**, **GET** e **PUT**.
+  </Accordion>
+  <Accordion title="Posso enviar dados em um formato diferente de JSON?">
+    Não. Os dados precisam ser enviados como um objeto JSON.
+  </Accordion>
+  <Accordion title="É obrigatório enviar e-mail ou telefone?">
+    Só se você quiser criar, atualizar ou encontrar um contato com a ação **Criar ou atualizar contato**. Se o fluxo trabalha sem contato, não são necessários.
+  </Accordion>
+  <Accordion title="Não encontro minha requisição na lista de referências">
+    A mais recente aparece no topo. Use **Carregar mais** e procure pelo ID retornado na resposta da sua requisição.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Solução de problemas de fluxos" icon="circle-question" href="/automatizaciones/solucion-de-problemas">
+    O que verificar quando um fluxo não se comporta como esperado.
+  </Card>
+  <Card title="Ação do Slack" icon="slack" href="/pt/automatizaciones/accion-workflow-premium-de-slack">
+    Envie avisos ao Slack a partir dos seus fluxos.
+  </Card>
+</CardGroup>

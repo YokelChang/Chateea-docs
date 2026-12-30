@@ -1,0 +1,146 @@
+---
+title: "Count only available days in the booking window"
+description: "Make your booking window count only the days you’re open, for calendars, services, and rentals."
+icon: "calendar-days"
+---
+
+The booking window sets how many days into the future a customer can book. By default it counts every calendar day, including weekends and closed days. With **Count only available days**, Chateea skips the days you’re not open and keeps counting until it reaches the number of available days you set. It’s available for meeting calendars, services, and rentals.
+
+## A simple example
+
+Your business is open Monday through Friday and your booking window is **2 days**. A customer visits your booking page on a Friday:
+
+- **With the option off:** Saturday and Sunday count as the two days, even though you’re closed. The customer sees no time slots.
+- **With the option on:** Saturday and Sunday are skipped and the customer sees Monday and Tuesday.
+
+This way your booking page doesn’t look empty when you actually have availability a few days later.
+
+## Benefits
+
+- **Useful dates:** the customer sees days when you’re really open.
+- **Flexible schedules:** it works with non-standard weeks, such as Monday, Wednesday, and Friday.
+- **Compatible with minimum notice:** the minimum scheduling notice is applied first, then available days are counted.
+- **Team calendars:** in round robin and collective calendars, a day counts if at least one assigned member is available.
+- **Respects one-off changes:** days you add or block with date-specific hours are included or skipped automatically.
+
+## How days are counted
+
+### What an available day is
+
+An available day is one that’s part of the availability schedule of the calendar, service, or rental. The option checks whether the day is scheduled as available, not whether it still has open slots.
+
+For example, if you’re open Monday, Wednesday, and Friday and your window is 5 days, Chateea keeps moving forward until it finds five of those days.
+
+<Warning>
+  Set up your availability before you turn on the option. If no availability is configured, the booking page may not show any dates.
+</Warning>
+
+### Fully booked days
+
+A full day **does count** as available. Because the option only checks whether the day is a working day in your schedule, a day with no open slots takes up a spot in the window even though it shows no times.
+
+### Minimum scheduling notice
+
+The minimum notice (how far in advance a booking must be made) always uses regular calendar time, even when the option is on. Weekends and closed days do count toward the notice. Chateea applies the notice first and then starts counting available days.
+
+Example: today is Thursday, the minimum notice is 2 days, you’re open Monday through Friday, the window is 3 days, and the option is on. The 2 days of notice are applied first. If they end on a weekend, Chateea finds the next available day and counts your three booking days from there.
+
+### Date-specific hours
+
+Date-specific hours change your schedule for a particular day, and the option takes them into account:
+
+- If you’re normally closed on Saturdays but open on one specific Saturday, that Saturday counts.
+- If you normally work Mondays but block one specific Monday, that Monday is skipped.
+
+You don’t have to turn the option off and on again after changing your availability. Chateea always uses the latest availability.
+
+### Team calendars
+
+In **round robin** and **collective** calendars, a day counts if at least one assigned member takes bookings that day. If no one is available, the day is skipped. For example, if one person works Monday and Wednesday and another Tuesday and Thursday, all four days count.
+
+## Where it applies for each booking type
+
+| Type | Setting that controls the window | Condition |
+| --- | --- | --- |
+| Meeting calendars | **Date range** | No extra conditions |
+| Services | **Booking window** | Only with the **Range-based** option |
+| Rentals | **Maximum advance booking window** | Starts counting after the minimum notice |
+
+<Note>
+  In services, the option doesn’t apply if you choose a **Date-based** window, because that mode uses fixed start and end dates.
+</Note>
+
+## How to turn it on
+
+### For meeting calendars
+
+<Steps>
+  <Step title="Edit the calendar">
+    Go to **Calendars → Calendar Settings**, find the calendar, and click **Edit**.
+  </Step>
+  <Step title="Open the booking rules">
+    Select **Booking rules** and find **Date range**.
+  </Step>
+  <Step title="Turn on the option">
+    Turn on **Count only available days** and click **Save changes**.
+  </Step>
+</Steps>
+
+### For services
+
+<Steps>
+  <Step title="Open the global settings">
+    Go to **Calendars → Services**, open **Global settings**, and select **Service settings**.
+  </Step>
+  <Step title="Choose a range-based window">
+    Under **Booking window**, select **Range-based** and enter how many days ahead your customers can book.
+  </Step>
+  <Step title="Turn on the option">
+    Turn on **Count only available days** and click **Save changes**.
+  </Step>
+</Steps>
+
+### For rentals
+
+<Steps>
+  <Step title="Open the listing">
+    Go to **Calendars → Rentals** and open the listing you want to update.
+  </Step>
+  <Step title="Go to the booking settings">
+    Select **Booking settings** and find **Maximum advance booking window**. Set how far ahead your customers can book.
+  </Step>
+  <Step title="Turn on the option">
+    Turn on **Count only available days** and click **Save changes**.
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does it change the number of days I set?">
+    No. If your window is 5 days, it’s still 5. It just counts five available days now instead of five calendar days.
+  </Accordion>
+  <Accordion title="I turned on the option and I don’t see any dates. What’s going on?">
+    Check your availability. The option uses your schedule to decide which days count, and if no availability is configured, no dates are shown.
+  </Accordion>
+  <Accordion title="Does a full day count as available?">
+    Yes. If the day is part of your schedule, it counts even if all its time slots are booked.
+  </Accordion>
+  <Accordion title="Does the minimum notice also count only available days?">
+    No. The minimum notice uses regular calendar time. It’s applied first, and then available days are counted.
+  </Accordion>
+  <Accordion title="What happens if I turn off the option?">
+    Chateea goes back to counting every calendar day, including weekends and days with no availability.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Weekly schedule and date-specific hours" icon="clock" href="/en/calendarios/horario-semanal-y-horas-por-fecha">
+    Set the days and hours you’re open.
+  </Card>
+  <Card title="Available time slots are missing from the calendar" icon="calendar-xmark" href="/en/calendarios/faltan-horarios-disponibles-en-el-calendario">
+    What to check if your booking page shows no time slots.
+  </Card>
+</CardGroup>

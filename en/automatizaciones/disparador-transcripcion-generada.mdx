@@ -1,0 +1,93 @@
+---
+title: "Trigger: Transcript generated"
+description: "Start workflows as soon as a call from voice AI, IVR, or your Chateea phone is transcribed."
+icon: "file-lines"
+---
+
+The **Transcript Generated** trigger starts a workflow as soon as a call transcript is available. It works with calls from **voice AI**, **IVR**, and **Chateea's phone system**, and lets you automate follow-ups, update the CRM, create tasks, or make use of what was said in the conversation without manual work.
+
+## How it works
+
+When Chateea finishes transcribing a recorded call, the trigger fires and sends the workflow a set of call data: the full transcript, duration, direction (inbound or outbound), caller location, call times, and user, among others. With that data you can launch actions right after hanging up.
+
+| Call type | Transcription requirement |
+| --- | --- |
+| Voice AI | On by default. |
+| Chateea phone system calls | You must turn on transcription in the phone settings. |
+| IVR | You must turn on transcription in the IVR settings. |
+
+### Translated transcript and summary
+
+If your voice AI agent has translation turned on, workflows that start after the call also receive the **translated transcript** and **translated summary**. Use them to send internal notifications in your language, create localized follow-ups, or save standardized results in the CRM. If translation isn't turned on, the workflow uses the original transcript and summary.
+
+## Benefits
+
+- **Immediate follow-up:** launch actions seconds after the call ends.
+- **AI personalization:** pass the transcript to AI actions (for example, the AI decision maker) to decide the next step based on intent, sentiment, or key phrases.
+- **Useful data in the CRM:** save buying intent, objections, or keywords on the contact record.
+- **Precise logic:** use the call's duration, direction, location, and user as conditions.
+- **Less admin work:** your team focuses on talking, not taking notes.
+
+## How to set it up
+
+<Steps>
+  <Step title="Create or open a workflow">
+    Go to **Automation → Workflows** and click **Create workflow**. Start from scratch or open an existing workflow.
+  </Step>
+  <Step title="Add the trigger">
+    Click **Add trigger** and choose **Transcript Generated**.
+  </Step>
+  <Step title="Turn on transcription">
+    For voice AI it's already on. For regular or IVR calls, use the link that appears inside the trigger settings to go to the phone or IVR settings and turn it on. If transcription isn't on, the trigger will show a notice asking you to do so.
+  </Step>
+  <Step title="Apply filters">
+    Define when the workflow should fire:
+    - **Call type:** voice AI, IVR, or regular calls.
+    - **Call direction** (optional): inbound or outbound.
+    - **Call duration** (optional): for example, more than 30 seconds to discard short or incomplete calls.
+  </Step>
+  <Step title="Save and publish">
+    Click **Save trigger**, add the actions you need, and switch the workflow from **Draft** to **Published**.
+  </Step>
+</Steps>
+
+## Ways to use it
+
+- Email a call summary to the assigned salesperson.
+- Create a follow-up task if the transcript mentions “budget” or “quote”.
+- Save common objections in a custom field to analyze them later.
+- Move the opportunity to another stage when the customer confirms interest.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What happens if transcription fails or the audio is incomplete?">
+    If the call can't be transcribed (for example, due to poor audio quality or a missing recording segment), the trigger doesn't fire: it only does so when a generated transcript is confirmed. If the transcript is partial, the workflow runs normally, but the missing parts appear blank in the full transcript custom value.
+  </Accordion>
+  <Accordion title="Can several workflows use the same transcript?">
+    Yes. The same event can start several workflows if each one has its own conditions. Avoid unnecessarily overlapping filters so you don't send, for example, duplicate emails.
+  </Accordion>
+  <Accordion title="How are transcripts stored and protected?">
+    They're stored securely in Chateea and linked only to the corresponding contact record. Access depends on each user's permissions. The transcript isn't shared outside Chateea unless you send it with a workflow action, such as an email or a webhook.
+  </Accordion>
+  <Accordion title="Does it work with imported calls or calls from external systems?">
+    No. It only works with calls recorded and transcribed within Chateea. Imported call logs or transcripts from external systems don't fire this trigger.
+  </Accordion>
+  <Accordion title="What happens if a contact has several transcripts in a row?">
+    Each call generates its own event and they're processed in chronological order, one after another. This way actions (like tagging or updating fields) run consistently.
+  </Accordion>
+  <Accordion title="Is there a size limit for the transcript?">
+    Yes. If you save the transcript in a custom field, the limit is **16 KB**. For long conversations, save it in a note or send it as a file through a webhook so it doesn't get cut off. The workflow can use the full transcript even if you don't save it in a field.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Transcript translation in voice AI" icon="language" href="/ia/traduccion-transcripcion-ia-de-voz">
+    Get translated transcripts and summaries.
+  </Card>
+  <Card title="Actions during and after the call" icon="phone" href="/ia/acciones-durante-y-despues-de-la-llamada">
+    Automate what happens on every voice AI call.
+  </Card>
+</CardGroup>

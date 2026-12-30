@@ -1,0 +1,91 @@
+---
+title: "Action: Custom webhook"
+description: "Send data from your workflows to any URL with the method, authorization, and headers you need."
+icon: "code"
+---
+
+The **Custom webhook** action sends data from your workflow to any URL in real time. With it you connect Chateea to other apps and services without coding or maintaining a server: you can choose the HTTP method, authorization, headers, query parameters, and the exact structure of the data you send.
+
+<Note>
+  **Custom webhook** is a premium action: each execution is deducted from your account wallet. Check current rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios).
+</Note>
+
+## What it’s for
+
+- **Precise integrations:** replaces manual copying of data between systems, which is slow and error-prone.
+- **Total flexibility:** you choose method, authorization, headers, and parameters to match what the other app requires.
+- **Instant updates:** the other tool receives the data as soon as the contact reaches the step.
+- **Scales with you:** it works the same with 10 or 10,000 contacts, as long as the destination server supports it.
+
+It’s especially useful if you have a marketing team, a developer, or a systems provider who needs to move your contact data to other platforms.
+
+## Set up the action
+
+<Steps>
+  <Step title="Add the action">
+    In **Automation → Workflows**, open the workflow, click **+** where you want the action, and choose **Custom webhook**.
+  </Step>
+  <Step title="Enter the URL">
+    Paste the destination URL you want to send the data to.
+  </Step>
+  <Step title="Choose the method">
+    Select the HTTP method required by the destination service: **POST**, **GET**, **PUT**, or **DELETE**.
+  </Step>
+  <Step title="Choose the authorization type">
+    Select the authorization method required by the destination service and fill in its details (for example, a token or that API’s username and password).
+  </Step>
+  <Step title="Add headers and parameters (optional)">
+    - **Headers:** additional information about the request, such as credentials, content type, or cache control.
+    - **Query parameters:** values added to the URL to filter or modify the service’s response.
+  </Step>
+  <Step title="Configure the data you send">
+    Build the request body with the structure you need. The text box automatically suggests all available custom values, including data that arrived through an **Inbound webhook**, to make mapping faster and error-free.
+  </Step>
+  <Step title="Save and test">
+    Save the action and test the workflow with a test contact before publishing it.
+  </Step>
+</Steps>
+
+Example request body:
+
+```json
+{
+  "nombre": "{{contact.first_name}}",
+  "correo": "{{contact.email}}",
+  "telefono": "{{contact.phone}}",
+  "origen": "Chateea"
+}
+```
+
+## Troubleshooting
+
+The action depends on the destination service responding correctly:
+
+- **If the service returns an error**, it shows in the contact’s workflow execution: the action may be marked as **Failed** (and skipped) or **retried** with increasingly long waits between attempts.
+- **Respect the destination server’s limits.** The action runs as soon as each contact reaches the step. If you add many contacts to the workflow at once, the server may hit its request limit and return errors. Add contacts in batches if the destination has low limits.
+- **Check the workflow’s execution history** to see the service’s response and the reason for the error.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Which HTTP methods can I use?">
+    **POST**, **GET**, **PUT**, and **DELETE**.
+  </Accordion>
+  <Accordion title="Can I send data that arrived through an inbound webhook?">
+    Yes. The values from the **Inbound webhook** trigger appear in the data box suggestions, along with contact fields and other custom values.
+  </Accordion>
+  <Accordion title="What happens if the destination service is down?">
+    The action will receive an error and, depending on the case, will be marked as failed or retried. Check the execution history for details.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Trigger: Inbound webhook" icon="plug" href="/en/automatizaciones/activador-premium-webhook-entrante">
+    Receive data from other apps to start your workflows.
+  </Card>
+  <Card title="Slack action" icon="slack" href="/en/automatizaciones/accion-workflow-premium-de-slack">
+    Send alerts to Slack from your workflows.
+  </Card>
+</CardGroup>

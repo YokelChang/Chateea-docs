@@ -1,0 +1,89 @@
+---
+title: "Gatilho: Avaliação de produto enviada"
+description: "Automatize agradecimentos, alertas e acompanhamentos assim que um cliente deixar uma avaliação na sua loja."
+icon: "star"
+---
+
+O gatilho **Avaliação de produto enviada** (Product Review Submitted) inicia um fluxo de trabalho no momento em que um cliente deixa uma avaliação em um produto da sua loja da Chateea. Ele permite agradecer ao comprador, pedir mais detalhes, atender rápido as notas baixas ou aproveitar as de 5 estrelas, sem fazer isso manualmente.
+
+Ao ser acionado, o gatilho coleta os dados da avaliação: nota, título, comentário, dados de quem escreveu, loja e produto. Você o encontra em **Automação → Fluxos de trabalho → Adicionar gatilho → Lojas de e-commerce**.
+
+## Benefícios
+
+- **Resposta imediata:** envie um e-mail ou SMS assim que receber a opinião e reforce a fidelidade depois da compra.
+- **Moderação sem esforço:** envie as avaliações de 1 ou 2 estrelas à sua equipe de suporte para atendê-las com prioridade.
+- **Mais prova social:** mande as avaliações de 5 estrelas para o Slack ou Google Sheets para reutilizá-las em anúncios e páginas de vendas.
+- **Segmentação fina:** combine nota, título e produto para acompanhamentos bem específicos.
+- **Várias lojas:** separe automações por loja se você administra mais de uma.
+
+## Como configurar
+
+<Steps>
+  <Step title="Crie ou abra um fluxo">
+    Vá em **Automação → Fluxos de trabalho**. Edite ou duplique um fluxo existente, ou clique em **Criar fluxo de trabalho** e escolha **Começar do zero** (você também pode partir de um modelo ou criá-lo com IA).
+  </Step>
+  <Step title="Adicione o gatilho">
+    No construtor, clique em **Adicionar gatilho**, role até **Lojas de e-commerce** e selecione **Avaliação de produto enviada**.
+  </Step>
+  <Step title="Dê um nome">
+    Use um nome que reflita o objetivo, por exemplo “Resgate de avaliações de 1 estrela” ou “Avaliações de 5 estrelas para redes”. Isso ajuda a reconhecê-lo na lista de fluxos e nos registros de execução.
+  </Step>
+  <Step title="Adicione filtros">
+    Com **Adicionar filtros**, você define quais avaliações entram no fluxo. Use **Exigir todos** para que todas as condições sejam cumpridas ou **Exigir qualquer um** para que baste uma. Sem filtros, todas as avaliações são capturadas.
+  </Step>
+  <Step title="Salve e teste">
+    Salve o gatilho, adicione as ações (enviar e-mail, criar tarefa, notificar pelo Slack etc.) e envie uma avaliação de teste na sua loja para conferir se tudo funciona antes de publicar.
+  </Step>
+</Steps>
+
+## Filtros disponíveis
+
+| Filtro | Operadores | Para que serve |
+| --- | --- | --- |
+| Produto global | É | Limita o gatilho às avaliações de um produto específico. Útil para lançamentos ou produtos destaque. |
+| Comentário da avaliação | Contém frase, Não está vazio | Captura avaliações que citam palavras como “entrega”, “reembolso” ou “tamanho”. Você pode adicionar várias frases. |
+| Título da avaliação | Contém frase, Não está vazio | Filtra pelo título, por exemplo para detectar títulos vazios ou pouco claros. |
+| Nota (estrelas) | É qualquer um de, Não é nenhum de, Está vazio, Não está vazio | Escolha quais notas de 1 a 5 estrelas acionam o fluxo. |
+| Nome da loja | É qualquer um de, Não é nenhum de, Está vazio, Não está vazio | Limita o fluxo a uma ou várias das suas lojas. |
+| E-mail e nome do usuário | É igual a, Contém, Está vazio, Não está vazio | Priorize ou exclua certos autores: clientes VIP, afiliados, testes internos ou possíveis spammers. |
+
+### Exemplos de combinações
+
+- **Resgate de clientes insatisfeitos:** Nota **É qualquer um de** 1 e 2 estrelas → criar tarefa para o suporte e enviar um e-mail pedindo desculpas.
+- **Embaixadores da marca:** Nota **É qualquer um de** 5 estrelas → enviar um código de indicação e salvar a avaliação no Google Sheets.
+- **Problemas de entrega:** Comentário **Contém frase** “entrega” ou “atraso” → notificar a equipe de logística.
+- **Clientes VIP:** E-mail do usuário igual ao dos seus clientes principais com nota baixa → escalar para o responsável pela conta.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="É acionado antes ou depois de aprovar a avaliação?">
+    Assim que o cliente a envia. O status de aprovação não influencia.
+  </Accordion>
+  <Accordion title="É preciso ter um contato para o fluxo ser executado?">
+    Não. Como outros gatilhos da loja, ele pode ser executado sem contato, embora você possa criar ou atualizar um contato dentro do fluxo se precisar.
+  </Accordion>
+  <Accordion title="Posso escolher vários produtos no filtro Produto global?">
+    Por enquanto não: apenas um produto por gatilho. Crie gatilhos adicionais para outros produtos.
+  </Accordion>
+  <Accordion title="Se eu desativar as avaliações da loja, o gatilho para?">
+    Sim. Se as avaliações estiverem desativadas nas configurações da loja, não são gerados eventos e o gatilho não é acionado.
+  </Accordion>
+  <Accordion title="Como evito responder por engano às avaliações de 5 estrelas?">
+    Use o filtro de nota com **Não é nenhum de** 4 e 5 estrelas para que só entrem as notas mais baixas.
+  </Accordion>
+  <Accordion title="Editar uma avaliação aciona o fluxo de novo?">
+    Não. Só o envio inicial da avaliação aciona o gatilho.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Checkout abandonado" icon="cart-shopping" href="/pt/automatizaciones/disparador-checkout-abandonado">
+    Recupere vendas de carrinhos sem pagamento.
+  </Card>
+  <Card title="Pedido concluído" icon="truck" href="/pt/automatizaciones/disparador-pedido-completado">
+    Automatize o acompanhamento quando você enviar um pedido.
+  </Card>
+</CardGroup>

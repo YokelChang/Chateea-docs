@@ -1,0 +1,150 @@
+---
+title: "Create and update multiple rows in Google Sheets"
+description: "Write or change several spreadsheet rows in a single workflow run with the premium Google Sheets action."
+icon: "table"
+---
+
+The Google Sheets action in workflows can create or update **multiple rows** of a spreadsheet in a single run. It's useful when a workflow receives grouped data (for example, the products in an order or a list of records sent by another system) and you want to save it all at once, without repeating the action row by row.
+
+<Note>
+It's a premium action: each execution is charged to your account **wallet**. Check current rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios).
+</Note>
+
+## What you gain
+
+- **Faster logging:** several rows in a single step instead of repeating the same action.
+- **Organized data:** related records stay together in the sheet.
+- **Less manual work:** you don't have to add or fix rows by hand afterward.
+- **Fewer mistakes:** each column is mapped directly to a piece of workflow data.
+- **Flexible updates:** you can change values in a range of existing rows.
+
+## Before you start
+
+- Connect your Google account in Chateea.
+- Confirm which Google Drive the spreadsheet is in.
+- Put clear headers in the **first row** of the sheet: the workflow uses them as column names.
+- Check the name of the tab (sheet) you're going to use.
+- Every time you add, rename, or reorder columns, use **Refresh headers** inside the action.
+
+## Create multiple rows
+
+Use **Create multiple rows** when the workflow should add new records, not change existing ones.
+
+<Steps>
+  <Step title="Open the workflow">
+    Go to **Automation → Workflows** and create or edit a workflow. Add the relevant trigger, for example **Inbound webhook**.
+  </Step>
+  <Step title="Add the Google Sheets action">
+    Click **+**, search for **Google Sheets**, and connect your Google account if you haven't yet.
+  </Step>
+  <Step title="Choose the action type">
+    In the actions drop-down, select **Create Multiple Spreadsheet Rows**.
+  </Step>
+  <Step title="Select account, drive, spreadsheet, and tab">
+    Choose one of the connected Google accounts, the Drive, the spreadsheet, and the tab where the data will be written.
+  </Step>
+  <Step title="Define the columns">
+    Select **Start column** and **End column**. The first row is taken as the header and each column is identified by its header. If you changed the sheet, click **Refresh headers**.
+  </Step>
+  <Step title="Map the data and save">
+    Assign the matching workflow data to each column and click **Save action**.
+  </Step>
+</Steps>
+
+### How rows are generated
+
+The action only creates multiple rows when the workflow run receives the data as a **list (array) of objects**:
+
+- Each object in the list becomes a row.
+- If the run only has the data of one record (for example, one contact who entered the workflow), a single row is created, just like with the single-row action.
+- The action **doesn't wait for or group** contacts who enter the workflow at different times. It writes the list that exists in that specific run.
+
+Example of a list that creates three rows:
+
+```json
+[
+  { "Nombre": "Sam", "Email": "sam@test.com", "Estado": "Nuevo" },
+  { "Nombre": "Arjun", "Email": "arjun@example.com", "Estado": "En proceso" },
+  { "Nombre": "Meera", "Email": "meera@example.com", "Estado": "Completado" }
+]
+```
+
+### How to get a list into the workflow
+
+The workflow must start with a list of rows or build it in an earlier step. The most common ways:
+
+- An **Inbound webhook** trigger that receives JSON with a list of rows.
+- A webhook-based integration whose previous step returns a list that you map to this action.
+
+<Warning>
+If you want to dump thousands of contacts you already have in the CRM, enrolling them in the workflow one by one generates one run per contact and they aren't grouped automatically. Each run will create its own row.
+</Warning>
+
+**Common use cases:** logging repeated workflow results, saving grouped entries from the same automation, and storing several related data points for tracking or reports.
+
+## Update multiple rows
+
+Use **Update multiple rows** when the rows already exist and the workflow should change their values within a range, without creating duplicates.
+
+<Steps>
+  <Step title="Add the action">
+    In the workflow, add **Google Sheets** and in the drop-down choose **Update Multiple Spreadsheet Rows**.
+  </Step>
+  <Step title="Select account, drive, spreadsheet, and tab">
+    Choose the Google account, the Drive, the spreadsheet, and the tab.
+  </Step>
+  <Step title="Specify which row to start updating from">
+    Enter the row number from which the sheet will be updated.
+  </Step>
+  <Step title="Define the columns">
+    Select **Start column** and **End column**. Use **Refresh headers** if the sheet changed.
+  </Step>
+  <Step title="Save">
+    Map the data and click **Save action**.
+  </Step>
+</Steps>
+
+Use it when the row already exists, when you need to refresh values in current records, or when you want to avoid duplicate rows for the same data set.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What's the difference between creating and updating multiple rows?">
+    **Create multiple rows** adds new records. **Update multiple rows** changes values in rows that already exist.
+  </Accordion>
+  <Accordion title="How is it different from the action that creates a single row?">
+    It can write many rows in a single run, but only if it receives a list of objects. If the run only has one record, it creates one row.
+  </Accordion>
+  <Accordion title="Does the action group the contacts who enter the workflow?">
+    No. Workflows don't gather contacts to send them as a batch. To write several rows at once, the run must already bring the list, usually from an inbound webhook.
+  </Accordion>
+  <Accordion title="Do I need headers in the sheet?">
+    Yes. The first-row headers are the column names you'll see when mapping data.
+  </Accordion>
+  <Accordion title="A new column doesn't show up in the action">
+    The action is still using the sheet's previous structure. Click **Refresh headers**.
+  </Accordion>
+  <Accordion title="What happens if I choose the wrong tab?">
+    Data may be written in the wrong place or columns won't map correctly. Check the tab before saving.
+  </Accordion>
+  <Accordion title="Can I limit the columns that are used?">
+    Yes. **Start column** and **End column** define the range available for mapping data.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Inbound webhook trigger" icon="plug" href="/en/automatizaciones/activador-premium-webhook-entrante">
+    Receive data from other systems to start a workflow.
+  </Card>
+  <Card title="List functions" icon="table-list" href="/en/automatizaciones/accion-premium-funciones-de-matriz">
+    Filter, transform, and calculate values from data lists.
+  </Card>
+  <Card title="Premium actions" icon="bolt" href="/en/automatizaciones/acciones-premium-y-planes-de-ejecuciones">
+    How premium actions are charged.
+  </Card>
+  <Card title="A tour of the builder" icon="diagram-project" href="/en/automatizaciones/generador-de-flujos-de-trabajo-descripcion-general">
+    Get to know the parts of the workflow builder.
+  </Card>
+</CardGroup>

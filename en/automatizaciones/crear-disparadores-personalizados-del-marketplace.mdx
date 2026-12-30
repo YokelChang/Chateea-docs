@@ -1,0 +1,172 @@
+---
+title: "Create custom triggers for the Marketplace"
+description: "Developer guide: set up your own workflow triggers in your App Marketplace app."
+icon: "bolt"
+---
+
+If you develop an app for the **App Marketplace**, you can create **custom workflow triggers**: your app sends data and that data starts workflows in the accounts that have it installed. The user chooses your trigger in the builder, filters it as needed and uses the received data in the following actions.
+
+This article is for developers: it explains how to set up each part of a trigger from the Marketplace developer portal.
+
+<Info>
+  - Marketplace triggers are **premium**: each execution is deducted from the wallet of the account that uses it.
+  - A trigger only appears in an account's trigger list if that account has the app installed.
+  - Your app must have the `workflows.readonly` permission (scope) enabled to enable actions and triggers.
+  - If you need access to the developer portal, write to Chateea support at **soporte@mail.chateea.com**.
+</Info>
+
+## 1. Trigger information
+
+| Field | Description |
+| --- | --- |
+| **Icon** | Shown in the workflow next to the trigger. |
+| **Name** | The trigger's visible name. |
+| **Key** | Unique identifier to reference the trigger within the workflow, for example `{{trigger_a.custom_variable}}`. **It can't be changed later.** |
+| **Short description** | Appears as the trigger's subtitle in the workflow. |
+| **Summary** | Detailed explanation of what the trigger does and why to use it. |
+
+## 2. Trigger data
+
+In **Trigger data**, paste a valid example of the JSON your app will send. That example is used to set up filters and custom variables.
+
+## 3. Filters
+
+In **Manage filters** you create the filters the user will see when setting up the trigger in their workflow.
+
+- **Name:** the filter label.
+- **Type:** String, Select, Multi-select or Dynamic.
+- **Required:** turn it on if the filter is mandatory.
+- **Reference:** the key in the sample data the filter is associated with, for example `trigger_a_name`.
+- **Alters dynamic filter:** if on, any change to this filter reloads the dynamic filters.
+
+### Select and Multi-select options
+
+- **Constants:** label and value pairs you define.
+- **Internal reference:** options that come from an internal Chateea module.
+- **External API:** options your endpoint returns via GET, with the headers you need. Response structure:
+
+```json
+{
+  "options": [
+    { "label": "Argentina", "value": "AR" },
+    { "label": "Chile", "value": "CL" },
+    { "label": "México", "value": "MX" }
+  ]
+}
+```
+
+### Dynamic filter
+
+Builds filters from a call to your API. There can only be **one dynamic filter per trigger**. Chateea sends the form data via POST:
+
+```json
+{
+  "data": {
+    "name": "Juan Pérez",
+    "country": "MX",
+    "profileType": "public"
+  },
+  "extras": {
+    "locationId": "xyz",
+    "contactId": "abc",
+    "workflowId": "def"
+  },
+  "meta": {
+    "key": "custom_trigger_key",
+    "version": "1.0"
+  }
+}
+```
+
+Your API must respond with the list of filters:
+
+```json
+{
+  "filters": [
+    { "field": "name", "title": "Nombre", "fieldType": "string", "required": true },
+    {
+      "field": "gender",
+      "title": "Género",
+      "fieldType": "select",
+      "required": true,
+      "options": [
+        { "label": "Masculino", "value": "male" },
+        { "label": "Femenino", "value": "female" }
+      ]
+    }
+  ]
+}
+```
+
+`fieldType` values supported in filters: `string`, `select` and `multiselect` (the last two with `options`).
+
+## 4. Custom variables
+
+In **Manage custom variables**, create variables from the trigger data: enter a **name** and choose the **reference** within the sample data. Users will be able to use them in the workflow actions.
+
+## 5. Subscription URL
+
+The **Subscription URL** lets you know when a user sets up your trigger. Specify your endpoint (POST) and the required headers. Every time the trigger is **created**, **updated** or **deleted** in a workflow, Chateea sends its settings:
+
+```json
+{
+  "triggerData": {
+    "id": "def",
+    "key": "trigger_a",
+    "filters": [
+      {
+        "field": "country",
+        "id": "country",
+        "operator": "==",
+        "title": "Country",
+        "type": "select",
+        "value": "MX"
+      }
+    ],
+    "eventType": "UPDATED",
+    "targetUrl": "https://<url-de-ejecucion-del-disparador>"
+  },
+  "meta": {
+    "key": "trigger_a",
+    "version": "2.4"
+  },
+  "extras": {
+    "locationId": "ghj",
+    "workflowId": "qwe",
+    "companyId": "asd"
+  }
+}
+```
+
+- `eventType` can be `CREATED`, `UPDATED` or `DELETED`. In `CREATED`, the `filters` list usually arrives empty.
+- `targetUrl` is the unique URL your app must send data to in order to run that trigger. Store it along with the `id` and filters, and stop using it when you receive `DELETED`.
+
+## 6. Publish and maintain the trigger
+
+- **Submit for review:** each version starts as a draft. When you're done, click **Submit for review** and add the changelog. Once approved, the version is published to all accounts that have your app.
+- **New version:** with **+ New version** a draft is created with the data from the published version.
+- **Delete trigger:** type the trigger name to confirm. It's permanently deleted, disappears from the Marketplace and the trigger list, and workflows that used it will stop running from it.
+
+<Warning>
+  Deleting a trigger can't be undone. First notify the accounts that use it in active workflows.
+</Warning>
+
+## Can a workflow run without a contact?
+
+Yes. Workflows started by Marketplace triggers can run **without a contact**, so you can send any type of data and use it in the workflow.
+
+- Use actions that don't depend on a contact, such as Custom webhook, Google Sheets, Slack, ChatGPT and internal tools.
+- If you need a contact, add the **Create or update contact** or **Find contact** actions to bring them into the workflow.
+
+**Example:** you send an order's data to the trigger, add it to a Google Sheets spreadsheet, use a Yes/No condition to classify the order by amount and send a Slack notification. If needed, you retrieve the customer with **Find contact** using their ID.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Create custom actions" icon="puzzle-piece" href="/en/automatizaciones/crear-acciones-personalizadas-del-marketplace">
+    Send or retrieve data from your app from workflows.
+  </Card>
+  <Card title="External connections for apps" icon="link" href="/en/automatizaciones/conexiones-externas-de-apps-del-marketplace">
+    How Marketplace apps connect to third-party services.
+  </Card>
+</CardGroup>

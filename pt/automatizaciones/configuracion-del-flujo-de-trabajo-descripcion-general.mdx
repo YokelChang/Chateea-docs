@@ -1,0 +1,170 @@
+---
+title: "Configurações de um fluxo de trabalho"
+description: "Controle reentradas, fuso horário, janela de horário, remetente e o que acontece quando um contato responde em cada fluxo de trabalho."
+icon: "gear"
+---
+
+A aba **Configurações** de cada fluxo de trabalho controla como os contatos entram e saem, em que horário as mensagens são enviadas, qual remetente é usado e o que acontece quando um contato responde. Dedicar dois minutos a isso antes de publicar evita mensagens duplicadas, envios fora de hora e automações que continuam escrevendo quando o cliente já respondeu.
+
+## Para que serve configurar bem um fluxo
+
+- **Controlar as entradas:** você decide se um contato pode percorrer o fluxo mais de uma vez.
+- **Enviar na hora certa:** pode usar o fuso horário de cada contato em vez de um só para todos.
+- **Respeitar um horário de atendimento:** as mensagens só saem nas horas e nos dias que você definir.
+- **Passar a conversa para uma pessoa:** o fluxo para sozinho quando o contato responde.
+- **Manter uma imagem coerente:** você define um nome, e-mail e número de remetente padrão para o fluxo inteiro.
+
+## Como abrir as configurações
+
+<Steps>
+  <Step title="Entre em Automação">
+    No menu lateral, vá em **Automação → Fluxos de trabalho**.
+  </Step>
+  <Step title="Abra o fluxo">
+    Abra um fluxo existente ou crie um novo.
+  </Step>
+  <Step title="Mude de aba">
+    Na parte superior do construtor, clique na aba **Configurações** (Settings).
+  </Step>
+</Steps>
+
+## Configurações de contatos
+
+Este grupo define quem entra no fluxo, quantas vezes e o que o tira dele.
+
+### Permitir reentrada
+
+Indica se um contato pode entrar no fluxo mais de uma vez.
+
+- **Ativado:** o contato pode entrar de novo quando já terminou o fluxo ou foi removido manualmente. É útil para processos que se repetem, como acompanhamentos depois de cada compra. Um contato que ainda está ativo dentro do fluxo não pode entrar outra vez.
+- **Desativado:** o contato só pode percorrer o fluxo uma vez.
+
+<Note>
+Os fluxos com gatilhos de **agendamentos** ou de **faturas** sempre permitem que o contato entre uma vez para cada agendamento ou fatura nova, independentemente deste ajuste. Assim, cada reserva ou fatura recebe sua própria sequência.
+</Note>
+
+### Permitir várias oportunidades
+
+Aplica-se a fluxos disparados por eventos de oportunidades, como **Mudança de etapa do pipeline**.
+
+- **Ativado:** se um contato tem várias oportunidades, ele entra no fluxo uma vez para cada oportunidade que atenda ao gatilho. Cada negócio tem sua própria sequência.
+- **Desativado:** o contato só entra pela primeira oportunidade que atenda aos critérios.
+
+Nos fluxos novos, vem ativado por padrão. Em fluxos criados antes de essa opção existir, vem desativado.
+
+Se os dados de uma oportunidade mudarem enquanto ela está dentro do fluxo, o fluxo não reinicia: continua a partir da etapa em que está, usando as informações atualizadas.
+
+### Parar ao responder
+
+Tira o contato do fluxo assim que ele responde a uma mensagem enviada por esse fluxo. É fundamental para que não continuem saindo mensagens automáticas quando o cliente já espera a resposta de uma pessoa.
+
+- **Ativado:** o fluxo termina para esse contato quando ele responde por qualquer um dos canais usados pelo fluxo.
+- **Desativado:** o contato segue até o fim do fluxo, mesmo que responda.
+
+Afeta somente o contato que respondeu. Os demais contatos seguem o caminho normal.
+
+#### Como funciona com a ação Ligar
+
+Por padrão, o sistema usa detecção de correio de voz para saber se uma ligação feita foi atendida por uma pessoa ou por uma máquina. Assim, um correio de voz não conta como resposta.
+
+Essa detecção adiciona um pequeno atraso ao conectar a ligação. Dentro da ação **Ligar** há uma opção avançada para **desativar a detecção de correio de voz**: ela elimina o atraso, mas então um correio de voz conta como resposta e interrompe o fluxo. Se você usar essa opção, defina um tempo de espera da ligação menor que 20 segundos para que o correio de voz não chegue a atender.
+
+<Info>
+O que acontece com a sua equipe na ação Ligar não influencia o **Parar ao responder**. Primeiro, a ligação vai para o seu negócio: se ninguém atender, o fluxo segue; se sua equipe atender, mas o contato não, o fluxo também segue. Só conta a resposta do contato (ou do correio de voz dele, se você desativou a detecção).
+</Info>
+
+## Configurações de comunicação
+
+Esses ajustes controlam o horário, o remetente e como as mensagens do fluxo aparecem em **Conversas**.
+
+### Fuso horário
+
+Define o fuso horário usado pelas etapas que dependem do tempo, como as esperas e a janela de horário.
+
+| Opção | Como funciona |
+| --- | --- |
+| Fuso horário da conta | Todas as ações são executadas conforme o fuso horário configurado na sua conta. |
+| Fuso horário do contato | Cada ação é executada conforme o fuso horário do contato. Ideal se você vende em vários países ou cidades: a mensagem das 9:00 chega às 9:00 no horário local. Se o contato não tiver fuso horário na ficha, é usado o da conta. |
+
+No histórico do fluxo, você vê, para cada ação, se ela foi executada com o fuso horário da conta ou do contato.
+
+### Janela de horário
+
+Limita o momento em que as ações de comunicação (e-mail, SMS, ligações) são executadas. Se uma ação cair fora da janela, fica em pausa e é executada no próximo horário disponível.
+
+Ative **Horário específico** e defina:
+
+- **Horário de início:** por exemplo, 9:00.
+- **Horário de término:** por exemplo, 17:00.
+- **Dias incluídos:** os dias da semana em que a janela vale.
+
+A janela é a mesma para todos os dias selecionados; não é possível definir horários diferentes por dia no mesmo fluxo. Ela também não afeta ações internas, como adicionar uma tag, atualizar um campo ou criar uma oportunidade.
+
+### Dados do remetente
+
+Evita ter que configurar o remetente em cada ação de e-mail ou SMS.
+
+- **Nome do remetente:** o nome que o contato verá nos e-mails.
+- **E-mail do remetente:** o endereço de onde os e-mails saem.
+- **Número do remetente:** o número de onde os SMS são enviados.
+
+Cada ação **Enviar e-mail** pode sobrescrever esses dados com o próprio nome e e-mail de remetente.
+
+#### Se os dados do remetente não forem salvos
+
+- Verifique se o e-mail do remetente é um endereço completo e válido.
+- Se você usa um domínio de envio dedicado, confirme que o e-mail pertence a esse domínio.
+- Se você tem vários domínios de envio, confira se está usando o correto.
+- Veja se alguma ação **Enviar e-mail** tem um remetente próprio que entre em conflito com o do fluxo.
+- Leia a mensagem de validação que aparece na tela e corrija o problema antes de salvar de novo.
+
+Se o problema continuar, escreva para o suporte da Chateea em **soporte@mail.chateea.com** com o e-mail do remetente, o domínio de envio, as ações que o sobrescrevem e a mensagem de erro exata.
+
+### Conversas: marcar como lidas
+
+Por padrão, quando o fluxo envia uma mensagem, a conversa fica como **não lida** para chamar a atenção da sua equipe. Se você ativar essa opção, todas as conversas em que o fluxo participar são marcadas como **lidas** automaticamente.
+
+É útil para fluxos administrativos ou puramente informativos que não precisam de revisão manual. Aplica-se a todas as mensagens enviadas pelo fluxo (e-mails, SMS, ligações e mensagens de voz); não é possível escolher apenas alguns tipos.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Se eu desativar Permitir reentrada, um contato com um novo agendamento pode entrar no meu fluxo de lembretes?">
+    Sim. Os gatilhos de agendamentos e de faturas são uma exceção: o contato entra uma vez para cada agendamento ou fatura nova, independentemente deste ajuste.
+  </Accordion>
+  <Accordion title="O que acontece se eu escolher o fuso horário do contato e o contato não tiver um?">
+    O fluxo não falha. Para esse contato, é usado o fuso horário da conta.
+  </Accordion>
+  <Accordion title="Se eu mudar o fuso horário da conta, isso afeta os contatos que já estão dentro do fluxo?">
+    Não. A mudança só vale para os contatos que entrarem no fluxo a partir desse momento.
+  </Accordion>
+  <Accordion title="Posso usar fusos horários diferentes em etapas diferentes?">
+    Não. O fuso horário é definido para o fluxo inteiro, não por etapa.
+  </Accordion>
+  <Accordion title="Se um contato tem duas oportunidades e Permitir várias oportunidades está ativado, ele recebe duas sequências?">
+    Sim. Cada oportunidade que atende ao gatilho inicia um caminho independente, então o contato pode receber comunicações de cada negócio separadamente.
+  </Accordion>
+  <Accordion title="Posso usar remetentes diferentes no mesmo fluxo?">
+    Sim. O remetente das configurações é o padrão, mas cada ação de e-mail pode ter o próprio nome e e-mail de remetente.
+  </Accordion>
+  <Accordion title="Parar ao responder tira todos os contatos do fluxo?">
+    Não. Encerra o fluxo somente para o contato que respondeu.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Um tour pelo construtor de fluxos" icon="diagram-project" href="/pt/automatizaciones/generador-de-flujos-de-trabajo-descripcion-general">
+    Conheça a tela, os testes, o histórico de versões e a publicação.
+  </Card>
+  <Card title="Cenários de agendamentos em fluxos" icon="calendar" href="/pt/automatizaciones/escenarios-de-citas-en-flujos">
+    O que acontece com o contato quando ele reserva, cancela ou reagenda.
+  </Card>
+  <Card title="Várias oportunidades em fluxos" icon="filter-circle-dollar" href="/pt/oportunidades/varias-oportunidades-en-flujos-de-trabajo">
+    Como os fluxos se comportam quando um contato tem vários negócios.
+  </Card>
+  <Card title="Solução de problemas de fluxos" icon="circle-question" href="/automatizaciones/solucion-de-problemas">
+    O que verificar quando um fluxo não se comporta como você espera.
+  </Card>
+</CardGroup>

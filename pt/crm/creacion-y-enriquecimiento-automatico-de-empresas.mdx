@@ -1,0 +1,175 @@
+---
+title: "Criação e enriquecimento automático de empresas"
+description: "Associe contatos à empresa deles por nome ou domínio de e-mail, crie empresas novas e preencha nome e logo."
+icon: "building"
+---
+
+A Chateea pode associar cada contato à empresa certa sem que você precise fazer isso manualmente. Para encontrá-la, usa o nome da empresa do contato, o domínio do e-mail corporativo dele ou os dois. Se não existir uma empresa correspondente, pode criá-la e preencher o domínio, o nome e o logo.
+
+Assim seu CRM fica organizado: cada contato novo é vinculado à empresa, os registros que você já tem são reaproveitados e os duplicados são evitados.
+
+<Warning>
+Desativar essas opções interrompe o processamento automático a partir desse momento, mas não desfaz nada: as empresas, associações, domínios e logos já criados são mantidos. Se uma associação ou uma empresa ficou errada, corrija manualmente.
+</Warning>
+
+## O que a automação pode fazer
+
+Conforme as opções que você ativar, a Chateea pode:
+
+- Associar um contato a uma empresa que já existe.
+- Adicionar o domínio do e-mail do contato a uma empresa existente que ainda não tem domínio.
+- Criar uma empresa quando não há nenhuma correspondente.
+- Preencher o nome e o logo da empresa nova.
+- Aplicar tudo isso aos contatos e empresas que você já tem na conta.
+
+Um contato que já está associado a uma empresa **nunca** é movido automaticamente para outra.
+
+## Antes de começar
+
+- Se sua conta exigir, ative a função em **Configurações → Laboratórios** (Labs).
+- A automação é configurada em **Configurações → Objetos → Empresas**, seção **Automações**.
+- Para usar o domínio do e-mail, os contatos precisam de um endereço de e-mail corporativo.
+- Os domínios de e-mail gratuitos (Gmail, Yahoo, Outlook, iCloud e similares) são sempre excluídos.
+- A correspondência por domínio é exata: `acme.com` e `mail.acme.com` são domínios diferentes.
+- Cada empresa pode ter um único domínio.
+- A correspondência por nome ignora maiúsculas e minúsculas, mas ortografia, espaços, pontuação e sufixos legais contam (por exemplo, “Acme” e “Acme S.A.” são diferentes).
+- O enriquecimento de nome e logo é feito “na medida do possível”: se não houver informação, a empresa é criada mesmo assim.
+
+## Configurar a criação automática de empresas
+
+<Steps>
+  <Step title="Ative a função se necessário">
+    Vá em **Configurações → Laboratórios** e ative a criação e associação automática de empresas, se aparecer ali.
+  </Step>
+  <Step title="Abra as configurações de Empresas">
+    Vá em **Configurações → Objetos → Empresas**.
+  </Step>
+  <Step title="Escolha as automações">
+    Em **Automações**, marque as opções que deseja usar:
+
+    - **Criar e associar empresas automaticamente a partir do nome da empresa do contato**: usa o campo Nome da empresa do contato.
+    - **Criar empresas a partir do domínio do e-mail do contato**: usa o domínio que aparece depois do `@` no e-mail.
+    - **Enriquecer empresas automaticamente**: tenta preencher o nome e o logo da empresa.
+    - **Evitar empresas duplicadas automaticamente**: impede que duas empresas usem o mesmo domínio.
+  </Step>
+  <Step title="Salve">
+    Clique em **Salvar alterações**.
+  </Step>
+</Steps>
+
+<Tip>
+**Configuração recomendada:** ative **Criar empresas a partir do domínio do e-mail**, **Enriquecer empresas automaticamente** e **Evitar empresas duplicadas automaticamente**. Deixe desativada a opção por nome da empresa se quiser que o domínio seja o método principal: os domínios variam muito menos que os nomes digitados à mão.
+</Tip>
+
+## Processar os contatos e empresas que você já tem
+
+Quando você ativa a criação por domínio de e-mail, a Chateea oferece duas opções para os dados existentes. As duas vêm marcadas por padrão:
+
+| Opção | O que faz |
+| --- | --- |
+| **Preencher domínios de empresas existentes** | Adiciona um domínio às empresas que ainda não têm, quando é possível fazer isso com segurança. |
+| **Aplicar aos contatos existentes** | Associa seus contatos atuais às empresas deles e cria a empresa se não existir. |
+
+Se você marcar as duas, primeiro os domínios são preenchidos e depois os contatos são processados. Assim os contatos têm mais chance de se unir às empresas que já têm oportunidades, notas ou histórico, em vez de criar registros novos.
+
+O preenchimento de domínios **ignora**:
+
+- Domínios que você inseriu manualmente (nunca são sobrescritos).
+- Domínios de e-mail gratuitos.
+- Endereços de redes sociais ou criadores de sites, como Facebook, LinkedIn, Wix, Squarespace ou Linktree.
+- Valores que não são um domínio válido.
+- Empresas que acabariam compartilhando o mesmo domínio.
+
+O processo roda em segundo plano e o tempo depende da quantidade de registros. Você pode continuar trabalhando enquanto isso.
+
+## Como é buscada a empresa de um contato
+
+A Chateea verifica os dados nesta ordem e para na primeira correspondência:
+
+1. **Associação existente:** se o contato já tem empresa, nada muda.
+2. **Nome da empresa:** se a automação por nome está ativa, usa ou cria a empresa com esse nome.
+3. **Domínio existente:** se uma empresa já tem o domínio do e-mail do contato, ele é associado a ela.
+4. **Empresa existente sem domínio:** se o domínio corresponde ao nome de uma empresa que já existe, essa empresa é reaproveitada e o domínio é salvo nela.
+5. **Sem correspondências:** uma nova empresa é criada com esse domínio.
+
+<Note>
+Se a correspondência por nome resolver a empresa primeiro, os passos por domínio não são mais executados. Nesse caso, o domínio não é adicionado à empresa e ela fica fora da prevenção de duplicados por domínio.
+</Note>
+
+## Enriquecimento: nome e logo
+
+- Se o enriquecimento funcionar, a empresa nova recebe nome e logo a partir do domínio.
+- Se o domínio não for reconhecido, a empresa é criada mesmo assim, com o domínio.
+- Se não houver um nome enriquecido disponível, o nome é tirado do domínio.
+- A falta de logo não impede a criação da empresa.
+- Para enriquecer uma única vez as empresas que você já tinha, desative **Enriquecer empresas automaticamente**, salve, ative de novo e salve outra vez.
+
+## Excluir domínios
+
+Exclua seu próprio domínio, os dos seus parceiros, domínios de teste ou qualquer outro que não deva criar nem associar empresas. Por exemplo, se sua equipe se cadastra como contato com o e-mail do seu negócio, você não vai querer que todos fiquem associados à sua própria empresa.
+
+<Steps>
+  <Step title="Abra as configurações">
+    Vá em **Configurações → Objetos → Empresas**.
+  </Step>
+  <Step title="Abra a lista de exclusão">
+    Abaixo de **Criar empresas a partir do domínio do e-mail**, selecione **Excluir domínios da associação automática**.
+  </Step>
+  <Step title="Adicione o domínio">
+    Digite apenas o domínio, por exemplo `acme.com`, e adicione-o à lista.
+  </Step>
+  <Step title="Salve">
+    Clique em **Salvar alterações**.
+  </Step>
+</Steps>
+
+<Note>
+As exclusões afetam apenas a correspondência por domínio. Se a automação por nome da empresa também estiver ativa, uma empresa pode ser criada a partir do nome mesmo que o domínio esteja excluído.
+</Note>
+
+## Solução de problemas
+
+| Problema | O que verificar |
+| --- | --- |
+| Nenhuma empresa foi criada | Se o contato tem um e-mail corporativo, se o domínio não está excluído nem é gratuito e se o contato já não tinha uma empresa. |
+| Foi criada uma empresa com um domínio excluído | Se a automação por nome está ativa: a empresa pode ter sido criada a partir do nome, não do domínio. |
+| Foi criada uma empresa duplicada | O domínio e o nome da empresa existente. Diferenças de espaços, pontuação, sufixos legais ou domínio impedem a correspondência. |
+| A empresa não tem logo | Se o domínio foi reconhecido, se o enriquecimento está ativo ou se a empresa já existia antes de ativá-lo. |
+| Uma empresa continua sem domínio depois do preenchimento | Se ela não tem um site utilizável, usa um domínio gratuito, social ou de criador de sites, ou se entraria em conflito com outra empresa. |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Preciso de um fluxo de trabalho para criar empresas a partir do e-mail?">
+    Não. Depois de ativadas as automações de Empresas, a busca e a criação funcionam sozinhas.
+  </Accordion>
+  <Accordion title="É melhor usar o nome da empresa ou o domínio do e-mail?">
+    O domínio do e-mail, porque varia muito menos entre contatos e deixa dados mais limpos. A opção por nome continua disponível se você precisar.
+  </Accordion>
+  <Accordion title="O que acontece se o contato tiver nome de empresa e e-mail corporativo?">
+    Se a automação por nome estiver ativa e encontrar ou criar a empresa, essa correspondência tem prioridade e a busca por domínio não é executada.
+  </Accordion>
+  <Accordion title="Funciona com e-mails do Gmail, Yahoo ou outros pessoais?">
+    Não. Os domínios de e-mail gratuitos são excluídos permanentemente.
+  </Accordion>
+  <Accordion title="A prevenção de duplicados mescla as empresas que já tenho?">
+    Não. Ela só evita novos domínios duplicados. As empresas duplicadas que já existem precisam ser revisadas e resolvidas por você.
+  </Accordion>
+  <Accordion title="O preenchimento de domínios sobrescreve um domínio que inseri à mão?">
+    Não. Os domínios inseridos manualmente são sempre preservados.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Domínio de empresa e prevenção de duplicados" icon="globe" href="/pt/crm/dominio-de-empresa-y-prevencion-de-duplicados">
+    Como funciona o campo de domínio e como manter uma empresa por domínio.
+  </Card>
+  <Card title="Empresas" icon="building" href="/pt/contactos/empresas">
+    Crie e gerencie os registros de empresa do seu CRM.
+  </Card>
+  <Card title="Campos de empresa em valores personalizados" icon="building" href="/pt/crm/campos-de-empresa-en-valores-personalizados">
+    Personalize mensagens e documentos com dados da empresa.
+  </Card>
+</CardGroup>

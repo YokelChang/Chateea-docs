@@ -1,0 +1,123 @@
+---
+title: "Asana em fluxos de trabalho"
+description: "Crie e atualize tarefas, seções e projetos do Asana e inicie fluxos com eventos do Asana em tempo real."
+icon: "list-check"
+---
+
+A integração com o Asana conecta seus fluxos de trabalho da Chateea aos seus projetos no Asana. Você pode criar e atualizar tarefas, seções e projetos a partir de uma automação e também iniciar fluxos quando algo acontece no Asana, como uma tarefa nova ou um comentário. Tudo sem Zapier nem webhooks próprios.
+
+## Para que serve
+
+- **Sincronização em tempo real:** assim que algo muda no Asana, seu fluxo é executado.
+- **Menos erros:** as tarefas são criadas e atualizadas sozinhas, sem copiar e colar.
+- **Menos custos:** você substitui conectores pagos como Zapier, Make ou n8n por etapas nativas.
+- **Equipes alinhadas:** vendas e operações trabalham com as mesmas informações, e você pode combinar o Asana com outras ações do fluxo (e-mail, notificações, tags ou campos do contato).
+
+## Gatilhos (do Asana para a Chateea)
+
+| Gatilho | Quando é ativado |
+| --- | --- |
+| **Tarefa criada** (instantâneo) | Quando uma nova tarefa é criada no Asana. |
+| **Tarefa atualizada** (instantâneo) | Quando uma tarefa é modificada. |
+| **Projeto criado** (instantâneo) | Quando um novo projeto é criado. |
+| **Comentário em tarefa** (instantâneo) | Quando um comentário é adicionado a uma tarefa. |
+| **Novo usuário** | Quando um usuário é adicionado ao seu espaço de trabalho do Asana. |
+| **Tarefa movida para uma seção** (instantâneo) | Quando uma tarefa passa de uma seção para outra. |
+| **Novo anexo em tarefa** (instantâneo) | Quando um arquivo é anexado a uma tarefa. |
+
+Os gatilhos **Tag adicionada à tarefa** e **Nova subtarefa** foram anunciados como próximos lançamentos e talvez ainda não apareçam na sua conta.
+
+## Ações (da Chateea para o Asana)
+
+| Ação | O que faz |
+| --- | --- |
+| **Criar tarefa** | Cria uma nova tarefa no Asana. |
+| **Atualizar tarefa** | Altera os dados de uma tarefa existente. |
+| **Buscar tarefa por ID** | Localiza uma tarefa pelo ID do Asana. |
+| **Buscar tarefa** | Localiza uma tarefa pelo nome. |
+| **Criar seção** | Adiciona uma seção a um projeto. |
+| **Buscar comentários de uma tarefa** | Recupera os comentários de uma tarefa. |
+| **Adicionar tarefa a uma seção** | Move uma tarefa existente para uma seção específica. |
+| **Buscar todas as tarefas do projeto** | Traz todas as tarefas de um projeto. |
+| **Buscar tarefa em um projeto** | Localiza uma tarefa dentro de um projeto específico. |
+| **Criar comentário** | Adiciona um comentário (história) a uma tarefa. |
+| **Criar subtarefa** | Cria uma subtarefa dentro de uma tarefa existente. |
+| **Buscar projeto** | Obtém o ID de um projeto a partir do nome. |
+| **Buscar seção** | Obtém o ID de uma seção de um projeto. |
+| **Criar projeto** | Cria um novo projeto no Asana. |
+
+<Note>
+  Os gatilhos e as ações do Asana são **premium**: cada execução é descontada da carteira da sua conta. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios).
+</Note>
+
+## Conectar o Asana e criar o fluxo
+
+<Steps>
+  <Step title="Encontre o Asana no fluxo">
+    Em **Automação → Fluxos de trabalho**, abra ou crie um fluxo e procure o gatilho ou a ação do Asana de que você precisa (por exemplo, **Criar tarefa** ou **Tarefa criada**).
+  </Step>
+  <Step title="Conecte sua conta">
+    Se sua conta do Asana já estiver conectada, você verá as opções de configuração imediatamente. Se não, clique em **Conectar agora** e entre no Asana para autorizar o acesso.
+  </Step>
+  <Step title="Configure e teste o gatilho">
+    Escolha o gatilho, dê um nome a ele e clique em **Testar gatilho** para trazer dados de exemplo de uma tarefa.
+  </Step>
+  <Step title="Use os dados nas ações">
+    Nas etapas seguintes, você pode usar os campos dinâmicos da tarefa, como o nome, o responsável ou a data de vencimento.
+  </Step>
+</Steps>
+
+Os gatilhos do Asana funcionam com webhooks: assim que o evento ocorre, o Asana avisa a Chateea e o fluxo começa sem espera nem intervalos de consulta.
+
+<Tip>
+  Se você usar **Tarefa atualizada**, adicione o filtro **Campos modificados**. Ao alterar um único campo, o Asana pode gerar várias atualizações em cadeia. Com o filtro, o fluxo só é executado quando mudam os campos que importam para você e você evita execuções desnecessárias.
+</Tip>
+
+## Exemplos de uso
+
+### Tarefa de acompanhamento para cada novo lead
+
+- **Gatilho:** Contato criado.
+- **Ações:** Criar tarefa no Asana com o título "Novo lead: `{{contact.name}}`", atribuída à equipe de vendas. Depois, Criar comentário com o texto "Entrar em contato com `{{contact.name}}` em `{{contact.email}}`".
+
+Toda vez que alguém preenche um formulário, sua equipe de vendas já tem a tarefa pronta no Asana.
+
+### Projetos sincronizados entre ferramentas
+
+- **Gatilho:** Projeto criado (Asana).
+- **Ações:** criar o projeto ou registro equivalente em outra ferramenta (por exemplo, ClickUp ou Airtable) e enviar uma notificação interna aos responsáveis.
+
+### Avisos quando uma tarefa muda
+
+- **Gatilho:** Tarefa atualizada (Asana), com o filtro de campos modificados.
+- **Ações:** enviar uma notificação interna por e-mail ou Slack, atualizar a tag do contato e mudar o status da tarefa em outra ferramenta.
+
+Por exemplo, quando uma tarefa de design passa para "Pronto para revisão", o revisor recebe um e-mail e a tag do contato é atualizada.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Os gatilhos do Asana são instantâneos?">
+    Sim. Eles funcionam com webhooks, então não há intervalo de consulta nem atrasos.
+  </Accordion>
+  <Accordion title="Posso sincronizar dados nos dois sentidos?">
+    Cada fluxo trabalha em um único sentido: ou o Asana o dispara, ou a Chateea executa uma ação no Asana. Se você precisa dos dois sentidos, monte dois fluxos separados.
+  </Accordion>
+  <Accordion title="Preciso de um plano pago do Asana?">
+    Não. A integração funciona com planos gratuitos e pagos. Alguns recursos avançados do Asana (como vários projetos ou acesso de convidados) podem exigir um plano pago.
+  </Accordion>
+  <Accordion title="Posso criar subtarefas ou comentários automaticamente?">
+    Sim, com as ações **Criar subtarefa** e **Criar comentário**.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Monday.com em fluxos de trabalho" icon="table-columns" href="/automatizaciones/monday-en-flujos-de-trabajo">
+    Crie e atualize itens dos seus quadros do Monday.com.
+  </Card>
+  <Card title="Testar ações de integrações" icon="flask" href="/automatizaciones/probar-acciones-de-integraciones">
+    Valide cada ação com dados reais antes de publicar.
+  </Card>
+</CardGroup>

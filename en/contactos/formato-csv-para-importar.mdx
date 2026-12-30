@@ -1,0 +1,193 @@
+---
+title: "CSV file format for importing"
+description: "Prepare your CSV file with the right format for columns, dates, phone numbers, countries, and time zones before importing."
+icon: "file-csv"
+---
+
+Before importing contacts or opportunities into Chateea, it’s worth preparing the CSV file properly. A clean, correctly formatted file maps almost by itself, avoids upload errors, lets duplicates be detected, and saves you hours of cleanup later. This guide brings together all the formatting rules you need.
+
+## What a CSV file is
+
+CSV stands for “comma-separated values”. It’s a text file where each line is a record (a contact or opportunity) and each column is a piece of data, separated by commas. It’s the most widely used format for moving data between systems.
+
+- The file extension is `.csv`.
+- You can create or edit it in Excel, Google Sheets, or any text editor.
+- The file must have **a single sheet**. If you export from Excel or Sheets, export only the tab you’re going to import.
+
+## File structure
+
+The first row is the **header row** and it’s required: each header indicates what data the column contains and is used to map it to a standard or custom field in Chateea. After that, each row is a contact or opportunity.
+
+Sample file:
+
+```text
+First Name,Last Name,Email,Phone,Company,Tags,Created Date,Additional Phone
+Juan,Pérez,juan@ejemplo.com,+5215512345678,Comercial Pérez,"VIP, Lead",01/15/2024,+5215598765432
+Ana,Gómez,ana@ejemplo.com,+573001234567,Estudio Gómez,Cliente,02/02/2024,+573009876543
+```
+
+<Tip>
+Headers can be in Spanish or English. What matters is that during the import you map each column to the correct field. If you use the same names as the fields in Chateea, mapping is almost automatic.
+</Tip>
+
+## Required fields
+
+To **create** a contact you need at least one of these:
+
+- Name
+- Email address
+- Phone
+
+To **update** existing contacts, the file must include a unique identifier (contact ID, email, or phone), depending on how you’ve set up duplicate detection. For opportunities, include the **opportunity ID** if you want to update it: without that ID, a new opportunity is created.
+
+| Action | Required fields | Notes |
+| --- | --- | --- |
+| Create contact | Name, email, or phone | At least one |
+| Update contact | Contact ID, email, or phone | Depends on your duplicate settings |
+| Header row | Required | Each header must map to an existing or custom field |
+
+## File requirements
+
+| Requirement | Detail |
+| --- | --- |
+| Format | `.csv` only |
+| Sheets | One per file |
+| Maximum size | 30 MB |
+
+## Format by field type
+
+| Field type | Accepted formats | Example |
+| --- | --- | --- |
+| Date | MM/DD/YYYY, YYYY/MM/DD, MM-DD-YYYY, or YYYY-MM-DD | `04/16/2025`, `2025-04-16` |
+| Checkboxes or multiple select | Values separated by comma, semicolon, or period. Slashes don’t work | `VIP, Lead` or `Oro; Plata` |
+| Single option (drop-down) | A single value, identical to one of the field’s options | `Azul` |
+| Tags | Separated by comma, semicolon, or period | `Azul, Amarillo` |
+| Phone | International E.164 format (recommended) | `+5215512345678` |
+| Email | Standard format with @ and domain | `nombre@ejemplo.com` |
+| Numbers | With or without decimals | `1.23`, `1234`, `.123` |
+| Amounts | With or without thousands separator | `1234`, `1,234,234.33` |
+| Contact owner | User’s first and last name | `Laura Méndez` |
+| Contact followers | User names separated by commas | `Laura Méndez, Carlos Ruiz` |
+| Additional emails | In a separate column, separated by commas | `ana@ejemplo.com, ana.trabajo@ejemplo.com` |
+| Additional phones | In a separate column, separated by commas | `+5215511111111, +5215522222222` |
+
+### Phone numbers: dos and don’ts
+
+- Always use the international format with a plus sign and country code, for example `+573001234567`. It’s the safest way for any country.
+- Local United States formats such as `123-456-7890` or `(123) 456-7890` are accepted, but only for numbers in that country.
+- Incomplete numbers (`1234567`) or numbers with letters (`abc1234567`) are rejected.
+
+### Dates
+
+Choose a single date format and use it throughout the file. Mixing formats (for example, day first in some rows and month first in others) causes some dates to be saved incorrectly or rejected.
+
+<Warning>
+If you’re going to import data into custom fields, create those fields in Chateea **before** importing, with the correct data type (date, number, drop-down, etc.). For drop-downs and checkboxes, the values in the file must match the field options exactly.
+</Warning>
+
+## Accepted countries
+
+If the file includes a country column, each value must match **exactly** one of the accepted names (in English, respecting capitalization and spelling) or its two-letter ISO code (for example `MX`, `CO`, `ES`, `US`). `United States` or `US` work; `USA` or `U.S.` cause an error. If you use a custom country field, it’s best to follow the same list.
+
+```text
+Afghanistan, Albania, Algeria, Andorra, Angola, Antigua and Barbuda, Argentina, Armenia,
+Australia, Austria, Azerbaijan, Bahamas, Bahrain, Bangladesh, Barbados, Belarus, Belgium,
+Belize, Benin, Bhutan, Bolivia, Bosnia and Herzegovina, Botswana, Brazil, Brunei, Bulgaria,
+Burkina Faso, Burundi, Cabo Verde, Cambodia, Cameroon, Canada, Central African Republic,
+Chad, Chile, China, Colombia, Comoros, Congo, Congo (Kinshasa), Costa Rica, Croatia, Cuba,
+Cyprus, Czech Republic, Denmark, Djibouti, Dominica, Dominican Republic, East Timor,
+Ecuador, Egypt, El Salvador, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Fiji,
+Finland, France, Gabon, Gambia, Georgia, Germany, Ghana, Greece, Grenada, Guatemala,
+Guinea, Guinea-Bissau, Guyana, Haiti, Honduras, Hungary, Iceland, India, Indonesia, Iran,
+Iraq, Ireland, Israel, Italy, Jamaica, Japan, Jordan, Kazakhstan, Kenya, Kiribati,
+Korea, North, Korea, South, Kosovo, Kuwait, Kyrgyzstan, Laos, Latvia, Lebanon, Lesotho,
+Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Malaysia,
+Maldives, Mali, Malta, Marshall Islands, Mauritania, Mauritius, Mexico, Micronesia,
+Moldova, Monaco, Mongolia, Montenegro, Morocco, Mozambique, Myanmar, Namibia, Nauru, Nepal,
+Netherlands, New Zealand, Nicaragua, Niger, Nigeria, North Macedonia, Norway, Oman,
+Pakistan, Palau, Panama, Papua New Guinea, Paraguay, Peru, Philippines, Poland, Portugal,
+Qatar, Romania, Russia, Rwanda, Saint Kitts and Nevis, Saint Lucia,
+Saint Vincent and the Grenadines, Samoa, San Marino, Sao Tome and Principe, Saudi Arabia,
+Senegal, Serbia, Seychelles, Sierra Leone, Singapore, Slovakia, Slovenia, Solomon Islands,
+Somalia, South Africa, South Sudan, Spain, Sri Lanka, Sudan, Suriname, Sweden, Switzerland,
+Syria, Taiwan, Tajikistan, Tanzania, Thailand, Togo, Tonga, Trinidad and Tobago, Tunisia,
+Turkey, Turkmenistan, Tuvalu, Uganda, Ukraine, United Arab Emirates, United Kingdom,
+United States, Uruguay, Uzbekistan, Vanuatu, Vatican City, Venezuela, Vietnam, Yemen,
+Zambia, Zimbabwe
+```
+
+<Note>
+“Korea, North” and “Korea, South” are written that way, comma included. If your country column has commas inside the value, wrap it in quotation marks in the CSV.
+</Note>
+
+## Accepted time zones
+
+If you import the contact’s time zone, use one of these values exactly as shown (they’re case-sensitive):
+
+```text
+Etc/GMT+12, Pacific/Midway, Pacific/Honolulu, America/Juneau, US/Alaska, America/Dawson,
+America/Los_Angeles, America/Phoenix, America/Tijuana, US/Arizona, America/Belize,
+America/Boise, America/Chihuahua, America/Denver, America/Edmonton, America/Guatemala,
+America/Managua, America/Regina, Canada/Saskatchewan, US/Mountain, America/Bahia_Banderas,
+America/Bogota, America/Cancun, America/Chicago, America/Mexico City, US/Central,
+America/Caracas, America/Detroit, America/Indiana/Indianapolis, America/Louisville,
+America/Manaus, America/New_York, America/Santiago, America/Santo_Domingo, America/Toronto,
+US/East-Indiana, US/Eastern, America/Argentina/Buenos_Aires, America/Glace_Bay,
+America/Montevideo, America/Sao_Paulo, Canada/Atlantic, America/St_Johns,
+Canada/Newfoundland, America/Godthab, America/Noronha, Etc/GMT+2, Atlantic/Cape_Verde,
+Atlantic/Azores, UTC, Africa/Algiers, Africa/Casablanca, Africa/Lagos, Atlantic/Canary,
+Europe/London, Africa/Cairo, Africa/Harare, Europe/Amsterdam, Europe/Belgrade,
+Europe/Brussels, Europe/Madrid, Europe/Oslo, Europe/Sarajevo, Africa/Nairobi, Asia/Amman,
+Asia/Baghdad, Asia/Jerusalem, Asia/Kuwait, Asia/Qatar, Europe/Athens, Europe/Bucharest,
+Europe/Helsinki, Europe/Moscow, Asia/Baku, Asia/Dubai, Asia/Kabul, Asia/Tehran,
+Asia/Karachi, Asia/Yekaterinburg, Asia/Colombo, Asia/Kolkata, Asia/Calcutta,
+Asia/Kathmandu, Asia/Almaty, Asia/Dhaka, Asia/Rangoon, Asia/Bangkok, Asia/Krasnoyarsk,
+Asia/Irkutsk, Asia/Kuala_Lumpur, Asia/Shanghai, Asia/Taipei, Australia/Perth, Asia/Seoul,
+Asia/Tokyo, Asia/Yakutsk, Australia/Adelaide, Australia/Darwin, Asia/Vladivostok,
+Australia/Brisbane, Australia/Canberra, Australia/Hobart, Australia/Sydney, Pacific/Guam,
+Asia/Magadan, Pacific/Auckland, Pacific/Fiji, Pacific/Tongatapu
+```
+
+## Pre-import checklist
+
+- The file is `.csv`, has a single sheet, and is smaller than 30 MB.
+- The first row has headers and there are no unnamed columns.
+- There are no blank rows or columns at the end of the file.
+- Each row has at least a name, email, or phone.
+- Phone numbers are in international format.
+- Dates use a single format.
+- Custom fields already exist in your account with the correct type.
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Can I import contacts with several phone numbers or emails?">
+Yes. Use separate columns for additional phones and additional emails, and separate the values within each cell with commas.
+</Accordion>
+<Accordion title="What happens to a column that doesn’t exist as a field in Chateea?">
+It’s ignored, unless during the import you map it to a standard field or a custom field (you can create it before importing).
+</Accordion>
+<Accordion title="Does Chateea detect duplicates when importing?">
+Yes. Depending on your duplicate detection settings, it looks for matches by contact ID, email, or phone and updates the existing contact or skips it.
+</Accordion>
+<Accordion title="Can I update contacts with an import?">
+Yes. Include in the file the data you use to detect duplicates (contact ID, email, or phone) and choose the update option when importing.
+</Accordion>
+<Accordion title="Do I have to delete empty rows and columns?">
+Yes. Remove anything that isn’t needed to avoid unexpected behavior during the import.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Import contacts and opportunities" icon="file-import" href="/en/contactos/importar-contactos-y-oportunidades-csv">
+Step-by-step CSV import.
+</Card>
+<Card title="Fix import errors" icon="triangle-exclamation" href="/en/contactos/solucionar-errores-importacion-csv">
+What to do when an import fails.
+</Card>
+<Card title="Import contacts from CSV" icon="upload" href="/en/contactos/importar-contactos-desde-csv">
+Basic guide to uploading your first list.
+</Card>
+</CardGroup>

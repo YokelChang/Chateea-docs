@@ -1,0 +1,121 @@
+---
+title: "Set event start date in workflows"
+sidebarTitle: "Set event start date"
+description: "Set a reference date and time in your workflow to send reminders and follow-ups before or after an event."
+icon: "calendar-day"
+---
+
+The **Set Event Start Date/Time** action sets a date and time that serves as the reference point for the following workflow steps. From it you can send reminders before the event or follow-ups after it, without calculating dates by hand.
+
+It's ideal for webinars, conferences, launches, renewals, or any important date for your customers.
+
+## How it works
+
+Once you set the event date, you use **Wait for Event/Appointment Time** steps to pause the workflow until a moment relative to that date. For example, send a reminder 3 days before the event and a survey 2 days after.
+
+## Benefits
+
+| Benefit | What it gives you |
+| --- | --- |
+| **Automatic scheduling** | Tasks, reminders, or emails go out on their own at specific moments tied to the event. Less manual work and nothing gets forgotten. |
+| **Timely reminders** | Notices to attendees days or hours before the event starts, which improves attendance. |
+| **Post-event follow-up** | Surveys, thank-yous, or materials sent automatically days after the event. |
+| **Flexibility** | Works with any date field, so you can use each customer's individual dates, such as renewals or birthdays. |
+| **Recurring events** | If you run weekly webinars, you can send reminders every week and set the date again for the following week. |
+| **Actions at an exact time** | Sales announcements or posts that must go out at a precise moment. |
+
+## Use cases
+
+In all these scenarios the pattern is the same: the action marks the reference date and the wait steps trigger the communications before or after.
+
+| Use case | How to set it up |
+| --- | --- |
+| **Webinars** | Set the webinar's date and time and add waits to send reminders one week, one day, and one hour before. One or two days later, send a thank-you with extra resources. |
+| **Subscription renewals** | Use a custom date field with each customer's renewal and send reminders one month, one week, and one day before. |
+| **Conferences** | Set the conference date and automate reminders for early registration, ticket purchase, agenda, or last-minute changes. |
+| **Birthday promotions** | Use a custom field with each customer's birthday and send a greeting with a special discount. |
+| **Product launches** | Set the launch date and send teaser emails beforehand, the day-of announcement, and follow-up communications. |
+| **Training sessions** | Send the details, reminders a few days before, a last-minute notice, and, afterward, the recordings or materials. |
+| **Free trials** | Set the trial's expiration date and send reminders one week, three days, and one day before to encourage purchase. |
+| **Sales or promotions** | Use the promotion's start as the event date and schedule the teaser, the offer launch, and last-chance notices. |
+| **Annual checkups** | If your business does periodic checkups (for example, HVAC or a dental clinic), set each customer's next appointment and send the reminder and follow-up. |
+| **Project deadlines** | Mark the deadline and send reminders or tasks to the team in the days leading up to it. |
+
+## How to set up the action
+
+<Steps>
+  <Step title="Add the action to the workflow">
+    Open the workflow you want to change, press **+** to add an action, and search for **Set Event Start Date/Time**.
+  </Step>
+  <Step title="Choose the start date and time">
+    Under **Type** you have three options:
+
+    - **Custom Field:** use a date-type custom field or custom value you've already created.
+    - **Specific Date/Time:** enter the exact date and time of the event.
+    - **Specific Day**.
+
+    Fill in the required information and save the action.
+
+    <Note>
+      The action accepts several date and time formats. The most common are:
+
+      - **MM-DD-YYYY HH:MM**: month, day, and year, followed by the time in 24-hour format. For example, December 21, 2021, at 8:30 a.m. is written `12-21-2021 08:30`.
+      - **DD-MMM-YYYY HH:MM**: day, abbreviated month (in English), and year, followed by the time in 24-hour format. For example, October 21, 2021, at 8:30 a.m. is written `21-OCT-2021 08:30`.
+    </Note>
+  </Step>
+  <Step title="Add a wait relative to the event">
+    After the action, add **Wait for Event/Appointment Time**. Set it to wait a number of days, hours, or minutes before or after the event.
+
+    For example, if you set it to 2 days before, the workflow will run the next action 2 days before the set date. Save the action.
+
+    <Tip>
+      You can add several waits of this type in the same workflow to build a complete sequence of messages before and after the event.
+    </Tip>
+  </Step>
+</Steps>
+
+## Options for the event or appointment time wait
+
+| Field | What it does |
+| --- | --- |
+| **Event / Appointment Time** | Takes the event or appointment you set with the action as the reference. The contact waits until the specified moment relative to that date. |
+| **Until, When** | Sets the time in months (maximum 9999), days (maximum 30), hours (maximum 23), and minutes (maximum 59), before or after the event. If you exceed a maximum, the excess rolls over to the larger unit: 60 minutes become 1 hour. |
+| **Move to the next step** | If the wait moment has already passed, the workflow skips the wait and continues. |
+| **Move to a specific step** | If the moment has already passed, the workflow jumps to the step you choose. |
+| **Skip outbound communications until the next wait or event date** | If the moment has already passed, the workflow skips sends (emails or SMS) until it finds the next event wait or the next start date action. |
+
+**Example:** a contact enters the workflow on December 20 and the wait is set to “2 days before” an event set for December 21. That moment has already passed. With **Move to the next step**, the contact moves forward immediately. With the third option, they don't get the late reminder, but they do follow the rest of the workflow from the next wait.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I use this action for recurring events?">
+    Yes. Set the date of the first instance and use a **Go To** action to return to the start of the workflow for the following instances.
+  </Accordion>
+
+  <Accordion title="Can I set several start dates in the same workflow?">
+    Yes. You can add several start date actions, each for a different event or appointment, and use their own waits relative to each date.
+  </Accordion>
+
+  <Accordion title="What happens if the contact enters the workflow when the event date has already passed?">
+    It depends on the option you chose in the wait. With **Move to the next step** or **Move to a specific step**, the contact skips the wait. With the option to skip outbound communications, sends are skipped until the next wait or start date.
+  </Accordion>
+
+  <Accordion title="Does it make sense to use the action without an event time wait?">
+    Not much. Its main purpose is to set a reference point so other actions, especially waits, are calculated from it.
+  </Accordion>
+
+  <Accordion title="How do contacts' time zones affect it?">
+    If your workflow is set to respect the contact's time zone, you set the date in your time zone and the system adjusts it to each contact's. If a contact has no time zone, your account's is used.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Inbound webhook premium trigger" icon="arrow-right-to-bracket" href="/en/automatizaciones/activador-premium-webhook-entrante">
+    Bring in dates and data from external systems to use as the event start date.
+  </Card>
+
+  <Card title="Date and time formatting" icon="clock" href="/en/automatizaciones/accion-premium-formateo-de-fecha-y-hora">
+    Convert a date's format before setting it as the event start date.
+  </Card>
+</CardGroup>

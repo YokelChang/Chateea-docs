@@ -1,0 +1,192 @@
+---
+title: "Preços e descontos em aluguéis"
+description: "Configure preço base, depósitos e regras por temporada, dia, hora, duração e quantidade nos seus aluguéis."
+icon: "tags"
+---
+
+Os preços em Aluguéis são dinâmicos: eles se adaptam às datas, à duração da reserva e à quantidade de unidades. Cada anúncio ou variante tem a própria configuração, então você pode cobrar mais na alta temporada, premiar aluguéis longos ou dar descontos por volume sem gerenciar promoções à mão. Este artigo explica cada tipo de regra, a ordem em que são aplicadas e como o total é calculado.
+
+## O que compõe o preço
+
+- **Preço base**: a tarifa principal do anúncio ou da variante.
+- **Depósito caução** (opcional): um valor reembolsável ou com cartão registrado para cobrir danos ou perdas.
+- **Regras de preço avançadas**: ajustes automáticos conforme data, dia, hora, duração ou quantidade.
+
+## Vantagens
+
+- **Controle preciso**: combine regras em camadas para refletir temporadas e demanda.
+- **Coerência**: as mesmas regras se aplicam na página de agendamento e nas reservas criadas pela sua equipe.
+- **Incentivos automáticos**: premie aluguéis longos sem gerenciar promoções.
+- **Horários de pico**: cobre mais nas horas de maior demanda.
+- **Depósitos separados**: aparecem à parte no pagamento e nas faturas, o que facilita a conciliação.
+
+## Onde são configurados
+
+1. Vá em **Calendários → Configurações de calendários → Aluguéis**.
+2. Clique no ícone de **lápis** ao lado do anúncio.
+3. Abra a aba **Estoque e preços**.
+
+Se o anúncio tiver **variantes**, cada uma tem a própria aba de preços e as próprias regras.
+
+### 1. Preço base
+
+É o valor cobrado por cada unidade de reserva: hora, dia, semana ou mês. Por exemplo, se você cobra 50 por hora e o cliente reserva 4 horas, o total antes dos ajustes é 200.
+
+### 2. Depósito caução
+
+Só fica disponível se você ativá-lo antes nas configurações globais: **Aluguéis → Configurações globais → Pagamentos → Ativar depósitos caução**.
+
+- Se o depósito for 0, ele não aparece na página de agendamento nem é cobrado.
+- O depósito não altera o preço base: aparece separado no pagamento e nas faturas.
+
+### 3. Regras de preço avançadas
+
+Clique em **Preços avançados** e ative as regras que quiser usar.
+
+## Tipos de regras
+
+### Preço por temporada
+
+Muda a tarifa em datas específicas, como férias ou baixa temporada. Tem dois modos:
+
+| Modo | Como funciona | Exemplo com preço base 100 |
+| --- | --- | --- |
+| **Porcentagem (+/−)** | Aumenta ou reduz o preço base em uma porcentagem. | −20 % deixa o preço em 80. |
+| **Fixo** | Substitui o preço base pelo valor que você informar. Não soma. | Preço fixo de 150: cobra 150, não 250. |
+
+Use o modo fixo quando quiser uma tarifa fechada para uma temporada e a porcentagem quando preferir um ajuste relativo. Para adicionar mais períodos, clique em **Adicionar intervalo de datas**.
+
+### Preço por dia da semana
+
+Ajusta o preço conforme o dia, ideal se os fins de semana têm mais demanda. Cada dia pode ter a própria porcentagem: use o sinal de menos para descontos e um número sem sinal para aumentos. Por exemplo: sábado +10 %, domingo −15 %.
+
+### Preço por hora do dia
+
+Cobre mais ou menos em determinadas faixas de horário. Por exemplo, das 18:00 às 22:00, +20 %.
+
+<Note>
+  Essa regra só funciona se a unidade de reserva do anúncio for **por hora**. Em anúncios por dia, semana ou mês, ela é ignorada.
+</Note>
+
+### Descontos por duração
+
+Premiam aluguéis longos. São digitados como valores positivos, mas reduzem o preço.
+
+- Você define limites, por exemplo 3, 7 ou 30 dias. Cada um é um **nível**.
+- Quando a duração atinge ou ultrapassa um nível, o desconto dele é aplicado.
+- Podem ser **fixos** ou **percentuais**.
+- É aplicado o **nível mais alto atingido**. Se você só tem 5 % a partir de 3 dias, qualquer reserva de 3 dias ou mais recebe esses 5 %.
+
+Exemplo: 10 % a partir de 7 dias e 20 % a partir de 30 dias. Uma reserva de 14 dias recebe 10 % e uma de 40 dias, 20 %.
+
+O desconto se baseia na duração usada para calcular o preço. Se uma reserva é cobrada como 3 meses, ela recebe o desconto de 3 meses, mesmo que a duração real seja um pouco menor (por exemplo, 2 meses e 1 dia).
+
+### Descontos por quantidade
+
+Reduzem o preço quando o cliente aluga várias unidades do mesmo anúncio. Também são digitados como valores positivos.
+
+- Você define limites, por exemplo 3, 5 ou 10 unidades.
+- Ao atingir um nível, o desconto se aplica a **todas** as unidades reservadas.
+- Seguem a mesma lógica de níveis dos descontos por duração.
+
+Exemplo: 5 % a partir de 5 unidades e 10 % a partir de 10 unidades. Uma reserva de 7 unidades recebe 5 % e uma de 12, 10 %.
+
+<Note>
+  Os descontos por quantidade só ficam disponíveis se o anúncio tiver o **estoque** ativado.
+</Note>
+
+## Ordem em que as regras são aplicadas
+
+As regras são calculadas nesta ordem, e cada uma é aplicada sobre o resultado da anterior:
+
+| Ordem | Regra | Quando é aplicada | Observações |
+| --- | --- | --- | --- |
+| 1 | **Preço base** | Sempre | Tarifa principal do anúncio. |
+| 2 | **Temporada** | Se a data estiver dentro de um intervalo definido | Substitui ou ajusta o preço base temporariamente. |
+| 3 | **Dia da semana** | Se a reserva incluir um dia configurado | Ajusta o total depois da temporada. |
+| 4 | **Hora do dia** | Só em anúncios por hora | Ajuste mais fino por faixa de horário. |
+| 5 | **Desconto por duração** | Se a duração atingir um limite | É aplicado depois dos ajustes de tempo. |
+| 6 | **Desconto por quantidade** | Se forem reservadas várias unidades | Reduz o preço por unidade. |
+
+## Detalhes do cálculo
+
+As regras funcionam do mesmo jeito na página de agendamento e nas reservas criadas pela Chateea, então a cobrança é sempre previsível.
+
+### Cada unidade cobrada usa a regra do seu início
+
+Para decidir qual ajuste aplicar (temporada, dia ou hora), o sistema olha a **hora de início de cada unidade cobrada** (cada hora, dia, semana ou mês) e aplica essa regra à unidade inteira. Ele não divide o preço no meio de uma unidade.
+
+Exemplo: um anúncio por dia tem +10 % às terças. Uma reserva começa na terça às 23:30 e termina na quinta às 23:30. O primeiro dia completo é cobrado com o acréscimo de terça e, a partir do segundo dia (quarta), aplica-se a tarifa base.
+
+### O tempo exato é medido
+
+Em anúncios por dia, semana ou mês, o sistema calcula o tempo real decorrido, não só a diferença entre datas.
+
+- Um aluguel diário de 18 de outubro às 14:00 até 19 de outubro às 14:05 é cobrado como **dois dias**, porque passa de 24 horas.
+- Com semanas e meses é igual: qualquer minuto acima de 7 dias (semana) ou 30 dias (mês) inicia um novo ciclo de cobrança.
+
+<Tip>
+  Se você oferece retirada e devolução no mesmo horário, deixe uma pequena margem ou ajuste as horas do aluguel para não cobrar um dia extra por poucos minutos de atraso.
+</Tip>
+
+## Exemplos de cálculo
+
+**Exemplo 1: anúncio por dia com temporada e duração**
+
+- Preço base: 100 por dia.
+- Temporada: +20 % de 1 de junho a 31 de agosto.
+- Desconto por duração: 10 % a partir de 6 dias.
+- Reserva: 7 dias em julho.
+
+Cálculo: 100 × 7 = 700. Com temporada: 700 × 1,2 = 840. Com desconto: 840 × 0,9 = **756**.
+
+**Exemplo 2: anúncio por hora com dia e hora**
+
+- Preço base: 25 por hora.
+- Dia da semana: +10 % no sábado.
+- Hora do dia: +15 % das 18:00 às 21:00.
+- Reserva: 3 horas no sábado, das 18:00 às 21:00.
+
+Cálculo: 25 × 3 = 75. Com o sábado: 75 × 1,10 = 82,50. Com a faixa de horário: 82,50 × 1,15 = **94,88**.
+
+**Exemplo 3: equipamento com desconto por quantidade**
+
+- Preço base: 50 por dia.
+- Desconto por quantidade: 5 % a partir de 5 unidades.
+- Reserva: 5 unidades por 1 dia.
+
+Cálculo: 50 × 5 = 250. Com desconto: 250 × 0,95 = **237,50**.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso ter vários descontos para a mesma duração?">
+    Não. Em cada tipo de regra, só o maior desconto aplicável é usado.
+  </Accordion>
+  <Accordion title="O que acontece se várias regras se aplicarem ao mesmo tempo?">
+    Elas são aplicadas em ordem, uma depois da outra, ajustando o total a cada passo.
+  </Accordion>
+  <Accordion title="As regras são aplicadas por variante?">
+    Sim. Cada variante tem a própria estrutura de preços.
+  </Accordion>
+  <Accordion title="Posso usar preço por hora do dia em aluguéis por dia ou semana?">
+    Não. Só funciona em anúncios com unidade de reserva por hora.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Criar e editar anúncios" icon="pen-to-square" href="/pt/calendarios/crear-y-editar-listados-de-alquiler">
+    Estoque, variantes e regras de reserva.
+  </Card>
+  <Card title="Configurações globais de aluguéis" icon="gear" href="/pt/calendarios/configuracion-global-de-alquileres">
+    Moeda, pagamentos e depósitos caução.
+  </Card>
+  <Card title="Criar uma reserva de aluguel" icon="calendar-plus" href="/pt/calendarios/crear-una-reserva-de-alquiler">
+    Confira os preços com uma reserva de teste.
+  </Card>
+  <Card title="Introdução a Aluguéis" icon="key" href="/pt/calendarios/introduccion-a-alquileres">
+    O que você pode fazer e como começar.
+  </Card>
+</CardGroup>

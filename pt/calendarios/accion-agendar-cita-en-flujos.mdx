@@ -1,0 +1,109 @@
+---
+title: "Ação de fluxo: marcar agendamento"
+description: "Crie agendamentos automaticamente a partir de um fluxo de trabalho quando um gatilho for atendido."
+icon: "calendar-plus"
+---
+
+A ação **Marcar agendamento** (Book Appointment) permite que um fluxo de trabalho crie automaticamente um agendamento no calendário que você escolher quando um gatilho for atendido. Serve para marcar follow-ups sem intervenção manual a partir de eventos como o envio de um formulário, um webhook de entrada ou uma mudança no CRM.
+
+## Como funciona
+
+- Você sempre escolhe um **calendário** que receberá o agendamento.
+- O membro da equipe pode ser o **padrão do calendário** (por exemplo, com distribuição rotativa) ou uma **pessoa específica**.
+- A data e a hora podem ser fixas ou vir dos dados do gatilho (um campo do formulário, o conteúdo de um webhook ou um valor personalizado).
+- Se não houver ninguém disponível nesse horário e você não tiver ativado a opção de ignorar a disponibilidade, o agendamento não é criado.
+
+<Warning>
+  Calendários com agendamentos **recorrentes** ativados não podem ser selecionados nesta ação.
+</Warning>
+
+## Para que serve
+
+- **Follow-ups mais rápidos:** agende automaticamente a partir de formulários, chats ou webhooks.
+- **Mais conversões:** garanta o horário enquanto o interesse do cliente está quente.
+- **Atribuição flexível:** use as regras do calendário ou envie o agendamento para uma pessoa específica.
+- **Lógica confiável:** você pode ramificar o fluxo conforme o agendamento tenha sido criado ou não.
+
+## Como configurar a ação
+
+<Steps>
+  <Step title="Crie o fluxo e escolha o gatilho">
+    Vá em **Automação → Criar fluxo de trabalho → Começar do zero** e adicione um gatilho, por exemplo **Formulário enviado** ou **Webhook de entrada**.
+  </Step>
+  <Step title="Adicione a ação">
+    Clique em **Adicionar ação → Marcar agendamento** e dê um nome claro, como "Agendar demonstração com vendas".
+  </Step>
+  <Step title="Escolha o calendário e o membro da equipe">
+    - **Calendário:** o calendário que receberá o agendamento.
+    - **Membro da equipe:** **Padrão do calendário** para seguir as regras de atribuição dele (por exemplo, rotativa), ou uma pessoa específica.
+  </Step>
+  <Step title="Defina a data e a hora">
+    - **Padrão:** uma data e hora fixas para todos os agendamentos criados por este fluxo.
+    - **Dinâmica:** a data e a hora vêm dos dados do gatilho (campo de formulário, webhook ou valor personalizado).
+  </Step>
+  <Step title="Decida se a disponibilidade será respeitada">
+    Revise a opção **Ignorar disponibilidade** (Override availability) e salve a ação.
+  </Step>
+</Steps>
+
+### Formatos de data para a opção dinâmica
+
+Para que a data dinâmica funcione, o dado de entrada precisa ter um formato compatível, por exemplo:
+
+| Formato | Exemplo |
+| --- | --- |
+| `MM-DD-YYYY HH:MM` | `12-21-2021 08:30 AM` |
+| `DD-MMM-YYYY HH:MM` | `21-OCT-2021 08:30 AM` |
+
+Se o seu dado chegar em outro formato, adicione antes uma ação **Formatador de data e hora** (Date Time Formatter) para convertê-lo.
+
+### Ignorar disponibilidade
+
+| Opção | O que faz |
+| --- | --- |
+| Desativada | O sistema verifica a disponibilidade antes de agendar. Se não houver horário livre, não cria o agendamento. |
+| Ativada | Agenda sem verificar a disponibilidade. Use com cuidado para não criar agendamentos sobrepostos. |
+
+## O que fazer depois da ação
+
+Adicione uma ação **Se/Senão** e use a condição **Agendamento criado com sucesso** (verdadeiro ou falso) para decidir o próximo passo:
+
+- **Verdadeiro:** envie uma confirmação ou um lembrete.
+- **Falso:** avise sua equipe, crie uma tarefa ou tente outro horário.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="A ação respeita a disponibilidade do calendário?">
+    Sim, a menos que você ative **Ignorar disponibilidade**.
+  </Accordion>
+  <Accordion title="Posso ramificar o fluxo conforme o agendamento tenha sido criado?">
+    Sim. Adicione uma ação **Se/Senão** com a condição **Agendamento criado com sucesso**.
+  </Accordion>
+  <Accordion title="Quais formatos de data a opção dinâmica aceita?">
+    Formatos como `MM-DD-YYYY HH:MM` ou `DD-MMM-YYYY HH:MM`. Se o seu for diferente, use antes o **Formatador de data e hora**.
+  </Accordion>
+  <Accordion title="Posso atribuir os agendamentos de forma rotativa?">
+    Sim. Escolha **Padrão do calendário** para seguir as regras de atribuição do calendário.
+  </Accordion>
+  <Accordion title="O que faço se a reserva falhar?">
+    Use o ramo falso para avisar a equipe, criar uma tarefa ou tentar outro horário.
+  </Accordion>
+  <Accordion title="Há alguma limitação?">
+    Calendários com agendamentos recorrentes ativados não podem ser selecionados nesta ação.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Ação de fluxo: criar nota de agendamento" icon="note-sticky" href="/pt/calendarios/accion-crear-nota-de-cita">
+    Adicione notas aos agendamentos a partir de um fluxo.
+  </Card>
+  <Card title="Ação: gerar link de uso único" icon="link" href="/pt/calendarios/accion-generar-enlace-de-un-solo-uso">
+    Envie links de reserva personalizados a partir dos seus fluxos.
+  </Card>
+  <Card title="Marcar agendamentos manualmente" icon="calendar-plus" href="/pt/calendarios/agendar-citas-manualmente">
+    Crie agendamentos em nome dos seus clientes.
+  </Card>
+</CardGroup>

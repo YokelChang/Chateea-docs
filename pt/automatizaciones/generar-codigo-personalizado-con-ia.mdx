@@ -1,0 +1,157 @@
+---
+title: "Gerar código personalizado com IA nos fluxos"
+description: "Use Criar com IA na ação Código personalizado para escrever, testar e salvar JavaScript a partir de uma descrição."
+icon: "code"
+---
+
+A opção **Criar com IA** (Build with AI) da ação **Código personalizado** escreve o JavaScript para você a partir de uma descrição em linguagem natural. Você explica o que precisa, indica quais dados usar e o que deve ser retornado, e a IA gera o código. Você revisa, testa e salva.
+
+É útil quando um passo do fluxo precisa transformar dados, formatar valores, fazer cálculos, preparar uma requisição a uma API ou aplicar uma lógica que nenhuma ação padrão cobre.
+
+## Criar com IA ou construtor de fluxos com IA
+
+A Chateea tem várias ferramentas de IA para automações. Escolha conforme a necessidade:
+
+| Ferramenta | Para que serve |
+| --- | --- |
+| **Construtor de fluxos com IA** | Criar ou editar um fluxo inteiro: gatilhos, ações e estrutura. |
+| **Criar com IA** (dentro de Código personalizado) | Gerar o JavaScript de um único passo do fluxo. |
+
+Por exemplo, use o construtor de fluxos com IA para montar um fluxo de acompanhamento de leads, e **Criar com IA** quando um dos passos precisar formatar um telefone, calcular um desconto ou extrair o domínio de um e-mail.
+
+## Antes de começar
+
+- Você precisa de permissão para criar ou editar fluxos de trabalho.
+- Tenha claro quais dados o código vai usar e quais campos de saída os próximos passos precisam.
+- **Código personalizado** é uma **ação premium**: cada execução é descontada da carteira da sua conta.
+- Revise e teste sempre o código gerado antes de publicar o fluxo.
+
+## Conceitos principais
+
+### Propriedades de entrada
+
+As propriedades de entrada são os dados do fluxo que o código pode usar. Cada uma tem uma **chave** (o nome que o código usa) e um **valor** (o dado do fluxo atribuído). No código, elas são lidas assim:
+
+```javascript
+inputData.keyName
+// o bien
+inputData['keyName']
+```
+
+Por exemplo, se você criar uma propriedade com a chave `email`, o código a lê como `inputData.email`.
+
+### Saída do código
+
+O código deve retornar um objeto JavaScript ou um array de objetos. Esses valores são os que as próximas ações poderão usar:
+
+```javascript
+return { emailDomain: domain, formattedPhone: formattedPhone };
+```
+
+- A resposta total deve ter **menos de 2 MB**.
+- Depois de um teste bem-sucedido, confira a **Saída de referência** (Reference output) para ver quais campos ficam disponíveis.
+
+## Como gerar código com IA
+
+<Steps>
+  <Step title="Abra o fluxo">
+    Vá em **Automação → Fluxos de trabalho** e crie ou abra um fluxo. Para experimentar, use um fluxo em rascunho.
+  </Step>
+  <Step title="Adicione a ação Código personalizado">
+    Clique em **Adicionar ação** no ponto onde a lógica deve ser executada e escolha **Código personalizado**. O painel de configuração abre à direita.
+  </Step>
+  <Step title="Dê um nome">
+    Use um nome que diga o que ela faz, como “Formatar telefone”, “Extrair domínio do e-mail”, “Calcular desconto” ou “Preparar dados para a API”.
+  </Step>
+  <Step title="Confirme a linguagem">
+    Em **Linguagem**, verifique se **Javascript** está selecionado.
+  </Step>
+  <Step title="Adicione as propriedades">
+    Em **Propriedade para incluir no código**, adicione cada dado com uma chave clara (por exemplo `email`, `phone`, `amount`, `fullName` ou `opportunityValue`) e atribua o valor do fluxo correspondente.
+  </Step>
+  <Step title="Clique em Criar com IA">
+    Na seção **Código**, clique em **Criar com IA**.
+  </Step>
+  <Step title="Descreva o que precisa">
+    Explique o objetivo, quais propriedades usar, quais campos retornar, as regras de formato e o que fazer se faltar um dado. Se o código for chamar uma API, inclua o endpoint, o método, os cabeçalhos e o corpo.
+  </Step>
+  <Step title="Revise o código gerado">
+    Verifique se ele usa as chaves corretas, se os nomes de saída são os que você precisa, se os cálculos estão certos e se trata bem os valores vazios.
+  </Step>
+  <Step title="Formate se precisar">
+    Use **Formatar código** para facilitar a leitura.
+  </Step>
+  <Step title="Teste o código">
+    Clique em **Testar seu código** e confira se a saída tem a estrutura esperada. Depois, consulte a **Saída de referência**.
+  </Step>
+  <Step title="Salve a ação">
+    Clique em **Salvar ação**. Alterações não salvas não são usadas no fluxo.
+  </Step>
+  <Step title="Teste o fluxo completo">
+    Antes de publicar, execute um teste completo e confirme que as próximas ações recebem a saída. Se algo falhar, confira os **registros de execução**.
+  </Step>
+</Steps>
+
+<Note>
+  Ao testar o código, os valores personalizados não são enviados. Use valores de exemplo ou dados de teste do fluxo para validar o comportamento.
+</Note>
+
+## Exemplos de instruções
+
+Uma boa instrução nomeia as propriedades de entrada e os campos exatos de saída.
+
+| Objetivo | Instrução de exemplo |
+| --- | --- |
+| Extrair o domínio do e-mail | “Use `inputData.email` para extrair o domínio. Retorne como `emailDomain`. Se o e-mail estiver ausente ou inválido, retorne uma string vazia.” |
+| Formatar um telefone | “Use `inputData.phone` para formatar o número em E.164. Retorne como `formattedPhone`. Se estiver ausente ou inválido, retorne uma string vazia.” |
+| Calcular um desconto | “Use `inputData.amount` para calcular um desconto de 15 %. Retorne `discountAmount` e `finalAmount`. Se o valor estiver ausente, retorne 0 nos dois.” |
+| Separar nome e sobrenome | “Use `inputData.fullName` para separá-lo em `firstName` e `lastName`. Se houver apenas um nome, retorne-o em `firstName` e deixe `lastName` vazio.” |
+| Chamar uma API | “Envie um POST ao endpoint indicado com `inputData.email`, `inputData.firstName` e `inputData.lastName`. Retorne o status da resposta e o ID dela como `status` e `externalId`.” |
+
+## Lista de revisão antes de publicar
+
+- O código usa as chaves de entrada corretas.
+- Trata com segurança os valores vazios ou ausentes.
+- Os nomes de saída são claros e coerentes.
+- Os cálculos, datas e formatos estão corretos.
+- O endpoint, o método, os cabeçalhos, a autenticação e o corpo da API estão corretos.
+- Não há dados sensíveis escritos direto no código sem necessidade.
+- As ações seguintes usam os campos de saída corretos.
+- Você testou o fluxo completo com registros de exemplo.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Onde encontro Criar com IA?">
+    Em **Automação → Fluxos de trabalho**, abra um fluxo, adicione a ação **Código personalizado** e clique em **Criar com IA** na seção Código.
+  </Accordion>
+  <Accordion title="Qual linguagem a ação Código personalizado usa?">
+    JavaScript.
+  </Accordion>
+  <Accordion title="Ela pode usar dados de passos anteriores?">
+    Sim. Adicione-os como propriedades de entrada e leia-os no código com `inputData.clave` ou `inputData['clave']`.
+  </Accordion>
+  <Accordion title="Por que a saída não aparece nas próximas ações?">
+    Verifique se você testou o código com sucesso e se ele retorna os campos esperados. Sem um teste bem-sucedido, a saída não pode ser referenciada.
+  </Accordion>
+  <Accordion title="Posso usá-la para requisições a uma API?">
+    Sim. Inclua na instrução o endpoint, o método, os cabeçalhos, a autenticação, o corpo e os campos de resposta que você espera.
+  </Accordion>
+  <Accordion title="O que significa o limite de 2 MB?">
+    A resposta total retornada pela ação Código personalizado deve ter menos de 2 MB.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Ação Código personalizado" icon="code" href="/pt/automatizaciones/accion-codigo-personalizado">
+    Tudo sobre a ação que executa JavaScript nos seus fluxos.
+  </Card>
+  <Card title="Construtor de fluxos com IA" icon="robot" href="/pt/automatizaciones/constructor-de-flujos-con-ia">
+    Crie ou edite fluxos inteiros descrevendo-os com suas palavras.
+  </Card>
+  <Card title="Registros de execução" icon="list-check" href="/automatizaciones/registros-de-ejecucion-e-historial-de-inscripcion">
+    Veja o que aconteceu em cada passo do fluxo.
+  </Card>
+</CardGroup>

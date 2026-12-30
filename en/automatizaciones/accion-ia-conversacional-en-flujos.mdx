@@ -1,0 +1,155 @@
+---
+title: "Action: Conversation AI in workflows"
+description: "Chat with your contacts using AI inside a workflow and route them based on their reply."
+icon: "robot"
+---
+
+The **Conversation AI** action adds an AI conversation step inside a workflow. It sends a question to the contact, waits for their reply, continues the dialogue if needed, and, depending on what they answer, routes them down the appropriate path. From a single action you control the question, response times, channel, AI instructions, message limit, and what happens if there’s no reply.
+
+It’s ideal for qualifying prospects, following up, and making decisions without having to handle each reply by hand.
+
+<Note>
+  In this workflow action you can choose the **SMS, Facebook, Instagram, WhatsApp, and live chat** channels. Even if your Conversation AI bot works on other channels, that doesn’t mean they’re available in this action.
+</Note>
+
+## Benefits
+
+- **Targeted contact:** you ask a specific question and wait for the answer before moving on.
+- **Multi-turn conversations:** the AI can keep replying within the action up to the limit you set.
+- **Smart routing:** replies are evaluated against your branches and conditions to decide the next step.
+- **Context-aware replies:** the AI uses the bot’s settings and training, your instructions, the question, and the conversation history.
+- **Reply control:** timeout, pause before replying, message limit, and the option to skip if already answered.
+- **Channel choice:** one supported channel per action.
+
+## How it works
+
+| Stage | What happens |
+| --- | --- |
+| 1. Start | The workflow reaches the action and sends the **Question** on the chosen channel. |
+| 2. Contact reply | The action waits for the reply during the configured **Timeout**. |
+| 3. Evaluation | The AI replies using the bot and action context, and evaluates whether any branch condition is met. |
+| 4. Continues if needed | The conversation goes on until a branch matches, time runs out, or the **Bot reply limit** is reached. |
+| 5. Routing | The contact continues down the matching branch, **Time out**, or **No condition met**. |
+
+## Configuration options
+
+| Option | What it’s for |
+| --- | --- |
+| Advanced bot settings | Overrides, for this action only, the bot’s default personality and additional instructions. |
+| Personality | The tone or style the AI should use (with advanced settings on). |
+| Additional instructions | Goals, intent, or specific guidance for this workflow. |
+| Question | The message or question that starts the conversation. Supports custom values. |
+| Timeout | How long it waits for a reply before moving on to **Time out**. In minutes, hours, or days. |
+| Channel | SMS, Facebook, Instagram, WhatsApp, or live chat. |
+| Skip if already answered | Skips the action if the question was already answered manually, to avoid repeating messages. |
+| Bot reply limit | Maximum AI messages this action can send before going to **No condition met** if no branch matched. |
+| Wait time in seconds | Pause before the AI replies, to gather several consecutive messages from the contact before answering. |
+| Branches and conditions | Where the workflow continues based on the contact’s reply. |
+
+<Info>
+  The **Bot reply limit** in this action is different from any message limits you may have set on the bot itself. They’re independent controls.
+</Info>
+
+## Before you start
+
+- Decide which trigger should enroll contacts. **Customer replied** is just an example: use whichever fits your goal.
+- Confirm that the channel you’re going to use is available for the workflow and for your bot.
+- Define which reply or intent each branch represents before writing the conditions.
+- Plan what happens if the contact doesn’t reply or if no condition is met.
+
+## How to set up the action
+
+<Steps>
+  <Step title="Open the workflow">
+    Go to **Automation → Workflows** and create a new workflow or open an existing one.
+  </Step>
+  <Step title="Set up the trigger">
+    Add or review the trigger that enrolls contacts. For example, to respond to incoming messages you can use **Customer replied** with a reply channel filter.
+  </Step>
+  <Step title="Add the action">
+    Click **+** where you want to add it, search for **Conversation AI**, and select it. Give it a clear name to identify it on the canvas.
+  </Step>
+  <Step title="Define the instructions">
+    Turn on **Advanced bot settings** if you want to customize the **Personality** and **Additional instructions** for this action. If you don’t turn it on, the bot’s current settings are used. In **Question**, write the message that opens the conversation; you can use custom values.
+  </Step>
+  <Step title="Choose timeout and channel">
+    Set the **Timeout** in minutes, hours, or days and select a **Channel**.
+  </Step>
+  <Step title="Adjust the conversation controls">
+    Turn on **Skip if already answered** if appropriate, set the **Bot reply limit** and the **Wait time in seconds** before each AI reply.
+  </Step>
+  <Step title="Create the branches and save">
+    Add your branches with clear conditions for each outcome and click **Save action**.
+  </Step>
+</Steps>
+
+## How branches work
+
+| Branch | When it’s used |
+| --- | --- |
+| Custom branch | When the contact’s reply meets the conditions you defined. |
+| Time out | When the contact doesn’t reply within the timeout. |
+| No condition met | When no custom condition is met, including when the bot reply limit is reached without a match. |
+
+The **Time out** and **No condition met** branches are always included and can’t be deleted. Add your own branches for the outcomes you want to recognize, for example “Interested”, “Asks for price”, or “Not interested”.
+
+## Test and publish
+
+<Steps>
+  <Step title="Save your changes">
+    Save the action and the rest of the workflow.
+  </Step>
+  <Step title="Test with a test contact">
+    Use **Test workflow** and send at least one reply that should match each important branch.
+  </Step>
+  <Step title="Test the fallback branches">
+    Where possible, also check **Time out** and **No condition met**.
+  </Step>
+  <Step title="Verify channel and instructions">
+    Confirm that the AI messages go out on the correct channel and follow your instructions.
+  </Step>
+  <Step title="Publish">
+    Switch the workflow to **Published** when it’s ready for real contacts.
+  </Step>
+</Steps>
+
+<Warning>
+  If you reuse the same test contact, it may keep activity from earlier tests. For important automations, carefully validate the final behavior before relying on the workflow.
+</Warning>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does the action only send one AI message?">
+    No. The question starts the conversation and the AI can keep replying depending on the settings. The bot reply limit sets how many messages it can send before going to No condition met if no branch matches.
+  </Accordion>
+  <Accordion title="Do I have to use the Customer replied trigger?">
+    No. It’s just an example. Use the trigger that matches the event you want to start the automation with.
+  </Accordion>
+  <Accordion title="What happens if the contact doesn’t reply?">
+    If they don’t reply within the timeout, the workflow continues down the **Time out** branch.
+  </Accordion>
+  <Accordion title="What happens if no condition matches?">
+    The workflow continues down **No condition met**, also when the bot reply limit is reached without a match.
+  </Accordion>
+  <Accordion title="Can I delete Time out or No condition met?">
+    No. They’re built-in branches of the action and can’t be removed.
+  </Accordion>
+  <Accordion title="What does Skip if already answered do?">
+    It lets the workflow skip the action when the question was already answered manually, so redundant messages aren’t sent.
+  </Accordion>
+  <Accordion title="What information does the AI use to reply?">
+    The personality, the additional instructions, the question, the bot’s training, and the conversation history.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Actions after booking an appointment with Conversation AI" icon="calendar-check" href="/en/automatizaciones/acciones-tras-reservar-cita-con-ia-conversacional">
+    Pause the bot or start workflows when an appointment is booked.
+  </Card>
+  <Card title="Conversation AI agent logs" icon="list" href="/ia/registros-del-agente-ia-conversacional">
+    See how your bot replied in each conversation.
+  </Card>
+</CardGroup>

@@ -1,0 +1,188 @@
+---
+title: "Criar ações personalizadas para o Marketplace"
+description: "Guia para desenvolvedores: configure ações de fluxo de trabalho próprias no seu aplicativo do Marketplace de aplicativos."
+icon: "puzzle-piece"
+---
+
+Se você desenvolve um aplicativo para o **Marketplace de aplicativos**, pode criar **ações personalizadas de fluxo de trabalho** que enviem ou tragam dados do seu aplicativo ou da sua API. Essas ações aparecem no construtor de fluxos das contas que instalam seu aplicativo, com os campos, o ícone e a descrição que você definir.
+
+Este artigo é para desenvolvedores: explica como se configura cada parte de uma ação no portal de desenvolvedores do Marketplace.
+
+<Info>
+  - As ações do Marketplace são **ações premium**: cada execução é descontada da carteira da conta que a usa.
+  - Uma ação só aparece na lista de ações de uma conta se essa conta tiver o aplicativo instalado.
+  - Seu aplicativo precisa ter a permissão (scope) `workflows.readonly` ativada para habilitar ações e gatilhos.
+  - Se você precisar de acesso ao portal de desenvolvedores, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+</Info>
+
+## 1. Informações da ação
+
+| Campo | Descrição |
+| --- | --- |
+| **Ícone** | É exibido no fluxo ao lado da ação. |
+| **Nome** | O nome visível da ação. |
+| **Chave** (Key) | Identificador único para referenciar a ação dentro do fluxo, por exemplo `{{mycustomaction.data.name}}`. **Não pode ser alterada depois.** |
+| **Descrição curta** | Aparece como subtítulo da ação no fluxo. |
+| **Resumo** | Explicação detalhada do que a ação faz e por que usá-la. |
+
+## 2. Campos da ação
+
+Em **Gerenciar campos**, você monta o formulário que o usuário verá para coletar os dados que serão enviados à sua API.
+
+### Criar um campo
+
+- **Nome:** o rótulo do campo.
+- **Tipo:** String, Numérico, Área de texto, Seleção, Seleção múltipla, Radio, Botão de ativação (Toggle), Caixa de seleção, Anexo, Editor de texto avançado, Oculto ou Dinâmico.
+- **Obrigatório:** ative se o campo for obrigatório.
+- **Referência:** chave única à qual o valor é associado, por exemplo `action_a_name`.
+- **Valor padrão:** valor fixo ou atribuído que é carregado por padrão no fluxo.
+- **Altera campo dinâmico:** se estiver ativo, qualquer mudança neste campo recarrega os campos dinâmicos da ação.
+
+### Opções de Seleção, Seleção múltipla e Radio
+
+Você pode carregar as opções de três formas:
+
+- **Constantes:** pares de rótulo e valor que você define.
+- **Referência interna:** opções que vêm de um módulo interno da Chateea.
+- **API externa:** opções retornadas pelo seu endpoint via GET. Você pode adicionar cabeçalhos. A resposta precisa ter esta estrutura:
+
+```json
+{
+  "options": [
+    { "label": "Argentina", "value": "AR" },
+    { "label": "Chile", "value": "CL" },
+    { "label": "México", "value": "MX" }
+  ]
+}
+```
+
+### Campo oculto
+
+Não é exibido na configuração, mas o valor atribuído é enviado no payload. Serve para mandar dados essenciais, como identificadores de cliente ou de empresa, obtidos de dados do sistema ou dos seus gatilhos personalizados.
+
+### Campo dinâmico
+
+Monta campos a partir de uma chamada à sua API. Só pode haver **um campo dinâmico por ação**. A Chateea envia os dados do formulário ao seu endpoint via POST:
+
+```json
+{
+  "data": {
+    "name": "Juan Pérez",
+    "age": "29",
+    "hobbies": ["sports", "music"],
+    "country": "MX",
+    "profileType": "public",
+    "dataShare": true
+  },
+  "extras": {
+    "locationId": "xyz",
+    "contactId": "abc",
+    "workflowId": "def"
+  },
+  "meta": {
+    "key": "custom_action_key",
+    "version": "1.0"
+  }
+}
+```
+
+Sua API deve responder com seções e campos. As seções agrupam os campos na interface:
+
+```json
+{
+  "inputs": [
+    {
+      "section": "Datos personales",
+      "fields": [
+        { "field": "name", "title": "Nombre", "fieldType": "string", "required": true },
+        { "field": "age", "title": "Edad", "fieldType": "numerical", "required": true },
+        {
+          "field": "gender",
+          "title": "Género",
+          "fieldType": "select",
+          "required": true,
+          "options": [
+            { "label": "Masculino", "value": "male" },
+            { "label": "Femenino", "value": "female" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Valores de `fieldType` aceitos em campos dinâmicos: `string`, `numeric`, `textarea`, `select`, `multiselect` (com `options`), `radio` (com `options`), `toggle` e `checkbox`.
+
+### Regras de validação
+
+As regras de validação verificam o valor que o usuário digita antes de salvá-lo. Se não cumprir, o salvamento é bloqueado e sua mensagem de erro é exibida. Há três métodos:
+
+1. **Regras predefinidas:** e-mail, telefone, URL, números e detecção de sintaxe de variáveis.
+2. **Expressões regulares:** valida contra um padrão próprio.
+3. **Função de seta:** uma função que recebe o valor e retorna `true` ou `false`.
+
+Cada regra precisa de uma **mensagem de erro personalizada**.
+
+## 3. Várias ramificações (Multi-branch)
+
+Permite que a ação tenha várias ramificações e que cada contato siga o caminho correspondente. Você pode configurar:
+
+- **Seção de ramificações** e sua **descrição**.
+- **Rótulo** e **texto de ajuda** do nome da ramificação.
+- **Título** e **descrição** do aviso ao excluir uma ramificação.
+- **Permitir novas ramificações:** o usuário pode adicionar ramificações.
+- **Ramificações predefinidas editáveis:** o usuário pode editar as ramificações que você definiu.
+- **Mostrar seção de ramificações:** mostra ou oculta a seção para o usuário.
+
+As ramificações são enviadas dentro de `data.branches`, cada uma com `id`, `name` e `fields`.
+
+## 4. Execução da ação
+
+Escolha entre chamar uma **API** ou executar **código personalizado**.
+
+### API
+
+Informe a URL (POST) e os cabeçalhos. Quando a ação é executada, a Chateea envia os dados do formulário ao seu endpoint com a mesma estrutura `data`, `extras` e `meta` do exemplo anterior.
+
+### Código personalizado
+
+Escreva sua própria lógica no editor. Você pode inserir requisições HTTP (GET, PUT, POST, DELETE) com o botão correspondente e usar valores personalizados com o seletor. A saída precisa ser um objeto JavaScript ou um array de objetos.
+
+- **Testar o código é obrigatório:** sem um teste, a saída não pode ser usada em etapas posteriores.
+- Clique em **Testar código**. Você verá "Test Result Success" se funcionar ou "Test Result Failed" se for preciso corrigir algo.
+- Use **Formatar código** para organizá-lo.
+
+## 5. Pausar a execução
+
+Com o botão de ativação **Pausar execução**, o contato fica parado na ação até que seu sistema chame o webhook de retomada. Nesse caso, você deve enviar o objeto `extras` como corpo da chamada. O botão **Mostrar detalhes da API** exibe exemplos de resposta para execução bem-sucedida e com falha.
+
+- **Execução síncrona** (pausa desativada, com ramificações): o contato vai para a ramificação indicada na propriedade `branchId` da resposta da sua API ou do `return` do seu código.
+- **Execução assíncrona:** o `branchId` é enviado na chamada ao webhook de retomada, conforme os detalhes exibidos em **Mostrar detalhes da API**.
+
+## 6. Dados de resposta e variáveis personalizadas
+
+- Em **Dados de resposta**, cole um exemplo válido do JSON retornado pelo seu endpoint. Arrays são aceitos e depois podem ser usados em funções de array, código personalizado e webhooks personalizados.
+- Em **Gerenciar variáveis personalizadas**, crie variáveis a partir desse exemplo: dê um **nome** e escolha a **referência** dentro da resposta. Os usuários poderão usá-las nas etapas seguintes do fluxo.
+- Para os valores de entrada, o usuário pode escolher entre um **valor padrão** (conforme o tipo de campo) ou o **seletor de valores personalizados** (por exemplo, dados de um webhook de entrada ou campos personalizados).
+
+## 7. Publicar e manter a ação
+
+- **Enviar para revisão:** cada versão começa como rascunho. Quando terminar, clique em **Enviar para revisão** e adicione o registro de alterações. Ao ser aprovada, a versão é publicada para todas as contas que têm seu aplicativo.
+- **Nova versão:** com **+ Nova versão**, é criado um rascunho com os dados da versão publicada.
+- **Excluir ação:** digite o nome da ação para confirmar. Ela é excluída permanentemente, desaparece do Marketplace e da lista de ações, e os fluxos que a usavam vão pular essa etapa.
+
+<Warning>
+  Excluir uma ação não pode ser desfeito. Se houver contas que a usam em fluxos ativos, avise-as antes para que a substituam.
+</Warning>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Criar gatilhos personalizados" icon="bolt" href="/pt/automatizaciones/crear-disparadores-personalizados-del-marketplace">
+    Envie dados do seu aplicativo para iniciar fluxos.
+  </Card>
+  <Card title="Conexões externas dos apps" icon="link" href="/pt/automatizaciones/conexiones-externas-de-apps-del-marketplace">
+    Como os apps do Marketplace se conectam a serviços de terceiros.
+  </Card>
+</CardGroup>

@@ -1,0 +1,142 @@
+---
+title: "Import data from HubSpot"
+description: "Connect HubSpot and bring contacts, deals, companies, fields, pipelines, notes, and tasks into Chateea, and review import errors."
+icon: "cloud-arrow-down"
+---
+
+If you’re coming from HubSpot, the HubSpot importer saves you from rebuilding your CRM by hand. You connect your HubSpot account, choose what to bring over, and Chateea imports your contacts, deals (as opportunities), companies, custom fields, pipelines with their stages, folders, emails, notes, and tasks in the background. When it finishes, it shows you a report with what imported correctly, what failed, and what’s worth checking.
+
+## What the benefits are
+
+- **Faster migration**: bring your data over directly, without relying only on exporting and importing CSV files.
+- **Your sales process is preserved**: deals arrive as opportunities, with their pipelines and stages.
+- **Your custom data carries over**: contact and deal properties become Chateea custom fields.
+- **Transparent report**: see totals, successes, errors, and warnings by object and by record.
+
+## What data you can import
+
+| Migration | What it does |
+| --- | --- |
+| Contacts | Brings over HubSpot contact records. |
+| Opportunities | Imports HubSpot deals as opportunities. |
+| Companies | Imports HubSpot companies as new records. |
+| Custom fields | Turns contact and deal properties into custom fields. |
+| Pipelines and stages | Keeps the full structure of your pipelines, including stages. |
+| Custom folders | Keeps the folder organization of supported data. |
+| Emails | Brings over your HubSpot emails. They arrive as read-only. |
+| Notes | Brings over the notes associated with your records. |
+| Tasks | Brings over your reminders and to-dos. |
+
+Whatever the importer doesn’t cover you’ll need to migrate another way, for example with CSV files.
+
+## Before you start
+
+- **Use a clean account if you can.** Importing into an account with no hand-created data makes errors and duplicates much easier to review.
+- **Turn on Allow duplicates** for contacts and opportunities before you start. Leaving duplicate blocking on causes many avoidable errors during the import. You can turn it back on when you’re done.
+- **Account language**: we recommend keeping the account in English while the import runs.
+- **Clean up HubSpot first**: remove duplicates and back up your data.
+- **No need to wait at the screen**: the import runs in the background and you can come back later.
+
+## Limits and considerations
+
+- **Opportunities**: an opportunity can be associated with up to 10 additional contacts. An opportunity with no associated contact can’t be imported.
+- **Custom fields**: they’re matched by their internal key. If a field with the same key already exists in your account, that field will error. HubSpot calculated fields are imported as single-line text.
+- **Attachments**: they’re supported for contacts and opportunities, but a file stored inside a field can cause that record to fail (see troubleshooting).
+- **Deleted contacts**: if you delete an imported contact in Chateea and run the importer again, the contact will be imported again. If you then restore the deleted contact, you could have duplicates.
+- **Notes**: a note is associated with only one record of each type (for example, one contact and one opportunity). For now, notes can’t be associated with companies.
+- **Tasks**: recurring tasks aren’t supported. A task can be associated with up to 10 records of each type (10 contacts, 10 opportunities, or 10 companies).
+- **Associations**: some may not import due to platform limits. Check critical associations after migrating.
+- **Emails**: imported emails are read-only.
+
+## How to use the HubSpot importer
+
+<Steps>
+<Step title="Open data import">
+From **Contacts** (or from **Companies** or **Opportunities**), open the **Import** menu at the top right and choose **Import data**.
+</Step>
+<Step title="Connect HubSpot">
+Click **Connect HubSpot** on the HubSpot card, sign in to your HubSpot account, and authorize access.
+</Step>
+<Step title="Review the initial tips">
+The wizard opens on **Get started** with a short tour and recommendations: clean up duplicates in HubSpot, back up your data, and check the field mapping. Click **Continue**.
+</Step>
+<Step title="Choose what to import">
+Check the objects you want to bring over: **Contacts**, **Tasks**, **Deals** (imported as opportunities), and **Companies**. If you choose Deals, Contacts is selected automatically because it’s required. Click **Continue**.
+</Step>
+<Step title="Review what’s included">
+The wizard automatically adds related data so your records are complete and connected:
+
+- **Contacts**: all properties (standard and custom), notes, and emails.
+- **Tasks**: their associations.
+- **Deals**: all properties, pipelines, notes, and associations. Stages are imported along with pipelines, so you don’t have to recreate them.
+- **Companies**: properties and associations.
+
+Click **Continue**.
+</Step>
+<Step title="Confirm the number of records">
+You’ll see a table with the HubSpot data, what it becomes in Chateea, and how many records were found. If you want to bring over only some contact or deal properties, click the pencil icon next to them and select the ones you need. Then click **Confirm and start import** and confirm again in the dialog box.
+</Step>
+<Step title="Let the import run">
+A notice appears saying the HubSpot import has started and is running in the background. In the **Import history** table you can see progress with a processing percentage. You can close the window and come back whenever you like.
+</Step>
+</Steps>
+
+<Note>
+The number of records found for custom fields may be slightly lower than what you see in HubSpot. The wizard only counts fields it can map and import, so a small difference is normal.
+</Note>
+
+## Review the results
+
+<Steps>
+<Step title="Open the import details">
+In the **Import history**, click the stats icon in the **Actions** column. At the top you’ll see four indicators: **Total records**, **Successes** (with the percentage), **Errors**, and **Imported with warnings**. The **By object** tab summarizes the results for each object.
+</Step>
+<Step title="Review record by record">
+Switch to the **By record** tab. Filter by **Object** (Contacts, contact custom fields, Opportunities, and so on) and by **Status** (Success, Error, or Imported with warnings).
+</Step>
+<Step title="Fix the errors">
+Filter by **Error** to see each record that failed. Each row shows which object failed, why, and the record ID in HubSpot so you can find it there. Click **Download** at the bottom left to export the full list as a CSV, fix the data in HubSpot, and run the import again.
+</Step>
+</Steps>
+
+## Troubleshooting
+
+### The number of records found is lower than in HubSpot
+
+The count only includes what the importer can map and bring over. Some HubSpot fields are excluded (for example, unsupported types). What doesn’t appear in the count is exactly what would be skipped anyway.
+
+### I see errors like “Couldn’t import the contact with HubSpot ID…”
+
+The message tells you exactly which contact failed. The most common causes are:
+
+- **The contact has a file stored in a field.** Download the file from HubSpot, remove it from that field, and run the import again. Afterward you can attach it manually in Chateea.
+- **Custom field key conflict.** A field with the same internal key already exists in your account. Rename or delete the existing field before importing.
+- **The field’s internal name and label don’t match in HubSpot.** Align them in HubSpot before importing to avoid confusion.
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Can I import again or pick up where I left off?">
+Yes. Start a new import from **Import data**. Each run is logged separately in the history, so you can compare runs and review the previous error CSV before repeating.
+</Accordion>
+<Accordion title="Does the import overwrite existing records?">
+No. Imported records are added alongside what you already have in your account. That’s why we recommend importing into a clean account and having **Allow duplicates** on during the import.
+</Accordion>
+<Accordion title="Where can I see the full list of errors?">
+Open the details of any import, switch to **By record**, filter by **Error**, and click **Download** to export it as a CSV.
+</Accordion>
+<Accordion title="Are recurring tasks imported?">
+No. Recurring tasks aren’t supported by the importer. You’ll need to recreate them in Chateea.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Import contacts from CSV" icon="file-import" href="/en/contactos/importar-contactos-desde-csv">
+Bring contacts from any other tool with a CSV file.
+</Card>
+<Card title="Import companies with a CSV file" icon="building" href="/en/crm/importar-empresas-csv">
+Create or update companies in bulk.
+</Card>
+</CardGroup>

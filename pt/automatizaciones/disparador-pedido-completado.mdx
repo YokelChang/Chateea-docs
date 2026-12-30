@@ -1,0 +1,106 @@
+---
+title: "Gatilho: Pedido concluído em lojas de e-commerce"
+description: "Avise sobre a entrega e automatize o acompanhamento assim que um pedido da sua loja ou da Shopify for concluído."
+icon: "truck"
+---
+
+O gatilho **Pedido concluído** (Order Fulfilled) inicia um fluxo de trabalho quando o status de um pedido muda para **Concluído** (enviado ou preparado para entrega). Funciona com pedidos da sua loja da Chateea, com lojas externas como a Shopify e com conectores de entrega como Shippo ou ShipStation. Assim, você tem um único ponto de automação para tudo o que acontece quando um produto sai do seu estoque.
+
+## Benefícios
+
+- **Experiência completa para o cliente:** avise sobre a entrega no exato momento em que o pedido é concluído.
+- **Menos trabalho manual:** atualize seu CRM, estoque ou contabilidade automaticamente.
+- **Segmentação por dados da entrega:** valor do carrinho, produtos, transportadora, código de rastreamento.
+- **Várias lojas, um gatilho:** cobre sua loja da Chateea e fontes externas como a Shopify.
+
+## Origens do pedido
+
+| Origem | O que inclui |
+| --- | --- |
+| Loja | Pedidos criados na sua loja da Chateea. |
+| Externo | Pedidos sincronizados de lojas de terceiros (hoje, Shopify). |
+
+Os eventos de entrega que chegam do Shippo, ShipStation e outras ferramentas de entrega conectadas também acionam este gatilho, não importa onde as etiquetas sejam criadas.
+
+<Note>
+  O antigo gatilho exclusivo da Shopify agora aparece como **Pedido da Shopify concluído (será descontinuado em breve)**. Seus fluxos atuais continuam funcionando, mas, para novas automações, use **Lojas de e-commerce → Pedido concluído**, que ainda oferece todos os filtros.
+</Note>
+
+## Como configurar
+
+<Steps>
+  <Step title="Abra seus fluxos">
+    Vá em **Automação → Fluxos de trabalho** e clique em **Criar fluxo de trabalho**, ou abra o fluxo que quer atualizar.
+  </Step>
+  <Step title="Adicione o gatilho">
+    Clique em **Adicionar gatilho**, role até **Lojas de e-commerce** e selecione **Pedido concluído**.
+  </Step>
+  <Step title="Dê um nome">
+    Use um nome claro, por exemplo “Pedido concluído: loja e Shopify”. Isso ajuda em fluxos com vários pontos de entrada.
+  </Step>
+  <Step title="Adicione filtros">
+    Em **Filtros**, clique em **Adicionar filtros** e escolha as condições de que precisar (veja a tabela abaixo). Assim, você evita inscrições desnecessárias e suas mensagens ficam mais relevantes.
+  </Step>
+  <Step title="Salve o gatilho">
+    Revise o nome e os filtros e clique em **Salvar gatilho**.
+  </Step>
+  <Step title="Adicione ações, publique e teste">
+    Adicione suas ações pós-entrega, publique o fluxo e teste concluindo um pedido de teste na sua loja ou na Shopify. Se você espera várias entregas por pedido, ative **Permitir múltiplas**.
+  </Step>
+</Steps>
+
+### Filtros disponíveis
+
+| Filtro | Como usar |
+| --- | --- |
+| Valor do carrinho | Escolha um operador como **Maior que** ou **Entre** e o valor. Útil para dar um tratamento VIP a pedidos grandes. |
+| Produtos concluídos | **Contém qualquer** para incluir produtos específicos ou **Não é nenhum de** para excluí-los. Baseia-se no que foi realmente enviado, não apenas no que foi pedido. |
+| Origem do pedido | **Loja** ou **Externo**. |
+| Suborigem do pedido | Se a origem for Externo, limite a uma plataforma como **Shopify**. |
+| Transportadora | **Contém frase** (digite o nome e pressione **Enter**) ou **Não está vazio**. Útil para personalizar a mensagem conforme FedEx, UPS, USPS etc. |
+| Código de rastreamento | **Não está vazio** para que o fluxo só seja executado quando já houver código de rastreamento. |
+
+<Tip>
+  Use o filtro **Código de rastreamento: Não está vazio** para não enviar avisos antes da hora. Assim, seu cliente sempre recebe uma mensagem com informações úteis para rastrear o pacote.
+</Tip>
+
+## Ideias de ações
+
+- Enviar um e-mail, SMS ou WhatsApp com o link de rastreamento.
+- Mover o cliente para uma etapa “Enviado” do seu pipeline.
+- Avisar o canal do Slack do estoque.
+- Programar um pedido de avaliação alguns dias depois da entrega estimada.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Ele é acionado com entregas parciais?">
+    Sim. Cada vez que um grupo de produtos é marcado como concluído, o fluxo é executado. Use filtros para controlar duplicidades.
+  </Accordion>
+  <Accordion title="Meus fluxos antigos da Shopify vão parar de funcionar?">
+    Não. Eles continuam funcionando, mas recomendamos migrá-los antes que o gatilho antigo seja descontinuado.
+  </Accordion>
+  <Accordion title="Posso esperar até o código de rastreamento ficar disponível?">
+    Sim. Adicione uma ação de espera até que o link de rastreamento não esteja vazio, ou uma espera de alguns minutos depois do gatilho.
+  </Accordion>
+  <Accordion title="Como evito avisos duplicados em entregas divididas?">
+    Use o filtro **Código de rastreamento** com **Não está vazio** para que só sejam acionadas as entregas com um código novo.
+  </Accordion>
+  <Accordion title="Marcar um pedido como Entregue aciona o fluxo de novo?">
+    Não. Este gatilho só é acionado quando o status muda para Concluído. Para a entrega ao destinatário, use outros gatilhos.
+  </Accordion>
+  <Accordion title="É compatível com WooCommerce?">
+    Ainda não. Novas plataformas aparecerão nos filtros de suborigem à medida que forem integradas.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Checkout abandonado" icon="cart-shopping" href="/pt/automatizaciones/disparador-checkout-abandonado">
+    Recupere vendas de carrinhos sem pagamento.
+  </Card>
+  <Card title="Avaliação de produto enviada" icon="star" href="/pt/automatizaciones/disparador-resena-de-producto-enviada">
+    Reaja às opiniões dos seus clientes.
+  </Card>
+</CardGroup>

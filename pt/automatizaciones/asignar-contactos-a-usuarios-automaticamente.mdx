@@ -1,0 +1,56 @@
+---
+title: "Atribuir novos contatos à sua equipe automaticamente"
+description: "Distribua os novos contatos entre seus usuários em rodízio e avise cada um com um fluxo de trabalho."
+icon: "users"
+---
+
+Quando entram muitos contatos novos, distribuí-los manualmente entre a equipe é lento e pouco justo. Com um fluxo de trabalho, você pode atribuir cada novo contato a um usuário em rodízio (round robin) e avisá-lo na hora para que faça o atendimento.
+
+## O que você vai criar
+
+Um fluxo com três peças:
+
+1. Um **gatilho** que detecta o novo contato.
+2. A ação **Atribuir a usuário**, que distribui os contatos entre os usuários que você escolher.
+3. A ação **Enviar notificação interna**, que avisa somente o usuário atribuído.
+
+## Passos
+
+<Steps>
+  <Step title="Crie o fluxo">
+    Vá em **Automação → Fluxos de trabalho**, clique em **Criar fluxo de trabalho** e escolha **Começar do zero**.
+  </Step>
+  <Step title="Adicione o gatilho">
+    Escolha o gatilho de acordo com a origem dos seus contatos. O mais simples é **Contato criado**: o fluxo é ativado sempre que um contato é criado. Se você quer distribuir apenas os que chegam por um formulário ou anúncio, use o gatilho dessa origem (por exemplo, **Formulário enviado**).
+  </Step>
+  <Step title="Adicione a ação Atribuir a usuário">
+    Clique em **+**, procure **Atribuir a usuário** e selecione os usuários da sua conta que entrarão no rodízio. Para uma distribuição equilibrada, deixe **Dividir tráfego** em **Igualmente**.
+  </Step>
+  <Step title="Adicione a notificação interna">
+    Abaixo da atribuição, adicione **Enviar notificação interna**. Escolha o canal (notificação no aplicativo, SMS ou e-mail); você pode usar vários. Em **Tipo de usuário**, selecione **Usuário atribuído** para que o aviso chegue somente a quem recebeu o contato.
+  </Step>
+  <Step title="Publique e salve">
+    Ative **Publicar** no canto superior direito e clique em **Salvar**.
+  </Step>
+</Steps>
+
+<Warning>
+A notificação interna precisa vir **depois** da ação **Atribuir a usuário**. Se vier antes, o contato ainda não terá usuário atribuído e o aviso não chegará à pessoa certa.
+</Warning>
+
+## Dicas
+
+- Na mensagem da notificação, inclua o nome e o telefone do contato com variáveis como `{{contact.name}}` e `{{contact.phone}}`, para que seu vendedor possa ligar sem abrir a ficha.
+- Se você quer distribuir apenas certos contatos, adicione filtros ao gatilho (por exemplo, uma tag ou uma fonte específica).
+- Revise periodicamente a lista de usuários do rodízio quando alguém entrar ou sair da equipe.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Primeiros passos com os fluxos" icon="play" href="/automatizaciones/primeros-pasos-con-flujos-de-trabajo">
+    Conceitos básicos para criar sua primeira automação.
+  </Card>
+  <Card title="Lista de ações" icon="list" href="/automatizaciones/lista-de-acciones">
+    Todas as ações disponíveis nos fluxos.
+  </Card>
+</CardGroup>

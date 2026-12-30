@@ -1,0 +1,127 @@
+---
+title: "Yes/No condition with appointment data"
+description: "Split your appointment workflows based on whether the appointment was rescheduled or on its start or end date."
+icon: "calendar-check"
+---
+
+In workflows fired by an appointment, the **Yes/No** (If/Else) action includes the **Appointment** option. With it you can split the workflow based on whether the appointment was rescheduled or on its start or end date. That way you send a different follow-up to someone who changed their appointment, a reminder to someone whose appointment is tomorrow, or an offer to someone who's already been served.
+
+## Available filters
+
+| Filter | What it evaluates |
+| --- | --- |
+| **Rescheduled** | Whether the appointment was rescheduled in this workflow execution. |
+| **Start date** | When the appointment starts. |
+| **End date** | When the appointment ends. |
+
+<Note>
+  The **Appointment** option only appears if the workflow uses one of these triggers:
+  - **Customer Booked Appointment**: when a new appointment is scheduled.
+  - **Appointment Status**: when an appointment's status changes, for example to “no-show” or “cancelled”.
+</Note>
+
+## What it's for
+
+- **Precise follow-ups:** send a different message to someone who rescheduled their appointment.
+- **Recover no-shows:** separate those who booked and didn't attend so you can contact them again.
+- **Date-based messages:** reminders before the appointment or follow-ups after it ends.
+- **Deadline promotions:** act based on the appointment date for limited-time campaigns.
+
+## How to set it up
+
+<Steps>
+  <Step title="Open the workflow">
+    Go to **Automation → Workflows** and create a new workflow or open an existing one.
+  </Step>
+  <Step title="Set up the trigger">
+    Choose **Customer Booked Appointment** or **Appointment Status** as the trigger.
+  </Step>
+  <Step title="Add the condition">
+    Click **+** to add an action and choose **Yes/No** (If/Else).
+  </Step>
+  <Step title="Give it a clear name">
+    In **Action name**, change the default name (“Condition”) to a question that explains what it evaluates. For example: “Did the customer reschedule?”.
+  </Step>
+  <Step title="Choose Build Your Own">
+    In the scenario recipe drop-down, choose **Build Your Own** to have full control over the condition.
+  </Step>
+  <Step title="Name the branches">
+    Give each branch a name that describes the result, for example “Rescheduled” and “Not rescheduled”.
+  </Step>
+  <Step title="Select Appointment and set the filter">
+    Choose the **Appointment** option and then the filter you need: **Rescheduled**, **Start date** or **End date**. To create more conditions, click **+ Add branch**.
+  </Step>
+</Steps>
+
+### Example condition names
+
+| Filter | Suggested name |
+| --- | --- |
+| Rescheduled | “Did the customer reschedule?” |
+| Start date | “Is the appointment more than two weeks away?” |
+| End date | “Did the appointment end more than 4 days ago?” |
+
+## Rescheduled filter
+
+It has two values:
+
+- **True:** the branch is followed when the customer changed the time of their appointment. Useful for confirming the new time or asking if they need help.
+- **False:** the branch is followed when the appointment stays as originally scheduled.
+
+If a customer reschedules several times, the condition is evaluated with the most recent status.
+
+## Start date and End date filters
+
+Both work the same way: **Start date** evaluates when the appointment starts and **End date**, when it ends. When you choose one, two drop-downs appear.
+
+**First drop-down: operator**
+
+| Operator | What it does |
+| --- | --- |
+| **Is** | Matches an exact date. |
+| **Is not** | Applies to all appointments except those on that date. |
+| **Is empty** | Applies if the appointment has no date. Useful for detecting incomplete bookings. |
+| **Is not empty** | Applies only to appointments with a set date. |
+
+**Second drop-down: time reference**
+
+| Option | What it filters |
+| --- | --- |
+| **Today** | Today's appointments. |
+| **Tomorrow** | Next day's appointments. |
+| **Yesterday** | Previous day's appointments. |
+| **After** | Appointments after a date. |
+| **Before** | Appointments before a date. |
+| **Date** | A specific date you choose manually. |
+
+<Tip>
+  Use **Start date** for reminders before the appointment and **End date** for follow-ups afterward, such as asking for a review or sending a repeat purchase offer.
+</Tip>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why don't I see the Appointment option in the Yes/No condition?">
+    It only appears if the workflow uses the **Customer Booked Appointment** or **Appointment Status** trigger. With other triggers it isn't available.
+  </Accordion>
+  <Accordion title="Can I use several appointment filters in the same condition?">
+    No. Each Yes/No condition supports a single appointment filter. If you need more, add other Yes/No conditions in the workflow.
+  </Accordion>
+  <Accordion title="What happens if the customer reschedules several times?">
+    The condition takes the most recent rescheduling status into account.
+  </Accordion>
+  <Accordion title="Can I combine the Appointment option with other filters?">
+    Yes. You can add other conditions, such as contact data or date and time, alongside the Appointment option to create more personalized workflows.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="How workflows work" icon="diagram-project" href="/automatizaciones/introduccion">
+    Triggers, actions and conditions.
+  </Card>
+  <Card title="Split action" icon="code-branch" href="/en/automatizaciones/accion-dividida">
+    Distribute contacts across several paths.
+  </Card>
+</CardGroup>

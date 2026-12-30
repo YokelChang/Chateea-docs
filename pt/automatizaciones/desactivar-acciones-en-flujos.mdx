@@ -1,0 +1,91 @@
+---
+title: "Desativar ações em um fluxo de trabalho"
+description: "Desative temporariamente passos de um fluxo sem excluí-los para fazer testes ou isolar erros; eles são pulados na execução."
+icon: "pause"
+---
+
+Você pode desativar temporariamente qualquer ação de um fluxo de trabalho sem excluí-la nem desconectá-la. O passo continua na tela com toda a configuração, mas é pulado quando o fluxo é executado. É a forma mais segura de testar variações, isolar um problema ou deixar um passo “em espera” enquanto você decide o que fazer com ele.
+
+Funciona tanto no **Construtor padrão** quanto no **Construtor avançado**.
+
+## Vantagens
+
+- **Testes mais rápidos:** desative um passo, execute o fluxo e ative-o de novo na hora.
+- **Sem reconstruir nada:** a configuração e as conexões são mantidas.
+- **Execução limpa:** os passos desativados são pulados automaticamente, então os contatos não ficam travados.
+- **Mudanças mais seguras:** depure ou faça testes A/B sem alterar a lógica principal.
+
+## Como desativar e ativar um passo
+
+<Steps>
+<Step title="Abra o fluxo">
+Vá em **Automação → Fluxos de trabalho** e abra o fluxo no construtor padrão ou avançado.
+</Step>
+<Step title="Desative o passo">
+Passe o cursor sobre a ação e clique no ícone de **pausa** (ou no botão **Ativar/Desativar**).
+</Step>
+<Step title="Confira o status">
+O passo fica esmaecido (em cinza) e exibe a tag **Desativado**.
+</Step>
+<Step title="Ative-o novamente">
+Quando terminar o teste, passe o cursor de novo e clique em **reproduzir**. O passo recupera a cor normal e volta a ser executado.
+</Step>
+</Steps>
+
+## O que acontece durante a execução
+
+| Status do passo | Comportamento |
+| --- | --- |
+| **Desativado** | É pulado. Se for o único caminho adiante, o fluxo continua com os próximos passos ativos desse caminho. |
+| **Ativado** | É executado exatamente como está configurado. |
+
+- Os contatos **não ficam parados** em um passo desativado.
+- Nos **registros de execução**, os passos desativados aparecem como **Ignorados**, para você saber o que foi pulado durante os testes.
+- Os passos desativados **não consomem execuções**, porque não são executados.
+
+<Warning>
+Desativar um passo muda a experiência dos seus contatos no fluxo publicado. Se você desativar, por exemplo, um **Esperar**, as próximas mensagens serão enviadas antes do previsto.
+</Warning>
+
+## Ideias de uso
+
+- **Isolar um erro:** desative uma integração que está falhando enquanto você a revisa, sem parar o resto do fluxo.
+- **Testar variações:** desative uma mensagem para comparar o resultado com e sem ela.
+- **Preparar mudanças:** adicione um passo novo desativado, configure com calma e ative quando estiver pronto.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Os contatos ficam parados em um passo desativado?">
+Não. O fluxo pula o passo e continua pelo caminho ativo.
+</Accordion>
+<Accordion title="Posso desativar uma ramificação inteira?">
+Sim. Desative cada passo dessa ramificação. Todos serão pulados até você ativá-los de novo.
+</Accordion>
+<Accordion title="É o mesmo que pausar fluxos por datas?">
+Não. Desativar ações afeta passos individuais dentro de um fluxo. Pausar fluxos por datas interrompe fluxos inteiros durante um intervalo de datas.
+</Accordion>
+<Accordion title="O que acontece se eu mudar para o construtor padrão com passos desativados?">
+Se o construtor indicar, exclua ou reative esses passos antes de trocar de visualização.
+</Accordion>
+<Accordion title="Os passos desativados contam para o limite de execuções?">
+Não. Como são pulados, não consomem execuções.
+</Accordion>
+<Accordion title="Os registros mostram os passos pulados?">
+Sim. Eles aparecem como **Ignorados** nos registros de execução.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Pausar fluxos por datas" icon="calendar" href="/automatizaciones/pausar-flujos-por-fechas">
+Interrompa fluxos inteiros em feriados ou férias.
+</Card>
+<Card title="Construtor avançado de fluxos" icon="diagram-project" href="/pt/automatizaciones/constructor-avanzado-de-flujos">
+Conheça a tela visual e suas funções.
+</Card>
+<Card title="Registros de execução e histórico de inscrição" icon="list-check" href="/automatizaciones/registros-de-ejecucion-e-historial-de-inscripcion">
+Veja quais passos foram executados ou ignorados.
+</Card>
+</CardGroup>

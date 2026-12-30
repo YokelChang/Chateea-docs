@@ -1,0 +1,155 @@
+---
+title: "Automate Facebook and Instagram comments with AI"
+description: "Reply to comments instantly, send direct messages with buttons and personalize replies with AI from your workflows."
+icon: "comments"
+---
+
+With Chateea workflows you can instantly respond to the comments people leave on your Facebook and Instagram posts: reply publicly, send a direct message with a file or a link, and even personalize the reply with AI. The conversation happens on Facebook or Instagram, but you manage it from Chateea and every person is saved as a contact.
+
+It's the foundation of campaigns like “comment INFO and we'll send you the catalog”.
+
+## Before you start
+
+- Connect your Facebook page and your Instagram account in **Settings → Integrations → Facebook and Instagram**.
+- Your Instagram account must be linked to your Facebook page as a business account. To check, open your Facebook page and make sure both icons appear.
+
+## Pieces you'll use
+
+**Triggers** (**Facebook/Instagram events** category):
+
+- **Facebook: comment on a post.** Starts the workflow when someone comments on a post on your page.
+- **Instagram: comment on a post.** The same for Instagram.
+- **Customer replied.** Useful for continuing the conversation when the person answers through Messenger or an Instagram direct message.
+
+**Actions** (**Communication** category):
+
+- **Reply in comments.** Posts a reply under the comment.
+- **Facebook interactive Messenger** and **Instagram interactive.** Send a direct message with text, files and buttons.
+- **GPT with OpenAI.** Generates an AI reply you can use in the following steps.
+
+**Recipes:** when you create a workflow, look in the templates for the Facebook and Instagram comment automation recipes (“comment to receive the file”) and the AI comments one. They give you a complete sample workflow to adapt.
+
+## Set up the comment trigger
+
+<Steps>
+  <Step title="Add the trigger">
+    In the workflow, click **Add trigger** and search for **Facebook: comment on a post** or **Instagram: comment on a post**.
+  </Step>
+  <Step title="Choose the page">
+    Select the page first. All other filters depend on it: if you delete the page filter, the others are deleted too.
+  </Step>
+  <Step title="Choose the post">
+    Under **Post type** choose:
+    - **Published:** shows your page's posts (text, photo, video or live). You can open each one with **View on Facebook**.
+    - **Custom:** add the **Post is** filter and paste the post's URL or ID.
+  </Step>
+  <Step title="Define what the comment must say">
+    Choose **Contains phrase** or **Exact match** and type the keyword or phrase.
+  </Step>
+  <Step title="Limit to top-level comments (optional)">
+    Turn on the top-level comments only option if you don't want replies within a thread to fire the workflow.
+  </Step>
+</Steps>
+
+### Exact match vs. Contains phrase
+
+| Type | Keyword | Comment received | Result |
+| --- | --- | --- | --- |
+| Exact match | Price | Price | Fires |
+| Exact match | Send me the price | Send me the price | Fires |
+| Exact match | Send me the price | Please send me the price | Doesn't fire |
+| Contains phrase | I bought from you | I bought from you | Fires |
+| Contains phrase | I bought from you | I bought from you yesterday | Fires |
+| Contains phrase | I bought from you | I bought one from you | Doesn't fire |
+
+When someone fires the trigger, they're saved as a contact with their first and last name.
+
+## Set up the interactive direct message
+
+<Steps>
+  <Step title="Add the action">
+    Add **Facebook interactive Messenger** or **Instagram interactive**.
+  </Step>
+  <Step title="Choose the reply type">
+    - **Reply to the comment by direct message:** use it for the first message, when the conversation starts from a comment.
+    - **Reply to the direct message:** use it for the following messages, or when the person messaged you directly first.
+  </Step>
+  <Step title="Write the message">
+    Choose a template or write your own text. With **Add attachment** you can upload a file or paste its URL.
+  </Step>
+  <Step title="Add buttons (optional)">
+    With **Add button** you can add up to 3 buttons. Each one has a name and a type:
+    - **Open website:** goes to the URL you provide.
+    - **Call a number:** lets them call you with one tap.
+    - **Perform actions:** creates a branch in the workflow to continue the conversation based on the button the person chooses.
+  </Step>
+  <Step title="Check the wait and the default branch">
+    The action includes a required wait (1 minute by default, editable). If the person doesn't tap any button in that time, or if they tap **Call a number**, the contact continues down the **default branch**.
+  </Step>
+</Steps>
+
+## Reply in the comment
+
+The **Reply in comments** action posts a reply under the comment. You can write several replies and the system picks one at random each time, so they don't all look the same. Turn on the **Like** option if you also want to like the comment.
+
+## Personalized AI replies
+
+Instead of fixed replies, you can ask AI to write a tailored reply to each comment.
+
+<Steps>
+  <Step title="Add the GPT action before replying">
+    With the Facebook or Instagram comment trigger already set up, add the **GPT with OpenAI** action before **Reply in comments**.
+  </Step>
+  <Step title="Write the instruction">
+    Under **Action type** choose **Custom** and write how you want it to reply. For example: “Reply briefly and kindly to this comment from a customer of our bakery. If they ask about prices, invite them to check their direct messages”.
+  </Step>
+  <Step title="Insert the comment">
+    With the custom value picker, insert the body of the Facebook or Instagram comment into the instruction and save the action.
+  </Step>
+  <Step title="Use the AI reply">
+    Add **Reply in comments** and, in the reply field, use the value picker to select the response generated by the GPT action.
+  </Step>
+</Steps>
+
+<Tip>
+You can go further: ask the AI to analyze the comment's sentiment and use an **If/Else** condition to send the direct message only when the comment is positive.
+</Tip>
+
+## Important rules
+
+- **Reply to the comment by direct message** has a 7-day window: if you don't send the message within that time after the comment, delivery fails.
+- **Reply to the direct message** only works if there was a conversation with the person in the last 24 hours; otherwise, sending fails.
+- If you use several interactive actions in the same workflow, the first must be **Reply to the comment by direct message** and the following ones **Reply to the direct message**.
+- If the person didn't reply to the first interactive message, another interactive action in the timed-out branch won't work.
+- A maximum of 3 buttons per message. After the **Call a number** button you can't add more actions: the contact goes straight to the default branch.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What happens if someone comments several times?">
+    It depends on the workflow settings. If you allow re-entry, the workflow runs with every comment; otherwise, only with the first.
+  </Accordion>
+  <Accordion title="Can I delay the reply so it feels more natural?">
+    Yes. Add a **Wait** action before replying to the comment or sending the direct message.
+  </Accordion>
+  <Accordion title="What happens if the person deletes their comment?">
+    The trigger fires the moment the comment is posted, so the workflow actions keep running even if they delete it later.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Connect Facebook and Instagram" icon="link" href="/en/primeros-pasos/conecta-facebook-e-instagram">
+    Link your pages and accounts before automating.
+  </Card>
+  <Card title="Instagram direct message in workflows" icon="instagram" href="/en/conversaciones/accion-mensaje-directo-instagram">
+    Send Instagram direct messages from your automations.
+  </Card>
+  <Card title="GPT models in workflows" icon="robot" href="/automatizaciones/modelos-gpt-en-flujos">
+    Choose the right AI model for each step.
+  </Card>
+  <Card title="List of triggers" icon="bolt" href="/automatizaciones/lista-de-disparadores">
+    All the events that can start a workflow.
+  </Card>
+</CardGroup>

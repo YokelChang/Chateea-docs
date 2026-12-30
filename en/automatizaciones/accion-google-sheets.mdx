@@ -1,0 +1,199 @@
+---
+title: "Action: Google Sheets"
+description: "Create, search, update, and clear Google Sheets rows automatically from your workflows."
+icon: "table"
+---
+
+The **Google Sheets** action connects your workflows directly to your Google spreadsheets. Without relying on external tools, you can add new rows, search records, update data, or clear rows as your contacts move through a workflow. It’s ideal for keeping track of sales, signups, orders, or prospects in a sheet your team already uses.
+
+<Note>
+  **Google Sheets** is a premium action: each execution is deducted from your account wallet. Check current rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios).
+</Note>
+
+## What it’s for
+
+- **Automate your sheets:** create, search, or modify records automatically based on what happens in your workflows.
+- **Less manual entry:** workflow data goes straight to the sheet, with no copy and paste.
+- **Organized data:** each value goes into its column, so all records follow the same structure.
+- **One or many records:** use single-row or multi-row actions depending on the data you have.
+- **Reuse sheet data:** searches return values you can use in the following workflow steps.
+
+## Before you start
+
+1. Connect a Google account to your Chateea account.
+2. Make sure that Google account has access to the drive (Drive) and spreadsheet you’ll use.
+3. Put clear headers in the **first row** of the sheet. That row is used as the header and defines the columns you’ll be able to map.
+4. Confirm that the correct tab (sheet) exists in the file.
+
+## Set up the action
+
+<Steps>
+  <Step title="Add the action">
+    Go to **Automation → Workflows**, open or create a workflow, click **+**, search for **Google Sheets**, and choose the operation you want to perform (for example, **Create row**).
+  </Step>
+  <Step title="Connect your Google account">
+    If there’s no connected account yet, connect and authorize it. It must have access to the drive and sheet the workflow will use.
+  </Step>
+  <Step title="Choose drive, spreadsheet, and tab">
+    Select the **Drive**, the **Spreadsheet**, and the **Sheet** (tab) where the workflow will work.
+  </Step>
+  <Step title="Define the column range">
+    Choose the **Start column** and the **End column**. The headers within that range become available for mapping. If you changed columns after setting up the action, click **Refresh headers**.
+  </Step>
+  <Step title="Map and save">
+    Assign the corresponding workflow value to each column and click **Save action**.
+  </Step>
+</Steps>
+
+<Tip>
+  Having the exact names of the drive, spreadsheet, and tab handy saves you time when looking for them in the drop-downs.
+</Tip>
+
+## Available operations
+
+| Operation | What it does |
+| --- | --- |
+| **Create row** | Adds a new row below the last row with data |
+| **Create multiple rows** | Adds one row per record when the workflow has a list of records |
+| **Lookup row** | Finds a row that matches the search criteria |
+| **Lookup multiple rows** | Returns several matching rows, up to the number you specify |
+| **Update specific row** | Changes the values of a specific row number |
+| **Update multiple rows** | Changes values in existing rows, starting from a given row |
+| **Update lookup row** | Updates the row found by a previous search |
+| **Delete specific row** | Clears the values of a specific row number |
+| **Delete lookup row** | Clears the row found by a previous search |
+
+<Warning>
+  The **delete** operations clear the row content, but **don’t remove the row** from the sheet.
+</Warning>
+
+## Create rows
+
+### Create row
+
+Use it when each workflow execution should create a single record, for example one row for each new sale. Set up the account, drive, spreadsheet, tab, and column range, map the values, and save.
+
+### Create multiple rows
+
+Creates several rows in a single execution, but **only** when the workflow receives the data as a **list (array) of objects**. Each object in the list becomes a row: a list with three objects creates three rows.
+
+Common list sources:
+
+- An **inbound webhook** that sends several records together.
+- An integration or previous step that returns a list you can map.
+
+<Note>
+  This operation doesn’t group contacts. Each contact that enters the workflow is an independent execution, so enrolling a thousand contacts one by one doesn’t produce a single request with a thousand rows. If only one record is available, a single row is created.
+</Note>
+
+## Search rows
+
+### Lookup row
+
+Searches for an existing record and makes its values available to the following steps. For example, look up the contact by email or phone.
+
+- **Search order:** **Top to bottom** returns the first match; **Bottom to top** returns the most recent match based on its position in the sheet.
+- **Lookup column and value:** choose which column to search and which value must match.
+- **Additional lookup column:** add another column and value when the match must meet more than one condition.
+
+**Create row if there’s no match:** within **Lookup row** you can turn on the option to create a row when none is found. It’s useful for updating the record if it exists and creating it if it doesn’t. That creation is logged and charged as a separate premium execution.
+
+### Lookup multiple rows
+
+Works the same as **Lookup row**, but with an extra field, **Number of rows**, to specify how many matches you want to receive.
+
+## Update rows
+
+### Update specific row
+
+Use it when you already know which row to modify. Enter the **Row number** (you can insert it dynamically with the custom value picker), choose the column range, and map the new values. If you leave a field empty, that column isn’t modified (when the action allows it).
+
+### Update multiple rows
+
+To refresh data in existing rows without creating duplicates. Specify the row where the update starts, the column range, and the values to change.
+
+### Update lookup row
+
+<Steps>
+  <Step title="Add a search">
+    First set up a **Lookup row** action earlier in the workflow that finds the target row.
+  </Step>
+  <Step title="Add the update">
+    Add another Google Sheets action and choose **Update lookup row**.
+  </Step>
+  <Step title="Choose the search">
+    Select the search whose result you want to update. Only searches that come earlier in the workflow appear.
+  </Step>
+  <Step title="Map the columns">
+    Choose the start and end columns and assign the new values.
+  </Step>
+</Steps>
+
+You can only choose one search per action. If the search returns no rows, this step is skipped and the workflow continues.
+
+## Delete rows
+
+- **Delete specific row:** enter the **Row number** (fixed or dynamic) and save.
+- **Delete lookup row:** first add a **Lookup row** action, then this action, and select that search. If the search finds nothing, the step is skipped and the workflow goes on.
+
+In both cases the content is cleared; the row still exists.
+
+## Use search results
+
+When **Lookup row** finds a match, the values of that row become available based on the column headers. For example, if your sheet has Name, Email, Phone, and Status columns, a search by email returns all that data for use in messages, conditions, or other actions.
+
+- **Search index:** each search action automatically receives an index that identifies it. It can’t be changed.
+- **Found row number:** use `{{sheet.x.rowNumber}}`, replacing `x` with the search index, to refer to the row in another action.
+- **If/Else conditions:** use the result to update the row if it exists or create it if it doesn’t, and avoid duplicates.
+
+<Warning>
+  If a search finds no matches, the actions that depend on it (**Update lookup row**, **Delete lookup row**) may be skipped because they have no target row.
+</Warning>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The spreadsheet or tab doesn’t appear">
+    Confirm that you connected the correct Google account, that it has access to the drive and permission on the sheet, that you chose the correct drive, and that the tab exists. If needed, reconnect or reauthorize the account.
+  </Accordion>
+  <Accordion title="Headers are missing or out of date">
+    If you added, renamed, deleted, or reordered columns, click **Refresh headers** and check the mapping before publishing.
+  </Accordion>
+  <Accordion title="Data lands in the wrong columns">
+    Check that the first row has the expected headers, that the column range is correct, that you refreshed the headers after changes, and that each value is mapped to its column.
+  </Accordion>
+  <Accordion title="The search returns no rows">
+    Check the lookup column, the value, the search order, the additional criteria, and the actual values in the sheet. Look at the workflow’s execution history to confirm the result.
+  </Accordion>
+  <Accordion title="Create multiple rows only creates one">
+    The action needs a list with several objects in the same execution. If only one record arrives, it creates one row. Contacts that enter separately aren’t grouped.
+  </Accordion>
+</AccordionGroup>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What’s the difference between Create multiple rows and Update multiple rows?">
+    **Create multiple rows** adds new records. **Update multiple rows** changes values in existing rows.
+  </Accordion>
+  <Accordion title="Can I update or delete all the rows returned by Lookup multiple rows?">
+    Not automatically. **Update lookup row** and **Delete lookup row** work with a single row. For bulk updates use **Update multiple rows**; if you need to handle each result separately, you’ll need additional logic in the workflow.
+  </Accordion>
+  <Accordion title="Can I use several spreadsheets in the same workflow?">
+    Yes. Each Google Sheets action is set up with its own account, drive, spreadsheet, and tab.
+  </Accordion>
+  <Accordion title="Do I need headers in my sheet?">
+    Yes. The first row is used as the header and defines the available columns. Use clear, unique names.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Trigger: Inbound webhook" icon="plug" href="/en/automatizaciones/activador-premium-webhook-entrante">
+    Receive lists of records from other applications.
+  </Card>
+  <Card title="How workflows work" icon="diagram-project" href="/automatizaciones/introduccion">
+    Basic concepts of triggers and actions.
+  </Card>
+</CardGroup>

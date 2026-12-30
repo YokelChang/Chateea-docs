@@ -1,0 +1,121 @@
+---
+title: "Import custom object records from CSV"
+description: "Create or update custom object records in bulk with a CSV, with duplicate control and tracking."
+icon: "file-csv"
+---
+
+Bulk import lets you upload a CSV file to create new records of a custom object, update existing ones, or do both in a single import. It includes duplicate control based on unique fields and a **Bulk Actions** page where you can follow, pause, resume, or cancel each import.
+
+It’s the fastest way to fill a custom object with hundreds or thousands of records without creating them one by one.
+
+## Benefits
+
+- **Fast loading:** import large volumes from a CSV.
+- **Flexible modes:** create, update, or create and update, depending on your case.
+- **Cleaner data:** unique fields prevent duplicates and conflicts.
+- **Operational control:** pause, resume, or cancel from Bulk Actions.
+- **Visibility:** import stats, errors, and warnings per row, with guidance on resolving them.
+
+## Import modes
+
+| Mode | Use it when |
+| --- | --- |
+| Create | Your file only contains new records. |
+| Update | You only want to change records that already exist. |
+| Create and update | Your file mixes new records with existing ones. |
+
+## Duplicates and unique fields
+
+If your object has **unique fields** (for example, a policy number or a license plate), the import uses them to detect whether a row matches a record that already exists.
+
+- If you map more than one unique field, Chateea asks you to choose which one to use for matching.
+- If a row tries to assign a unique value that already belongs to another record, the import flags that row with an error or warning so you can fix it. This prevents conflicts between records.
+
+## Before you start
+
+A clean CSV and correct mapping make the difference between a smooth import and a long cleanup session.
+
+- Make sure each row has the object’s **primary field** and **required fields**.
+- Use only one object per file. Importing several objects in the same CSV isn’t available yet.
+- If you’re updating, include the column for the unique field that identifies each record.
+
+## Import records
+
+<Steps>
+  <Step title="Open the custom object">
+    Go to **Custom objects** in your account and choose the object you want to import records into.
+  </Step>
+  <Step title="Click Import">
+    The **Import** button is at the top right.
+  </Step>
+  <Step title="Select the object and upload the file">
+    Choose the target object and upload your CSV.
+  </Step>
+  <Step title="Choose the import mode">
+    Select **Create**, **Update**, or **Create and update**.
+  </Step>
+  <Step title="Choose the unique field for duplicates">
+    If you mapped several unique fields, select which one will be used to detect duplicates. If there’s only one, this step doesn’t appear.
+  </Step>
+  <Step title="Map the fields">
+    Map the primary and required fields first. Then map the rest, including **Owner** and **Followers** if you need them.
+  </Step>
+  <Step title="Decide whether to update empty values">
+    Turn on **Update empty values** only if you want empty CSV cells to clear the record’s current value when updating. Primary and required fields are never cleared.
+  </Step>
+  <Step title="Start the import">
+    Click **Start import**.
+  </Step>
+</Steps>
+
+<Warning>
+With **Update empty values** turned on, any blank cell overwrites the data you already had. Check the file carefully before using this option.
+</Warning>
+
+## Track and control the import
+
+Go to **Bulk Actions → Custom objects** to manage your imports:
+
+- **Pause** and **Resume** an import in progress.
+- **Cancel** an import. Processing stops, but rows already processed may remain applied.
+- Open the import to see its stats. The **Errors** and **Warnings** tabs show details per row, along with **How to resolve** guidance.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="When do I use Create, Update, or Create and update?">
+    Use **Create** for entirely new data, **Update** to change only existing records, and **Create and update** when the file mixes both.
+  </Accordion>
+  <Accordion title="Why am I asked to choose a field for duplicates?">
+    Because you mapped more than one unique field, and you need to say which one identifies existing records.
+  </Accordion>
+  <Accordion title="What does strict conflict handling on unique fields mean?">
+    If a row breaks the rules of a unique field (for example, it tries to assign a value another record already has), the import flags it with an error or warning so you can fix it.
+  </Accordion>
+  <Accordion title="What does Update empty values do?">
+    It lets empty CSV values be applied when updating. Primary and required fields are excluded.
+  </Accordion>
+  <Accordion title="Can I pause an import and continue later?">
+    Yes, from **Bulk Actions → Custom objects**.
+  </Accordion>
+  <Accordion title="What happens if I cancel an import?">
+    It stops. Rows processed before canceling may remain applied.
+  </Accordion>
+  <Accordion title="Where do I see which rows failed?">
+    Open the import details and check the **Errors** and **Warnings** tabs. Each message includes how to resolve it.
+  </Accordion>
+  <Accordion title="Can I import several objects in one CSV?">
+    Not yet. Multi-object import is listed as coming soon.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Bulk delete records" icon="trash" href="/en/crm/eliminar-registros-de-objetos-en-bloque">
+    Delete and restore custom object records.
+  </Card>
+  <Card title="Trigger automations in bulk" icon="bolt" href="/en/crm/activar-automatizaciones-en-bloque">
+    Send the imported records to a workflow.
+  </Card>
+</CardGroup>

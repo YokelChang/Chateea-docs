@@ -1,0 +1,141 @@
+---
+title: "Intervalo de datas: contar só dias disponíveis"
+description: "Faça o intervalo de datas contar só os dias em que você atende para o widget nunca aparecer vazio."
+icon: "calendar-days"
+---
+
+O **intervalo de datas** define quantos dias à frente seus clientes podem agendar. Por padrão, ele conta todos os dias do calendário, incluindo fins de semana e dias em que você não trabalha. A opção **Contar só dias disponíveis** muda isso: conta apenas os dias em que você tem disponibilidade, então seus clientes sempre veem o número de dias que você configurou.
+
+## Por que ativar
+
+Imagine uma empresa que atende de segunda a sexta com um intervalo de 2 dias. Se um cliente entra numa sexta, o sábado e o domingo consomem o intervalo antes de chegar à segunda, e o widget aparece sem disponibilidade. Com a opção ativada, a Chateea pula os dias sem disponibilidade e mostra a segunda e a terça.
+
+<Warning>
+A opção lê diretamente sua configuração de disponibilidade. Se você não tiver dias configurados em **Disponibilidade**, o widget de agendamento não mostrará nenhuma data quando a opção estiver ativada.
+</Warning>
+
+## Como ativar
+
+<Steps>
+  <Step title="Abra o calendário">
+    Vá em **Calendários → Configurações de calendários** e clique em **Editar** no calendário que quer mudar.
+  </Step>
+  <Step title="Vá em Regras de reserva">
+    Selecione **Regras de reserva** no menu à esquerda.
+  </Step>
+  <Step title="Ative a opção">
+    Encontre o campo **Intervalo de datas** e ative **Contar só dias disponíveis**, logo abaixo.
+  </Step>
+  <Step title="Salve">
+    Salve as alterações.
+  </Step>
+</Steps>
+
+A opção vem desativada em todos os calendários existentes. Ativá-la não muda o número do seu intervalo de datas, só a forma de contar.
+
+## Como funciona
+
+### Opção desativada (padrão)
+
+Todos os dias a partir de hoje são contados, com ou sem disponibilidade.
+
+- Hoje: sexta-feira, 15 de agosto.
+- Intervalo de datas: 2 dias.
+- Disponibilidade: segunda a sexta.
+
+Contam-se o sábado 16 e o domingo 17. Nenhum tem disponibilidade, então o widget não mostra dias disponíveis.
+
+### Opção ativada
+
+Contam-se só os dias com disponibilidade. A Chateea avança pulando os dias sem horário até completar o número configurado. Por isso, se você trabalha poucos dias na semana, a data final fica mais distante no calendário. Isso é o esperado.
+
+No mesmo exemplo, o sábado e o domingo são pulados e contam-se a segunda 18 (1) e a terça 19 (2).
+
+**Exemplo com poucos dias de atendimento.** Hoje é segunda-feira, 11 de agosto, o intervalo é de 5 dias e você atende segunda, quarta e sexta:
+
+| Data | Tem disponibilidade? | Conta? |
+| --- | --- | --- |
+| Seg 11 | Sim | 1 |
+| Ter 12 | Não | É pulado |
+| Qua 13 | Sim | 2 |
+| Qui 14 | Não | É pulado |
+| Sex 15 | Sim | 3 |
+| Sáb 16 e dom 17 | Não | São pulados |
+| Seg 18 | Sim | 4 |
+| Ter 19 | Não | É pulado |
+| Qua 20 | Sim | 5 |
+
+O widget mostra os dias 11, 13, 15, 18 e 20.
+
+## Com a antecedência mínima de reserva
+
+A antecedência mínima e o intervalo de datas são ajustes independentes: a antecedência define **quando começa** a janela de reserva e o intervalo define **quantos dias** são mostrados a partir desse momento. Com a opção ativada, primeiro se aplica a antecedência e depois se contam os dias disponíveis a partir do primeiro dia disponível após ela. Assim, seus clientes sempre veem o número completo de dias configurado.
+
+Se a antecedência termina em um dia sem atendimento, a contagem começa no próximo dia disponível.
+
+**Exemplo.** Hoje é quinta-feira 14, a antecedência mínima é de 2 dias, você atende de segunda a sexta e o intervalo é de 3 dias. A antecedência termina no sábado, então a contagem começa na segunda:
+
+| Data | Tem disponibilidade? | Conta? |
+| --- | --- | --- |
+| Seg 18 | Sim | 1 |
+| Ter 19 | Sim | 2 |
+| Qua 20 | Sim | 3 |
+
+O widget mostra os dias 18, 19 e 20.
+
+<Note>
+A antecedência mínima sempre conta dias corridos, não dias úteis. O sábado e o domingo contam para a antecedência mesmo que sua empresa esteja fechada, porque ela representa tempo real para você se preparar.
+</Note>
+
+## Com horas por data específica
+
+As horas por data específica substituem seu horário semanal em datas pontuais, e a opção respeita isso:
+
+- **Um dia fora do seu horário semanal com horas por data adicionadas** (por exemplo, um sábado com um evento especial) conta como dia disponível.
+- **Um dia do seu horário semanal marcado como indisponível** (por exemplo, um feriado) é pulado.
+
+**Exemplo.** Hoje é sexta-feira 15, você atende terça, quarta e quinta, adicionou horas para a segunda 18 e o intervalo é de 4 dias:
+
+| Data | Origem | Conta? |
+| --- | --- | --- |
+| Sáb 16 e dom 17 | Sem disponibilidade | São pulados |
+| Seg 18 | Horas por data | 1 |
+| Ter 19 | Horário semanal | 2 |
+| Qua 20 | Horário semanal | 3 |
+| Qui 21 | Horário semanal | 4 |
+
+## Com calendários Round Robin e coletivos
+
+Um dia conta como disponível se **pelo menos um** membro da equipe tiver disponibilidade nesse dia. Se ninguém tiver, o dia é pulado.
+
+Por exemplo, com um intervalo de 4 dias, se a pessoa A atende segunda e quarta e a pessoa B terça e quinta, o widget mostra os quatro dias, e em cada dia aparecem só os horários de quem atende.
+
+## Casos especiais
+
+- **Dias totalmente reservados:** continuam contando. A opção se baseia no seu horário, não em se os horários já estão ocupados. O dia aparece no widget, mas sem horários livres.
+- **Sem disponibilidade configurada:** o widget não mostra datas. Configure primeiro seu horário.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Ativar muda o número do meu intervalo de datas?">
+    Não. Um intervalo de 5 dias continua sendo de 5 dias, só que agora eles são contados conforme sua disponibilidade.
+  </Accordion>
+  <Accordion title="O que acontece se eu mudar minha disponibilidade depois de ativar?">
+    As mudanças aparecem na hora no widget de agendamento. Você não precisa fazer mais nada.
+  </Accordion>
+  <Accordion title="A antecedência mínima conta dias disponíveis ou dias corridos?">
+    Sempre dias corridos.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Horário semanal e horas por data" icon="clock" href="/pt/calendarios/horario-semanal-y-horas-por-fecha">
+    Configure a disponibilidade que essa opção usa.
+  </Card>
+  <Card title="Diagnosticar disponibilidade com IA" icon="robot" href="/pt/calendarios/diagnosticar-disponibilidad-con-ia">
+    Descubra por que um horário não aparece.
+  </Card>
+</CardGroup>

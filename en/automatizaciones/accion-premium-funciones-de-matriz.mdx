@@ -1,0 +1,168 @@
+---
+title: "Array functions premium action"
+sidebarTitle: "Array functions"
+description: "Complete guide to the Array functions premium action and its five types: Find, Filter, Find by index, Line items, and Math."
+icon: "brackets-square"
+---
+
+The **Array functions** premium action lets you work with data lists (arrays) inside a workflow: find an item, filter the list, take a specific position, reorganize its fields, or do calculations.
+
+It’s very useful in workflows that receive several items at once, such as the products in an order, a webhook response with several records, or any structure that returns more than one object. If you only need a quick overview, see the [short version](/en/automatizaciones/accion-premium-funciones-de-matriz-resumen).
+
+## How to add the action
+
+<Steps>
+  <Step title="Add the action">
+    In your workflow, click **+** to add an action. Search for **Array functions** or scroll until you find it in the action list. It’s marked as a premium action.
+  </Step>
+  <Step title="Choose the action type">
+    In the **Action type** drop-down, select one of the five options explained below.
+  </Step>
+</Steps>
+
+## Action types
+
+| Action type | What it returns | When to use it |
+| --- | --- | --- |
+| **Find** | The object that matches the specified key-value pair | Check whether a specific product is part of the order |
+| **Find by index** | The object at the specified position in the array | Always take the first item in the cart (index 0) |
+| **Filter** | An array with all objects that match the key-value | Keep only the products in a category before sending them by webhook |
+| **Line items** | A new array rebuilt with custom keys | Adapt the structure to what an external system or the email builder cart expects |
+| **Math** (Math Functions) | Calculations on the array: sum, minimum, maximum, average, and count | Calculate the subtotal or the total number of items in the cart |
+
+**Example:** to know how many units an order has, use **Math** with the **Sum** operation on the `quantity` key. To know whether a specific product is in the order, use **Find**.
+
+### Where arrays come from
+
+In **Select field**, all the array-type fields available in the workflow appear. They come from:
+
+- **Shopify** triggers,
+- the **inbound webhook** trigger,
+- the responses of **custom webhook** actions.
+
+## Find
+
+Finds, within a list of objects, the one that matches one or more key-value pairs, and returns it in full.
+
+This example uses the **Shopify order placed** trigger to check whether the product with ID `zGhad23wfadfa` is part of the order items.
+
+<Steps>
+  <Step title="Select the array field">
+    In **Select field**, expand the **Shopify** group and choose **Line items**.
+  </Step>
+  <Step title="Define the filter">
+    In the **Filters** block, choose the key (**Key**) and enter the value (**Value**). For example, key `id` and value `zGhad23wfadfa`.
+  </Step>
+  <Step title="Add more conditions (optional)">
+    If you need to refine the search, click **Add another item** and add another key-value pair.
+  </Step>
+</Steps>
+
+These are the keys available in Shopify line items:
+
+| Key | What it contains |
+| --- | --- |
+| `id` | Product identifier on the line |
+| `title` | Product name |
+| `price` | Unit price |
+| `quantity` | Quantity ordered of that product |
+| `image` | Product image |
+| `line_price` | Total line amount (price times quantity) |
+
+With the key `id` and the value `zGhad23wfadfa`, the action returns the complete object for that product, with its `title`, `price`, `quantity`, and the rest of the keys.
+
+From there you can use that data as values in emails, SMS, **If/Else** conditions, and other actions. In the custom value menu they appear under the **Array functions** group, with the number of the step that generated them (for example, `#2 Array Functions`).
+
+## Filter
+
+Filters the array and returns a new list with only the objects that meet the key-value pairs you specify.
+
+**Use case:** filter the products in an order by group and send only those through a **custom webhook**.
+
+<Steps>
+  <Step title="Select the array field">
+    In **Select field**, choose for example **Shopify → Line items**.
+  </Step>
+  <Step title="Choose the key">
+    Select the key you want to filter by. You’ll see the list of keys for the chosen field.
+  </Step>
+  <Step title="Enter the value">
+    It can be a fixed value or a variable, such as `{{user.name}}`.
+  </Step>
+  <Step title="Add more conditions (optional)">
+    Add other key-value pairs if you need a more precise filter.
+  </Step>
+</Steps>
+
+<Tip>
+  The difference from **Find**: **Find** returns **one** object and **Filter** returns **an array** with all the objects that meet the condition.
+</Tip>
+
+## Find by index
+
+Returns the object at a specific position in the array.
+
+1. In **Select field**, choose for example **Shopify → Line items**.
+2. In **Index**, enter the position you want to retrieve.
+
+<Warning>
+  Indexes start at **0**: the first item is index `0`, the second is `1`, and so on. If the index doesn’t exist in the array, no object is returned.
+</Warning>
+
+## Line items
+
+Rebuilds the array with **custom keys**, so it has the structure another system needs.
+
+**Use cases:**
+
+- Adjust the structure before sending it through a custom webhook.
+- Prepare the array before saving it in Google Sheets with the **Create rows** action.
+- Adapt it to the structure of the shopping cart block in the email builder.
+
+<Steps>
+  <Step title="Select the array field">
+    In **Select field**, choose for example **Shopify → Line items**.
+  </Step>
+  <Step title="Define the custom keys">
+    In the **Fields** block, enter the name of the new key in **Key** and choose the source data in **Value**.
+  </Step>
+  <Step title="Add more pairs (optional)">
+    Add as many key-value pairs as the target structure needs.
+  </Step>
+</Steps>
+
+Rebuild example:
+
+| Custom key | Source value | Result |
+| --- | --- | --- |
+| `product_id` | `id` | The new array shows the identifier with the name the target system expects |
+
+If the external system expects to receive `product_id` and not `id`, this action does the conversion without you having to change anything at the source.
+
+## Math
+
+Calculates sum, minimum, maximum, average, and count over an array key.
+
+**Use case:** calculate the order subtotal, the cart lines, or the total number of items.
+
+<Steps>
+  <Step title="Select the array field">
+    In **Select field**, choose for example **Shopify → Line items**.
+  </Step>
+  <Step title="Choose the key">
+    Select the key to calculate on, for example `quantity`.
+  </Step>
+  <Step title="Check the operations">
+    In the **Operations** block, check or uncheck the ones you need.
+  </Step>
+</Steps>
+
+| Operation | What it returns | Example on `quantity` |
+| --- | --- | --- |
+| **Sum** | The sum of all the key’s values | Total units in the order |
+| **Min** | The lowest value | The line with the fewest units |
+| **Max** | The highest value | The line with the most units |
+| **Average** | The average of the values | Average units per line |
+| **Count** | The number of items | Number of different lines in the cart |
+
+**Example:** in an order with 3 lines of 2, 1, and 5 units, **Sum** returns 8, **Min** 1, **Max** 5, **Average** 2.67, and **Count** 3.
