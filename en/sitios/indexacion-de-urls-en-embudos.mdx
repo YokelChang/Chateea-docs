@@ -1,0 +1,156 @@
+---
+title: "Fix URL indexing problems in funnels"
+description: "Remove random numbers from your URLs and use unique paths, canonical tags, and 301 redirects for SEO."
+icon: "magnifying-glass"
+---
+
+Sometimes Google indexes a version of your funnel URL that isn't the one you want: numbers appear at the end of the address, duplicate paths show up in Google Search Console, or a variant different from your preferred one is indexed. This guide explains why it happens and how to fix it in Chateea with unique paths, canonical tags, and 301 redirects.
+
+## What URL indexing is
+
+Indexing is the process search engines use to discover, crawl, and store your page URLs so they can show them in results. If your URLs are clean and consistent, the search engine understands which is the preferred version of each page.
+
+Problems usually appear when:
+
+- A funnel URL has random numbers at the end.
+- Google indexes a variant instead of the preferred URL.
+- There are several accessible versions of the same page.
+- A funnel path clashes with another page or step on the same domain.
+- A redirect or canonical tag is missing or set up wrong.
+
+Fixing it gives you cleaner URLs, more clarity for SEO, easier-to-read reports in Google Search Console, and more trustworthy links for your visitors.
+
+## Understanding funnel URLs
+
+| Level | What it is |
+| --- | --- |
+| **Funnel URL** | The funnel's main URL. It usually loads the first step |
+| **Step URL** | The URL of each step or page in the funnel |
+| **Nested path** | A deeper path to organize pages, funnels, stores, or webinars |
+
+Since the funnel URL and each step URL are independent levels, changing one doesn't automatically update the others.
+
+## Remove random numbers from the URL
+
+Numbers appear when the path you chose is already used by another page or step on the same domain. Chateea adds a unique string to avoid the conflict.
+
+<Steps>
+  <Step title="Open the funnel">
+    Go to **Sites → Funnels** and open the affected funnel.
+  </Step>
+  <Step title="Choose the step">
+    Select the step where the numbers appear.
+  </Step>
+  <Step title="Edit the path">
+    Open the step settings and find the **Path** field. Type a path that no other page on the same domain uses.
+  </Step>
+  <Step title="Save">
+    Save your changes. With a unique path, the numbers stop appearing.
+  </Step>
+</Steps>
+
+<Warning>
+Each path must be unique within the same domain. If two funnel steps, website pages, or other published pages use the same path, Chateea may change the URL to avoid the conflict.
+</Warning>
+
+## Use a canonical tag
+
+The canonical tag tells search engines which URL is preferred when there are duplicate or similar versions. It doesn't redirect visitors or change the URL shown in the browser.
+
+```html
+<link rel="canonical" href="https://www.tudominio.com/url-preferida" />
+```
+
+### How to add it
+
+<Steps>
+  <Step title="Open the funnel">
+    Go to **Sites → Funnels**, open the funnel, and click **Edit** on the relevant step.
+  </Step>
+  <Step title="Go to SEO settings">
+    Open the SEO settings and go to **SEO Meta Data**.
+  </Step>
+  <Step title="Add the tag">
+    In the custom meta tags area, paste the canonical tag with your preferred URL.
+  </Step>
+  <Step title="Save">
+    Save and publish.
+  </Step>
+</Steps>
+
+## Use a 301 redirect
+
+A 301 redirect sends visitors and search engines from an old URL to a new one. Use it when:
+
+- You changed the path of a funnel page.
+- The old URL should no longer be used and you want it to lead automatically to the new one.
+- There are still links, ads, or posts pointing to the previous path.
+- You want to keep people from landing on an outdated or nonexistent page.
+
+Redirects are set up in **Sites → URL Redirects**.
+
+### Canonical tag or 301 redirect
+
+| Situation | Use |
+| --- | --- |
+| Several URLs stay accessible, but one should be preferred by search engines | Canonical tag |
+| Visitors should move automatically from the old URL to the new one | 301 redirect |
+
+## Check in Google Search Console
+
+After changing a path, adding a canonical tag, or creating a redirect, Google needs time to recrawl the page.
+
+1. Open Google Search Console.
+2. Use the **URL Inspection** tool.
+3. Type the funnel's preferred URL.
+4. Check the indexed URL and the canonical URL Google chose.
+5. If needed, request indexing of the preferred URL.
+
+<Note>
+Chateea lets you set up paths, redirects, and tags, but Google decides when to crawl and update its results.
+</Note>
+
+## Be careful with the noindex tag
+
+The noindex tag asks search engines not to index a page. Use it only when you want a page not to appear in results, never to fix duplicate URLs for a page that should rank.
+
+```html
+<meta name="robots" content="noindex">
+```
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why do numbers appear at the end of my funnel URL?">
+    Because the path is already used by another page or step on the same domain. Chateea adds a unique string to avoid the conflict.
+  </Accordion>
+  <Accordion title="How do I remove those numbers?">
+    Open the affected step, find the **Path** field, type a path that's unique on that domain, and save.
+  </Accordion>
+  <Accordion title="Can Chateea force Google to index a URL?">
+    No. You can set up paths, redirects, and canonical tags, but Google controls crawling and indexing.
+  </Accordion>
+  <Accordion title="How long does Google take to update the indexed URL?">
+    It varies. After making your changes, request indexing of the preferred URL from the Google Search Console inspection tool.
+  </Accordion>
+  <Accordion title="Does changing the path break existing links?">
+    Links with the old path may stop working if you don't create a redirect. Add a 301 redirect if that URL is already in ads, emails, social media, or other shared links.
+  </Accordion>
+  <Accordion title="Does it matter whether I use www or not?">
+    Yes. Search engines may treat `www.tudominio.com/pagina` and `tudominio.com/pagina` as different URLs. Always use the same format and rely on canonical tags or redirects when needed.
+  </Accordion>
+  <Accordion title="Should I use noindex to fix duplicate URLs?">
+    No, unless you want to remove the page from search results. For duplicates, use a unique path, a canonical tag, or a redirect, depending on the case.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Nested URL paths" icon="sitemap" href="/en/sitios/guia-de-soporte-para-rutas-url-anidadas">
+    Organize your pages with deeper paths.
+  </Card>
+  <Card title="Schema markup generator" icon="code" href="/en/sitios/embudos-y-sitios-web-generador-de-marcado-schema">
+    Improve how Google understands your pages.
+  </Card>
+</CardGroup>

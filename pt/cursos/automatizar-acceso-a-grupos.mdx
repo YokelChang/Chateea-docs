@@ -1,0 +1,135 @@
+---
+title: "Automatizar o acesso a grupos com fluxos de trabalho"
+description: "Use gatilhos e ações de fluxos para reagir quando alguém ganha ou perde acesso a um grupo, ou para conceder e revogar o acesso automaticamente."
+icon: "bolt"
+---
+
+Com os fluxos de trabalho você pode automatizar o acesso aos grupos da sua comunidade: reagir quando alguém ganha ou perde acesso, ou dar e tirar acesso como parte de um processo maior. Assim a participação no grupo se integra ao restante da jornada do seu cliente (compras, cancelamentos, acompanhamentos) sem tarefas manuais.
+
+O segredo é distinguir se a mudança de acesso deve **iniciar** o fluxo ou se o fluxo deve **fazer** a mudança.
+
+## Gatilhos e ações disponíveis
+
+| Tipo | Nome | O que faz |
+| --- | --- | --- |
+| Gatilho | **Acesso ao grupo concedido** | Inicia o fluxo depois que um membro obtém acesso a um grupo |
+| Gatilho | **Acesso ao grupo revogado** | Inicia o fluxo depois que um membro perde o acesso a um grupo |
+| Ação | **Conceder acesso ao grupo** | Dá acesso a um grupo ao contato que está no fluxo |
+| Ação | **Revogar acesso ao grupo** | Retira o acesso a um grupo do contato que está no fluxo |
+
+<Tip>
+  Regra rápida: use um **gatilho** quando a mudança de acesso deve colocar a automação em andamento. Use uma **ação** quando é o fluxo que deve mudar o acesso.
+</Tip>
+
+## Para que serve
+
+- **Boas-vindas automáticas:** você dá acesso ao grupo depois de outro evento, como uma compra.
+- **Retirada automática de acesso:** remove o acesso quando certas condições são cumpridas, como um cancelamento ou um reembolso.
+- **Acompanhamento conforme o acesso:** envia mensagens ou avisos internos quando alguém entra ou sai.
+- **Regras consistentes:** aplica a mesma lógica a todos os contatos que se qualificam.
+- **Tudo conectado:** combina o acesso à comunidade com outros gatilhos, condições e ações.
+
+## Antes de começar
+
+- Crie ou identifique o grupo que o fluxo vai monitorar ou gerenciar.
+- Decida se o fluxo deve **reagir** a uma mudança de acesso ou **fazer** a mudança.
+- Defina qual evento ou condição fará o contato entrar no fluxo.
+- Tenha à mão um contato de teste.
+
+Não confunda estes casos:
+
+| Caso | O que usar |
+| --- | --- |
+| Reagir depois que o acesso é concedido ou revogado | Gatilhos **Acesso ao grupo concedido** ou **Acesso ao grupo revogado** |
+| Mudar o acesso dentro do fluxo | Ações **Conceder acesso ao grupo** ou **Revogar acesso ao grupo** |
+| Agir sobre solicitações pendentes, antes de aprová-las | Gatilho **Solicitou entrar no grupo** |
+| Gerenciar o acesso a um canal privado | Gatilhos e ações específicos de canais privados |
+
+## Como criar um fluxo que reaja ao acesso
+
+Use este padrão quando o acesso já foi concedido ou retirado e você quer que isso ative mensagens ou outras ações.
+
+<Steps>
+  <Step title="Crie o fluxo">
+    Vá em **Automação → Fluxos de trabalho**, clique em **+ Criar fluxo de trabalho** e escolha **Começar do zero**.
+  </Step>
+  <Step title="Adicione o gatilho">
+    Clique em **+ Adicionar**, depois em **Adicionar gatilho**, procure **Acesso ao grupo concedido** ou **Acesso ao grupo revogado**, escolha o grupo que deseja monitorar e salve.
+  </Step>
+  <Step title="Adicione as ações de acompanhamento">
+    Clique no **+** abaixo do gatilho e configure o que deve acontecer: uma mensagem de boas-vindas, uma notificação interna, uma tag ou outras ações e condições.
+  </Step>
+  <Step title="Teste e publique">
+    Revise o gatilho e as ações, clique em **Testar fluxo**, escolha um contato de teste e clique em **Executar teste**. Quando tudo funcionar como esperado, mude o fluxo de **Rascunho** para **Publicado**.
+  </Step>
+</Steps>
+
+<Note>
+  Salvar não ativa o fluxo. Enquanto estiver em **Rascunho**, ele não é executado para nenhum contato.
+</Note>
+
+## Como conceder ou revogar acesso a partir de um fluxo
+
+Use este padrão quando outro evento (uma compra, um formulário, um cancelamento) deve dar ou tirar o acesso ao grupo.
+
+<Steps>
+  <Step title="Escolha o gatilho">
+    Em **Automação → Fluxos de trabalho**, crie um fluxo novo ou abra um existente, e adicione o gatilho que deve inscrever o contato. Salve.
+  </Step>
+  <Step title="Adicione a ação de acesso">
+    Clique em **+ Adicionar** abaixo do gatilho ou do passo anterior, escolha **Adicionar ação** e procure **Conceder acesso ao grupo** ou **Revogar acesso ao grupo**. Selecione o grupo e salve.
+  </Step>
+  <Step title="Complete, teste e publique">
+    Adicione os demais passos necessários, confira se o grupo e a ação estão corretos, teste com um contato e confirme que o acesso muda como esperado. Depois mude o fluxo de **Rascunho** para **Publicado**.
+  </Step>
+</Steps>
+
+## Boas práticas
+
+- **Separe gatilhos de ações:** os gatilhos reagem a uma mudança; as ações a provocam.
+- **Confira o grupo selecionado** em cada gatilho e ação antes de publicar.
+- **Use nomes descritivos:** inclua o evento e o grupo no nome do fluxo, por exemplo "Compra curso > Conceder acesso grupo VIP".
+- **Teste com casos reais:** verifique tanto a entrada no fluxo quanto o estado final do acesso.
+- **Evite loops:** se um fluxo muda o acesso e outro fluxo começa com essa mesma mudança, revise o percurso completo para que um contato não entre e saia repetidamente.
+- **Use o gatilho certo para solicitações:** se quiser agir antes de aprovar alguém, use **Solicitou entrar no grupo**.
+- **Mantenha separada a lógica de canais privados:** use os gatilhos e ações específicos deles.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Qual a diferença entre Acesso ao grupo concedido e Conceder acesso ao grupo?">
+    **Acesso ao grupo concedido** é um gatilho: inicia o fluxo depois que alguém obtém acesso. **Conceder acesso ao grupo** é uma ação: dá o acesso enquanto o contato percorre o fluxo.
+  </Accordion>
+  <Accordion title="E entre Acesso ao grupo revogado e Revogar acesso ao grupo?">
+    **Acesso ao grupo revogado** inicia um fluxo depois que o acesso é retirado. **Revogar acesso ao grupo** é uma ação que retira o acesso durante o fluxo.
+  </Accordion>
+  <Accordion title="Posso automatizar as solicitações para entrar em um grupo?">
+    Sim. Use o gatilho **Solicitou entrar no grupo**, que é ativado por uma solicitação pendente e pode usar as respostas às perguntas de aprovação antes de dar o acesso.
+  </Accordion>
+  <Accordion title="Posso enviar um aviso quando alguém ganha ou perde acesso?">
+    Sim. Use **Acesso ao grupo concedido** ou **Acesso ao grupo revogado** como gatilho e adicione a ação de mensagem ou notificação de que precisar.
+  </Accordion>
+  <Accordion title="Outro evento pode dar ou tirar acesso automaticamente?">
+    Sim. Configure esse evento como gatilho e adicione **Conceder acesso ao grupo** ou **Revogar acesso ao grupo** como ação.
+  </Accordion>
+  <Accordion title="Esses gatilhos e ações servem para canais privados?">
+    Não. Os canais privados têm suas próprias opções: **Acesso a canal privado concedido**, **Acesso a canal privado revogado**, **Conceder acesso a canal privado** e **Revogar acesso a canal privado**.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Automatizar solicitações para entrar" icon="user-plus" href="/pt/cursos/automatizar-solicitudes-para-unirse-a-grupos">
+    Gerencie solicitações pendentes com fluxos.
+  </Card>
+  <Card title="Lista de gatilhos" icon="bolt" href="/pt/automatizaciones/lista-de-disparadores">
+    Todos os gatilhos disponíveis.
+  </Card>
+  <Card title="Lista de ações" icon="list-check" href="/pt/automatizaciones/lista-de-acciones">
+    Todas as ações disponíveis.
+  </Card>
+  <Card title="Primeiros passos com fluxos de trabalho" icon="diagram-project" href="/pt/automatizaciones/primeros-pasos-con-flujos-de-trabajo">
+    Aprenda a criar seu primeiro fluxo.
+  </Card>
+</CardGroup>

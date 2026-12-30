@@ -1,0 +1,67 @@
+---
+title: "hydrationDone event for custom code"
+description: "Run your custom JavaScript at the right time by listening for the hydrationDone event in funnels and websites."
+icon: "code"
+---
+
+If you add custom JavaScript to your funnels or websites, your code may run before the page has fully loaded and not find the elements it wants to change. To prevent this, Chateea pages fire the `hydrationDone` event when they finish loading (hydration). If you listen for that event, your code runs at the right time.
+
+## What hydration is
+
+When a page opens, the content is shown first and then the interactive part is "activated": buttons, forms, animations, and other components. That last step is called hydration.
+
+If your script runs before it finishes, it may fail or behave unexpectedly, especially if it tries to read or change page elements (the DOM). The `hydrationDone` event fires right when hydration finishes, which removes that timing problem.
+
+## How to use it
+
+<Steps>
+  <Step title="Add a code element">
+    In your funnel or website editor, drag a **Code** element (custom HTML) onto the page.
+  </Step>
+  <Step title="Listen for the event">
+    Wrap your code in a listener for the `hydrationDone` event, as in the example below.
+  </Step>
+  <Step title="Save and test">
+    Save, open the preview or the published page, and check that your code runs as expected.
+  </Step>
+</Steps>
+
+Your code inside the element should look like this:
+
+```html
+<script>
+  document.addEventListener("hydrationDone", () => {
+    // Write your custom JavaScript here
+    // For example, change an element on the page:
+    // document.querySelector("#mi-elemento").classList.add("activo");
+  });
+</script>
+```
+
+Once the page content is loaded and the event is received, your code runs without timing conflicts.
+
+## The Optimize JavaScript option
+
+If your page has the **Optimize JavaScript** option turned on, hydration may be delayed until the visitor interacts with the page (for example, by scrolling or touching the screen). In that case, the `hydrationDone` event is also delayed.
+
+<Warning>
+If your code is critical and must run as soon as the page loads, turn off **Optimize JavaScript** in the funnel or website settings. Keep in mind this may slightly affect load speed.
+</Warning>
+
+## Best practices
+
+- Use `hydrationDone` whenever your script reads or changes page elements.
+- Test your code on the published page, not just in the editor.
+- Check the browser console if something doesn't work: JavaScript errors show up there.
+- Keep your scripts small and documented so your team can understand them.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Widget marketplace" icon="puzzle-piece" href="/en/sitios/marketplace-de-widgets">
+    Add features without writing code.
+  </Card>
+  <Card title="URL parameters" icon="link" href="/en/sitios/parametros-de-url">
+    Use parameters in your page links.
+  </Card>
+</CardGroup>

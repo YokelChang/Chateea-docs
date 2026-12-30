@@ -1,0 +1,153 @@
+---
+title: "External tracking: capture forms from other websites"
+description: "Install a script on your external site to log visits and send forms from WordPress, Shopify, Wix, and more to your CRM."
+icon: "radar"
+---
+
+External tracking is a lightweight script that connects your external website to your Chateea account. It logs visits to your pages and automatically captures submissions from the forms you already have in WordPress, Shopify, Wix, Webflow, or a custom-built site, with no manual setup.
+
+Each submission creates or updates the contact in your CRM instantly. You don't need middleware tools, webhooks, or custom integrations.
+
+## Benefits
+
+| Benefit | What it means |
+| --- | --- |
+| **Automatic detection** | Recognizes compatible forms such as Gravity Forms, WPForms, Contact Form 7, and custom HTML |
+| **Real-time capture** | Submissions arrive instantly |
+| **Automatic contacts** | Creates or updates the contact right after submission |
+| **Smart field mapping** | Matches the data to contact properties and your custom fields |
+| **Attribution** | Saves UTM parameters, page URL, and session data |
+| **Multiple forms per page** | Each one is tracked separately |
+| **Zero setup** | No external tools, webhooks, or manual mapping |
+
+## How detection works
+
+The script looks on your page for forms that exist as readable HTML elements (that is, in the DOM). That's why most modern builders work as soon as you install the script.
+
+<CardGroup cols={2}>
+  <Card title="Compatible" icon="circle-check">
+    - WordPress forms: Gravity Forms, WPForms, Contact Form 7
+    - Custom HTML forms
+    - No-code site builders
+  </Card>
+  <Card title="Not compatible" icon="circle-xmark">
+    - Forms embedded through an iframe
+    - Pop-ups without a real form
+    - Third-party widgets that don't expose their fields on the page
+  </Card>
+</CardGroup>
+
+<Warning>
+  Forms inside an **iframe** aren't detected, even if they look perfectly fine on your page. If your form comes from another tool and you pasted it as an embedded block, it's most likely an iframe.
+</Warning>
+
+## Smart field mapping
+
+Data mapping is automatic:
+
+- It matches fields by their name, label, and your existing custom fields.
+- It securely saves the fields it couldn't map, so you can use them later.
+- It supports several field types: text, drop-downs, checkboxes, dates, and more.
+- It only shows the relevant fields in the interface.
+
+## How to set it up
+
+<Steps>
+  <Step title="Copy your script">
+    Go to **Settings → External tracking** and click **Copy script**. The script is unique to your account.
+
+    <Warning>
+      Don't change the tracking ID (`data-tracking-id`). It's what connects your site to your account. If you change it, submissions stop arriving.
+    </Warning>
+  </Step>
+  <Step title="Install it on your site">
+    Paste the script right before the closing `</body>` tag, so it loads on every page. The script looks like this:
+
+    ```html
+    <script src="https://tu-dominio.com/js/external-tracking.js"
+            data-tracking-id="tk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"></script>
+    ```
+
+    Always use the exact script you copied from your account. It works on WordPress, Shopify, Wix, Webflow, and any HTML site.
+  </Step>
+  <Step title="Optional: add it inside a form">
+    Although installing it sitewide is recommended, you can also paste it into an HTML block inside the form itself (for example, in the WordPress form editor). It's useful for a quick implementation without touching the site's theme.
+  </Step>
+  <Step title="Make a test submission">
+    Fill out and submit the form as a visitor would. To the person, the form works the same as always; in the background, the data travels to Chateea.
+  </Step>
+  <Step title="Review submissions">
+    Go to **Sites → Forms → Submissions** and filter by **External forms**.
+  </Step>
+  <Step title="Check the contact">
+    Each submission is tied to a contact, with the captured data, unmapped fields, and their activity. From there you can segment, automate, and follow up.
+  </Step>
+</Steps>
+
+## Form requirements
+
+| Requirement | Detail |
+| --- | --- |
+| Valid `form` element | It must be a real HTML form |
+| `name` attribute | Every field must have it |
+| Email field | Needed to create or find the contact |
+| Visible fields | They must be present on the page, not hidden inside an iframe or a closed widget |
+
+<Tip>
+  If a form isn't captured, check these four points first. The most common failure is a field without a `name` attribute.
+</Tip>
+
+## Automate with captured data
+
+External tracking enables two triggers for your workflows:
+
+| Trigger | When it fires |
+| --- | --- |
+| **Page visit** | When someone lands on a page with the script, even anonymously |
+| **Form submission** | When a form submission is detected |
+
+Both support filters by **domain**, **page path**, **external form name**, and **UTM parameters**.
+
+<Tip>
+  The page visit trigger is very useful and underused: it lets you react to behavior, for example when a known contact visits your pricing page, before they fill out any form.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I have to set anything up after installing the script?">
+    No. Form detection and submission capture are automatic.
+  </Accordion>
+  <Accordion title="Does it work with Gravity Forms and WPForms?">
+    Yes. Most WordPress forms that display directly on the page are compatible.
+  </Accordion>
+  <Accordion title="Can I track several forms on the same page?">
+    Yes. Each one is detected and tracked separately.
+  </Accordion>
+  <Accordion title="Are iframe forms supported?">
+    No. Only forms that are directly on the page.
+  </Accordion>
+  <Accordion title="Where do I see submissions?">
+    Under **Sites → Forms → Submissions**, filtering by external forms, and also in each contact's record and activity.
+  </Accordion>
+  <Accordion title="What happens with fields that weren't mapped?">
+    They're saved securely and you can use them later to map them or in your workflows.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Forms, surveys, and QR" icon="clipboard-list" href="/en/sitios/introduccion-2">
+    Chateea's own forms.
+  </Card>
+  <Card title="Embed forms on external sites" icon="code" href="/en/sitios/insertar-formularios-en-sitios-externos">
+    Use a Chateea form instead of your site's.
+  </Card>
+  <Card title="Form and survey submissions" icon="inbox" href="/en/sitios/envios-de-formularios-y-encuestas">
+    Review, filter, and export responses.
+  </Card>
+  <Card title="Page visit trigger" icon="eye" href="/en/sitios/disparador-de-visita-a-pagina">
+    Automate based on the pages your contacts visit.
+  </Card>
+</CardGroup>

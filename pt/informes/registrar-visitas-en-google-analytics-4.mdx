@@ -1,0 +1,104 @@
+---
+title: "Registrar visitas de funis e sites no Google Analytics 4"
+description: "Crie uma propriedade no GA4 e instale a tag do Google nos seus funis e sites para medir as visualizações de página."
+icon: "chart-line"
+---
+
+Se você quer medir no Google Analytics 4 (GA4) as visitas aos seus funis e sites da Chateea, precisa criar uma propriedade e um fluxo de dados da web no GA4 e instalar a tag do Google (gtag.js) no seu funil ou site. Depois de instalada, o GA4 registra automaticamente cada visualização de página.
+
+Este guia supõe que você conhece o básico do Google Analytics. Se for a primeira vez, veja antes o [guia de introdução ao GA4 do Google](https://support.google.com/analytics/answer/10089681).
+
+## Passo 1: crie a propriedade e o fluxo de dados no GA4
+
+<Steps>
+  <Step title="Faça login no Google Analytics">
+    Entre na sua conta do Google Analytics.
+  </Step>
+  <Step title="Abra a administração">
+    Clique em **Administrador** (o ícone de engrenagem).
+  </Step>
+  <Step title="Crie uma propriedade">
+    Clique em **Criar propriedade** e digite o nome da propriedade, por exemplo o nome da sua empresa ou do seu funil.
+  </Step>
+  <Step title="Abra os fluxos de dados">
+    No menu à esquerda da propriedade, acesse **Fluxos de dados**.
+  </Step>
+  <Step title="Crie um fluxo da web">
+    Escolha **Web**, digite a URL do funil ou site que quer medir, dê um nome ao fluxo e clique em **Criar fluxo**.
+  </Step>
+  <Step title="Copie a tag do Google">
+    Nos detalhes do fluxo, abra as instruções de instalação manual e copie o trecho de código da tag do Google (gtag.js). Ele tem esta aparência, com seu próprio ID de métrica:
+
+    ```html
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    ```
+  </Step>
+</Steps>
+
+## Passo 2: instale a tag no seu funil ou site
+
+<Steps>
+  <Step title="Abra o funil ou site">
+    Na Chateea, vá em **Sites**, escolha **Funis** ou **Sites da web** e abra o que quer medir.
+  </Step>
+  <Step title="Entre em Configurações">
+    Clique na aba **Configurações**.
+  </Step>
+  <Step title="Cole o código no head">
+    Cole o trecho do gtag.js em **Código de rastreamento do head** e salve.
+  </Step>
+  <Step title="Publique e verifique">
+    Confira se as páginas estão publicadas, visite seu funil ou site e verifique no relatório **Tempo real** do GA4 se sua visita aparece.
+  </Step>
+</Steps>
+
+Ao instalá-la no nível do funil ou site, a tag é carregada em todas as páginas dele. Mais detalhes em [Códigos de rastreamento e pixels](/pt/sitios/codigos-de-seguimiento-y-pixeles).
+
+## Alternativa: Google Tag Manager
+
+Se você já gerencia suas tags com o Google Tag Manager:
+
+1. Instale o contêiner do Tag Manager no seu funil ou site: o trecho principal em **Código de rastreamento do head** e o trecho `noscript` em **Código de rastreamento do body**.
+2. No Tag Manager, crie uma tag do Google com seu ID de métrica do GA4 que seja acionada em todas as páginas.
+3. Publique o contêiner e verifique as visitas no relatório **Tempo real** do GA4.
+
+<Warning>
+  Use apenas um dos dois métodos. Se você instalar o gtag.js diretamente e também a tag do GA4 no Tag Manager, cada visita será contada duas vezes.
+</Warning>
+
+## Solução de problemas
+
+<AccordionGroup>
+  <Accordion title="Não vejo visitas no GA4">
+    Confirme que publicou as páginas, que o ID de métrica está correto e teste em uma janela anônima sem bloqueadores de anúncios. Os relatórios padrão do GA4 podem demorar para mostrar dados; use o relatório **Tempo real** para conferir a instalação.
+  </Accordion>
+  <Accordion title="As visitas aparecem duplicadas">
+    Verifique se a tag não está instalada ao mesmo tempo no nível do funil e em uma página específica, nem duas vezes por gtag.js e Tag Manager.
+  </Accordion>
+  <Accordion title="Preciso pedir consentimento de cookies?">
+    Depende das leis que se aplicam aos seus visitantes. Se precisar, ative um banner de consentimento no seu funil ou site. Veja [Banner de consentimento de cookies](/pt/sitios/como-utilizar-el-banner-de-consentimiento-de-cookies-en).
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Códigos de rastreamento e pixels" icon="code" href="/pt/sitios/codigos-de-seguimiento-y-pixeles">
+    Onde instalar cada script.
+  </Card>
+  <Card title="Enviar eventos ao Google Analytics 4" icon="bolt" href="/pt/informes/enviar-eventos-a-google-analytics-4">
+    Envie eventos a partir das suas automações.
+  </Card>
+  <Card title="Widgets do Google Analytics" icon="chart-line" href="/pt/informes/widgets-de-google-analytics">
+    Leve os dados do GA4 para o seu painel.
+  </Card>
+  <Card title="Widget de chat com o GA4" icon="comments" href="/sitios/widget-de-chat-con-google-analytics-4">
+    Meça as interações do chat.
+  </Card>
+</CardGroup>

@@ -1,0 +1,84 @@
+---
+title: "Fingerprint error on the order form in WordPress"
+description: "Fix the fingerprint error when paying in a funnel embedded in WordPress by setting up cookies and subdomains correctly."
+icon: "wrench"
+---
+
+If you embedded a Chateea funnel with an order form inside your WordPress site and the form shows a **fingerprint** error when someone tries to pay, it's almost always due to how the domains are set up or to the browser's cookie permissions. Here's how to identify your case and fix it.
+
+## Why it happens
+
+When you show a funnel page inside WordPress, it loads in an **iframe**. To process the payment, the form needs access to the browser's storage (cookies). Browsers don't allow that access across different domains, so if the funnel and WordPress use different domains, the payment fails.
+
+## Identify your case
+
+| Symptom | Likely cause |
+| --- | --- |
+| The error appears only for some customers, in certain browsers | Those customers' browser settings block cookies. |
+| The error always appears, on all devices and browsers | The funnel domain isn't set up correctly relative to the WordPress domain. |
+
+## Case 1: It only happens to some customers
+
+This is rare. The customer's browser is blocking access to cookies or storage.
+
+**Quick fix:** ask the customer to allow cookies in their browser settings (or to turn off third-party cookie blocking for your site) and try the payment again.
+
+## Case 2: It happens to everyone
+
+The funnel and the WordPress site must share the **same domain** but use **different subdomains**.
+
+For example, if your WordPress site is at `www.tudominio.com` (domain `tudominio.com`, subdomain `www`):
+
+- Don't use `www.tudominio.com` or `tudominio.com` for the funnel.
+- Use another subdomain of the same domain, for example `pagos.tudominio.com` or `embudos.tudominio.com`.
+
+### Connect the subdomain to the funnel
+
+<Steps>
+  <Step title="Add the subdomain">
+    Go to **Settings → Domains** and add a subdomain of the same domain as your WordPress site. Make sure that subdomain isn't being used for another site.
+  </Step>
+  <Step title="Assign it to the funnel">
+    Open the settings of the funnel you use in WordPress, choose the new domain, and save.
+  </Step>
+  <Step title="Check the connection">
+    Open the funnel from its new subdomain and confirm it loads correctly.
+  </Step>
+</Steps>
+
+### Update the page in WordPress
+
+After changing the funnel domain, update the pages you had already embedded in WordPress:
+
+<Steps>
+  <Step title="Refresh the plugin settings">
+    In WordPress, open the settings of the Chateea plugin for WordPress. If you already had it open, reload the page completely. Click **Save** next to the API key.
+  </Step>
+  <Step title="Edit the funnel page">
+    In the plugin's page list, click **Edit** on the funnel page you want to fix.
+  </Step>
+  <Step title="Wait for it to load">
+    Wait until it finishes loading. The funnel step is filled in automatically.
+  </Step>
+  <Step title="Save">
+    In the preview URL you'll see the same domain as your WordPress with the new subdomain. Click **Save**.
+  </Step>
+</Steps>
+
+<Tip>
+Make a test purchase after the change, from a browser in incognito mode and from a phone, to confirm the order form now works.
+</Tip>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="WordPress: add domains to your site" icon="server" href="/en/sitios/wordpress-agregar-dominios-a-tu-sitio">
+    Set up domains on your WordPress site.
+  </Card>
+  <Card title="Connect a domain automatically" icon="globe" href="/en/sitios/conectar-dominio-automaticamente">
+    Connect your subdomain in a few clicks.
+  </Card>
+  <Card title="Add products to funnels and websites" icon="box" href="/en/sitios/agregar-productos-a-embudos-y-sitios">
+    Set up the order form.
+  </Card>
+</CardGroup>

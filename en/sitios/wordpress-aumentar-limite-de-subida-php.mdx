@@ -1,0 +1,75 @@
+---
+title: "Increase the file upload limit in WordPress"
+description: "Edit the .htaccess file to upload larger files, themes, and plugins to your WordPress site, up to 300 MB."
+icon: "upload"
+---
+
+If you see the error “exceeds the maximum upload size for this site” when uploading a large file, theme, or plugin to your WordPress site, you need to increase the PHP limits. You can do it yourself by editing your site's `.htaccess` file from the WordPress admin, without using FTP.
+
+<Warning>
+  The highest limit that can be set reliably with `.htaccess` is **300 MB**. If you enter a higher value, the Media Library may display it, but the upload will still fail. Files over 300 MB require a server-level configuration: write to Chateea support at **soporte@mail.chateea.com**.
+</Warning>
+
+## Step by step
+
+<Steps>
+  <Step title="Install a file manager">
+    Go to the WordPress admin, open **Plugins → Add New**, search for **WP File Manager** (or another trusted file manager), click **Install Now**, and then **Activate**. More details in [WP File Manager plugin](/en/sitios/wordpress-plugin-wp-file-manager).
+  </Step>
+  <Step title="Locate the .htaccess file">
+    Open WP File Manager from the side menu and go to the site's root folder (usually `public_html`, where the main WordPress files are). Find the `.htaccess` file.
+  </Step>
+  <Step title="Edit the file">
+    Right-click `.htaccess` and choose **Code Editor** or **Edit**. Go to the end of the file and paste these lines:
+
+    ```text
+    php_value upload_max_filesize 128M
+    php_value post_max_size 128M
+    php_value memory_limit 2048M
+    php_value max_execution_time 600
+    php_value max_input_vars 10000
+    ```
+
+    You can change the `128M` values to whatever you need, up to a maximum of `300M`. Then click **Save and close** (or **Update**).
+  </Step>
+  <Step title="Check the new limit">
+    In WordPress, go to **Media → Add New**. Below the upload area you should see “Maximum upload file size: 128 MB” (or whatever value you set).
+  </Step>
+</Steps>
+
+<Tip>
+  The `.htaccess` file is a system file and is sometimes hidden. If you don't see it, open the WP File Manager preferences and turn on the option to show hidden files (Show Hidden Files).
+</Tip>
+
+## What each line does
+
+| Directive | What it's for |
+| --- | --- |
+| `upload_max_filesize` | Maximum size of a single uploaded file. |
+| `post_max_size` | Maximum size of everything sent in a request. It must be equal to or larger than `upload_max_filesize`. |
+| `memory_limit` | Maximum memory PHP can use to process the request. |
+| `max_execution_time` | Maximum time, in seconds, a PHP process can run. |
+| `max_input_vars` | Maximum number of fields that can be sent in a form (useful for large menus and page builders). |
+
+<Warning>
+  Back up your site before editing `.htaccess`. A typing mistake in this file can stop the site from loading.
+</Warning>
+
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| You still see the old limit | Clear the browser cache, caching plugin cache, and CDN cache, then refresh the page. |
+| The upload fails even though the limit is now higher | Check that WordPress allows that file type. For security, some formats aren't allowed. |
+| You need more than 300 MB | It can't be forced with `.htaccess`. Write to Chateea support at **soporte@mail.chateea.com**. |
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="WP File Manager plugin" icon="folder-open" href="/en/sitios/wordpress-plugin-wp-file-manager">
+    Manage files from the WordPress admin.
+  </Card>
+  <Card title="Change the PHP version" icon="code" href="/en/sitios/wordpress-cambiar-version-de-php">
+    Choose your site's PHP version.
+  </Card>
+</CardGroup>

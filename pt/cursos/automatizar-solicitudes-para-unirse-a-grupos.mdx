@@ -1,0 +1,109 @@
+---
+title: "Automatize as solicitações para entrar em grupos"
+description: "Aprove, recuse ou filtre com IA as solicitações aos seus grupos de comunidade conforme as respostas às perguntas de entrada."
+icon: "user-check"
+---
+
+Se sua comunidade tem grupos privados com perguntas de entrada, revisar cada solicitação manualmente deixa de ser viável quando ela cresce. Com o gatilho **Solicitação para entrar em um grupo** (Requested to Join Group) você pode criar um fluxo de trabalho que revise, classifique e aprove ou recuse as solicitações conforme o que cada pessoa respondeu.
+
+## Para que serve
+
+- **Menos trabalho manual**: as solicitações são processadas sozinhas e você mantém o controle de quem entra.
+- **Decisões conforme as respostas**: o fluxo usa o que a pessoa respondeu nas perguntas de entrada.
+- **Filtro de spam com IA**: passe as respostas para uma ação GPT para detectar solicitações de baixa qualidade ou suspeitas.
+- **Melhor experiência**: quem cumpre os requisitos entra mais rápido, sem esperar sua revisão.
+
+## Filtros do gatilho
+
+| Filtro | O que faz |
+| --- | --- |
+| **Grupo** | Escolha o grupo da comunidade que o fluxo monitora. Ele é disparado quando alguém pede para entrar nesse grupo. Você pode criar regras diferentes para cada grupo |
+| **Respostas às perguntas de entrada** | Ao escolher o grupo, cada pergunta configurada aparece como um filtro próprio. Assim o fluxo só é disparado com certas respostas |
+
+As respostas não servem apenas como filtro do gatilho: também ficam disponíveis em todo o fluxo como variáveis.
+
+## Como usar as respostas dentro do fluxo
+
+<CardGroup cols={2}>
+  <Card title="Condições Se/Senão" icon="code-branch">
+    Avalie uma resposta, por exemplo se "Por que você quer participar?" contém certas palavras, e envie a pessoa por caminhos de aprovação diferentes.
+  </Card>
+  <Card title="Detecção de spam com GPT" icon="robot">
+    Envie as respostas a uma ação GPT com uma instrução como "Esta resposta parece spam ou uma solicitação legítima?" e aja conforme o resultado.
+  </Card>
+</CardGroup>
+
+Com a avaliação da IA, o fluxo pode aprovar as solicitações genuínas, marcar as duvidosas para revisão manual e recusar o spam evidente.
+
+## Configure a automação
+
+<Steps>
+  <Step title="Crie um fluxo de trabalho">
+    Vá em **Automação**, clique em **Criar fluxo de trabalho** e dê um nome descritivo, por exemplo "Aprovação automática grupo Premium".
+  </Step>
+  <Step title="Adicione o gatilho">
+    Clique em **Adicionar gatilho** e escolha **Solicitação para entrar em um grupo**.
+  </Step>
+  <Step title="Selecione o grupo">
+    No filtro **Grupo**, escolha o grupo que deseja monitorar. As perguntas de entrada desse grupo são carregadas automaticamente.
+  </Step>
+  <Step title="Filtre por respostas (opcional)">
+    Se quiser que o fluxo só seja disparado com certas respostas, use os filtros das perguntas. Por exemplo: "Setor = Marketing" ou "Nível de experiência = Avançado".
+  </Step>
+  <Step title="Defina a lógica">
+    Adicione as ações necessárias. As mais comuns:
+
+    - Uma condição **Se/Senão** que avalie as respostas.
+    - Uma ação **GPT** para revisar a qualidade ou detectar spam.
+    - **Aprovar a solicitação** e adicionar a pessoa ao grupo quando ela cumprir os requisitos.
+    - Uma **notificação** à equipe para revisar manualmente os casos duvidosos.
+    - **Recusar a solicitação** se for detectado spam.
+  </Step>
+  <Step title="Publique o fluxo">
+    Mude o fluxo para **Publicar**. A partir desse momento, ele monitora as solicitações do grupo e executa as ações que você definiu.
+  </Step>
+</Steps>
+
+<Tip>
+  Comece aprovando apenas os casos claros e enviando o restante para revisão manual. Quando perceber que a IA acerta, amplie a aprovação automática.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso ter fluxos diferentes para grupos diferentes?">
+    Sim. Crie um fluxo por grupo usando o filtro **Grupo** e adapte a lógica de aprovação a cada um.
+  </Accordion>
+  <Accordion title="O que acontece se o grupo não tiver perguntas de entrada?">
+    O filtro de respostas não aparece. O fluxo continua sendo disparado quando alguém pede para entrar, mas você não poderá filtrar nem avaliar respostas.
+  </Accordion>
+  <Accordion title="Posso usar as respostas em uma instrução de GPT?">
+    Sim. Inclua-as como variáveis na ação GPT e use o resultado para aprovar, recusar ou marcar a solicitação.
+  </Accordion>
+  <Accordion title="Posso aprovar solicitações automaticamente conforme uma resposta específica?">
+    Sim. Use os filtros do gatilho ou uma condição Se/Senão e, se for atendida, adicione a ação para aprovar a solicitação e incluir a pessoa no grupo.
+  </Accordion>
+  <Accordion title="Funciona com todos os tipos de pergunta?">
+    Sim. Captura as respostas de todos os tipos de pergunta do grupo, como texto livre ou múltipla escolha. Cada pergunta fica disponível como filtro e como variável.
+  </Accordion>
+  <Accordion title="Posso avisar minha equipe quando uma condição for atendida?">
+    Sim. Adicione ações de e-mail, SMS ou notificação interna. Por exemplo, avise a equipe quando uma resposta indicar um cliente VIP, para dar boas-vindas pessoais.
+  </Accordion>
+  <Accordion title="O que mais posso fazer depois de uma solicitação?">
+    Qualquer ação disponível nos fluxos: aprovar ou recusar, adicionar tags, enviar e-mails de boas-vindas, criar registros no CRM, iniciar outros fluxos ou enviar para caminhos diferentes conforme as respostas.
+  </Accordion>
+  <Accordion title="Preciso saber programar?">
+    Não. Tudo é configurado no construtor visual de fluxos com menus suspensos e ações.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Modelos GPT em fluxos de trabalho" icon="robot" href="/pt/automatizaciones/modelos-gpt-en-flujos">
+    Use IA para avaliar texto dentro de uma automação.
+  </Card>
+  <Card title="Cursos, assinaturas e comunidades" icon="users" href="/pt/cursos/introduccion">
+    Boas práticas para manter sua comunidade viva.
+  </Card>
+</CardGroup>

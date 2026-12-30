@@ -1,0 +1,120 @@
+---
+title: "Let registrants choose a webinar time with a form"
+description: "Let each person pick their session on the registration form and send them an automatic confirmation email."
+icon: "calendar-check"
+---
+
+If you run the same webinar at several times, you can use a single registration form where each person picks the session they prefer and instantly gets a confirmation email with their time. This guide shows you how to do it with a custom field, a form, and an automation.
+
+## Process overview
+
+1. Create a custom field to store the chosen time.
+2. Add that field to your registration form.
+3. Create an automation that sends the confirmation email when the form is submitted.
+4. (Optional) Add reminders before the webinar.
+
+## Step 1: create the custom field
+
+<Steps>
+  <Step title="Open custom fields">
+    Go to **Settings → Custom fields** and click **+ Add field**.
+  </Step>
+  <Step title="Choose the field type">
+    Select **Dropdown** or **Radio Select**.
+  </Step>
+  <Step title="Set up the field">
+    Give it a clear name, such as **Choose your webinar time**, and assign the **Contact** object.
+  </Step>
+  <Step title="Add the options">
+    Enter each session as an option, for example:
+
+    - Tuesday 7:00 PM
+    - Thursday 2:00 PM
+    - Saturday 11:00 AM
+  </Step>
+  <Step title="Restrict answers and save">
+    Leave the **Allow custom values** option **unchecked** so only your times can be chosen. Save the field.
+  </Step>
+</Steps>
+
+<Tip>
+Include the time zone in each option (for example, "Tuesday 7:00 PM, Bogotá time") if your audience is spread across several countries.
+</Tip>
+
+## Step 2: add the field to the form
+
+1. Go to **Sites → Forms** and create a new form or edit an existing one.
+2. On the **Custom fields** tab, drag the **Choose your webinar time** field onto the form.
+3. Add any other fields you need (first name, last name, email, etc.).
+4. Save the form and place it on your webinar registration page.
+
+From here on, each person chooses their time when they register.
+
+## Step 3: send the confirmation email
+
+The form settings only control what happens on the page after submission (thank-you message, redirect, or pixels). To send an email you need an automation.
+
+<Steps>
+  <Step title="Create the workflow">
+    Go to **Automation → Workflows** and create a new workflow.
+  </Step>
+  <Step title="Add the trigger">
+    Add the **Form submitted** trigger and select your registration form.
+  </Step>
+  <Step title="Add the email action">
+    Add the **Send email** action with a subject such as "Your webinar registration is confirmed" and a body like this:
+
+    ```text
+    Hi {{contact.first_name}},
+
+    Thanks for registering. You chose this session: {{contact.elige_tu_horario_del_seminario}}
+
+    Here's the link to join: [paste your link for Zoom or another platform here]
+
+    See you soon!
+    ```
+
+    The exact name of the merge field depends on your custom field's key. Insert it from the field picker in the email editor so you don't get it wrong.
+  </Step>
+  <Step title="Publish">
+    Save and publish the workflow.
+  </Step>
+</Steps>
+
+From that moment on, everyone who registers will receive a personalized email with the session they chose.
+
+## Step 4 (optional): email or SMS reminders
+
+If you want to send reminders before the webinar:
+
+1. In the same workflow, add an **If/Else** condition based on the value of the **Choose your webinar time** field, with one branch per session.
+2. In each branch, add wait actions until the right moment before that session.
+3. Send the reminders by email or SMS, for example:
+   - 24 hours before.
+   - 1 hour before.
+   - 10 minutes before.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Should I allow custom values in the field?">
+    No. Leave it unchecked so people can only choose from your times.
+  </Accordion>
+  <Accordion title="Can I do this without an automation?">
+    Only if a thank-you message on the page is enough for you. To send confirmation emails, you always need an automation.
+  </Accordion>
+  <Accordion title="Can I send different reminders depending on the time?">
+    Yes. Use an **If/Else** condition in the workflow based on the value of the time field.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Guide to creating webinars" icon="video" href="/en/sitios/guia-para-crear-seminarios-web">
+    Create live and on-demand webinars.
+  </Card>
+  <Card title="Forms, surveys, and QR codes" icon="file-lines" href="/en/sitios/introduccion-2">
+    Everything about Chateea forms.
+  </Card>
+</CardGroup>

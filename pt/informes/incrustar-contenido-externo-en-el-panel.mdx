@@ -1,0 +1,141 @@
+---
+title: "Incorporar conteúdo externo no painel"
+description: "Mostre vídeos, documentos e páginas externas no seu painel, com dados dinâmicos do usuário ou da sua conta na URL."
+icon: "code"
+---
+
+Você pode mostrar conteúdo de outras plataformas diretamente no seu **Painel de controle**: páginas da web, relatórios do Looker Studio (antigo Google Data Studio), documentos do Google, apresentações, calendários, vídeos do YouTube ou do Loom, publicações de redes sociais e mais. Assim, sua equipe tem em um só lugar as métricas da Chateea e as informações que ficam fora da plataforma.
+
+<Note>
+  Você só pode incorporar conteúdo de plataformas que permitam isso. Alguns sites bloqueiam a exibição do conteúdo dentro de outras páginas; nesse caso, o elemento aparecerá vazio ou com um erro.
+</Note>
+
+## Adicionar conteúdo incorporado
+
+<Steps>
+  <Step title="Abra o painel no modo de edição">
+    Vá em **Painel de controle** e clique no ícone de lápis (**Editar painel**).
+  </Step>
+  <Step title="Abra a aba Elementos">
+    Clique em **Adicionar widget** e mude para a aba **Elementos**.
+  </Step>
+  <Step title="Escolha Incorporar">
+    Clique em **Incorporar** (Embed).
+  </Step>
+  <Step title="Configure o elemento">
+    Digite um título e escolha o tipo de conteúdo:
+
+    - **URL:** cole apenas um endereço completo, sem mais nada. Por exemplo: `https://www.instagram.com/p/C04TE0DsEkW/embed/`
+    - **IFRAME:** cole o trecho de código iframe completo que a outra plataforma fornece.
+
+    Nas configurações avançadas, você pode mostrar ou ocultar o título do elemento.
+  </Step>
+  <Step title="Salve">
+    Clique em **Salvar** para adicionar o elemento ao painel.
+  </Step>
+</Steps>
+
+Exemplo de um iframe com um mapa do OpenStreetMap:
+
+```html
+<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-0.0040%2C51.4761%2C0.0003%2C51.4785&layer=mapnik"></iframe>
+```
+
+## Como preparar links de plataformas populares
+
+Muitas plataformas precisam de um endereço especial de "embed" em vez do link normal.
+
+### YouTube
+
+Pegue o identificador do vídeo (o que vem depois de `v=` no link) e adicione a `https://www.youtube.com/embed/`.
+
+| Link normal | Link para incorporar |
+| --- | --- |
+| `https://www.youtube.com/watch?v=bFTIQDCvIrc` | `https://www.youtube.com/embed/bFTIQDCvIrc` |
+
+### TikTok
+
+Pegue o número do vídeo (o que aparece depois de `/video/` no link) e adicione a `https://www.tiktok.com/embed/`.
+
+### Publicações do Instagram
+
+1. Copie o link de compartilhamento da publicação. Ele será parecido com `https://www.instagram.com/p/C04TE0DsEkW/?utm_source=ig_web_copy_link`
+2. Troque `?utm_source=ig_web_copy_link` por `/embed/`. Vai ficar `https://www.instagram.com/p/C04TE0DsEkW/embed/`
+3. Cole esse endereço final no elemento **Incorporar**.
+
+## Enviar dados do usuário ou da sua conta ao conteúdo incorporado
+
+Você pode adicionar parâmetros dinâmicos à URL do conteúdo incorporado. A Chateea substitui cada variável pelo dado real de quem está vendo o painel ou da sua conta. Isso serve, por exemplo, para mostrar um relatório externo filtrado por usuário ou abrir uma página do seu sistema com o vendedor já identificado.
+
+### Variáveis da conta
+
+| Variável | O que insere |
+| --- | --- |
+| `{{location.id}}` | O identificador da sua conta da Chateea |
+| `{{location.name}}` | O nome da sua conta |
+
+Exemplo de uma URL que abre as conversas da sua própria conta:
+
+```text
+https://app.chateea.com/v2/location/{{location.id}}/conversations
+```
+
+### Variáveis do usuário
+
+Use o formato `{{user.propiedad}}` com qualquer uma destas propriedades:
+
+| Propriedade | Exemplo |
+| --- | --- |
+| `companyId` | `{{user.companyId}}` |
+| `email` | `{{user.email}}` |
+| `phone` | `{{user.phone}}` |
+| `role` | `{{user.role}}` |
+| `type` | `{{user.type}}` |
+| `firstName` | `{{user.firstName}}` |
+| `lastName` | `{{user.lastName}}` |
+| `name` | `{{user.name}}` |
+| `fullName` | `{{user.fullName}}` |
+
+Exemplo para enviar o nome do usuário para sua própria página:
+
+```text
+https://tusitio.com/?user={{user.firstName}}
+```
+
+### Passos
+
+<Steps>
+  <Step title="Adicione um elemento Incorporar">
+    Entre no modo de edição do painel, abra **Adicionar widget → Elementos** e escolha **Incorporar**.
+  </Step>
+  <Step title="Digite a URL base">
+    Cole o endereço do conteúdo que quer mostrar.
+  </Step>
+  <Step title="Adicione os parâmetros">
+    Acrescente os parâmetros de que essa página precisar, usando as variáveis da conta ou do usuário onde for necessário.
+  </Step>
+  <Step title="Salve e teste">
+    Salve o painel e abra-o com usuários diferentes para confirmar que cada um vê as próprias informações.
+  </Step>
+</Steps>
+
+<Warning>
+  Os dados que você coloca na URL vão para a plataforma externa. Envie apenas o necessário e somente para sites em que você confia.
+</Warning>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Títulos, textos e imagens no painel" icon="heading" href="/pt/informes/titulos-textos-e-imagenes-en-el-panel">
+    Organize seu painel com cabeçalhos, notas e imagens.
+  </Card>
+  <Card title="Editar um painel" icon="pen-to-square" href="/pt/informes/editar-un-panel">
+    Mude o layout e o conteúdo dos seus painéis.
+  </Card>
+  <Card title="Redimensionar e mover widgets" icon="up-down-left-right" href="/pt/informes/cambiar-tamano-y-mover-widgets">
+    Coloque cada elemento onde precisar.
+  </Card>
+  <Card title="Excluir um widget" icon="trash" href="/pt/informes/eliminar-un-widget">
+    Tire do painel o que você não usa mais.
+  </Card>
+</CardGroup>

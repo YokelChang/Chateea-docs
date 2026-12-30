@@ -1,0 +1,76 @@
+---
+title: "Security validation in the form HTML editor"
+description: "Which JavaScript code the HTML editor in forms, surveys, and quizzes blocks, and which safe alternatives you can use."
+icon: "shield-check"
+---
+
+The **HTML** element in forms, surveys, and quizzes lets you add your own code: a widget, specially formatted text, or a small script. To protect your account and your visitors, Chateea checks that code as you type and won't let you save unsafe JavaScript. This prevents cross-site scripting (XSS) attacks, theft of cookies or session tokens, and attempts to take over an account.
+
+## How it works
+
+<Steps>
+  <Step title="Add the HTML element">
+    Open your form, survey, or quiz in the editor and drag the **HTML** element onto the canvas.
+  </Step>
+  <Step title="Edit the code">
+    Click **Edit HTML** and type or paste your code.
+  </Step>
+  <Step title="Check the validation">
+    The editor analyzes the code in real time. If it detects an unsafe pattern, a red error message appears and the **Save** button is disabled until you remove the problem fragment.
+  </Step>
+</Steps>
+
+## What gets blocked
+
+| Pattern | Blocked example | Why |
+| --- | --- | --- |
+| Cookie access | `document.cookie` or `document['cookie']` | Cookies can contain authentication data |
+| `eval()` function | `eval("alert('hello')")` | Runs any text as code |
+| `new Function()` | `new Function('return document.cookie')` | Same risk as `eval()` |
+| `setTimeout()` with text | `setTimeout("alert('hello')", 1000)` | The text runs as code |
+| `setInterval()` with text | `setInterval("miFuncion()", 1000)` | The text runs as code |
+| Reading `localStorage` | `localStorage.getItem("authToken")` | It can expose tokens stored in the browser |
+
+## What is allowed
+
+- Standard HTML, without scripts.
+- Safe JavaScript logic.
+- Arrow functions.
+- Timers that receive a function instead of text, for example `setTimeout(function () { alert('hello') }, 1000)` or `setInterval(() => actualizar(), 1000)`.
+- Writing to `localStorage` with `setItem()` and deleting with `removeItem()`.
+- Using `sessionStorage`.
+
+## Details to keep in mind
+
+- Detection isn't case-sensitive: `EVAL(` or `Document.Cookie` are also blocked.
+- You can leave the HTML field empty and save without any problem.
+- Pure HTML, without script tags, is always accepted.
+
+<Tip>
+  If your code uses a timer with text, rewrite it by passing a function. For example, change `setTimeout("mostrar()", 500)` to `setTimeout(mostrar, 500)`. The result is the same and the editor will let you save.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why is the Save button disabled?">
+    Because the editor found one of the blocked patterns. Read the red message, find the fragment it points to, and remove it or rewrite it with an allowed alternative.
+  </Accordion>
+  <Accordion title="Does this affect third-party scripts such as a pixel or a widget?">
+    Only if those scripts use one of the blocked patterns inside the HTML element. General tracking codes are better added from your site's or form's tracking settings.
+  </Accordion>
+  <Accordion title="Will my already saved code stop working?">
+    Validation applies when you edit and save the HTML element. If you edit old code that contains a blocked pattern again, you'll need to fix it before you can save.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Custom CSS in forms" icon="code" href="/en/sitios/css-personalizado-en-formularios">
+    Adjust the design of forms, surveys, and quizzes with CSS.
+  </Card>
+  <Card title="Protect your forms against spam" icon="shield-check" href="/en/sitios/proteger-formularios-contra-spam">
+    Prevent fake and automated submissions.
+  </Card>
+</CardGroup>

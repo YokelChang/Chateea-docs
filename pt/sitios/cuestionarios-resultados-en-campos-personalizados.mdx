@@ -1,0 +1,119 @@
+---
+title: "Salvar resultados de quizzes em campos do contato"
+description: "Sincronize pontuações, níveis e categorias dos seus quizzes com campos personalizados do contato para segmentar e automatizar."
+icon: "database"
+---
+
+Quando alguém responde um dos seus quizzes, a Chateea pode salvar os resultados direto em campos personalizados do contato: pontuação geral, nível alcançado, pontuação por categoria e a categoria mais alta ou mais baixa. Assim, cada envio vira dados organizados no CRM que você pode usar para segmentar, personalizar mensagens e ativar automações, sem marcar tags manualmente nem manter planilhas separadas.
+
+## Para que serve
+
+- **Campos criados automaticamente:** você não precisa criar um por um os campos de pontuação, nível e categorias.
+- **Sempre o resultado mais recente:** se a pessoa responder o mesmo quiz de novo, os valores são sobrescritos em vez de duplicados.
+- **Pronto para automatizar:** os campos podem ser usados em fluxos de trabalho, ramificações condicionais e conteúdo personalizado.
+- **Segmentação mais limpa:** crie listas inteligentes por pontuação, nível ou categoria vencedora.
+- **Acompanhamento sob medida:** envie e-mails, SMS ou páginas diferentes conforme o resultado de cada pessoa.
+
+## Quais campos são gerados
+
+A Chateea analisa a estrutura do quiz e cria campos do contato com um padrão de nomes previsível, para que sejam fáceis de encontrar:
+
+| Exemplo de nome do campo | O que salva | Tipo de dado |
+| --- | --- | --- |
+| `{{quiz_name}} - Overall Score` | Pontuação geral | Número |
+| `{{quiz_name}} - Overall Score - Tier` | Nível conforme a pontuação geral | Texto |
+| `{{quiz_name}} - {{category_name}} - Score` | Pontuação de cada categoria | Número |
+| `{{quiz_name}} - {{category_name}} - Tier` | Nível de cada categoria | Texto |
+| `{{quiz_name}} - Highest Category - Score` | Dados da categoria com maior pontuação | Número ou texto |
+
+Em resumo, as **pontuações** são salvas como campos numéricos e os **níveis e nomes de categoria** como campos de texto. Isso os torna compatíveis com todos os filtros do CRM, as condições dos fluxos de trabalho e as ferramentas de personalização.
+
+<Note>
+  São campos personalizados **do contato** (não de oportunidades), então você pode usá-los em formulários, listas inteligentes e fluxos baseados em contatos.
+</Note>
+
+## Como ativar
+
+<Steps>
+  <Step title="Abra o quiz">
+    Vá em **Sites → Quizzes**. Abra um quiz existente ou clique em **Adicionar quiz** para criar um novo.
+  </Step>
+  <Step title="Edite o modelo de resultados">
+    Role até o fim do quiz, até o **Modelo de resultados** (Results Template), e clique em **Editar modelo**.
+  </Step>
+  <Step title="Ative os campos que quer sincronizar">
+    Clique em **Configurações**, no canto superior direito, e abra a seção **Campos personalizados**. Ali você verá os campos gerados automaticamente. Ligue os botões de ativação dos que quiser salvar, por exemplo:
+    - Pontuação geral
+    - Nível da pontuação geral
+    - Pontuações e níveis por categoria
+    - Categorias com maior e menor pontuação
+
+    O sistema atribui um **nome de campo** e uma **chave única** a cada campo que você ativar. Clique em **Salvar**.
+  </Step>
+  <Step title="Receba envios">
+    Quando alguém completa o quiz, as pontuações e os níveis são capturados automaticamente.
+  </Step>
+  <Step title="Confira a ficha do contato">
+    Depois do envio, os campos selecionados são criados (se ainda não existiam) e atualizados na ficha do contato.
+  </Step>
+</Steps>
+
+## Ideias para usar os resultados
+
+### Segmentar contatos
+
+- Crie uma lista inteligente com quem tiver **Pontuação geral maior ou igual a 80**.
+- Agrupe as pessoas por nível, por exemplo **Nível de condicionamento físico = Iniciante**, para enviar mensagens específicas.
+
+### Personalizar automações
+
+- Envie uma sequência de e-mails diferente conforme a categoria mais alta ou mais baixa.
+- Dispare ações quando a pontuação de uma categoria ultrapassar um limite.
+
+### Criar caminhos condicionais
+
+Nos seus fluxos de trabalho ou campanhas, use condições sobre esses campos:
+
+- Se o nível da categoria Alimentação for **Avançado**, envie o guia avançado.
+- Se a pontuação da categoria Condicionamento físico for menor que 50, inscreva o contato no plano para iniciantes.
+
+<Tip>
+  Como os valores são sobrescritos a cada novo envio, suas automações sempre trabalham com o resultado mais recente. Você não precisa de regras extras de limpeza.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso renomear ou excluir os campos gerados?">
+    Você pode renomeá-los ou movê-los para grupos de campos. Se excluir um campo, os dados históricos do quiz são apagados de todos os contatos que o tinham.
+  </Accordion>
+  <Accordion title="Funciona com quizzes que eu já tinha criado?">
+    Sim, desde que você ative os campos nas configurações do modelo de resultados. Quando um contato envia o quiz, novo ou antigo, a Chateea cria os campos nesse momento.
+  </Accordion>
+  <Accordion title="São campos de contato ou de oportunidade?">
+    São campos personalizados do contato, então podem ser usados em formulários, listas inteligentes e fluxos de trabalho de contatos.
+  </Accordion>
+  <Accordion title="Posso exportar os resultados para CSV?">
+    Sim. Ao exportar contatos, todos os campos personalizados são incluídos, também as pontuações e os níveis dos quizzes.
+  </Accordion>
+  <Accordion title="O que acontece se alguém responder o quiz duas vezes?">
+    Os valores do mesmo quiz são sobrescritos com os do último envio. Não são criados campos duplicados.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Resultados personalizados por categoria" icon="list-check" href="/pt/sitios/cuestionarios-resultados-por-categoria">
+    Mostre conteúdo diferente conforme a categoria vencedora.
+  </Card>
+  <Card title="Listas inteligentes" icon="filter" href="/pt/contactos/listas-inteligentes">
+    Segmente contatos usando os resultados salvos.
+  </Card>
+  <Card title="Objetos em formulários, pesquisas e quizzes" icon="cubes" href="/pt/crm/objetos-en-formularios-encuestas-y-cuestionarios">
+    Envie respostas para objetos do CRM.
+  </Card>
+  <Card title="Envios de formulários e pesquisas" icon="inbox" href="/sitios/envios-de-formularios-y-encuestas">
+    Revise e gerencie as respostas recebidas.
+  </Card>
+</CardGroup>

@@ -1,0 +1,185 @@
+---
+title: "Personalize as solicitações de avaliações por SMS e e-mail"
+description: "Configure o link, o remetente, os lembretes e os modelos de cada envio das suas solicitações de avaliações por SMS e e-mail."
+icon: "pen-to-square"
+---
+
+As solicitações de avaliações são as mensagens por SMS e e-mail que a Chateea envia aos seus clientes para pedir uma opinião pública. Em **Reputação → Configurações** você decide para onde o link leva, quando sai a primeira mensagem, quantas vezes ela se repete se o cliente não clicar e qual modelo é usado em cada envio. Bem configuradas, elas trabalham sozinhas e trazem avaliações de forma constante sem que sua equipe precise lembrar de pedir.
+
+## O que você pode controlar
+
+| Ajuste | Para que serve |
+| --- | --- |
+| **Link de avaliações** | Define para onde o cliente vai: Google, uma distribuição entre plataformas ou um link próprio. |
+| **Momento do primeiro envio** | Quanto tempo depois de disparar a solicitação sai a primeira mensagem. |
+| **Repetição até o clique** | De quanto em quanto tempo a solicitação é reenviada enquanto o cliente não clicar no link. |
+| **Máximo de tentativas** | Quantos lembretes, no máximo, o cliente recebe. |
+| **Modelos** | O texto (SMS) ou o design (e-mail) de cada mensagem, com o seu tom e a sua marca. |
+| **Remetente padrão** | O número de telefone ou o endereço de e-mail de onde saem as solicitações. |
+| **Sequência de modelos** | Qual modelo é usado no primeiro envio e qual em cada nova tentativa. |
+
+## De onde as solicitações são enviadas
+
+Depois de configurar as mensagens, você pode pedir avaliações de vários lugares:
+
+- **Reputação → Solicitações**: envios individuais ou em massa, com acompanhamento de cada um.
+- **Ficha do contato**: abra o contato e escolha **Enviar solicitação de avaliação**.
+- **Fluxos de trabalho**: a ação **Enviar solicitação de avaliação** as envia automaticamente, por exemplo quando um agendamento é marcado como concluído.
+- **WhatsApp**: é configurado separadamente em **Reputação → Configurações → Solicitações por WhatsApp**.
+
+<Note>
+  Quando as configurações falam em “depois do check-in”, referem-se ao momento em que a solicitação é disparada, seja manualmente (pela ficha do contato ou em **Reputação → Solicitações**) ou por um fluxo de trabalho com a ação **Enviar solicitação de avaliação**. O tempo que você escolher é contado a partir desse momento.
+</Note>
+
+## Passo 1: configure o link de avaliações
+
+O link de avaliações é o endereço inserido em cada solicitação. Sem ele, não é possível enviar solicitações.
+
+<Steps>
+  <Step title="Abra as configurações de Reputação">
+    No menu lateral, acesse **Reputação** e abra a aba **Configurações**. Vá até a seção **Link de avaliações** (Review Link).
+  </Step>
+  <Step title="Escolha para onde enviar seus clientes">
+    - **Balanceamento de avaliações**: ative o botão de ativação para distribuir os cliques entre as plataformas que você tem conectadas (por exemplo, Google e Facebook).
+    - **Obter avaliações no Google**: conecte seu Perfil da Empresa no Google para direcionar os clientes à sua ficha.
+    - **Link personalizado**: selecione esta opção e cole uma URL própria se quiser enviar todos para uma única página.
+  </Step>
+  <Step title="Salve as alterações">
+    O link que você configurar aqui é o usado pela variável `{{reputation.review_link}}` em todos os seus modelos.
+  </Step>
+</Steps>
+
+<Tip>
+  Se você usar um link personalizado, verifique se ele abre diretamente o formulário de avaliação e não a página inicial do site. Se usar o balanceamento, confira se as integrações estão conectadas.
+</Tip>
+
+## Passo 2: configure as solicitações por SMS
+
+O SMS é rápido e pessoal: costuma ser o canal com mais cliques. Vá até **Reputação → Configurações → Solicitações por SMS**.
+
+<Steps>
+  <Step title="Ative as solicitações por SMS">
+    Ligue o botão de ativação no canto superior direito.
+  </Step>
+  <Step title="Defina o ritmo de envio">
+    - **Quando enviar o SMS depois do check-in**: por exemplo, **Imediatamente**.
+    - **Até clicar, repetir a cada**: escolha um intervalo ou use **Personalizado** com um número de dias.
+    - **Máximo de tentativas**: quantos lembretes, no máximo, são enviados se o cliente não clicar.
+  </Step>
+  <Step title="Escolha o número remetente">
+    Selecione o número de telefone da sua conta que será usado como remetente padrão das solicitações por SMS.
+  </Step>
+  <Step title="Crie ou edite um modelo">
+    Clique em **Criar novo** ou no ícone de lápis de um modelo existente. Escolha **Criar do zero** ou **Selecionar entre modelos predefinidos** (por exemplo, **Solicitar uma avaliação**, que mostra a contagem de caracteres) e clique em **Editar modelo**.
+  </Step>
+  <Step title="Escreva a mensagem">
+    Dê um **Nome do modelo**, escreva o texto e inclua a variável `{{reputation.review_link}}`. Se quiser, ative **Solicitação com imagem** para enviar uma imagem ou colar a URL dela. Confira a pré-visualização no telefone à direita e clique em **Salvar**.
+  </Step>
+</Steps>
+
+<Warning>
+  Se você ativar **Solicitação com imagem**, a mensagem pode ser enviada como MMS, que tem uma tarifa diferente da de um SMS de texto. O consumo é descontado da carteira da sua conta; consulte as tarifas vigentes em **Configurações → Faturamento**.
+</Warning>
+
+Exemplo de mensagem:
+
+```text
+Olá, {{contact.first_name}}, obrigado por nos escolher. Conta pra gente como foi? Sua opinião ajuda muito e leva menos de um minuto: {{reputation.review_link}}
+```
+
+## Passo 3: configure as solicitações por e-mail
+
+O e-mail permite usar sua marca, imagens e mais de um botão de avaliação. Vá até **Reputação → Configurações → Solicitações por e-mail**.
+
+<Steps>
+  <Step title="Ative as solicitações por e-mail">
+    Ligue o botão de ativação no canto superior direito.
+  </Step>
+  <Step title="Defina o ritmo de envio">
+    - **Quando enviar o e-mail depois do check-in**: por exemplo, **1 hora**.
+    - **Até clicar, repetir a cada**: o intervalo entre lembretes (aceita **Personalizado** em dias).
+    - **Máximo de tentativas**: quantos lembretes, no máximo.
+  </Step>
+  <Step title="Escolha o e-mail remetente">
+    Em **E-mail remetente padrão**, selecione o endereço de onde as solicitações vão sair.
+  </Step>
+  <Step title="Crie ou importe um modelo">
+    Abra o menu **Criar novo** e escolha **Criar novo modelo** ou **Importar da biblioteca de modelos**. Para modificar um design existente, abra o menu **⋯** do cartão do modelo e escolha **Editar modelo**.
+  </Step>
+  <Step title="Desenhe o e-mail">
+    No editor de arrastar e soltar, adicione textos, imagens e botões pelo painel **Elementos**. Arraste o elemento **Link de avaliação** (Review Link) para o design ou configure o botão principal para usar o link de avaliações. Clique em **Salvar**.
+  </Step>
+</Steps>
+
+## Passo 4: atribua a sequência de modelos
+
+Ativar as solicitações não basta: você também precisa dizer à Chateea qual modelo é enviado primeiro e qual em cada lembrete. Assim você evita que o cliente receba a mesma mensagem várias vezes.
+
+<Steps>
+  <Step title="Abra o seletor de modelos">
+    Nas solicitações por e-mail, clique em **Configurar modelos de e-mail**. No SMS, clique em **Configurar modelos de SMS**.
+  </Step>
+  <Step title="Escolha o modelo do primeiro envio">
+    Selecione o modelo **Ao vivo** (Live): é o que o cliente recebe na primeira solicitação.
+  </Step>
+  <Step title="Atribua um modelo a cada nova tentativa">
+    Em cada espaço de **Nova tentativa**, escolha um modelo diferente. No e-mail, você pode revisar e editar o **assunto** de cada envio no painel direito.
+  </Step>
+  <Step title="Salve a sequência">
+    Clique em **Salvar**. A partir desse momento, cada lembrete usará o modelo que você atribuiu.
+  </Step>
+</Steps>
+
+<Tip>
+  Varie a abordagem em cada lembrete: o primeiro agradece, o segundo lembra que leva um minuto e o último é breve e gentil. Mensagens diferentes parecem menos insistentes e costumam converter melhor.
+</Tip>
+
+## Boas práticas
+
+- Comece com 2 ou 3 tentativas. O número ideal depende do seu setor e de como seus clientes respondem.
+- Envie a primeira solicitação pouco depois de o cliente receber o serviço, quando a experiência está fresca.
+- Mantenha o SMS curto e com o link visível. No e-mail, use um único botão principal bem claro.
+- Confira em **Reputação → Solicitações** qual canal e qual modelo geram mais cliques, e ajuste.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O que acontece quando o cliente clica no link?">
+    Os lembretes daquele canal param para esse contato assim que o clique é detectado. Ele não receberá mais tentativas.
+  </Accordion>
+  <Accordion title="Qual a diferença entre o balanceamento de avaliações e um link personalizado?">
+    O balanceamento distribui os clientes entre as plataformas de avaliações que você tem conectadas, como Google e Facebook. O link personalizado envia todos para um único destino que você escolhe.
+  </Accordion>
+  <Accordion title="Qual variável uso para o link em um SMS?">
+    Use `{{reputation.review_link}}`. Ela pega automaticamente o link configurado em **Reputação → Configurações → Link de avaliações**.
+  </Accordion>
+  <Accordion title="Um e-mail pode incluir mais de um destino de avaliação?">
+    Sim. No editor de e-mail você pode usar o elemento **Link de avaliação** e, em alguns designs, adicionar vários botões de avaliação.
+  </Accordion>
+  <Accordion title="Posso usar um modelo diferente em cada lembrete por e-mail?">
+    Sim. Com **Configurar modelos de e-mail** você atribui um modelo e um assunto diferentes a cada tentativa. Pode partir da biblioteca de modelos predefinidos ou criar os seus, e ver a pré-visualização antes de salvar.
+  </Accordion>
+  <Accordion title="Preciso ter meu Perfil da Empresa no Google conectado?">
+    Só se você quiser direcionar os clientes ao Google, seja diretamente ou com o balanceamento. Se preferir outra plataforma ou uma página própria, use um link personalizado.
+  </Accordion>
+  <Accordion title="Posso enviar solicitações sem fazer isso manualmente?">
+    Sim. Adicione a ação **Enviar solicitação de avaliação** a um fluxo de trabalho para que sejam enviadas sozinhas, por exemplo quando um agendamento é concluído ou uma fatura é paga.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Enviar solicitações de avaliações" icon="paper-plane" href="/pt/reputacion/enviar-solicitudes-de-resenas">
+    Envie solicitações manualmente ou automaticamente e entenda os status.
+  </Card>
+  <Card title="Link de avaliações e balanceamento" icon="link" href="/pt/reputacion/como-configurar-un-enlace-para-resenas-en-tu-correo">
+    Escolha em qual plataforma seus clientes chegam e distribua as avaliações.
+  </Card>
+  <Card title="Solicitações de avaliações por WhatsApp" icon="whatsapp" href="/pt/reputacion/solicitudes-de-resenas-por-whatsapp">
+    Peça avaliações pelo canal que seus clientes mais usam.
+  </Card>
+  <Card title="Solicitações multicanal" icon="layer-group" href="/pt/reputacion/solicitudes-de-resenas-multicanal">
+    Combine SMS, e-mail e WhatsApp em uma única solicitação.
+  </Card>
+</CardGroup>

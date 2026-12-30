@@ -1,0 +1,181 @@
+---
+title: "Cookie banner: connect your marketing tools"
+description: "Code to connect the cookie banner with the Meta pixel, Google Analytics, and Google Tag Manager, and to read consent categories."
+icon: "chart-line"
+---
+
+If you use analytics or advertising tools in your funnels, websites, or webinars, you need to load them in a way that respects the consent visitors give in the cookie banner. In this guide you'll find ready-to-use code for the Meta pixel, Google Analytics, and Google Tag Manager.
+
+<Warning>
+  Remove the `<noscript>` tags from your tracking code. The Chateea cookie banner runs on JavaScript, and `<noscript>` tags are meant for browsers without JavaScript: if you leave them in, they could set cookies without the visitor's consent.
+</Warning>
+
+## How the integration works
+
+When you connect your marketing tools to the consent banner, each tool loads with consent denied by default and only activates when the visitor accepts the matching category.
+
+<Steps>
+  <Step title="Replace your current tracking code">
+    The code below **replaces** your Meta pixel, Google Tag Manager (GTM), or Google Analytics (GA) tracking code. Don't duplicate it.
+  </Step>
+  <Step title="Paste the code in the header">
+    Insert it in the page's header (head) code or in the header tracking code settings of your funnel, website, or webinar.
+  </Step>
+  <Step title="Change the IDs">
+    Replace the sample ID with yours: `YOUR_PIXEL_ID` in the Meta pixel, `TAG_ID` in Google Analytics, or `GTM-XXXXXX` in Google Tag Manager.
+  </Step>
+</Steps>
+
+<Note>
+  The event names in the code are the ones the cookie banner sends. Copy them exactly so the integration works.
+</Note>
+
+## Meta (Facebook) pixel
+
+```javascript
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('consent', 'revoke');
+  fbq('init', 'YOUR_PIXEL_ID');
+  fbq('track', 'PageView');
+  window.addEventListener('LCCookieConsentDoneFB',function(cookieConsent){
+  fbq('consent', cookieConsent.detail.fb)},!1)
+</script>
+```
+
+## Google Analytics
+
+```javascript
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied",
+  });
+  window.addEventListener(
+    "LCCookieConsentDoneGTag",
+    function (cookieConsent) {
+      if (cookieConsent.detail.gtag === 'grant'){
+        gtag("consent", "update", {
+          ad_storage: "granted",
+          ad_user_data: "granted",
+          ad_personalization: "granted",
+          analytics_storage: "granted",
+        });
+      }
+    },
+    !1
+  );
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=TAG_ID"></script>
+<script>
+  gtag("js", new Date());
+  gtag("config", "TAG_ID");
+</script>
+```
+
+## Google Tag Manager
+
+```javascript
+<!-- Google Tag Manager -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied",
+  });
+  window.addEventListener(
+    "LCCookieConsentDoneGTM",
+    function (cookieConsent) {
+      if (cookieConsent.detail.gtm === 'grant'){
+        gtag("consent", "update", {
+          ad_storage: "granted",
+          ad_user_data: "granted",
+          ad_personalization: "granted",
+          analytics_storage: "granted",
+        });
+      }
+    },
+    !1
+  );
+</script>
+
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-XXXXXX');</script>
+<!-- End Google Tag Manager -->
+```
+
+## Reading cookie categories
+
+This code is optional. Use it if you need to know which categories the visitor accepted so you can trigger other custom code or third-party JavaScript.
+
+```javascript
+// Returns the categories the visitor accepted
+function getConsentedCategories() {
+  const categoriesCookie = document.cookie
+    .split('; ')
+    .find(row => row.startsWith('cookie-categories='));
+
+  if (categoriesCookie) {
+    // Turns the cookie value into a list
+    return categoriesCookie.split('=')[1].split(',');
+  }
+  return [];
+}
+
+// Checks whether a category is allowed
+function isCategoryAllowed(category) {
+  const categories = getConsentedCategories();
+  return categories.includes(category);
+}
+
+// Returns the chosen cookie setting
+function getCookieConfig() {
+  const cookieConfig = document.cookie
+    .split('; ')
+    .find(row => row.startsWith('cookie-config='));
+
+  if (cookieConfig) {
+    return cookieConfig.split('=')[1]; // Returns: all, essential, or custom
+  }
+  return undefined; // undefined if the visitor hasn't chosen yet
+}
+```
+
+## Keep in mind
+
+1. Accepted categories are stored in the `cookie-categories` cookie.
+2. Inside the cookie value, categories are separated by commas.
+3. Always check the initial consent when loading your marketing tools.
+4. Listen for consent change events to update each tool's settings.
+5. Remove any `<noscript>` tag, since it could bypass the consent check.
+
+## Next
+
+<CardGroup cols={1}>
+  <Card title="Cookie consent banner in funnels and websites" icon="shield-halved" href="/en/sitios/como-utilizar-el-banner-de-consentimiento-de-cookies-en">
+    Setup, customization, and cookie list management.
+  </Card>
+</CardGroup>

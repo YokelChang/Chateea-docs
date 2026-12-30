@@ -1,0 +1,201 @@
+---
+title: "Filtros de atribuição e UTM nos widgets"
+description: "Filtre e agrupe seus widgets de contatos e oportunidades por origem, mídia e parâmetros UTM das suas campanhas."
+icon: "bullseye"
+---
+
+Os filtros de atribuição e UTM permitem analisar seus contatos e oportunidades conforme a forma como conheceram você ou voltaram a interagir. Nos widgets compatíveis, você pode filtrar por origem, agrupar gráficos por canal ou mídia, mostrar valores UTM como colunas de uma tabela e exportar o detalhamento. Assim, você responde perguntas como "quantas oportunidades minha campanha de verão no Google trouxe?" sem sair do painel.
+
+<Info>
+  Os filtros de atribuição e UTM estão disponíveis nos widgets de **Contatos** e **Oportunidades**. Eles não aparecem em todos os tipos de widget.
+</Info>
+
+## O que você precisa saber antes de começar
+
+- Use um widget de **Contatos** ou **Oportunidades**.
+- Os registros precisam ter dados de atribuição salvos. Se seus links não levarem parâmetros UTM, não haverá o que filtrar. Veja [Relatórios e atribuição](/pt/informes/introduccion) para marcar bem a origem.
+- Decida se vai trabalhar com **Primeira atribuição** ou **Última atribuição**.
+- Adicione sempre o tipo de atribuição nas **Condições** do widget **antes** de procurar os campos UTM. Sem esse passo, eles não aparecem.
+
+<Note>
+  Alguns widgets de contatos padrão já usam a última atribuição. Crie condições próprias quando precisar de outra lógica, filtrar uma campanha específica ou segmentar mais.
+</Note>
+
+## Primeira atribuição ou última atribuição
+
+Um mesmo contato pode ter dados diferentes no primeiro e no último ponto de contato.
+
+| Tipo | O que avalia |
+| --- | --- |
+| **Primeira atribuição** | O primeiro ponto de contato registrado. Responde "qual canal me trouxe este cliente?". |
+| **Última atribuição** | O ponto de contato mais recente. Responde "o que o fez voltar ou converter?". |
+
+**Exemplo:** um contato conhece você por um anúncio do Google Ads e, semanas depois, volta por uma campanha de e-mail. Com **Primeira atribuição**, o widget o atribui ao Google Ads. Com **Última atribuição**, atribui à campanha de e-mail.
+
+## Campos disponíveis
+
+| Campo | O que representa | Operadores |
+| --- | --- | --- |
+| **Mídia** (Medium) | Tipo de interação registrada na Chateea | É, Não é, É um de, Não é nenhum de |
+| **Origem da sessão** (Session Source) | Classificação do canal de tráfego | É um de, Não é nenhum de |
+| **UTM Medium** | Valor capturado de `utm_medium` | Contém |
+| **UTM Source** | Valor capturado de `utm_source` | Contém |
+| **UTM Campaign** | Valor capturado de `utm_campaign` | Contém |
+| **UTM Campaign ID** | Identificador da campanha | É, Não é |
+| **UTM Keyword** | Palavra-chave capturada | Contém |
+| **UTM Content** | Conteúdo capturado | Contém |
+| **UTM Matchtype** | Tipo de correspondência capturado | Contém |
+| **UTM Ad ID** | Identificador do anúncio | É, Não é |
+| **UTM Ad Group ID** | Identificador do grupo de anúncios | É, Não é |
+
+### Mídia, Origem da sessão e UTM Source não são a mesma coisa
+
+- **Mídia:** o tipo de interação que a Chateea registrou, por exemplo um formulário, uma pesquisa, um calendário, a API ou uma rede social.
+- **Origem da sessão:** a categoria do canal de tráfego, por exemplo tráfego direto, busca orgânica, busca paga, redes sociais ou indicação.
+- **UTM Source:** o valor exato de `utm_source` que o link trazia.
+
+Escolha o campo conforme o nível de detalhe de que precisa.
+
+## Filtrar um widget por atribuição ou UTM
+
+<Steps>
+  <Step title="Abra o widget">
+    Em **Painel de controle**, abra o painel, entre no modo de edição e adicione ou edite um widget de **Contatos** ou **Oportunidades**.
+  </Step>
+  <Step title="Adicione a atribuição">
+    Na aba **Condições**, clique em **Adicionar filtro**, escolha **Atribuição** e selecione **Primeira atribuição** ou **Última atribuição**.
+  </Step>
+  <Step title="Adicione o campo UTM">
+    Dentro do mesmo grupo de filtros, clique em **+AND** e escolha o campo que quer usar (Mídia, Origem da sessão, UTM Source, UTM Campaign etc.).
+  </Step>
+  <Step title="Defina a condição">
+    Escolha o operador disponível e digite ou selecione o valor.
+  </Step>
+  <Step title="Some mais condições, se necessário">
+    Adicione mais condições com **+AND** quando todas tiverem que ser atendidas ao mesmo tempo.
+  </Step>
+  <Step title="Revise e salve">
+    Revise o resultado do widget e salve as alterações.
+  </Step>
+</Steps>
+
+### Como funcionam AND e OR
+
+As condições dentro de um mesmo grupo usam **AND**: o registro precisa atender a todas.
+
+```text
+Primeira atribuição
+AND UTM Source contém "google"
+AND UTM Campaign contém "verão"
+```
+
+Se você criar outro grupo de filtros, os grupos são combinados com **OR**:
+
+```text
+Grupo 1: Primeira atribuição AND UTM Source contém "google"
+OR
+Grupo 2: Última atribuição AND UTM Source contém "facebook"
+```
+
+<Warning>
+  Usar vários grupos de filtros desativa o agrupamento por **Origem da sessão** e **Mídia**. Se quiser agrupar por esses campos, mantenha tudo em um único grupo.
+</Warning>
+
+## Agrupar um widget por Origem da sessão ou Mídia
+
+Agrupar permite comparar resultados entre canais em vez de ver um único total. Para as opções aparecerem:
+
+- O gráfico precisa aceitar agrupamento.
+- O widget precisa ter **Atribuição = Primeira atribuição** ou **Última atribuição**.
+- Todas as condições precisam estar em **um único grupo de filtros**.
+
+<Steps>
+  <Step title="Edite o widget">
+    Abra o widget de contatos ou oportunidades no modo de edição e vá em **Condições**.
+  </Step>
+  <Step title="Adicione a atribuição">
+    Adicione **Atribuição** com primeira ou última atribuição, no mesmo grupo das demais condições.
+  </Step>
+  <Step title="Escolha o agrupamento">
+    Abra o controle **Agrupar por** ou **Ver por** (Group By / View By) e selecione **Origem da sessão** ou **Mídia**.
+  </Step>
+  <Step title="Salve">
+    Revise o gráfico e salve o widget.
+  </Step>
+</Steps>
+
+## Mostrar colunas de atribuição e UTM em uma tabela
+
+<Steps>
+  <Step title="Adicione a atribuição">
+    Edite um widget de **Contatos** ou **Oportunidades**, abra **Condições** e adicione **Atribuição** com primeira ou última atribuição.
+  </Step>
+  <Step title="Mude para tabela">
+    Mude o tipo de gráfico para **Tabela**.
+  </Step>
+  <Step title="Escolha as colunas">
+    Abra **Selecionar colunas**, marque os campos de atribuição e UTM que quer ver e ordene-os.
+  </Step>
+  <Step title="Salve">
+    Salve o widget.
+  </Step>
+</Steps>
+
+Se você não vir os campos de atribuição em **Selecionar colunas**, volte para **Condições** e confirme que adicionou a atribuição. Saiba mais sobre tabelas em [Widgets em formato de tabela](/pt/informes/widgets-en-formato-de-tabla).
+
+## Ver e exportar o detalhamento
+
+1. Salve o widget e volte à visualização normal do painel.
+2. Clique no widget para abrir o detalhamento dos registros.
+3. Revise as informações de atribuição e UTM disponíveis.
+4. Use **Exportar** se quiser analisar os dados fora do painel.
+
+Os campos que você vê no detalhamento dependem de como configurou o widget e dos dados de cada registro.
+
+## Solução de problemas
+
+<AccordionGroup>
+  <Accordion title="Os campos UTM não aparecem em Condições">
+    Confirme que está editando um widget de contatos ou oportunidades, que adicionou **Atribuição** primeiro e que escolheu primeira ou última atribuição.
+  </Accordion>
+  <Accordion title="Não consigo agrupar por Origem da sessão ou Mídia">
+    Verifique se o tipo de atribuição está no grupo de filtros, se você usa apenas um grupo e se não adicionou grupos OR extras.
+  </Accordion>
+  <Accordion title="O widget fica vazio ao adicionar um filtro UTM">
+    Verifique se seus registros têm esse valor UTM, se o tipo de atribuição é o que você procura e se o valor coincide com o capturado. Lembre que os campos de texto (UTM Source, UTM Campaign) usam **Contém**, e os de identificador (UTM Campaign ID, UTM Ad ID) usam **É / Não é**.
+  </Accordion>
+  <Accordion title="O relatório mostra uma origem diferente da que eu esperava">
+    Verifique se o widget usa a primeira ou a última atribuição. Um mesmo contato pode ter origens diferentes na primeira e na última interação.
+  </Accordion>
+</AccordionGroup>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Quais widgets aceitam filtros de atribuição e UTM?">
+    Os widgets de **Contatos** e **Oportunidades**.
+  </Accordion>
+  <Accordion title="Posso exportar os dados de atribuição?">
+    Sim. No detalhamento do widget, você pode usar **Exportar**. Os campos incluídos dependem da configuração do widget e dos dados de cada registro.
+  </Accordion>
+  <Accordion title="Qual usar para medir meus anúncios?">
+    Se quer saber qual canal gera clientes novos, use **Primeira atribuição**. Se quer saber qual ação provoca a conversão final, use **Última atribuição**. Muitas vezes vale a pena ter os dois widgets lado a lado.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Relatórios e atribuição" icon="chart-line" href="/pt/informes/introduccion">
+    Como marcar a origem dos seus contatos e ler seus relatórios.
+  </Card>
+  <Card title="Widgets em formato de tabela" icon="table" href="/pt/informes/widgets-en-formato-de-tabla">
+    Mostre registros com as colunas que escolher.
+  </Card>
+  <Card title="Criar e adicionar widgets" icon="plus" href="/pt/informes/crear-y-agregar-widgets">
+    Crie seus próprios widgets passo a passo.
+  </Card>
+  <Card title="Filtros rápidos nos painéis" icon="filter" href="/pt/informes/filtros-rapidos-en-paneles">
+    Filtre todos os widgets do painel de uma vez.
+  </Card>
+</CardGroup>

@@ -1,0 +1,135 @@
+---
+title: "Automate group access with workflows"
+description: "Use workflow triggers and actions to react when someone gains or loses access to a group, or to grant and revoke it automatically."
+icon: "bolt"
+---
+
+With workflows you can automate access to your community groups: react when someone gains or loses access, or grant and remove access as part of a larger process. That way group membership fits into the rest of your client’s journey (purchases, cancellations, follow-ups) without manual tasks.
+
+The key is to tell apart whether the access change should **start** the workflow or whether the workflow should **make** the change.
+
+## Available triggers and actions
+
+| Type | Name | What it does |
+| --- | --- | --- |
+| Trigger | **Group Access Granted** | Starts the workflow after a member gets access to a group |
+| Trigger | **Group Access Revoked** | Starts the workflow after a member loses access to a group |
+| Action | **Grant Group Access** | Gives the contact in the workflow access to a group |
+| Action | **Revoke Group Access** | Removes the contact in the workflow’s access to a group |
+
+<Tip>
+  Quick rule: use a **trigger** when the access change should set the automation in motion. Use an **action** when the workflow is the one that should change access.
+</Tip>
+
+## What it’s good for
+
+- **Automatic welcome:** you give group access after another event, such as a purchase.
+- **Automatic access removal:** you remove access when certain conditions are met, such as a cancellation or a refund.
+- **Follow-up based on access:** you send messages or internal notices when someone joins or leaves.
+- **Consistent rules:** you apply the same logic to all contacts who qualify.
+- **Everything connected:** you combine community access with other triggers, conditions, and actions.
+
+## Before you start
+
+- Create or identify the group the workflow will watch or manage.
+- Decide whether the workflow should **react** to an access change or **make** the change.
+- Define which event or condition will make the contact enter the workflow.
+- Have a test contact handy.
+
+Don’t confuse these cases:
+
+| Case | What to use |
+| --- | --- |
+| React after access is granted or revoked | **Group Access Granted** or **Group Access Revoked** triggers |
+| Change access inside the workflow | **Grant Group Access** or **Revoke Group Access** actions |
+| Act on pending requests, before approving them | **Requested to Join Group** trigger |
+| Manage access to a private channel | Private channel triggers and actions |
+
+## How to create a workflow that reacts to access
+
+Use this pattern when access has already been granted or removed and you want that to trigger messages or other actions.
+
+<Steps>
+  <Step title="Create the workflow">
+    Go to **Automation → Workflows**, click **+ Create workflow**, and choose **Start from scratch**.
+  </Step>
+  <Step title="Add the trigger">
+    Click **+ Add**, then **Add trigger**, search for **Group Access Granted** or **Group Access Revoked**, choose the group you want to watch, and save.
+  </Step>
+  <Step title="Add the follow-up actions">
+    Click the **+** below the trigger and set up what should happen: a welcome message, an internal notification, a tag, or other actions and conditions.
+  </Step>
+  <Step title="Test and publish">
+    Review the trigger and actions, click **Test workflow**, choose a test contact, and click **Run test**. When everything works as expected, switch the workflow from **Draft** to **Published**.
+  </Step>
+</Steps>
+
+<Note>
+  Saving doesn’t turn on the workflow. While it’s in **Draft**, it doesn’t run for any contact.
+</Note>
+
+## How to grant or revoke access from a workflow
+
+Use this pattern when another event (a purchase, a form, a cancellation) should give or remove group access.
+
+<Steps>
+  <Step title="Choose the trigger">
+    Under **Automation → Workflows**, create a new workflow or open an existing one, and add the trigger that should enroll the contact. Save.
+  </Step>
+  <Step title="Add the access action">
+    Click **+ Add** below the trigger or the previous step, choose **Add action**, and search for **Grant Group Access** or **Revoke Group Access**. Select the group and save.
+  </Step>
+  <Step title="Finish, test, and publish">
+    Add any other steps you need, check that the group and action are correct, test with a contact, and confirm that access changes as expected. Then switch the workflow from **Draft** to **Published**.
+  </Step>
+</Steps>
+
+## Best practices
+
+- **Separate triggers from actions:** triggers react to a change; actions cause it.
+- **Check the selected group** in each trigger and action before publishing.
+- **Use descriptive names:** include the event and group in the workflow name, for example “Course purchase > Grant VIP group access”.
+- **Test with real cases:** check both entry into the workflow and the final access status.
+- **Avoid loops:** if one workflow changes access and another starts from that same change, review the whole path so a contact doesn’t go in and out over and over.
+- **Use the right trigger for requests:** if you want to act before approving someone, use **Requested to Join Group**.
+- **Keep private channel logic separate:** use their specific triggers and actions.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What’s the difference between Group Access Granted and Grant Group Access?">
+    **Group Access Granted** is a trigger: it starts the workflow after someone gets access. **Grant Group Access** is an action: it gives access while the contact moves through the workflow.
+  </Accordion>
+  <Accordion title="And between Group Access Revoked and Revoke Group Access?">
+    **Group Access Revoked** starts a workflow after access is removed. **Revoke Group Access** is an action that removes access during the workflow.
+  </Accordion>
+  <Accordion title="Can I automate requests to join a group?">
+    Yes. Use the **Requested to Join Group** trigger, which fires on a pending request and can use the answers to the approval questions before granting access.
+  </Accordion>
+  <Accordion title="Can I send a notice when someone gains or loses access?">
+    Yes. Use **Group Access Granted** or **Group Access Revoked** as the trigger and add the message or notification action you need.
+  </Accordion>
+  <Accordion title="Can another event grant or remove access automatically?">
+    Yes. Set that event as the trigger and add **Grant Group Access** or **Revoke Group Access** as the action.
+  </Accordion>
+  <Accordion title="Do these triggers and actions work for private channels?">
+    No. Private channels have their own options: **Private Channel Access Granted**, **Private Channel Access Revoked**, **Grant Private Channel Access**, and **Revoke Private Channel Access**.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Automate join requests" icon="user-plus" href="/en/cursos/automatizar-solicitudes-para-unirse-a-grupos">
+    Handle pending requests with workflows.
+  </Card>
+  <Card title="List of triggers" icon="bolt" href="/en/automatizaciones/lista-de-disparadores">
+    All available triggers.
+  </Card>
+  <Card title="List of actions" icon="list-check" href="/en/automatizaciones/lista-de-acciones">
+    All available actions.
+  </Card>
+  <Card title="Getting started with workflows" icon="diagram-project" href="/en/automatizaciones/primeros-pasos-con-flujos-de-trabajo">
+    Learn to create your first workflow.
+  </Card>
+</CardGroup>

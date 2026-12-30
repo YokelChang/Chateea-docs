@@ -1,0 +1,106 @@
+---
+title: "Envie eventos ao Google Analytics 4 a partir de fluxos de trabalho"
+description: "Use a ação Adicionar ao Google Analytics com seu ID de métrica e segredo da API para registrar eventos no GA4."
+icon: "chart-line"
+---
+
+Com a ação **Adicionar ao Google Analytics** dos fluxos de trabalho, você pode enviar ao Google Analytics 4 (GA4) eventos que vão além de uma visita à página: um formulário enviado, um agendamento marcado, uma ligação de suporte ou uma compra. Assim, você vê no GA4 os resultados que acontecem dentro da Chateea junto com o restante do comportamento dos seus visitantes.
+
+A ação usa o **ID de métrica** e um **segredo da API** do seu fluxo de dados do GA4 (Measurement Protocol).
+
+<Note>
+Depois que o fluxo de trabalho é executado, os dados podem levar de 24 a 48 horas para aparecer no Google Analytics.
+</Note>
+
+## Antes de começar
+
+- Uma propriedade do GA4 com pelo menos um fluxo de dados da web. Se ainda não tiver, siga o [guia do Google para configurar o Analytics](https://support.google.com/analytics/answer/9304153).
+- Acesso de edição ou administrador a essa propriedade para criar o segredo da API.
+
+## Configurar a ação no seu fluxo de trabalho
+
+<Steps>
+  <Step title="Adicione a ação">
+    Crie um fluxo de trabalho novo ou abra um existente em **Automação**. Escolha o gatilho que quiser (por exemplo, **Formulário enviado**) e adicione a ação **Adicionar ao Google Analytics**.
+  </Step>
+  <Step title="Escolha Google Analytics 4">
+    Em **Tipo de ação**, selecione **Google Analytics 4**.
+  </Step>
+  <Step title="Copie o ID de métrica">
+    No Google Analytics, acesse **Administrador → Fluxos de dados** e selecione seu fluxo de dados. Copie o **ID de métrica** (começa com `G-`) e cole no campo **ID de métrica** da ação.
+  </Step>
+  <Step title="Digite o nome do evento">
+    Digite o nome do evento que quer registrar, por exemplo `cita_agendada`. Ele aparecerá no GA4 junto com os eventos padrão. Respeite as [regras de nomes de eventos do Google](https://support.google.com/analytics/answer/13316687): use letras, números e sublinhados, e comece com uma letra.
+  </Step>
+  <Step title="Adicione um valor (opcional)">
+    Use o campo **Valor do evento** para enviar um número com o evento, por exemplo o total de um pedido ou uma pontuação. Você pode digitar um número fixo ou usar um valor dinâmico do fluxo. Se não precisar, deixe em branco.
+  </Step>
+  <Step title="Crie o segredo da API">
+    No Google Analytics, dentro do mesmo fluxo de dados, abra **Chaves secretas da API Measurement Protocol**. Aceite os termos de privacidade do Google sobre coleta de dados, se solicitado, clique em **Criar**, dê um nome e confirme. O Google gera o **valor do segredo** automaticamente.
+  </Step>
+  <Step title="Cole o segredo">
+    Copie o valor do segredo e cole no campo **Segredo da API** da ação.
+  </Step>
+  <Step title="Salve e publique">
+    Clique em **Salvar ação**, depois salve o fluxo de trabalho e publique-o quando estiver pronto.
+  </Step>
+</Steps>
+
+<Warning>
+Ao colar o segredo da API, confira se não sobrou nenhum espaço antes ou depois. Um espaço extra faz a ação falhar.
+</Warning>
+
+## Conferir se funciona
+
+Na sua propriedade do GA4, vá em **Relatórios → Tempo real** para ver eventos recentes, ou em **Relatórios → Aquisição** e adicione filtros de origem e mídia. Lembre que os relatórios padrão podem levar de 24 a 48 horas para mostrar os dados.
+
+## Como a Chateea classifica a origem do tráfego
+
+Quando um contato chega às suas páginas, a Chateea analisa a URL completa e o domínio de referência para atribuir uma origem. Se a URL tiver `utm_source` e `utm_medium`, esses valores são usados. Se faltar algum, aplicam-se estas regras:
+
+| Origem | Regra | utm_medium | utm_source |
+| --- | --- | --- | --- |
+| Google orgânico | O domínio de referência é o buscador do Google | organic | google |
+| Busca paga | `utm_source` é google e o referenciador é google.com | cpc | google |
+| Facebook | Referenciador facebook.com | referral | facebook |
+| Social pago | `utm_medium` contém cpc e a origem é facebook.com | cpc | facebook |
+| Direto ou favorito | Não há domínio de referência nem URL com rastreamento | none | direct |
+| Referência | Outro site, por exemplo ejemplo.com | referral | o domínio |
+| Redes sociais | Referenciador de redes como Instagram, YouTube, X, Pinterest | social | a rede social |
+| Display | Tráfego de banners ou display | cmp, banner, display | o domínio |
+
+A Chateea também salva o `gclid` (identificador de clique do Google) para reconhecer cada clique único.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Onde estão Categoria, Ação e Rótulo no GA4?">
+    No GA4 eles não existem. Esses campos pertenciam ao Universal Analytics, que o Google já parou de processar. No GA4, tudo é um evento com um nome e parâmetros. Pense nos seus eventos com o modelo do GA4 em vez de copiar a estrutura antiga.
+  </Accordion>
+  <Accordion title="Posso enviar pares de parâmetro e valor com o evento?">
+    Por enquanto, a ação não permite enviar parâmetros personalizados com nome e valor. Você pode enviar o nome do evento e, opcionalmente, um valor numérico.
+  </Accordion>
+  <Accordion title="O que é o valor do evento?">
+    É um número que você atribui ao evento para indicar sua importância ou valor monetário, por exemplo o total de uma compra. Ele permite medir o impacto de cada interação nos seus objetivos.
+  </Accordion>
+  <Accordion title="A ação falha ou não vejo os eventos">
+    Verifique se o ID de métrica é do fluxo de dados correto, se o segredo da API não tem espaços e se já passaram pelo menos 24 horas. Para testes imediatos, use o relatório **Tempo real** do GA4.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Widgets do Google Analytics" icon="chart-line" href="/pt/informes/widgets-de-google-analytics">
+    Mostre seus dados do GA4 nos painéis da Chateea.
+  </Card>
+  <Card title="Widget de chat com o Google Analytics 4" icon="comments" href="/sitios/widget-de-chat-con-google-analytics-4">
+    Meça as interações do chat no GA4.
+  </Card>
+  <Card title="Códigos de rastreamento e pixels" icon="code" href="/pt/sitios/codigos-de-seguimiento-y-pixeles">
+    Instale o GA4 e outros pixels nas suas páginas.
+  </Card>
+  <Card title="Relatórios e atribuição" icon="chart-line" href="/pt/informes/introduccion">
+    Descubra de onde vêm seus clientes.
+  </Card>
+</CardGroup>

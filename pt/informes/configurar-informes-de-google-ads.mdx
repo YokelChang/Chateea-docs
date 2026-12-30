@@ -1,0 +1,103 @@
+---
+title: "Configurar o relatório do Google Ads"
+description: "Conecte o Google Ads, escolha a MCC e a conta corretas e adicione o modelo UTM para atribuir seus leads."
+icon: "gear"
+---
+
+O relatório do Google Ads da Chateea mostra em tempo real o desempenho das suas campanhas e as conecta aos leads, vendas e receitas que elas geram no seu CRM. Para que os dados cheguem completos e bem atribuídos, você precisa conectar a conta certa, escolher os identificadores adequados e adicionar o modelo de rastreamento UTM no Google Ads.
+
+## Antes de começar
+
+- Tenha à mão o acesso à sua conta do Google Ads.
+- A conta do Google que você vai conectar deve ter o nível máximo de permissões no Google Ads: função de administrador ou [acesso por uma conta de administrador](https://support.google.com/google-ads/answer/6139186).
+
+## Passo 1: conecte a conta correta do Google Ads
+
+<Steps>
+  <Step title="Abra as integrações">
+    Vá em **Configurações → Integrações** e procure **Google Ads**.
+  </Step>
+  <Step title="Conecte sua conta do Google">
+    Faça login com a conta do Google que tem permissões de administrador sobre sua conta do Google Ads.
+  </Step>
+</Steps>
+
+## Passo 2: escolha o ID da MCC e o ID da conta de cliente
+
+A **MCC** (My Client Center) é a conta de administrador do Google Ads, usada para gerenciar várias contas de anúncios. Ao conectar, escolha:
+
+- **ID da MCC:** aparece no canto superior direito do Google Ads.
+- **ID da conta de cliente:** a conta de anúncios específica. Você o encontra na seção de ajuda do Google Ads.
+
+Se você não usa uma conta de administrador, escolha diretamente sua conta de anúncios.
+
+## Passo 3: adicione o modelo de rastreamento UTM
+
+O modelo de rastreamento faz com que cada clique chegue à sua página com os parâmetros de que a Chateea precisa para atribuir o lead à campanha, ao grupo de anúncios e ao anúncio corretos.
+
+Você pode adicioná-lo no nível da conta, da campanha ou do grupo de anúncios. Recomendamos fazer isso **no nível da conta**.
+
+<Steps>
+  <Step title="Copie o modelo">
+    ```text
+    {lpurl}?utm_source=adwords&utm_medium={adname}&utm_campaign={campaignname}&utm_content={adgroupname}&utm_keyword={keyword}&utm_matchtype={matchtype}&campaign_id={campaignid}&ad_group_id={adgroupid}&ad_id={creative}
+    ```
+  </Step>
+  <Step title="Abra as configurações de rastreamento">
+    No Google Ads, vá em **Configurações da conta → Rastreamento**.
+  </Step>
+  <Step title="Cole o modelo">
+    Cole o texto no campo **Modelo de rastreamento** e salve.
+  </Step>
+  <Step title="Faça um teste">
+    Use a opção de teste do Google Ads. A maioria das campanhas deve indicar que a página de destino foi encontrada. Se alguma campanha ativa der erro, corrija-a.
+  </Step>
+</Steps>
+
+### Como o modelo funciona
+
+Os modelos de rastreamento precisam incluir um [parâmetro ValueTrack](https://support.google.com/google-ads/answer/6305348) que insira sua URL final, como `{lpurl}`. Se você não incluir, **sua página de destino vai parar de funcionar**.
+
+Os demais parâmetros entre chaves são preenchidos pelo Google Ads no momento do clique. Se quiser adicionar mais parâmetros ValueTrack, eles são encadeados com `&`, por exemplo `{lpurl}?matchtype={matchtype}&device={device}`. Mesmo assim, para a atribuição na Chateea, use o modelo exatamente como está.
+
+### Exemplo
+
+- **URL final:** `https://ejemplo.com`
+- **Modelo de rastreamento:** o do passo anterior.
+- **URL de destino após o clique:**
+
+```text
+https://ejemplo.com?utm_source=adwords&utm_medium=black_friday&utm_campaign=blackday10&utm_content=marketingbanner&utm_keyword=getdiscounteddeal&utm_matchtype=e&campaign_id=12345&ad_group_id=2394984903&ad_id=93844980940&gclid=84843ewhfb834nedhj4u49
+```
+
+<Warning>
+  Antes se usava `utm_source=google`, mas isso não é mais válido: muitos bloqueadores de anúncios reconhecem esse valor e removem os parâmetros UTM. Use sempre `utm_source=adwords`.
+</Warning>
+
+## Passo 4: adicione o script preventivo (recomendado)
+
+O script de rastreamento preventivo funciona como reserva caso o modelo UTM não consiga capturar os dados de atribuição. Siga os passos de [Script preventivo de rastreamento para o Google Ads](/pt/informes/script-preventivo-de-seguimiento-google-ads).
+
+## Boas práticas
+
+1. **Nomes únicos:** cada campanha, grupo de anúncios e anúncio deve ter um nome diferente.
+2. **Não mude os nomes enquanto a campanha existir.** Se precisar mudar um nome, crie uma campanha, um grupo ou um anúncio novo.
+3. **Se você mudar um nome sem criar um novo**, os dados do CRM continuarão associados ao nome original, porque o Google Ads continua enviando o nome antigo nos parâmetros e o relatório fica distorcido.
+4. **Use o menu de objetivos** do relatório (no canto superior esquerdo) para indicar qual objetivo a campanha tinha quando foi criada.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Termos dos relatórios do Google Ads" icon="book" href="/pt/informes/terminos-de-informes-de-google-ads">
+    O que significa cada métrica.
+  </Card>
+  <Card title="Solucionar problemas do Google Ads" icon="wrench" href="/pt/informes/solucionar-problemas-informes-de-google-ads">
+    O que verificar se faltarem dados.
+  </Card>
+  <Card title="Fontes de atribuição" icon="route" href="/pt/informes/fuentes-de-atribucion">
+    Como a origem de cada contato é classificada.
+  </Card>
+  <Card title="Conversões offline no Google Ads" icon="arrow-right-arrow-left" href="/pt/informes/acciones-de-conversion-offline-en-google-ads">
+    Envie suas vendas de volta ao Google Ads.
+  </Card>
+</CardGroup>

@@ -1,0 +1,137 @@
+---
+title: "Configure o relatório de anúncios do Facebook"
+description: "Adicione parâmetros UTM e nomeie bem suas campanhas para atribuir leads e vendas a cada anúncio do Facebook."
+icon: "facebook"
+---
+
+A Chateea tenta atribuir cada lead à campanha, ao conjunto de anúncios e ao anúncio do Facebook que o trouxe. Para que essa atribuição seja precisa e você consiga identificar suas campanhas vencedoras, adicione parâmetros UTM aos seus anúncios, nomeie bem suas campanhas e, se você leva tráfego para uma página, configure o pixel do Facebook e a API de conversões nos seus fluxos de trabalho.
+
+## Antes de começar
+
+- Se você envia tráfego para uma página de destino, configure o pixel do Facebook e a API de conversões do Facebook nos seus fluxos de trabalho.
+- Não use caracteres especiais nem emojis nos parâmetros UTM nem em nenhum parâmetro que você queira rastrear.
+- O Facebook não adiciona os parâmetros UTM aos links quando você vê o anúncio na pré-visualização. É normal não vê-los durante o teste.
+
+### Pontos de entrada que registram a primeira atribuição
+
+Os dados da primeira atribuição do anúncio só são salvos quando o contato chega por um destes pontos de entrada. Em qualquer outro caso, a primeira atribuição fica vazia.
+
+- Envio de formulários
+- Envio de pesquisas
+- Calendários
+- Formulários de cadastro (leads) do Facebook
+- Formulário de pedido em duas etapas
+- Widget de chat
+- Ligações recebidas por um link de clique para ligar (não funciona se o lead discar diretamente para um número do grupo de números)
+
+### Parâmetros disponíveis no contato
+
+Estes dados de atribuição ficam salvos em cada contato e você pode usá-los como variáveis:
+
+| Dado | Variável |
+| --- | --- |
+| Nome da campanha | `{{contact.attributionSource.utmCampaign}}` |
+| Nome do conjunto de anúncios | `{{contact.attributionSource.utmMedium}}` |
+| Nome do anúncio | `{{contact.attributionSource.utmContent}}` |
+| ID da campanha | `{{contact.attributionSource.campaignId}}` |
+| fbclid | `{{contact.attributionSource.fbclid}}` |
+| gclid | `{{contact.attributionSource.gclid}}` |
+| Página de referência | `{{contact.attributionSource.referrer}}` |
+
+A **origem** do contato é atribuída automaticamente conforme regras de classificação do tráfego (orgânico, pago, redes sociais, direto, referência).
+
+## Nomeie suas campanhas para que o relatório seja preciso
+
+<Warning>
+- Os nomes de campanhas, conjuntos de anúncios e anúncios devem ser **únicos**.
+- Não altere esses nomes enquanto a campanha estiver ativa. Se precisar de outro nome, crie uma nova campanha, conjunto ou anúncio.
+- Se você mudar o nome sem criar um novo, a Chateea continuará associando os dados à campanha original.
+</Warning>
+
+Exemplo de uma estrutura correta:
+
+| Nível | Nome |
+| --- | --- |
+| Campanha | Campanha - Sorriso Feliz |
+| Conjunto de anúncios | Campanha 1 - Sorriso Feliz - Público 1 (Monterrey, 30 km, H e M) |
+| Anúncio 1 | Sorriso Feliz - Carrossel - Público 1 |
+| Anúncio 2 | Sorriso Feliz - Vídeo - Público 1 |
+| Anúncio 3 | Sorriso Feliz - Imagem - Público 1 |
+
+## Adicione os parâmetros UTM no Gerenciador de Anúncios da Meta
+
+<Steps>
+  <Step title="Abra o anúncio">
+    Acesse o [Gerenciador de Anúncios da Meta](https://business.facebook.com/adsmanager/manage/ads/), selecione a campanha e vá em **Anúncios**. Escolha o anúncio e clique em **Editar**.
+  </Step>
+  <Step title="Encontre a seção Rastreamento">
+    Role até a seção **Rastreamento** (Tracking).
+  </Step>
+  <Step title="Crie os parâmetros de URL">
+    Clique em **Criar um parâmetro de URL** (Build a URL parameter).
+  </Step>
+  <Step title="Preencha os parâmetros">
+    Preencha os campos assim:
+
+    1. **Origem da campanha** (Campaign Source): digite `fb_ad`.
+    2. **Mídia da campanha** (Campaign Medium): escolha `{{adset.name}}` no menu.
+    3. **Nome da campanha** (Campaign Name): escolha `{{campaign.name}}`.
+    4. **Conteúdo da campanha** (Campaign Content): escolha `{{ad.name}}`.
+    5. Clique em **Adicionar parâmetro**.
+    6. Em **Nome do parâmetro**, digite `campaign_id` e, como valor, escolha `{{campaign.id}}`.
+    7. Clique em **Aplicar** para salvar.
+  </Step>
+</Steps>
+
+<Note>
+A Meta leva um tempo para analisar e aprovar seus anúncios. Depois de aprovados, eles começam a registrar os parâmetros UTM na Chateea.
+</Note>
+
+Se você usa um único site de destino, o resultado será parecido com este:
+
+```text
+https://tusitio.com/?utm_source=fb_ad&utm_medium={{adset.name}}&utm_campaign={{campaign.name}}&utm_content={{ad.name}}&campaign_id={{campaign.id}}
+```
+
+## Solução de problemas
+
+<AccordionGroup>
+  <Accordion title="Não vejo os parâmetros UTM na pré-visualização do anúncio">
+    É normal. O Facebook não adiciona os parâmetros UTM quando você vê o anúncio na pré-visualização. Eles aparecem quando alguém clica no anúncio publicado.
+  </Accordion>
+  <Accordion title="Meus contatos não têm dados de primeira atribuição">
+    A primeira atribuição só é registrada nos pontos de entrada da lista acima. Se o contato chegou por outro caminho, por exemplo uma importação ou uma ligação direta para um número do grupo de números, ela fica vazia.
+  </Accordion>
+  <Accordion title="Mudei algo no meu anúncio e agora o relatório não bate">
+    Os nomes de campanha, conjunto e anúncio devem ser únicos e não devem mudar enquanto existirem. Se você mudar um nome sem criar um item novo, os dados continuam associados ao original.
+  </Accordion>
+  <Accordion title="Não tenho conta comercial nem Gerenciador de Anúncios">
+    Crie primeiro seu [portfólio empresarial da Meta](https://www.facebook.com/business/help/1710077379203657) e depois sua [conta de anúncios](https://www.facebook.com/business/help/407323696966570).
+  </Accordion>
+  <Accordion title="Uso anúncios de cadastro (leads), também preciso de UTM?">
+    Sim. Recomendamos adicionar os parâmetros UTM também nos anúncios de cadastro para ter relatórios mais completos.
+  </Accordion>
+  <Accordion title="Coloco os UTMs no rastreamento ou na URL de destino?">
+    Na seção **Rastreamento**. Assim cada clique ou visita é registrado com seu fbclid único.
+  </Accordion>
+  <Accordion title="Para que serve o menu Objetivos do relatório?">
+    O menu **Objetivos**, no canto superior esquerdo do relatório de anúncios, indica qual objetivo a empresa tinha ao criar a campanha, para você filtrar e comparar campanhas com o mesmo propósito.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Termos do relatório do Facebook" icon="book" href="/pt/informes/terminos-de-informes-de-anuncios-de-facebook">
+    O que significa cada métrica do relatório.
+  </Card>
+  <Card title="Solucionar problemas do relatório do Facebook" icon="circle-question" href="/pt/informes/solucionar-problemas-de-anuncios-de-facebook">
+    Revise sua configuração passo a passo.
+  </Card>
+  <Card title="A API de conversões do Facebook não funciona" icon="bolt" href="/pt/automatizaciones/conversion-api-de-facebook-no-funciona">
+    Diagnostique o envio de eventos a partir dos seus fluxos.
+  </Card>
+  <Card title="Relatórios e atribuição" icon="chart-line" href="/pt/informes/introduccion">
+    Por que marcar a origem é a base de tudo.
+  </Card>
+</CardGroup>

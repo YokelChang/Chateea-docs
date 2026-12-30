@@ -1,0 +1,210 @@
+---
+title: "SSH access to your WordPress hosting"
+description: "Connect to your WordPress site via SSH with a password or a key, use WP-CLI and fix the most common connection errors."
+icon: "terminal"
+---
+
+SSH (Secure Shell) gives you a direct, secure, encrypted connection to the server of your WordPress site hosted on Chateea. It's the tool developers and advanced users rely on to manage files, run **WP-CLI** commands and diagnose problems faster than from the browser or via FTP.
+
+<Warning>
+Only use SSH if you're comfortable with the command line. A mistyped command can affect your site's files or database. If you're not sure, make a backup first or test in a staging environment.
+</Warning>
+
+## What it's for
+
+- **Advanced file management:** move, edit or review files directly on the server.
+- **WP-CLI:** manage plugins, themes, cache and settings with commands.
+- **Faster diagnostics:** review logs and files without depending on the dashboard.
+- **Security:** all traffic is encrypted, unlike traditional FTP.
+
+## Your connection details
+
+You'll find the access details under **Sites → WordPress**, by opening your site and going to **Advanced settings → FTP/SSH Access**. If SSH access is disabled, turn it on from there or from **Advanced settings → Server settings**.
+
+| Detail | What it is |
+| --- | --- |
+| **Host** | The server address (a hostname or an IP) |
+| **Username** | Your unique username for the server |
+| **Password** | A system-generated password. Click the eye icon to see it |
+| **Port** | Usually `22`, but always use the one shown in your dashboard |
+
+You can connect in two ways:
+
+- **With the generated password**, the quickest option.
+- **With an SSH key**, more secure and convenient if you connect often. It's explained below.
+
+## Connect with a password
+
+### On Mac or Linux
+
+<Steps>
+  <Step title="Open Terminal">
+    Use your system's Terminal app.
+  </Step>
+  <Step title="Type the connection command">
+    Replace the values with the ones from your dashboard:
+
+    ```bash
+    ssh user@host -p port
+    ```
+
+    For example: `ssh wpuser_12345@servidor.ejemplo.com -p 22`.
+  </Step>
+  <Step title="Accept the server">
+    The first time you'll see a notice about host authenticity. Type `yes` and press **Enter**.
+  </Step>
+  <Step title="Paste the password">
+    Paste the password and press **Enter**. For security, you won't see the characters as you type.
+  </Step>
+</Steps>
+
+### On Windows with PowerShell
+
+Windows 10 and later include an SSH client. Open **PowerShell** and use the same command as on Mac or Linux:
+
+```powershell
+ssh user@host -p port
+```
+
+### On Windows with PuTTY
+
+<Steps>
+  <Step title="Install PuTTY">
+    Download PuTTY from its official site and install it.
+  </Step>
+  <Step title="Fill in the details">
+    In **Host Name**, enter the host. In **Port**, the port. Under **Connection type**, choose **SSH**.
+  </Step>
+  <Step title="Connect">
+    Click **Open** and enter your username and password when asked.
+  </Step>
+</Steps>
+
+## Connect with an SSH key
+
+### 1. Create your key
+
+**On Mac:**
+
+```bash
+ssh-keygen -t rsa
+pbcopy < ~/.ssh/id_rsa.pub
+```
+
+Press **Enter** at every prompt. The private key is saved in `~/.ssh/id_rsa` and the public one in `~/.ssh/id_rsa.pub`. The second command copies the public key to your clipboard.
+
+**On Linux:**
+
+```bash
+ssh-keygen -t rsa
+cat ~/.ssh/id_rsa.pub | xclip -sel clip
+```
+
+If you don't have `xclip`, install it with your distribution's command:
+
+| Distribution | Command |
+| --- | --- |
+| Ubuntu / Debian | `sudo apt install xclip` |
+| Arch Linux | `sudo pacman -S xclip` |
+| Fedora / CentOS | `sudo yum -y install xclip` |
+
+**On Windows (PowerShell):**
+
+```powershell
+ssh-keygen.exe -t rsa
+Get-Content .ssh\id_rsa.pub | Set-Clipboard
+```
+
+<Warning>
+Always share the **`.pub`** file (public key). The `id_rsa` file without an extension is your **private key**: never share it or paste it into any dashboard.
+</Warning>
+
+### 2. Import the key into your site
+
+<Steps>
+  <Step title="Open the server settings">
+    Under **Sites → WordPress**, open your site and go to **Advanced settings → Server settings**. Make sure SSH access is enabled.
+  </Step>
+  <Step title="Go to the key manager">
+    Scroll down to **SSH Key Manager** and click **Import new key**.
+  </Step>
+  <Step title="Fill in the form">
+    Paste the full public key, give it a name that identifies it (for example, “Ana's laptop”) and leave the passphrase blank unless you created the key with one.
+  </Step>
+  <Step title="Import">
+    Click **Import**. The key appears in the list with its name, the SSH command ready to copy, the allowed IPs and an actions menu.
+  </Step>
+</Steps>
+
+### 3. Connect
+
+Copy the SSH command from the key list, or type:
+
+```bash
+ssh user@host -p port
+```
+
+If your key has a passphrase, load it into the agent first with `ssh-add ~/.ssh/id_rsa`.
+
+<Tip>
+Create one key per person and per computer, and immediately delete the ones for computers you no longer use or people who have left your team.
+</Tip>
+
+## Useful WP-CLI commands
+
+Once connected, go to the site folder:
+
+```bash
+cd public_html
+```
+
+| Goal | Command |
+| --- | --- |
+| List installed plugins | `wp plugin list` |
+| Clear the WordPress cache | `wp cache flush` |
+| Clear the CDN cache | `wp cdn purge` |
+
+<Tip>
+`wp cache flush` followed by `wp cdn purge` is the usual combination when you've published a change and the site still shows the old version.
+</Tip>
+
+## Troubleshooting
+
+| Error | Likely cause | What to do |
+| --- | --- | --- |
+| **Connection refused** | Wrong port, or a firewall is blocking SSH traffic | Use exactly the port from your dashboard and check your computer's or network's firewall |
+| **Permission denied** | Wrong username or password, often due to extra spaces when copying | Copy the details again without spaces or generate a new password. If you use a key, confirm it's imported |
+| **Timeout** | Server unreachable or your IP was temporarily blocked after failed attempts | Wait 15 minutes and try again |
+
+If the problem continues, write to Chateea support at **soporte@mail.chateea.com**.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Is SSH or FTP better?">
+    For moving files, SFTP or FTP are enough. SSH also gives you the command line and WP-CLI, and all traffic is encrypted.
+  </Accordion>
+  <Accordion title="Can I use the password and keys at the same time?">
+    Yes. You can connect with the generated password or with any of the keys you've imported.
+  </Accordion>
+  <Accordion title="Where is my site folder?">
+    When you connect, go to `public_html`. The WordPress files are there.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="SFTP access to WordPress" icon="folder-open" href="/en/sitios/wordpress-acceso-sftp">
+    Transfer files securely.
+  </Card>
+  <Card title="FTP access to your WordPress site" icon="folder" href="/en/sitios/acceso-ftp-a-tu-sitio-wordpress">
+    Manage files with an FTP client.
+  </Card>
+  <Card title="One-click access to WP Admin" icon="right-to-bracket" href="/en/sitios/wordpress-acceso-a-wp-admin-con-un-clic">
+    Get into the WordPress dashboard without a password.
+  </Card>
+  <Card title="Add domains to your WordPress site" icon="globe" href="/en/sitios/wordpress-agregar-dominios-a-tu-sitio">
+    Connect your domain to the site.
+  </Card>
+</CardGroup>

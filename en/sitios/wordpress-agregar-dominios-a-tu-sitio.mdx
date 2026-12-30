@@ -1,0 +1,155 @@
+---
+title: "Add domains to your WordPress site"
+description: "Connect the primary domain, subdomains, and additional domains to your WordPress site, with automatic SSL and DNS verification."
+icon: "globe"
+---
+
+Connecting a domain to your WordPress site is what makes it available to the public at your own address (for example, `tudominio.com`). Chateea checks the DNS records and automatically issues the SSL certificate, so your visitors reach a secure HTTPS site. In this guide you'll see how to add the primary domain, subdomains, and additional domains, and how to read the panel statuses.
+
+Until you connect a domain, your site remains available at the temporary URL generated when you create it. Use it to build and review everything before publishing.
+
+<Note>
+  Domain management is only available in the **live** environment. If you're in the staging environment, this section appears disabled with a notice. Switch to **Live** with the environment selector at the top right.
+</Note>
+
+## Benefits
+
+- **Automatic SSL**: the certificate is issued once the primary domain's DNS is verified.
+- **Multiple domains**: connect up to 5 domains or subdomains to the same site.
+- **Simpler subdomains**: subdomains (for example, `blog.tudominio.com`) don't need the SSL validation step with TXT records.
+- **Automatic setup**: if your provider is supported, you can set up DNS without creating records by hand.
+- **Clear statuses**: see at a glance whether DNS and SSL are ready.
+
+## Before you start
+
+- Work in the **live** environment.
+- Your WordPress site must already be created in your Chateea account.
+- You need access to your domain's DNS settings at your provider (for example, Cloudflare, GoDaddy, IONOS, Namecheap, or Hostinger).
+- If you use **Cloudflare**, turn off the proxy on the records (leave the cloud gray, “DNS only” mode). With the proxy on, verification doesn't complete.
+- The domain can't be connected to another account. If it is, remove it from there first.
+
+## Add the primary domain
+
+<Steps>
+  <Step title="Open the site">
+    Go to **Sites → WordPress** and click **Manage site** on the site you want to connect the domain to.
+  </Step>
+  <Step title="Add the domain">
+    In the **Manage Your Domain** section, click **+ Add Domain** and enter your domain name.
+  </Step>
+  <Step title="Choose how to set it up">
+    Select **Auto Configure** if your provider is supported, or **Add Manually** to create the records yourself. The system checks at that moment that the domain isn't connected to another account. If it's available, continue.
+  </Step>
+  <Step title="Set up the SSL certificate">
+    The panel shows you the **TXT** records needed to issue the SSL certificate. Create them at your DNS provider, copying the key and value of each one exactly.
+  </Step>
+  <Step title="Wait for TXT verification">
+    Most SSL records propagate in under an hour, but global propagation can take up to 48 hours. Set the TTL to 600 or to the lowest value your provider allows. When the TXT records show as verified, go to the last step.
+  </Step>
+  <Step title="Point the domain to the site">
+    At your provider, create the **CNAME** and **A** records the panel shows you and click **Verify DNS Records**.
+  </Step>
+</Steps>
+
+These are the record types you'll see. The exact values are unique to your site: always copy them from the panel.
+
+| Type | Name | What it's for |
+| --- | --- | --- |
+| TXT | `_acme-challenge` and the second TXT the panel indicates | Validate that the domain is yours and allow the SSL to be issued |
+| A | `@` (root domain) | Points `tudominio.com` to your site |
+| CNAME | `www` or the subdomain | Points the `www` version or the subdomain to your site |
+
+<Warning>
+  If your domain is at **GoDaddy** and the panel asks for a record named `@` that your provider doesn't accept, enter the full domain name instead.
+</Warning>
+
+## Add a subdomain or an additional domain
+
+The process is the same but shorter: SSL for additional domains is validated within the DNS step, so **you don't need to add TXT records**.
+
+<Steps>
+  <Step title="Add the subdomain">
+    In **Manage Your Domain**, click **Add Domain** and enter the subdomain or additional domain.
+  </Step>
+  <Step title="Choose how to set it up">
+    Select **Auto Configure** or **Add Manually**. If the domain is available, you go straight to the DNS update.
+  </Step>
+  <Step title="Update DNS">
+    At your provider, create the **CNAME** and **A** records the panel shows you and click **Verify DNS Records**.
+  </Step>
+</Steps>
+
+<Note>
+  If during verification you see a notice that the A record is still propagating, it's not an error. Wait a bit and verify again.
+</Note>
+
+## Domains panel
+
+From **Manage Your Domain** you control all your domains in a single view.
+
+| Item | What it tells you |
+| --- | --- |
+| **SSL issued / SSL not issued** | Whether the SSL certificate is ready. |
+| **Verified / Not verified** | Whether the DNS records are set up correctly and propagated. |
+| **Primary domain** | The site's official domain. You can have up to 5 domains or subdomains, and one of them is the primary. |
+| **Change prefix to WWW / Remove WWW prefix** | Switches between `tudominio.com` and `www.tudominio.com` as the main address. |
+
+In each domain's three-dot menu you'll find:
+
+- **Set as primary domain**.
+- **DNS settings**: shows the exact records you need to add at your provider.
+- **Delete**: disconnects the domain from the site.
+
+<Tip>
+  When everything is correct, the domain indicator turns green and shows that the SSL certificate was generated and the domain is pointed. That's the sign your site now loads with your domain.
+</Tip>
+
+<Warning>
+  Deleting a domain and adding it again can take a while to become operational. Avoid it on a production site if you don't have room for downtime.
+</Warning>
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| The domain stays **Not verified** | That the records have the exact key and value, with no spaces; that the Cloudflare proxy is off; and that the propagation time has passed. Then verify again. |
+| The domain is already in use | A domain can't be in two accounts at once. Remove it from the other account, or write to Chateea support at **soporte@mail.chateea.com** if you don't know who has it. |
+| The root domain doesn't connect | Check that there are no other A, AAAA, or CNAME records for the same name pointing to another provider. Delete duplicates. |
+| You can't change the primary domain | First add and verify an additional domain. Then you can mark it as primary. |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why does the primary domain ask for TXT records and subdomains don't?">
+    TXT records confirm you control the domain so the SSL certificate can be issued. Once the primary domain is validated, subdomains are validated within the DNS step.
+  </Accordion>
+  <Accordion title="How long does DNS propagation take?">
+    It depends on the provider. Many changes show within minutes, but some take up to 48 hours. With a TTL of about 600 seconds, check again after 10 to 30 minutes.
+  </Accordion>
+  <Accordion title="Do I need A and CNAME records?">
+    Add exactly the records the panel shows for your site. Some setups require both and others only one. The values are unique to your installation.
+  </Accordion>
+  <Accordion title="How many domains can I connect to a site?">
+    Up to 5 domains or subdomains, and one of them is designated as primary.
+  </Accordion>
+  <Accordion title="Can I change the primary domain later?">
+    Yes. From a verified domain's three-dot menu, choose **Set as primary domain**.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Connect your domain automatically" icon="globe" href="/en/sitios/conectar-dominio-automaticamente">
+    Set up DNS in a few clicks with Domain Connect.
+  </Card>
+  <Card title="Domain types" icon="globe" href="/en/sitios/tipos-de-dominios">
+    Which domain you need for each Chateea product.
+  </Card>
+  <Card title="Getting started with WordPress hosting" icon="wordpress" href="/en/sitios/wordpress-primeros-pasos">
+    Create your site and get to know the panel.
+  </Card>
+  <Card title="Staging environment" icon="flask" href="/en/sitios/wordpress-entorno-de-pruebas">
+    Test changes without affecting your live site.
+  </Card>
+</CardGroup>

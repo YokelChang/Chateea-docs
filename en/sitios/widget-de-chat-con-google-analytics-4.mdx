@@ -1,0 +1,94 @@
+---
+title: "Track the chat widget with Google Analytics 4"
+description: "Record in GA4 when visitors open, close, and submit the chat widget form."
+icon: "chart-line"
+---
+
+If you already measure your site with Google Analytics 4 (GA4), you can also measure how visitors interact with your chat widget: how many times they open it, how many times they close it, and how many submit the form. This works in Chateea funnels and websites, in WordPress, and on any other platform where you install the widget, such as Shopify, Wix, or Squarespace.
+
+## What it's for
+
+- **Get to know your visitors better:** see how much the chat is used and on which pages.
+- **Spot problems:** if many open the widget but few submit the form, something in the chat window can be improved.
+- **Decide with data:** compare pages, campaigns, and times of day by the conversations they generate.
+- **No conflicts:** the widget and GA4 work together without interfering with each other.
+
+## How to turn on tracking
+
+The widget sends its events to GA4 automatically when GA4 is installed on the page where it appears. You don't need to configure anything else in the widget.
+
+<Steps>
+  <Step title="Install GA4 on your site">
+    Add the GA4 global site tag to your site's header (`head`) or as a custom HTML tag in Google Tag Manager. Replace `G-XXXXXXXXXX` with your measurement ID:
+
+    ```html
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    ```
+
+    In Chateea sites and funnels you can paste it into the header tracking code.
+  </Step>
+  <Step title="Install the chat widget">
+    If your site is built in Chateea, select the widget in the site or funnel settings. If it's external, in **Sites → Chat widget** open your widget, click **Get code**, and copy the code (for Google Tag Manager, use the **Via GTM** option). Paste it into your site's body (`body`).
+  </Step>
+  <Step title="Publish and test">
+    Publish the changes and open your site. Open and close the widget and submit the form to generate the first events.
+  </Step>
+</Steps>
+
+<Note>
+  The GA4 script must load on every page where you want to measure the widget. If the widget is on a page without GA4, those interactions aren't recorded.
+</Note>
+
+## Events the widget sends
+
+| Event | When it's sent | Label |
+| --- | --- | --- |
+| `widget-open` | When the visitor opens the widget | Widget Open |
+| `widget-close` | When the visitor closes the widget | Widget Close |
+| `form-submit` | When the visitor submits the chat form | Form Submitted |
+
+Events are sent with the chat category, so you can filter them together in your reports.
+
+## Test and debug
+
+1. **Google Tag Assistant:** check events in real time while you use the widget.
+2. **GA4 DebugView:** in your GA4 property, go to the debug view to see events instantly.
+3. **Browser tools:** in the Network tab of developer tools, verify that requests are sent to Google Analytics.
+4. **Full test:** open, close, and submit the chat form to confirm each event.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Are all the pages on my site tracked?">
+    Yes, as long as the widget and GA4 are installed on those pages.
+  </Accordion>
+  <Accordion title="Can I customize the events the widget sends?">
+    No. The widget sends a fixed set of events: open, close, and form submission. If you need more advanced tracking, write to Chateea support at **soporte@mail.chateea.com**.
+  </Accordion>
+  <Accordion title="Where do I see the widget events in GA4?">
+    In your GA4 property, in the **Events** section of reports. While testing, use DebugView to see them in real time.
+  </Accordion>
+  <Accordion title="Do I have to install GA4 again just for the widget?">
+    No. If GA4 is already installed on your site, the widget uses that same installation.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Tracking codes and pixels" icon="code" href="/en/sitios/codigos-de-seguimiento-y-pixeles">
+    Add GA4 to your sites and funnels.
+  </Card>
+  <Card title="Install the chat widget" icon="plug" href="/en/sitios/instalar-widget-de-chat">
+    All the ways to install the widget.
+  </Card>
+  <Card title="Getting started with the chat widget" icon="comment-dots" href="/en/sitios/widget-de-chat-primeros-pasos">
+    Widget types and initial setup.
+  </Card>
+</CardGroup>

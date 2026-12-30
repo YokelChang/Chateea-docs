@@ -1,0 +1,152 @@
+---
+title: "Fontes de atribuição dos seus contatos"
+description: "Entenda a primeira e a última atribuição, o que significa cada fonte e como a Chateea decide qual atribuir."
+icon: "route"
+---
+
+A atribuição mostra de qual canal ou fonte cada contato veio. Com esse dado, você sabe quais canais trazem mais clientes e onde vale a pena investir. Por exemplo, se você anuncia no Facebook e no Google, a atribuição mostra qual dos dois gera mais leads na Chateea.
+
+Neste guia, você verá o que são a primeira e a última atribuição, onde consultá-las, o que significa cada fonte e como a Chateea decide qual atribuir.
+
+## Primeira atribuição e atribuição mais recente
+
+Cada contato sempre guarda as duas:
+
+- **Primeira atribuição:** a primeira interação registrada do contato com sua empresa, por exemplo quando ele envia seu formulário de contato. Nunca muda.
+- **Atribuição mais recente:** a última interação registrada. Por exemplo, se depois de preencher o formulário ele compra por um formulário de pedido em duas etapas, essa compra fica como a atribuição mais recente. Muda a cada nova interação registrada.
+
+Quando o contato é criado:
+
+- A **primeira atribuição** é a primeira interação registrada, normalmente a primeira visita ao seu site ou uma interação com qualquer uma das fontes abaixo.
+- A **atribuição mais recente** é a última interação antes de se tornar contato.
+
+## Onde ver a atribuição de um contato
+
+Vá em **Contatos**, abra a ficha do contato e, na aba **Atividade**, procure os dados de atribuição na coluna da direita, na parte inferior.
+
+## Tipos de fonte
+
+| Fonte | De onde vem o contato |
+| --- | --- |
+| **Busca paga** (Paid Search) | Campanhas de busca paga, como o Google Ads |
+| **Redes sociais pagas** (Paid Social) | Anúncios pagos em redes, como Facebook e Instagram |
+| **Tráfego direto** | Sem indicação de origem: digitou a URL manualmente ou entrou sem parâmetros |
+| **Busca orgânica** | Resultados não pagos de buscadores como Google, Bing, Yahoo ou DuckDuckGo |
+| **Redes sociais** | Sites ou apps de redes sociais, por exemplo quando alguém compartilha seu conteúdo e os seguidores clicam |
+| **Referência** | Outros sites que têm link para o seu (que não são buscadores nem redes sociais) |
+| **Outros** | Ligações recebidas, SMS, e-mails, WhatsApp, mensagens do Facebook ou outras fontes não cobertas |
+| **Interface do CRM** (CRM UI) | Contatos criados manualmente dentro da Chateea |
+| **Terceiros** | Contatos criados por uma integração externa, como o Zapier |
+
+### Busca paga (Google Ads)
+
+Para um contato ser atribuído ao Google Ads, a URL de destino precisa ter os parâmetros UTM exatos. Eles diferenciam maiúsculas e minúsculas:
+
+```text
+https://tupagina.com?utm_source=adwords&utm_medium={adname}&utm_campaign={campaignname}&utm_content={adgroupname}&utm_keyword={keyword}&utm_matchtype={matchtype}&campaign_id={campaignid}&ad_group_id={adgroupid}&ad_id={creative}
+```
+
+| Nome | Parâmetro | Valor |
+| --- | --- | --- |
+| UTM Source | `utm_source` | `adwords` |
+| UTM Medium | `utm_medium` | `{adname}` |
+| UTM Campaign | `utm_campaign` | `{campaignname}` |
+| UTM Content | `utm_content` | `{adgroupname}` |
+| UTM Keyword | `utm_keyword` | `{keyword}` |
+| Match Type | `utm_matchtype` | `{matchtype}` |
+| Campaign ID | `campaign_id` | `{campaignid}` |
+| Ad Group ID | `ad_group_id` | `{adgroupid}` |
+| Ad ID | `ad_id` | `{creative}` |
+
+Os valores entre chaves são preenchidos automaticamente pelo Google Ads. A configuração completa está em [Configurar relatórios do Google Ads](/pt/informes/configurar-informes-de-google-ads).
+
+### Redes sociais pagas (Facebook e Instagram)
+
+Para os anúncios da Meta, use exatamente estes parâmetros:
+
+```text
+https://tupagina.com?utm_source=fb_ad&utm_medium={{adset.name}}&utm_campaign={{campaign.name}}&utm_content={{ad.name}}&campaign_id={{campaign.id}}
+```
+
+| Nome | Parâmetro | Valor |
+| --- | --- | --- |
+| UTM Source | `utm_source` | `fb_ad` |
+| UTM Medium | `utm_medium` | `{{adset.name}}` |
+| UTM Campaign | `utm_campaign` | `{{campaign.name}}` |
+| UTM Content | `utm_content` | `{{ad.name}}` |
+| Campaign ID | `campaign_id` | `{{campaign.id}}` |
+
+Veja [Configurar relatórios de anúncios do Facebook](/pt/informes/configurar-informes-de-anuncios-de-facebook).
+
+### Tráfego direto e busca orgânica
+
+- No **tráfego direto**, clique na fonte para ver as URLs de origem dessas visitas.
+- Na **busca orgânica**, clique na fonte para ver as palavras-chave. Se aparecer "Desconhecido (SSL)", é porque o buscador criptografa os termos de busca dos usuários, como o Google faz.
+
+## Quais ações registram atribuição
+
+Na mesma sessão, o contato precisa fazer pelo menos uma destas ações:
+
+1. Enviar um formulário ou uma pesquisa.
+2. Reservar em um calendário.
+3. Enviar os dados no widget de chat.
+4. Enviar um formulário de pedido (de uma ou duas etapas).
+
+Os formulários, pesquisas, calendários, widgets de chat e formulários de pedido da Chateea registram a atribuição automaticamente. Formulários de outros sites também podem fazê-lo se você usar o [rastreamento externo](/sitios/seguimiento-externo), que detecta formulários compatíveis e captura parâmetros UTM, URL da página e dados de sessão.
+
+## Como a Chateea decide a fonte
+
+A Chateea analisa a URL completa da página e o domínio de referência (se existir) e aplica estas regras em ordem. Fica com a primeira que for atendida:
+
+| Ordem | Regra | Fonte |
+| --- | --- | --- |
+| 1 | `utm_source` contém `adwords` | Busca paga |
+| 2 | Há um identificador de clique do Google (`gclid`, `wbraid` ou `gbraid`) ou da Microsoft para Bing/Yahoo (`msclkid`) | Busca paga |
+| 3 | Há `utm_source`, `utm_medium` ou `utm_campaign` e o domínio de referência é google.com | Busca paga |
+| 4 | `utm_source` contém `fb_ad` (Facebook), `linkedin_ad` (LinkedIn), `twitter_ad` (X/Twitter) ou `reddit_ad` (Reddit), ou há `ctwa_clid` (conversas do WhatsApp a partir de anúncios) | Redes sociais pagas |
+| 5 | O domínio de referência é uma rede social | Redes sociais |
+| 6 | O domínio de referência é um buscador (Google, Yahoo, Bing, DuckDuckGo) | Busca orgânica |
+| 7 | O domínio de referência não é rede social nem buscador | Referência |
+| 8 | Não há domínio de referência nem URL com parâmetros | Tráfego direto |
+| 9 | O lead chegou por ligação, SMS, e-mail, WhatsApp, mensagem do Facebook ou outra fonte não coberta | Outros |
+| 10 | O lead foi criado manualmente no CRM | Interface do CRM |
+| 11 | O lead foi criado com uma integração de terceiros, como o Zapier | Terceiros |
+
+<Warning>
+  `utm_source=facebook` não é mais usado em anúncios da Meta. Use sempre `fb_ad`.
+</Warning>
+
+## Se a atribuição não for registrada
+
+<AccordionGroup>
+  <Accordion title="Verifique espaços, erros de digitação e maiúsculas">
+    Os parâmetros diferenciam maiúsculas e minúsculas. Copie e cole os modelos deste guia na **URL final** (a página a que a pessoa chega ao clicar no anúncio) e confira se não há espaços sobrando.
+  </Accordion>
+  <Accordion title="Faça a conversão acontecer na URL final">
+    Os parâmetros só são registrados se a pessoa enviar o formulário na mesma página a que chegou pelo anúncio. Se ela clicar em um botão que a leva a outra página para preencher o formulário, eles se perdem. Use um pop-up ou uma seção com o formulário na própria página de destino.
+  </Accordion>
+  <Accordion title="Não adicione parâmetros UTM próprios">
+    Não modifique nem acrescente parâmetros aos modelos do Google Ads e da Meta. Isso pode causar dados incompletos ou que nada seja registrado.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  Para configurações avançadas de rastreamento e atribuição fora da Chateea, pode valer a pena ter o apoio de um especialista em publicidade digital.
+</Tip>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Configurar relatórios do Google Ads" icon="google" href="/pt/informes/configurar-informes-de-google-ads">
+    Conecte sua conta e adicione o modelo UTM.
+  </Card>
+  <Card title="Filtros de atribuição e UTM nos widgets" icon="filter" href="/pt/informes/filtros-de-atribucion-y-utm-en-widgets">
+    Use a atribuição nos seus painéis.
+  </Card>
+  <Card title="Fontes de tráfego na análise" icon="chart-column" href="/sitios/fuentes-de-trafico-en-analisis">
+    Como as visitas aos seus sites são classificadas.
+  </Card>
+  <Card title="Relatórios e atribuição" icon="chart-line" href="/pt/informes/introduccion">
+    Como ler seus números para decidir melhor.
+  </Card>
+</CardGroup>

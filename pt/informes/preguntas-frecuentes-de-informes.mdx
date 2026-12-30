@@ -1,0 +1,131 @@
+---
+title: "Perguntas frequentes sobre relatórios"
+description: "Por que os números não coincidem entre relatórios: ligações, fusos horários, receita, anúncios, SMTP e GA4."
+icon: "circle-question"
+---
+
+Quando dois relatórios mostram números diferentes para a mesma coisa, quase nunca é um erro: cada relatório mede com regras diferentes. Aqui estão as respostas para as dúvidas mais comuns sobre seus dados na Chateea, agrupadas por tema.
+
+## Relatório de ligações e relatório de usuários
+
+<AccordionGroup>
+  <Accordion title="Qual é a diferença?">
+    O [relatório de ligações](/pt/informes/informe-de-llamadas) conta as ligações pelo número de telefone. O [relatório de usuários](/pt/informes/informe-de-usuarios) conta pela pessoa da equipe.
+  </Accordion>
+  <Accordion title="Como os filtros mudam?">
+    No relatório de ligações, você filtra por número de telefone (que pode ter um nome, por exemplo "Max"). No relatório de usuários, filtra por usuário.
+  </Accordion>
+  <Accordion title="Por que os dados não coincidem?">
+    O relatório de usuários inclui as ligações feitas ou recebidas por Max e também as de todos os contatos atribuídos a Max. No relatório de ligações, uma ligação para um contato atribuído a Max pode ter sido atendida por outra pessoa. Por isso os números podem ser diferentes.
+  </Accordion>
+  <Accordion title="Como comparar os dois relatórios sem me confundir?">
+    Tenha em mente os filtros de cada um e o critério usado para contar as ligações. Compare sempre o mesmo período e defina antes qual pergunta quer responder: desempenho por número ou desempenho por pessoa.
+  </Accordion>
+  <Accordion title="Por que o número de ligações do Google Ads não coincide com o relatório de ligações?">
+    A Chateea não mostra a contagem de ligações da plataforma do Google Ads. Para rastrear na Chateea as ligações que vêm do Google Ads, configure um grupo de números de rastreamento e adicione o script no site que quer medir. Se você já fez isso e os dados não batem, verifique se o script está instalado corretamente em todas as páginas.
+  </Accordion>
+</AccordionGroup>
+
+## Dados diferentes entre usuários
+
+<AccordionGroup>
+  <Accordion title="Por que dois usuários veem dados diferentes?">
+    Uma causa frequente é o fuso horário. Se os usuários estão em fusos diferentes, os eventos são agrupados em dias diferentes e os totais de um mesmo período podem variar.
+  </Accordion>
+  <Accordion title="Como o fuso horário afeta?">
+    Eventos com horário, como ligações ou atividades, são registrados no horário local. Ao comparar usuários de fusos diferentes, um evento pode cair em um dia para um e em outro dia para o outro. Veja o [fuso horário do painel](/pt/informes/zona-horaria-del-panel).
+  </Accordion>
+</AccordionGroup>
+
+## Receita em relatórios e painéis
+
+<AccordionGroup>
+  <Accordion title="Por que a receita do relatório do Facebook não coincide com o Facebook?">
+    A receita, as vendas e os leads do relatório de anúncios do Facebook vêm das suas oportunidades na Chateea, não da plataforma de anúncios do Facebook. Para que sejam preenchidos corretamente, configure os fluxos de trabalho que enviam os eventos de lead à API de conversões do Facebook.
+  </Accordion>
+  <Accordion title="Como é calculada a receita do painel da sua conta?">
+    É a soma do valor monetário das oportunidades **ganhas**, não dos pagamentos recebidos. Essa métrica depende das oportunidades e não está ligada aos seus gateways de pagamento.
+  </Accordion>
+</AccordionGroup>
+
+## Rastreamento do Google Ads
+
+<AccordionGroup>
+  <Accordion title="Por que a contagem de leads está em zero?">
+    Um lead do Google Ads é um contato cuja primeira atribuição é "Busca paga", com `utm_source=adwords` e um `gclid`. Se faltar o modelo de rastreamento ou o script preventivo, os leads não são atribuídos. Isso também acontece se o nome real da campanha for diferente do salvo no contato ou se o nome passar de 250 caracteres.
+  </Accordion>
+  <Accordion title="Por que as vendas estão em zero?">
+    As vendas são os leads do Google Ads cuja oportunidade está marcada como **ganha**. Se a oportunidade mudou para outro status, ou se os leads estão em zero, as vendas também estarão. As vendas são sempre um subconjunto dos leads.
+  </Accordion>
+  <Accordion title="Por que as vendas de um período passado mudam?">
+    Se uma oportunidade foi marcada como ganha várias vezes ou mudou de status, a contagem é ajustada. Considera-se a data da última mudança para ganha, e uma oportunidade que deixa de estar ganha sai da contagem.
+  </Accordion>
+  <Accordion title="Por que as conversões do Google não funcionam?">
+    Geralmente falta o modelo de rastreamento ou o script preventivo, o que deixa os dados incompletos. Também podem falhar se os dados enviados ao Google Ads não coincidirem com os reais. Verifique se os dois scripts estão instalados e consulte [Ações de conversão offline no Google Ads](/pt/informes/acciones-de-conversion-offline-en-google-ads).
+  </Accordion>
+</AccordionGroup>
+
+## Relatório de anúncios do Facebook
+
+<AccordionGroup>
+  <Accordion title="Por que as vendas estão em zero?">
+    As vendas são os leads do Facebook cuja oportunidade está marcada como **ganha** e dependem diretamente da contagem de leads. Só aparecem se o fluxo de trabalho do evento de lead estiver bem configurado. Se a oportunidade mudar de ganha para outro status, ou se os leads estiverem em zero, as vendas serão zero.
+  </Accordion>
+  <Accordion title="Por que as vendas de um período passado mudam?">
+    Por causa das mudanças de status das oportunidades. Considera-se a data da última mudança para ganha, e uma oportunidade que deixa de estar ganha sai da contagem.
+  </Accordion>
+  <Accordion title="Os contatos se repetem em várias campanhas, conjuntos ou anúncios">
+    O relatório agrupa leads e vendas por nome de campanha, de conjunto de anúncios e de anúncio. Se dois tiverem o mesmo nome, o contato aparece nos dois. Use nomes únicos. Mais detalhes em [Solucionar problemas do relatório do Facebook](/pt/informes/solucionar-problemas-de-anuncios-de-facebook).
+  </Accordion>
+</AccordionGroup>
+
+## Estatísticas de e-mail enviado por SMTP
+
+<AccordionGroup>
+  <Accordion title="Quais eventos são registrados com seu próprio SMTP?">
+    Aberturas, cliques, respostas e bounces (devoluções).
+  </Accordion>
+  <Accordion title="Por que não aparecem entregues nem cancelamentos de inscrição?">
+    As integrações SMTP não informam todos os eventos do e-mail, então a Chateea recebe apenas aberturas, cliques, respostas e bounces.
+  </Accordion>
+  <Accordion title="Como os eventos que faltam são completados?">
+    A Chateea deduz alguns eventos a partir de outros. Por exemplo, se um e-mail foi aberto, presume-se que foi entregue e ele é somado aos entregues.
+  </Accordion>
+  <Accordion title="Por que abertos e entregues mostram o mesmo número?">
+    Por essa mesma dedução: cada abertura conta também como entrega, então as duas contagens podem coincidir.
+  </Accordion>
+</AccordionGroup>
+
+## Eventos do GA4 a partir de fluxos de trabalho
+
+<AccordionGroup>
+  <Accordion title="Posso enviar pares de parâmetro e valor com um evento do GA4?">
+    Por enquanto, não há uma forma direta de enviar nome e valor de parâmetros personalizados na ação do GA4 dos fluxos. Consulte [Enviar eventos ao Google Analytics 4](/pt/informes/enviar-eventos-a-google-analytics-4).
+  </Accordion>
+  <Accordion title="O que é o valor do evento no GA4?">
+    Um número que você atribui ao evento para indicar sua importância ou valor monetário. Serve para medir o impacto de cada interação nos seus objetivos.
+  </Accordion>
+</AccordionGroup>
+
+## Geral
+
+<AccordionGroup>
+  <Accordion title="Por que um usuário não vê dados nos widgets do painel?">
+    Verifique três coisas:
+
+    - **Permissões:** a função do usuário precisa ter as permissões do módulo ativadas. Por exemplo, para ver widgets de contatos, ele precisa da permissão de contatos. Consulte [permissões de painéis](/pt/informes/permisos-de-paneles).
+    - **Apenas dados atribuídos:** se a opção de ver só o que é atribuído estiver ativa, o usuário verá apenas os dados ligados a ele. Consulte [dados atribuídos nos painéis](/pt/informes/datos-asignados-en-paneles).
+    - **Período:** se comparar o painel com outra página, como Contatos, use o mesmo período nas duas.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Relatórios e atribuição" icon="chart-line" href="/pt/informes/introduccion">
+    Como ler seus números sem se enganar.
+  </Card>
+  <Card title="Termos do relatório do Facebook" icon="book" href="/pt/informes/terminos-de-informes-de-anuncios-de-facebook">
+    O que significa cada métrica.
+  </Card>
+</CardGroup>

@@ -1,0 +1,123 @@
+---
+title: "Tempo de espera no contador recorrente"
+description: "Adicione uma pausa entre ciclos de um contador recorrente para vendas de toda sexta, webinars semanais ou lançamentos mensais."
+icon: "pause"
+---
+
+O tempo de espera personalizado faz um contador recorrente pausar por um período definido depois de chegar a `00 : 00 : 00` e então começar o próximo ciclo sozinho. Com isso você monta uma "venda de toda sexta", uma contagem regressiva para o webinar semanal ou um lançamento mensal sem reconstruir o contador toda vez.
+
+## Vantagens
+
+- **Promoções recorrentes automáticas:** vendas de toda sexta, desafios semanais ou lançamentos mensais.
+- **Webinars sempre ativos:** a contagem regressiva aponta para a próxima sessão toda semana.
+- **Controle de visibilidade:** você pode ocultar o contador nos seus funis fora do horário da oferta.
+- **Um único contador:** você o reutiliza em e-mails e funis sem cloná-lo.
+- **Lógica coerente:** e-mails e páginas compartilham o mesmo comportamento no zero e os mesmos redirecionamentos.
+
+## Como configurar a espera em um contador recorrente
+
+<Steps>
+<Step title="Crie um contador">
+Vá em **Marketing → Contadores regressivos** e clique em **Novo**.
+</Step>
+<Step title="Escolha um modelo">
+Selecione um design e clique em **Continuar com este modelo**.
+</Step>
+<Step title="Configure o ciclo">
+Selecione **Recorrente** como tipo de contador e defina o início e o fim de cada ciclo.
+</Step>
+<Step title="Informe as repetições">
+Em **Repetições** (Loop Events), digite quantas vezes o ciclo vai se repetir no total.
+</Step>
+<Step title="Defina o tempo de espera">
+Estabeleça a duração da pausa, por exemplo 5 dias e 12 horas.
+</Step>
+<Step title="Decida se ele fica oculto durante a espera (opcional)">
+Ative **Ocultar o contador durante a espera** se quiser que ele desapareça dos seus funis enquanto durar a pausa. Essa opção só afeta funis e sites: em e-mails ele sempre aparece zerado.
+</Step>
+<Step title="Escolha a página de expirado">
+Selecione a URL para onde as pessoas vão se clicarem no contador ou recarregarem o funil durante a espera.
+</Step>
+<Step title="Salve e insira">
+Salve o contador e insira nos seus funis, e-mails ou ambos.
+</Step>
+</Steps>
+
+## Ciclo de vida do contador
+
+O contador repete esta sequência automaticamente:
+
+```text
+Ciclo ativo
+   │ chega a 00:00:00
+   ▼
+Espera (duração personalizada)
+   │ reinicia sozinho
+   ▼
+Próximo ciclo ativo → ... (se repete)
+```
+
+| Estado | Em e-mails | Em funis e sites |
+| --- | --- | --- |
+| **Ativo** | Contagem regressiva em andamento | Contagem regressiva em andamento |
+| **Espera** | Mostra `00 : 00 : 00`; ao clicar, vai para a página de expirado | Fica oculto ou aparece zerado, conforme seu ajuste. Se a página for recarregada durante a espera, redireciona para a página de expirado |
+| **Reinício** | Um novo ciclo começa automaticamente | Um novo ciclo começa automaticamente |
+
+## Exemplos prontos para usar
+
+| Cenário | Início → fim | Espera | Resultado |
+| --- | --- | --- | --- |
+| Venda de toda sexta | Sexta 00:00 → sexta 23:59 | 6 dias e 1 minuto | É reativada na sexta seguinte à meia-noite |
+| Webinar semanal | Segunda 09:00 → quinta 17:00 | 3 dias e 16 horas | A contagem volta toda segunda de manhã |
+| Lançamento mensal | Dia 1, 00:00 → dia 3, 23:59 | 27 dias | Roda nos três primeiros dias de cada mês |
+
+## Comportamentos que você precisa conhecer
+
+- **Em e-mails, o estado zerado não tem estilo:** aparece `00 : 00 : 00` com a fonte e a cor padrão. Seus estilos personalizados não são aplicados durante a espera.
+- **Ocultar o contador só afeta funis e sites.** Em e-mails ele sempre aparece zerado.
+- **Sem redirecionamento automático na mesma visita:** se alguém está na página quando o contador passa de ativo para espera, continua nela até recarregar.
+- **Limites da espera:** mínimo de 1 minuto e máximo de 365 dias.
+- **Evento de expiração:** no momento em que a espera começa, é registrado um evento de contador expirado. Você pode usá-lo para disparar automações posteriores à promoção.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="A espera funciona se houver mudança de horário de verão?">
+Sim. O contador guarda durações, não datas fixas, e recalcula as diferenças quando o horário muda.
+</Accordion>
+<Accordion title="O que acontece se eu mudar o tempo de espera depois?">
+A nova duração é aplicada na próxima vez que o contador entrar em espera. O ciclo atual não é afetado.
+</Accordion>
+<Accordion title="Posso estilizar o estado zerado nos e-mails?">
+Por enquanto não. Ele usa a fonte e a cor padrão para garantir que apareça corretamente em todos os clientes de e-mail.
+</Accordion>
+<Accordion title="Se eu não ocultar o contador, ele redireciona mesmo assim ao recarregar o funil?">
+Sim. Recarregar a página durante a espera sempre redireciona para a página de expirado, esteja o contador visível ou não.
+</Accordion>
+<Accordion title="Quantos ciclos um contador pode fazer?">
+Os que você definir no campo de repetições. Os ciclos continuam até completar esse número ou até você arquivar ou excluir o contador.
+</Accordion>
+<Accordion title="Os contatos vão ver horários diferentes se o e-mail guardar a imagem em cache?">
+O contador do e-mail é gerado com dados atualizados cada vez que é aberto. Mesmo assim, alguns clientes de e-mail guardam imagens em cache; teste o envio antes de lançar.
+</Accordion>
+<Accordion title="Posso colocar espera em um contador que não seja recorrente?">
+Não. O tempo de espera é exclusivo do tipo recorrente.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Criar um contador recorrente" icon="rotate" href="/pt/marketing/crear-temporizador-recurrente">
+Configure ciclos e repetições.
+</Card>
+<Card title="Contador em e-mails" icon="envelope" href="/pt/marketing/temporizador-en-correos">
+Adicione urgência às suas campanhas de e-mail.
+</Card>
+<Card title="Contador em funis e sites" icon="globe" href="/pt/marketing/temporizador-en-embudos-y-sitios">
+Mostre a contagem regressiva nas suas páginas.
+</Card>
+<Card title="Sincronizar e-mails e funis" icon="arrows-rotate" href="/pt/marketing/sincronizar-temporizador-en-correos-y-embudos">
+O mesmo prazo do e-mail à página.
+</Card>
+</CardGroup>

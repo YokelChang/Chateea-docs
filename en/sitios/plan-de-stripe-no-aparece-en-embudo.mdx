@@ -1,0 +1,135 @@
+---
+title: "My Stripe plan doesn't show up in the funnel products"
+description: "Which Stripe prices you can import, how to use them in your funnels, what to check if a plan is missing, and why you see (null)."
+icon: "credit-card"
+---
+
+A plan or price that exists in Stripe doesn't show up automatically in your funnels. To sell it on an order form, you first have to import it into your Chateea account as a product. If you don't see it, most likely it hasn't been imported yet, it's in test mode, it was already imported, or it doesn't meet the requirements.
+
+This guide explains which Stripe prices can be imported, how to do it, what to check when a plan doesn't show up, and why you sometimes see "(null)" next to the product name.
+
+## Requirements for importing a Stripe price
+
+The **Import from Stripe** option is for recurring prices (subscriptions). Make sure your price meets all of these:
+
+| Requirement | What it means |
+| --- | --- |
+| **Recurring price** | The price must be a subscription price, with recurring billing. |
+| **Live mode** | The price must exist in Stripe's Live mode. Test mode prices can't be imported. |
+| **Not metered** | Usage-based (metered) recurring prices can't be imported. |
+| **Not imported before** | A price you already imported no longer appears in the **Import from Stripe** list. |
+| **Connected Stripe account** | Your Chateea account must be connected to the same Stripe account where the price is. |
+
+<Note>
+Stripe one-time prices aren't imported with this option. Create the one-time product or price directly in Chateea, under **Payments → Products**.
+</Note>
+
+## Import a Stripe plan and use it in a funnel
+
+<Steps>
+<Step title="Open your products">
+In the side menu, go to **Payments → Products**.
+</Step>
+<Step title="Import from Stripe">
+Click **Import from Stripe**.
+</Step>
+<Step title="Find the product">
+Search for the Stripe product and review the available recurring prices.
+</Step>
+<Step title="Select and import">
+Select the product and price you want to import and complete the import.
+</Step>
+<Step title="Confirm it was imported">
+Check that the product appears under **Payments → Products**.
+</Step>
+<Step title="Add it to the funnel">
+Go to **Sites → Funnels**, open the funnel and the step that has the order form. In the **Products** tab, add the imported product and its recurring price.
+</Step>
+<Step title="Test and publish">
+Test the payment in preview and, when everything works, publish the funnel.
+</Step>
+</Steps>
+
+## Troubleshooting
+
+First figure out where the plan is missing: not showing up in the import list is different from not showing up in the funnel after you import it.
+
+| Problem | What to check |
+| --- | --- |
+| **The price was already imported** | Imported prices disappear from the **Import from Stripe** list. Look for it under **Payments → Products** before assuming the import failed. |
+| **The price is in test mode** | The import needs a price in live mode. Create or use the price in Stripe's Live mode. |
+| **The price is one-time** | It isn't imported with this option. Create the one-time product directly in Chateea. |
+| **The price is usage-based** | Metered prices aren't supported by the import. |
+| **A different Stripe account** | Check under **Payments → Integrations** which Stripe account is connected and confirm it's the same one where you created the price. |
+| **You changed the price in Stripe** | Changes made in Stripe don't update the product in Chateea. Import the new price as a new price or product. |
+| **The product is under Products but not in the funnel** | Confirm you added it in the **Products** tab of the same funnel step that has the form. |
+
+## The plan shows up as "(null)" in the drop-down
+
+Sometimes, in the Stripe plan drop-down of a funnel step, the product appears with the text **(null)** before its name, for example `(null) Monthly membership`.
+
+**It's not an error** and it doesn't affect billing: the plan works normally. It only means the price has no internal description in Stripe, so there's no text to show in that spot.
+
+If you want a clear name to show:
+
+<Steps>
+<Step title="Open the product in Stripe">
+In your Stripe dashboard, go to **Product catalog** and open the product.
+</Step>
+<Step title="Edit the price">
+In the pricing section, open the recurring price you use in the funnel and edit it.
+</Step>
+<Step title="Add a description to the price">
+Fill in the price description (Price description), for example "Monthly" or "Annual with discount", and save.
+</Step>
+<Step title="Go back to the funnel">
+Reload the funnel editor and check the drop-down. If you still see "(null)", select the plan again or import it again as explained above.
+</Step>
+</Steps>
+
+<Tip>
+Quick diagnosis: if you see the product under **Payments → Products** but not in the funnel, the problem is in the funnel setup. If you don't see the price in **Import from Stripe**, check whether it's recurring, whether it's in live mode, whether it was already imported, and which Stripe account is connected.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Why do I see the product in Stripe but not in my funnel?">
+Because you first have to import the recurring price into your Chateea account. Check **Payments → Products** before setting up the funnel.
+</Accordion>
+<Accordion title="Why can't I find my price in Import from Stripe?">
+Make sure it's recurring, in live mode, not usage-based, and not already imported. Also check that your account is connected to the right Stripe account.
+</Accordion>
+<Accordion title="Can I import a one-time price?">
+Not with this option. Create one-time products or prices directly in Chateea.
+</Accordion>
+<Accordion title="Can I import a usage-based price?">
+No. Metered recurring prices aren't supported by the Stripe import.
+</Accordion>
+<Accordion title="I changed the price in Stripe. Does it update on its own in Chateea?">
+No. Changes in Stripe don't sync with the price you already imported. Import the new price.
+</Accordion>
+<Accordion title="Why does my plan show up as (null)?">
+Because the price has no description in Stripe. It's only visual and doesn't affect payment. Add a description to the price in Stripe if you want a clear name to show.
+</Accordion>
+<Accordion title="Why did a price disappear from the import list?">
+Because you already imported it. You'll find it under **Payments → Products**.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Connect Stripe" icon="credit-card" href="/en/primeros-pasos/conecta-stripe">
+Connect your Stripe account to Chateea.
+</Card>
+<Card title="Create and sell products" icon="box" href="/en/primeros-pasos/crea-y-vende-productos">
+Create products and prices in Chateea.
+</Card>
+<Card title="Two-step order form" icon="cart-shopping" href="/en/sitios/formulario-de-pedido-en-dos-pasos">
+Sell your products from a funnel.
+</Card>
+<Card title="Stripe payment integration" icon="credit-card" href="/en/pagos/integracion-stripe">
+How Stripe works with Chateea.
+</Card>
+</CardGroup>

@@ -1,0 +1,101 @@
+---
+title: "One-click upsell after buying through a form"
+description: "Offer an extra product after the purchase and charge it with one click by reusing the customer's payment."
+icon: "arrow-up-right-dots"
+---
+
+The one-click upsell lets you offer an additional product right after the customer buys through a form. Since the system reuses the payment method from the first purchase, the customer accepts the offer with a single click, without re-entering their payment or personal details.
+
+It's ideal for raising the average order value at the moment the buyer is most willing: they've just decided to buy from you.
+
+<Info>
+  The one-click upsell only works in **V2 funnels** with the native **Form** element. It isn't available in V1 funnels or on websites.
+</Info>
+
+## Benefits
+
+- **Higher-value orders:** you offer a relevant add-on at the best moment.
+- **Frictionless purchase:** the customer doesn't re-enter payment or personal details.
+- **Works with several product types:** regular products and additional products (order bump).
+- **Several gateways:** works with Stripe, Authorize.net, NMI, PayPal, Square, and approved App Marketplace providers compatible with V2 funnels.
+- **Reusable forms:** the same native form works in several funnels.
+- **Easy to automate:** each purchase, the main one and the upsell, fires the **Order submitted** trigger.
+
+## The pieces of the flow
+
+| Piece | Function |
+| --- | --- |
+| **Sell Products element** (in the form) | Charges the main purchase and saves the payment method reused in the upsell. Supports price, image, variants, taxes, and inventory |
+| **Upsell button** (on the next funnel step) | With the one-click upsell action, charges the chosen product using the first purchase's payment |
+| **Order summary or confirmation** (on the final page) | Shows the customer the main product and the upsells they accepted |
+
+## How to set it up
+
+<Steps>
+  <Step title="Prepare the form with Sell Products">
+    Open or create the form under **Sites → Forms**. From the payments section, drag in the **Sell Products** element. In its panel, click **Add product**, choose an existing product or create a new one, specify whether it's a main product or an additional product, and decide what to show (description, image, or quantity). Click **Save**.
+  </Step>
+  <Step title="Add the form to a V2 funnel">
+    In the funnel builder, open the elements panel and add the **Form** element. Select the form you just set up.
+  </Step>
+  <Step title="Send the customer to the upsell step">
+    In the Form element settings, under on-submit actions, choose **Go to next step**. That way, after completing the purchase, the customer goes straight to the upsell page.
+  </Step>
+  <Step title="Check the funnel products">
+    In the **Products** tab of the funnel step, verify that the correct products from the main purchase appear.
+  </Step>
+  <Step title="Set up the upsell button">
+    On the upsell page, add a **Button**. In its action, choose the **one-click upsell or downsell** option and select the product you want to offer.
+  </Step>
+  <Step title="Add the order confirmation">
+    On the funnel's final page, add the **Order confirmation** component from the order elements. It shows a summary of everything purchased, including accepted upsells.
+  </Step>
+</Steps>
+
+## Best practices
+
+- Keep all upsell steps on the **same domain** to avoid third-party cookie problems.
+- Avoid long **waits** in **Order submitted** workflows if you rely on upsells.
+- If the upsell product tracks inventory, make sure you have stock: without it, the charge can't be made.
+- Offer something that complements the purchase and costs less than the main product.
+
+<Tip>
+  To send a different message to someone who accepts the upsell, use the **Order submitted** trigger with a **product filter** pointing to the upsell product.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I offer more than one upsell?">
+    Yes. Each step supports one upsell product, but you can chain several funnel steps to create a sequence of offers.
+  </Accordion>
+  <Accordion title="Does it work in V1 funnels or on websites?">
+    No. Only in V2 funnels with the native Form element.
+  </Accordion>
+  <Accordion title="How is it different from an order bump?">
+    The order bump appears on the same form, before paying. The upsell appears after the purchase, on the next funnel step.
+  </Accordion>
+  <Accordion title="Will the customer see two charges?">
+    Yes, they'll see two charges, but both are in the same order record and on a unified receipt.
+  </Accordion>
+  <Accordion title="Can I trigger automations only when they buy the upsell?">
+    Yes. Use the **Order submitted** trigger with a product filter.
+  </Accordion>
+  <Accordion title="Can the customer change the upsell quantity?">
+    No. The upsell button always sells exactly one unit.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Order bumps in forms" icon="cart-plus" href="/en/sitios/order-bumps-en-formularios">
+    Additional offers inside the payment form itself.
+  </Card>
+  <Card title="Add products to funnels and sites" icon="box" href="/en/sitios/agregar-productos-a-embudos-y-sitios">
+    Create products and assign them to your funnel steps.
+  </Card>
+  <Card title="Order submitted trigger" icon="bolt" href="/en/automatizaciones/disparador-pedido-enviado">
+    Automate follow-up on every purchase.
+  </Card>
+</CardGroup>
