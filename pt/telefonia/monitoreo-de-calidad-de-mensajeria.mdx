@@ -12,6 +12,10 @@ O sistema telefônico da Chateea monitora a qualidade dos seus envios de SMS par
 
 Este artigo trata apenas do monitoramento de qualidade (taxa de cancelamentos e erros 30007). As regras de consentimento, linguagem de cancelamento, identificação do remetente e limites diários estão na **Política de mensagens** do sistema telefônico da Chateea.
 
+<Note>
+  Estas regras estão sendo ativadas aos poucos e somente em algumas contas. Se a sua ainda não as tem, valem as da [Política de mensagens](/pt/telefonia/politica-de-mensajeria): restrição temporária com cerca de 3 % de cancelamentos ou 10 % de erros de entrega, até as 00:00 UTC.
+</Note>
+
 ## Por que a qualidade é monitorada
 
 Quem decide se seus SMS chegam são as operadoras móveis, não a Chateea. Quando muitas pessoas respondem STOP ou muitas mensagens são marcadas como spam, as operadoras começam a limitar seus números ou os bloqueiam permanentemente. Esses bloqueios são difíceis de reverter.
@@ -42,25 +46,24 @@ Os limites dependem de há quanto tempo sua conta envia SMS. Um remetente novo n
 | Nova, taxa de erro 30007 | 10 % | 50 % |
 | Estabelecida, taxa de cancelamentos | 4 % | 6 % |
 | Estabelecida, taxa de erro 30007 | 15 % | 25 % |
+| Estabelecida em monitoramento (72 horas), taxa de cancelamentos | 4 % | 10 % |
+| Estabelecida em monitoramento (72 horas), taxa de erro 30007 | 15 % | 40 % |
 
 Cada métrica é avaliada separadamente: qualquer uma das duas pode provocar um aviso ou uma restrição. Sua conta passa de Nova para Estabelecida automaticamente, você não precisa configurar nada.
 
 ## Como as medidas se agravam
 
-A primeira restrição é curta. Se os problemas se repetem, as pausas ficam mais longas e, no fim, é necessária uma análise manual da equipe de suporte.
+A primeira restrição é curta. Se você passar do limite de novo durante o monitoramento que vem depois, a pausa fica mais longa, e taxas excepcionalmente altas ou uma filtragem intensa podem levar a uma análise manual da equipe de suporte.
 
 | Etapa | Efeito nos envios | Como termina |
 | --- | --- | --- |
 | Aviso | Nenhum. Tudo continua sendo enviado e você recebe um e-mail. | Desaparece sozinho quando suas taxas baixam |
-| Primeira restrição | SMS em massa, de fluxos de trabalho e de campanhas são pausados | Em **12 horas**, ou antes se o suporte liberar |
-| Restrição seguinte | SMS em massa, de fluxos de trabalho e de campanhas são pausados | Em **24 horas**, ou antes se o suporte liberar |
-| Problemas repetidos | SMS em massa, de fluxos de trabalho e de campanhas são pausados | Somente com uma **análise do suporte**. Não expira sozinha. |
+| Primeira restrição, conta Nova | SMS em massa, de fluxos de trabalho e de campanhas são pausados | Em **12 horas**, ou antes se o suporte liberar. Não há monitoramento depois. |
+| Primeira restrição, conta Estabelecida | SMS em massa, de fluxos de trabalho e de campanhas são pausados | Em **12 horas**, ou antes se o suporte liberar. Depois vêm 72 horas de monitoramento. |
+| Reincidência durante o monitoramento | SMS em massa, de fluxos de trabalho e de campanhas são pausados | Em **24 horas**, ou antes se o suporte liberar. Depois, mais 72 horas de monitoramento. |
+| Análise do suporte | SMS em massa, de fluxos de trabalho e de campanhas são pausados | Somente quando o suporte a encerra. Não expira sozinha. |
 
-Quando uma restrição é liberada, suas taxas são acompanhadas mais de perto por **72 horas**. Se continuarem saudáveis, nada mais acontece. Se voltarem a subir nesse período, a próxima restrição é aplicada imediatamente. Por isso, convém corrigir a causa antes de retomar os envios em massa.
-
-<Warning>
-  Se sua conta tem menos de 7 dias de histórico de envio, ela **não** se recupera sozinha depois da primeira restrição. Você terá que pedir uma análise do suporte para restabelecer os envios em massa e automáticos.
-</Warning>
+Nas contas Estabelecidas, quando uma restrição termina, suas taxas são acompanhadas mais de perto por **72 horas**. Se continuarem saudáveis, nada mais acontece. Se você atingir um limite de monitoramento nesse período, é aplicada uma restrição de 24 horas. Por isso, convém corrigir a causa antes de retomar os envios em massa.
 
 ## O que continua funcionando durante uma restrição
 
@@ -84,7 +87,7 @@ Antes de tudo, corrija o que causou a restrição: pause os fluxos de trabalho o
     Se precisar retomar antes de uma restrição de 12 ou 24 horas expirar, escreva para o suporte da Chateea em **soporte@mail.chateea.com**. Lembre-se de que a liberação restabelece os envios, mas **não zera suas taxas**: se as mesmas mensagens saírem de novo, a próxima restrição virá rápido. Não é possível fazer isso enquanto houver uma análise manual aberta.
   </Step>
   <Step title="Solicite uma análise manual">
-    É obrigatória quando uma conta Nova não se recupera após a primeira restrição ou quando os problemas se repetem em uma conta Estabelecida. Ela também é aberta automaticamente se a taxa de cancelamentos chegar a **12 %** ou mais, ou a de erro 30007 a **45 %** ou mais.
+    Se sua taxa de cancelamentos for excepcionalmente alta ou as operadoras filtrarem muitas das suas mensagens, sua conta pode passar para análise manual. Nesse caso, a restrição não expira sozinha.
 
     Acesse **Configurações → Sistema telefônico → Números de telefone** e envie o formulário **Análise de qualidade de mensagens** (Messaging Quality Review). O formulário cria a solicitação de suporte para você. Só pode haver uma análise aberta por vez.
   </Step>
@@ -138,7 +141,7 @@ Os três e-mails chegam aos administradores da sua conta. Garanta que esses ende
     Sim. As mensagens individuais nas **Conversas** sempre funcionam, assim como a mensagem por chamada perdida e o RCS. Só ficam pausados as ações em massa, os SMS de fluxos de trabalho e as campanhas.
   </Accordion>
   <Accordion title="Quanto tempo dura uma restrição?">
-    A primeira dura **12 horas** e a seguinte, **24 horas**. Uma restrição por análise do suporte não tem duração fixa: dura até o suporte encerrá-la.
+    A primeira dura **12 horas**. Se você reincidir durante as 72 horas de monitoramento, dura **24 horas**. Uma restrição por análise do suporte não tem duração fixa: dura até o suporte encerrá-la.
   </Accordion>
   <Accordion title="Há um volume mínimo para que ela se aplique?">
     Sim. Sua conta precisa ter enviado pelo menos **500 SMS** na janela móvel de 7 dias. Abaixo desse volume, as taxas não são avaliadas.
@@ -150,7 +153,7 @@ Os três e-mails chegam aos administradores da sua conta. Garanta que esses ende
     Não necessariamente. A liberação restabelece os envios, mas não zera suas taxas. Se a mesma campanha voltar sem mudanças, a taxa continua alta e vem outra restrição, mais longa. Corrija a causa primeiro.
   </Accordion>
   <Accordion title="A que taxas preciso voltar?">
-    Um **aviso** desaparece quando a taxa de cancelamentos fica abaixo de **4 %** e a de erro 30007 abaixo de **15 %**. Uma **restrição** é liberada quando os cancelamentos ficam abaixo de **10 %** e o erro 30007 abaixo de **40 %**. Mire bem abaixo disso: são tetos, não metas saudáveis.
+    Para não receber avisos, mantenha os cancelamentos abaixo de **4 %** e o erro 30007 abaixo de **15 %** (3 % e 10 % se sua conta for Nova). Durante as 72 horas de monitoramento, chegar a **10 %** de cancelamentos ou a **40 %** de erro 30007 ativa uma restrição de 24 horas. Mire bem abaixo disso: são tetos, não metas saudáveis.
   </Accordion>
   <Accordion title="As mensagens RCS são afetadas?">
     Não. O RCS fica fora dos cálculos e das restrições e continua sendo enviado durante uma pausa.

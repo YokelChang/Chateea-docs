@@ -12,6 +12,10 @@ The Chateea phone system monitors the quality of your SMS sends to protect your 
 
 This article covers only quality monitoring (opt-out rate and 30007 errors). The rules on consent, opt-out language, sender identification, and daily limits are in the **Messaging policy** of the Chateea phone system.
 
+<Note>
+  These rules are being rolled out gradually and only to some accounts. If yours doesn't have them yet, the ones in the [Messaging policy](/en/telefonia/politica-de-mensajeria) apply: a temporary restriction at around 3% opt-outs or 10% delivery errors, until 00:00 UTC.
+</Note>
+
 ## Why quality is monitored
 
 Mobile carriers, not Chateea, decide whether your SMS messages arrive. When many people reply STOP or many messages are flagged as spam, carriers start limiting your numbers or block them permanently. Those blocks are hard to reverse.
@@ -42,25 +46,24 @@ The thresholds depend on how long your account has been sending SMS. A new sende
 | New, error 30007 rate | 10% | 50% |
 | Established, opt-out rate | 4% | 6% |
 | Established, error 30007 rate | 15% | 25% |
+| Established under monitoring (72 hours), opt-out rate | 4% | 10% |
+| Established under monitoring (72 hours), error 30007 rate | 15% | 40% |
 
 Each metric is evaluated separately: either one can trigger a warning or a restriction. Your account moves from New to Established automatically; you don't need to set anything up.
 
 ## How measures escalate
 
-The first restriction is short. If problems repeat, the pauses get longer and eventually a manual review by the support team is required.
+The first restriction is short. If you go over again during the monitoring period that follows, the pause gets longer, and exceptionally high rates or heavy filtering can lead to a manual review by the support team.
 
 | Stage | Effect on sending | How it ends |
 | --- | --- | --- |
 | Warning | None. Everything keeps sending and you receive an email. | It disappears on its own when your rates drop |
-| First restriction | Bulk, workflow, and campaign SMS are paused | After **12 hours**, or sooner if support lifts it |
-| Next restriction | Bulk, workflow, and campaign SMS are paused | After **24 hours**, or sooner if support lifts it |
-| Repeated problems | Bulk, workflow, and campaign SMS are paused | Only with a **support review**. It doesn't expire on its own. |
+| First restriction, New account | Bulk, workflow, and campaign SMS are paused | After **12 hours**, or sooner if support lifts it. There's no monitoring afterward. |
+| First restriction, Established account | Bulk, workflow, and campaign SMS are paused | After **12 hours**, or sooner if support lifts it. A 72-hour monitoring period follows. |
+| Repeat during monitoring | Bulk, workflow, and campaign SMS are paused | After **24 hours**, or sooner if support lifts it. Then another 72 hours of monitoring. |
+| Support review | Bulk, workflow, and campaign SMS are paused | Only when support closes it. It doesn't expire on its own. |
 
-When a restriction is lifted, your rates are watched more closely for **72 hours**. If they stay healthy, nothing else happens. If they rise again during that period, the next restriction applies immediately. That's why you should fix the cause before resuming bulk sends.
-
-<Warning>
-  If your account has less than 7 days of sending history, it does **not** recover on its own after its first restriction. You'll need to request a support review to restore bulk and automated sending.
-</Warning>
+For Established accounts, when a restriction ends your rates are watched more closely for **72 hours**. If they stay healthy, nothing else happens. If you reach a monitoring threshold during that period, a 24-hour restriction applies. That's why you should fix the cause before resuming bulk sends.
 
 ## What keeps working during a restriction
 
@@ -84,7 +87,7 @@ First of all, fix what caused the restriction: pause the workflows or campaigns 
     If you need to resume before a 12-hour or 24-hour restriction expires, write to Chateea support at **soporte@mail.chateea.com**. Keep in mind that lifting it restores sending but **doesn't reset your rates**: if the same messages go out again, the next restriction will come quickly. This isn't possible while a manual review is open.
   </Step>
   <Step title="Request a manual review">
-    It's required when a New account doesn't recover after its first restriction or when problems repeat on an Established account. It also opens automatically if the opt-out rate reaches **12%** or more, or the error 30007 rate reaches **45%** or more.
+    If your opt-out rate is exceptionally high or carriers are filtering many of your messages, your account can be moved to manual review. In that case, the restriction doesn't expire on its own.
 
     Go to **Settings → Phone System → Phone Numbers** and submit the **Messaging Quality Review** form. The form creates the support request for you. Only one review can be open at a time.
   </Step>
@@ -138,7 +141,7 @@ All three emails go to your account administrators. Make sure those addresses ar
     Yes. One-on-one messages in **Conversations** always work, as do the missed call message and RCS. Only bulk actions, workflow SMS, and campaigns are paused.
   </Accordion>
   <Accordion title="How long does a restriction last?">
-    The first one lasts **12 hours** and the next one **24 hours**. A support review restriction has no fixed duration: it lasts until support closes it.
+    The first one lasts **12 hours**. If you repeat during the 72-hour monitoring period, it lasts **24 hours**. A support review restriction has no fixed duration: it lasts until support closes it.
   </Accordion>
   <Accordion title="Is there a minimum volume for it to apply?">
     Yes. Your account must have sent at least **500 SMS** in the rolling 7-day window. Below that volume, rates aren't evaluated.
@@ -150,7 +153,7 @@ All three emails go to your account administrators. Make sure those addresses ar
     Not necessarily. Lifting it restores sending but doesn't reset your rates. If the same campaign resumes without changes, the rate stays high and another, longer restriction arrives. Fix the cause first.
   </Accordion>
   <Accordion title="What rates do I need to get back to?">
-    A **warning** disappears when the opt-out rate drops below **4%** and the error 30007 rate below **15%**. A **restriction** clears when opt-outs drop below **10%** and error 30007 below **40%**. Aim well below: these are ceilings, not healthy targets.
+    To avoid warnings, keep opt-outs below **4%** and error 30007 below **15%** (3% and 10% if your account is New). During the 72-hour monitoring period, reaching **10%** opt-outs or **40%** error 30007 triggers a 24-hour restriction. Aim well below: these are ceilings, not healthy targets.
   </Accordion>
   <Accordion title="Are RCS messages affected?">
     No. RCS is excluded from the calculations and restrictions, and keeps sending during a pause.

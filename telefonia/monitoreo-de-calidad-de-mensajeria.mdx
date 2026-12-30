@@ -12,6 +12,10 @@ El sistema telefónico de Chateea vigila la calidad de tus envíos de SMS para p
 
 Este artículo trata solo del monitoreo de calidad (tasa de bajas y errores 30007). Las reglas de consentimiento, lenguaje de baja, identificación del remitente y límites diarios están en la **Política de mensajería** del sistema telefónico de Chateea.
 
+<Note>
+  Estas reglas se están activando poco a poco y solo en algunas cuentas. Si la tuya todavía no las tiene, se aplican las de la [Política de mensajería](/telefonia/politica-de-mensajeria): restricción temporal con alrededor de un 3 % de bajas o un 10 % de errores de entrega, hasta las 00:00 UTC.
+</Note>
+
 ## Por qué se monitorea la calidad
 
 Quien decide si tus SMS llegan son los operadores móviles, no Chateea. Cuando muchas personas responden STOP o muchos mensajes se marcan como spam, los operadores empiezan a limitar tus números o los bloquean de forma permanente. Esos bloqueos son difíciles de revertir.
@@ -42,25 +46,24 @@ Los umbrales dependen de cuánto tiempo lleva tu cuenta enviando SMS. Un remiten
 | Nueva, tasa de error 30007 | 10 % | 50 % |
 | Establecida, tasa de bajas | 4 % | 6 % |
 | Establecida, tasa de error 30007 | 15 % | 25 % |
+| Establecida en vigilancia (72 horas), tasa de bajas | 4 % | 10 % |
+| Establecida en vigilancia (72 horas), tasa de error 30007 | 15 % | 40 % |
 
 Cada métrica se evalúa por separado: cualquiera de las dos puede provocar un aviso o una restricción. Tu cuenta pasa de Nueva a Establecida de forma automática, no tienes que configurar nada.
 
 ## Cómo escalan las medidas
 
-La primera restricción es corta. Si los problemas se repiten, las pausas se alargan y al final hace falta una revisión manual del equipo de soporte.
+La primera restricción es corta. Si vuelves a pasarte durante la vigilancia posterior, la pausa se alarga, y las tasas excepcionalmente altas o un filtrado importante pueden llevar a una revisión manual del equipo de soporte.
 
 | Etapa | Efecto en los envíos | Cómo termina |
 | --- | --- | --- |
 | Aviso | Ninguno. Todo sigue enviándose y recibes un correo. | Desaparece solo cuando tus tasas bajan |
-| Primera restricción | Se pausan los SMS masivos, de flujos de trabajo y de campañas | A las **12 horas**, o antes si soporte la levanta |
-| Siguiente restricción | Se pausan los SMS masivos, de flujos de trabajo y de campañas | A las **24 horas**, o antes si soporte la levanta |
-| Problemas repetidos | Se pausan los SMS masivos, de flujos de trabajo y de campañas | Solo con una **revisión de soporte**. No caduca sola. |
+| Primera restricción, cuenta Nueva | Se pausan los SMS masivos, de flujos de trabajo y de campañas | A las **12 horas**, o antes si soporte la levanta. No hay vigilancia posterior. |
+| Primera restricción, cuenta Establecida | Se pausan los SMS masivos, de flujos de trabajo y de campañas | A las **12 horas**, o antes si soporte la levanta. Después vienen 72 horas de vigilancia. |
+| Reincidencia durante la vigilancia | Se pausan los SMS masivos, de flujos de trabajo y de campañas | A las **24 horas**, o antes si soporte la levanta. Después, otras 72 horas de vigilancia. |
+| Revisión de soporte | Se pausan los SMS masivos, de flujos de trabajo y de campañas | Solo cuando soporte la cierra. No caduca sola. |
 
-Cuando se levanta una restricción, tus tasas se vigilan más de cerca durante **72 horas**. Si se mantienen sanas, no pasa nada más. Si vuelven a subir en ese periodo, la siguiente restricción se aplica de inmediato. Por eso conviene corregir la causa antes de reanudar los envíos masivos.
-
-<Warning>
-  Si tu cuenta tiene menos de 7 días de historial de envío, **no** se recupera sola después de su primera restricción. Tendrás que pedir una revisión de soporte para que se restablezcan los envíos masivos y automáticos.
-</Warning>
+En las cuentas Establecidas, cuando termina una restricción tus tasas se vigilan más de cerca durante **72 horas**. Si se mantienen sanas, no pasa nada más. Si en ese periodo llegas a un umbral de vigilancia, se aplica una restricción de 24 horas. Por eso conviene corregir la causa antes de reanudar los envíos masivos.
 
 ## Qué sigue funcionando durante una restricción
 
@@ -84,7 +87,7 @@ Antes de nada, corrige lo que causó la restricción: pausa los flujos de trabaj
     Si necesitas reanudar antes de que caduque una restricción de 12 o 24 horas, escribe a soporte de Chateea en **soporte@mail.chateea.com**. Ten en cuenta que levantarla restablece los envíos pero **no reinicia tus tasas**: si vuelven a salir los mismos mensajes, la siguiente restricción llegará rápido. No es posible hacerlo mientras haya una revisión manual abierta.
   </Step>
   <Step title="Solicita una revisión manual">
-    Es obligatoria cuando una cuenta Nueva no se recupera tras su primera restricción o cuando los problemas se repiten en una cuenta Establecida. También se abre automáticamente si la tasa de bajas llega al **12 %** o más, o la de error 30007 al **45 %** o más.
+    Si tu tasa de bajas es excepcionalmente alta o los operadores filtran muchos de tus mensajes, tu cuenta puede pasar a revisión manual. En ese caso, la restricción no caduca sola.
 
     Ve a **Configuración → Sistema telefónico → Números de teléfono** y envía el formulario **Revisión de calidad de mensajería** (Messaging Quality Review). El formulario crea la solicitud de soporte por ti. Solo puede haber una revisión abierta a la vez.
   </Step>
@@ -138,7 +141,7 @@ Los tres correos llegan a los administradores de tu cuenta. Asegúrate de que es
     Sí. Los mensajes uno a uno en **Conversaciones** siempre funcionan, igual que el mensaje por llamada perdida y RCS. Solo se pausan las acciones masivas, los SMS de flujos de trabajo y las campañas.
   </Accordion>
   <Accordion title="¿Cuánto dura una restricción?">
-    La primera dura **12 horas** y la siguiente **24 horas**. Una restricción por revisión de soporte no tiene duración fija: dura hasta que soporte la cierra.
+    La primera dura **12 horas**. Si reincides durante las 72 horas de vigilancia, dura **24 horas**. Una restricción por revisión de soporte no tiene duración fija: dura hasta que soporte la cierra.
   </Accordion>
   <Accordion title="¿Hay un volumen mínimo para que se aplique?">
     Sí. Tu cuenta debe haber enviado al menos **500 SMS** en la ventana móvil de 7 días. Por debajo de ese volumen, las tasas no se evalúan.
@@ -150,7 +153,7 @@ Los tres correos llegan a los administradores de tu cuenta. Asegúrate de que es
     No necesariamente. Levantarla restablece los envíos pero no reinicia tus tasas. Si la misma campaña se reanuda sin cambios, la tasa sigue alta y llega otra restricción, más larga. Corrige la causa primero.
   </Accordion>
   <Accordion title="¿A qué tasas tengo que volver?">
-    Un **aviso** desaparece cuando la tasa de bajas baja del **4 %** y la de error 30007 del **15 %**. Una **restricción** se despeja cuando las bajas bajan del **10 %** y el error 30007 del **40 %**. Apunta muy por debajo: son techos, no metas sanas.
+    Para no recibir avisos, mantén las bajas por debajo del **4 %** y el error 30007 por debajo del **15 %** (3 % y 10 % si tu cuenta es Nueva). Durante las 72 horas de vigilancia, llegar al **10 %** de bajas o al **40 %** de error 30007 activa una restricción de 24 horas. Apunta muy por debajo: son techos, no metas sanas.
   </Accordion>
   <Accordion title="¿Los mensajes RCS se ven afectados?">
     No. RCS queda fuera de los cálculos y de las restricciones, y sigue enviándose durante una pausa.
