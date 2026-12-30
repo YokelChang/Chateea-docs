@@ -1,0 +1,210 @@
+---
+title: "Acesso SSH à sua hospedagem WordPress"
+description: "Conecte-se por SSH ao seu site WordPress com senha ou chave, use o WP-CLI e resolva os erros de conexão mais comuns."
+icon: "terminal"
+---
+
+O SSH (Secure Shell) dá uma conexão direta, segura e criptografada com o servidor do seu site WordPress hospedado na Chateea. É a ferramenta que desenvolvedores e usuários avançados usam para gerenciar arquivos, executar comandos do **WP-CLI** e diagnosticar problemas mais rápido que pelo navegador ou por FTP.
+
+<Warning>
+Use SSH somente se você tem familiaridade com a linha de comando. Um comando digitado errado pode afetar os arquivos ou o banco de dados do seu site. Se não tiver certeza, faça antes uma cópia de segurança ou teste em um ambiente de testes.
+</Warning>
+
+## Para que serve
+
+- **Gestão avançada de arquivos:** mover, editar ou revisar arquivos direto no servidor.
+- **WP-CLI:** administrar plugins, temas, cache e configurações com comandos.
+- **Diagnóstico mais rápido:** revisar logs e arquivos sem depender do painel.
+- **Segurança:** todo o tráfego é criptografado, diferentemente do FTP tradicional.
+
+## Seus dados de conexão
+
+Você encontra os dados de acesso em **Sites → WordPress**, abrindo seu site e indo até **Configurações avançadas → Acesso FTP/SSH**. Se o acesso SSH estiver desativado, ative-o ali ou em **Configurações avançadas → Configurações do servidor**.
+
+| Dado | O que é |
+| --- | --- |
+| **Host** | O endereço do servidor (um nome de host ou um IP) |
+| **Usuário** | Seu nome de usuário único no servidor |
+| **Senha** | Uma senha gerada pelo sistema. Clique no ícone de olho para vê-la |
+| **Porta** | Normalmente `22`, mas use sempre a que aparece no seu painel |
+
+Você pode se conectar de duas formas:
+
+- **Com a senha gerada**, a opção mais rápida.
+- **Com uma chave SSH**, mais segura e prática se você se conecta com frequência. Explicada mais abaixo.
+
+## Conectar com a senha
+
+### No Mac ou Linux
+
+<Steps>
+  <Step title="Abra o Terminal">
+    Use o aplicativo Terminal do seu sistema.
+  </Step>
+  <Step title="Digite o comando de conexão">
+    Substitua os valores pelos do seu painel:
+
+    ```bash
+    ssh usuario@host -p porta
+    ```
+
+    Por exemplo: `ssh wpuser_12345@servidor.exemplo.com -p 22`.
+  </Step>
+  <Step title="Aceite o servidor">
+    Na primeira vez, você verá um aviso sobre a autenticidade do host. Digite `yes` e pressione **Enter**.
+  </Step>
+  <Step title="Cole a senha">
+    Cole a senha e pressione **Enter**. Por segurança, você não verá os caracteres enquanto digita.
+  </Step>
+</Steps>
+
+### No Windows com PowerShell
+
+O Windows 10 e versões posteriores incluem um cliente SSH. Abra o **PowerShell** e use o mesmo comando do Mac ou Linux:
+
+```powershell
+ssh usuario@host -p porta
+```
+
+### No Windows com PuTTY
+
+<Steps>
+  <Step title="Instale o PuTTY">
+    Baixe o PuTTY no site oficial e instale.
+  </Step>
+  <Step title="Preencha os dados">
+    Em **Host Name**, digite o host. Em **Port**, a porta. Em **Connection type**, escolha **SSH**.
+  </Step>
+  <Step title="Conecte-se">
+    Clique em **Open** e informe seu usuário e sua senha quando forem pedidos.
+  </Step>
+</Steps>
+
+## Conectar com uma chave SSH
+
+### 1. Crie sua chave
+
+**No Mac:**
+
+```bash
+ssh-keygen -t rsa
+pbcopy < ~/.ssh/id_rsa.pub
+```
+
+Pressione **Enter** em todas as perguntas. A chave privada fica em `~/.ssh/id_rsa` e a pública em `~/.ssh/id_rsa.pub`. O segundo comando copia a chave pública para a área de transferência.
+
+**No Linux:**
+
+```bash
+ssh-keygen -t rsa
+cat ~/.ssh/id_rsa.pub | xclip -sel clip
+```
+
+Se você não tem o `xclip`, instale-o com o comando da sua distribuição:
+
+| Distribuição | Comando |
+| --- | --- |
+| Ubuntu / Debian | `sudo apt install xclip` |
+| Arch Linux | `sudo pacman -S xclip` |
+| Fedora / CentOS | `sudo yum -y install xclip` |
+
+**No Windows (PowerShell):**
+
+```powershell
+ssh-keygen.exe -t rsa
+Get-Content .ssh\id_rsa.pub | Set-Clipboard
+```
+
+<Warning>
+Compartilhe sempre o arquivo **`.pub`** (chave pública). O arquivo `id_rsa` sem extensão é sua **chave privada**: nunca a compartilhe nem a cole em nenhum painel.
+</Warning>
+
+### 2. Importe a chave no seu site
+
+<Steps>
+  <Step title="Abra as configurações do servidor">
+    Em **Sites → WordPress**, abra seu site e vá até **Configurações avançadas → Configurações do servidor**. Verifique se o acesso SSH está habilitado.
+  </Step>
+  <Step title="Vá ao gerenciador de chaves">
+    Role até **Gerenciador de chaves SSH** e clique em **Importar nova chave**.
+  </Step>
+  <Step title="Preencha o formulário">
+    Cole a chave pública completa, dê um nome que a identifique (por exemplo, “Notebook da Ana”) e deixe a frase secreta em branco, a menos que você tenha criado a chave com uma.
+  </Step>
+  <Step title="Importe">
+    Clique em **Importar**. A chave aparece na lista com o nome, o comando SSH pronto para copiar, os IPs permitidos e um menu de ações.
+  </Step>
+</Steps>
+
+### 3. Conecte-se
+
+Copie o comando SSH da lista de chaves ou digite:
+
+```bash
+ssh usuario@host -p porta
+```
+
+Se sua chave tiver frase secreta, carregue-a antes no agente com `ssh-add ~/.ssh/id_rsa`.
+
+<Tip>
+Crie uma chave por pessoa e por computador, e exclua imediatamente as de computadores que você não usa mais ou de pessoas que saíram da equipe.
+</Tip>
+
+## Comandos úteis com WP-CLI
+
+Depois de conectado, entre na pasta do site:
+
+```bash
+cd public_html
+```
+
+| Objetivo | Comando |
+| --- | --- |
+| Listar os plugins instalados | `wp plugin list` |
+| Limpar o cache do WordPress | `wp cache flush` |
+| Limpar o cache do CDN | `wp cdn purge` |
+
+<Tip>
+`wp cache flush` seguido de `wp cdn purge` é a combinação habitual quando você publicou uma mudança e o site continua mostrando a versão anterior.
+</Tip>
+
+## Solução de problemas
+
+| Erro | Causa provável | O que fazer |
+| --- | --- | --- |
+| **Connection refused** | Porta incorreta ou um firewall bloqueia o tráfego SSH | Use exatamente a porta do seu painel e revise o firewall do seu computador ou da sua rede |
+| **Permission denied** | Usuário ou senha incorretos, muitas vezes por espaços a mais ao copiar | Copie os dados de novo sem espaços ou gere uma senha nova. Se usa chave, confirme que ela foi importada |
+| **Timeout** | Servidor inacessível ou seu IP foi bloqueado temporariamente por tentativas malsucedidas | Aguarde 15 minutos e tente de novo |
+
+Se o problema continuar, escreva ao suporte da Chateea em **soporte@mail.chateea.com**.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="É melhor SSH ou FTP?">
+    Para mover arquivos, SFTP ou FTP bastam. O SSH ainda oferece a linha de comando e o WP-CLI, e todo o tráfego é criptografado.
+  </Accordion>
+  <Accordion title="Posso usar a senha e as chaves ao mesmo tempo?">
+    Sim. Você pode se conectar com a senha gerada ou com qualquer uma das chaves que tiver importado.
+  </Accordion>
+  <Accordion title="Onde fica a pasta do meu site?">
+    Ao se conectar, entre em `public_html`. Ali estão os arquivos do WordPress.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Acesso SFTP ao WordPress" icon="folder-open" href="/pt/sitios/wordpress-acceso-sftp">
+    Transfira arquivos de forma segura.
+  </Card>
+  <Card title="Acesso FTP ao seu site WordPress" icon="folder" href="/pt/sitios/acceso-ftp-a-tu-sitio-wordpress">
+    Gerencie arquivos com um cliente FTP.
+  </Card>
+  <Card title="Acesso ao WP Admin em um clique" icon="right-to-bracket" href="/pt/sitios/wordpress-acceso-a-wp-admin-con-un-clic">
+    Entre no painel do WordPress sem senha.
+  </Card>
+  <Card title="Adicionar domínios ao seu site WordPress" icon="globe" href="/pt/sitios/wordpress-agregar-dominios-a-tu-sitio">
+    Conecte seu domínio ao site.
+  </Card>
+</CardGroup>

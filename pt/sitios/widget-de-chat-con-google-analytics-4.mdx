@@ -1,0 +1,94 @@
+---
+title: "Medir o widget de chat com o Google Analytics 4"
+description: "Registre no GA4 quando os visitantes abrem, fecham e enviam o formulário do widget de chat."
+icon: "chart-line"
+---
+
+Se você já mede seu site com o Google Analytics 4 (GA4), também pode medir como os visitantes interagem com o seu widget de chat: quantas vezes abrem, quantas fecham e quantos enviam o formulário. Isso funciona em funis e sites da Chateea, no WordPress e em qualquer outra plataforma onde você instalar o widget, como Shopify, Wix ou Squarespace.
+
+## Para que serve
+
+- **Conhecer melhor seus visitantes:** veja quanto o chat é usado e em quais páginas.
+- **Detectar problemas:** se muitos abrem o widget, mas poucos enviam o formulário, algo na janela de chat pode melhorar.
+- **Decidir com dados:** compare páginas, campanhas e horários conforme as conversas que geram.
+- **Sem conflitos:** o widget e o GA4 funcionam juntos sem interferir um no outro.
+
+## Como ativar a medição
+
+O widget envia os eventos ao GA4 automaticamente quando o GA4 está instalado na página onde ele aparece. Você não precisa configurar mais nada no widget.
+
+<Steps>
+  <Step title="Instale o GA4 no seu site">
+    Adicione a tag global do GA4 no cabeçalho (`head`) do seu site ou como tag HTML personalizada no Google Tag Manager. Substitua `G-XXXXXXXXXX` pelo seu ID de métrica:
+
+    ```html
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    ```
+
+    Nos sites e funis da Chateea, você pode colar nos códigos de rastreamento do cabeçalho.
+  </Step>
+  <Step title="Instale o widget de chat">
+    Se o seu site foi feito na Chateea, selecione o widget nas configurações do site ou funil. Se for externo, em **Sites → Widget de chat** abra seu widget, clique em **Obter código** e copie o código (para o Google Tag Manager, use a opção **Via GTM**). Cole no corpo (`body`) do seu site.
+  </Step>
+  <Step title="Publique e teste">
+    Publique as alterações e abra seu site. Abra e feche o widget e envie o formulário para gerar os primeiros eventos.
+  </Step>
+</Steps>
+
+<Note>
+  O script do GA4 precisa carregar em todas as páginas onde você quer medir o widget. Se o widget estiver em uma página sem GA4, essas interações não são registradas.
+</Note>
+
+## Eventos que o widget envia
+
+| Evento | Quando é enviado | Rótulo |
+| --- | --- | --- |
+| `widget-open` | Quando o visitante abre o widget | Widget Open |
+| `widget-close` | Quando o visitante fecha o widget | Widget Close |
+| `form-submit` | Quando o visitante envia o formulário do chat | Form Submitted |
+
+Os eventos são enviados com a categoria de chat, então você pode filtrá-los juntos nos seus relatórios.
+
+## Testar e depurar
+
+1. **Google Tag Assistant:** acompanhe os eventos em tempo real enquanto usa o widget.
+2. **DebugView do GA4:** na sua propriedade do GA4, vá para a visualização de depuração para ver os eventos na hora.
+3. **Ferramentas do navegador:** na aba Rede (Network) das ferramentas do desenvolvedor, verifique se as solicitações ao Google Analytics estão sendo enviadas.
+4. **Teste completo:** abra, feche e envie o formulário do chat para confirmar cada evento.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Todas as páginas do meu site são medidas?">
+    Sim, desde que o widget e o GA4 estejam instalados nessas páginas.
+  </Accordion>
+  <Accordion title="Posso personalizar os eventos que o widget envia?">
+    Não. O widget envia um conjunto fixo de eventos: abertura, fechamento e envio do formulário. Se precisar de uma medição mais avançada, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+  </Accordion>
+  <Accordion title="Onde vejo os eventos do widget no GA4?">
+    Na sua propriedade do GA4, na seção **Eventos** dos relatórios. Enquanto testa, use o DebugView para vê-los em tempo real.
+  </Accordion>
+  <Accordion title="Preciso instalar o GA4 de novo só para o widget?">
+    Não. Se o GA4 já está instalado no seu site, o widget usa essa mesma instalação.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Códigos de rastreamento e pixels" icon="code" href="/pt/sitios/codigos-de-seguimiento-y-pixeles">
+    Adicione o GA4 aos seus sites e funis.
+  </Card>
+  <Card title="Instalar o widget de chat" icon="plug" href="/pt/sitios/instalar-widget-de-chat">
+    Todas as formas de instalar o widget.
+  </Card>
+  <Card title="Primeiros passos com o widget de chat" icon="comment-dots" href="/pt/sitios/widget-de-chat-primeros-pasos">
+    Tipos de widget e configuração inicial.
+  </Card>
+</CardGroup>

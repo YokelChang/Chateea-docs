@@ -1,0 +1,155 @@
+---
+title: "Adicionar domínios ao seu site WordPress"
+description: "Conecte o domínio principal, subdomínios e domínios adicionais ao seu site WordPress, com SSL automático e verificação de DNS."
+icon: "globe"
+---
+
+Conectar um domínio ao seu site WordPress é o que o torna acessível ao público com o seu próprio endereço (por exemplo, `tudominio.com`). A Chateea verifica os registros DNS e emite o certificado SSL automaticamente, assim seus visitantes chegam a um site seguro com HTTPS. Neste guia você vê como adicionar o domínio principal, subdomínios e domínios adicionais, e como ler os status do painel.
+
+Enquanto você não conectar um domínio, seu site continua disponível na URL temporária gerada na criação. Use-a para montar e revisar tudo antes de publicar.
+
+<Note>
+  O gerenciamento de domínios só está disponível no ambiente **no ar**. Se você estiver no ambiente de testes, essa seção aparece desativada com um aviso. Mude para **No ar** no seletor de ambiente no canto superior direito.
+</Note>
+
+## Vantagens
+
+- **SSL automático**: o certificado é emitido quando o DNS do domínio principal é verificado.
+- **Vários domínios**: conecte até 5 domínios ou subdomínios ao mesmo site.
+- **Subdomínios mais simples**: os subdomínios (por exemplo, `blog.tudominio.com`) não precisam da etapa de validação SSL com registros TXT.
+- **Configuração automática**: se o seu provedor for compatível, você pode configurar o DNS sem criar registros na mão.
+- **Status claros**: veja de relance se o DNS e o SSL estão prontos.
+
+## Antes de começar
+
+- Trabalhe no ambiente **no ar**.
+- Seu site WordPress já precisa estar criado na sua conta da Chateea.
+- Você precisa de acesso às configurações de DNS do seu domínio no provedor (por exemplo, Cloudflare, GoDaddy, IONOS, Namecheap ou Hostinger).
+- Se você usa **Cloudflare**, desative o proxy dos registros (deixe a nuvem cinza, modo "somente DNS"). Com o proxy ativo, a verificação não é concluída.
+- O domínio não pode estar conectado a outra conta. Se estiver, exclua-o de lá primeiro.
+
+## Adicionar o domínio principal
+
+<Steps>
+  <Step title="Abra o site">
+    Vá em **Sites → WordPress** e clique em **Gerenciar site** no site ao qual você quer conectar o domínio.
+  </Step>
+  <Step title="Adicione o domínio">
+    Na seção **Gerencie seu domínio** (Manage Your Domain), clique em **Adicionar domínio** (+ Add Domain) e digite o nome do seu domínio.
+  </Step>
+  <Step title="Escolha como configurar">
+    Selecione **Configurar automaticamente** (Auto Configure) se o seu provedor for compatível, ou **Adicionar manualmente** (Add Manually) para você mesmo criar os registros. O sistema verifica nesse momento se o domínio não está conectado a outra conta. Se estiver disponível, continue.
+  </Step>
+  <Step title="Configure o certificado SSL">
+    O painel mostra os registros **TXT** necessários para emitir o certificado SSL. Crie-os no seu provedor de DNS copiando exatamente a chave e o valor de cada um.
+  </Step>
+  <Step title="Aguarde a verificação dos TXT">
+    A maioria dos registros SSL se propaga em menos de uma hora, mas a propagação global pode levar até 48 horas. Configure o TTL em 600 ou no menor valor que o seu provedor permitir. Quando os TXT aparecerem como verificados, passe para a última etapa.
+  </Step>
+  <Step title="Aponte o domínio para o site">
+    Crie no seu provedor os registros **CNAME** e **A** que o painel mostra e clique em **Verificar registros DNS** (Verify DNS Records).
+  </Step>
+</Steps>
+
+Estes são os tipos de registro que você vai ver. Os valores exatos são únicos para o seu site: sempre copie do painel.
+
+| Tipo | Nome | Para que serve |
+| --- | --- | --- |
+| TXT | `_acme-challenge` e o segundo TXT indicado pelo painel | Validam que o domínio é seu e permitem emitir o SSL |
+| A | `@` (domínio raiz) | Aponta `tudominio.com` para o seu site |
+| CNAME | `www` ou o subdomínio | Aponta a versão com `www` ou o subdomínio para o seu site |
+
+<Warning>
+  Se o seu domínio está na **GoDaddy** e o painel pede um registro com o nome `@` que o provedor não aceita, digite o nome de domínio completo no lugar.
+</Warning>
+
+## Adicionar um subdomínio ou um domínio adicional
+
+O processo é igual, mas mais curto: o SSL dos domínios adicionais é validado dentro da etapa de DNS, então **você não precisa adicionar registros TXT**.
+
+<Steps>
+  <Step title="Adicione o subdomínio">
+    Em **Gerencie seu domínio**, clique em **Adicionar domínio** e digite o subdomínio ou o domínio adicional.
+  </Step>
+  <Step title="Escolha como configurar">
+    Selecione **Configurar automaticamente** ou **Adicionar manualmente**. Se o domínio estiver disponível, você vai direto para a atualização de DNS.
+  </Step>
+  <Step title="Atualize o DNS">
+    Crie no seu provedor os registros **CNAME** e **A** que o painel mostra e clique em **Verificar registros DNS**.
+  </Step>
+</Steps>
+
+<Note>
+  Se ao verificar você vir um aviso de que o registro A ainda está se propagando, não é um erro. Espere um pouco e verifique de novo.
+</Note>
+
+## Painel de domínios
+
+Em **Gerencie seu domínio** você controla todos os seus domínios em uma só tela.
+
+| Elemento | O que indica |
+| --- | --- |
+| **SSL emitido / SSL não emitido** | Se o certificado SSL já está pronto. |
+| **Verificado / Não verificado** | Se os registros DNS estão bem configurados e propagados. |
+| **Domínio principal** | O domínio oficial do site. Você pode ter até 5 domínios ou subdomínios, e um deles é o principal. |
+| **Mudar prefixo para WWW / Remover prefixo WWW** | Alterna entre `tudominio.com` e `www.tudominio.com` como endereço principal. |
+
+No menu de três pontos de cada domínio você encontra:
+
+- **Definir como domínio principal**.
+- **Configurações de DNS**: mostra os registros exatos que você deve inserir no seu provedor.
+- **Excluir**: desconecta o domínio do site.
+
+<Tip>
+  Quando tudo está certo, o indicador do domínio fica verde e mostra que o certificado SSL foi gerado e o domínio está apontado. Esse é o sinal de que seu site já carrega com o seu domínio.
+</Tip>
+
+<Warning>
+  Excluir um domínio e adicioná-lo de novo pode demorar para voltar a funcionar. Evite isso em um site em produção se não houver margem para uma interrupção.
+</Warning>
+
+## Solução de problemas
+
+| Problema | O que verificar |
+| --- | --- |
+| O domínio continua como **Não verificado** | Se os registros têm a chave e o valor exatos, sem espaços; se o proxy da Cloudflare está desativado; e se o tempo de propagação já passou. Depois verifique de novo. |
+| O domínio já está em uso | Um domínio não pode estar em duas contas ao mesmo tempo. Exclua-o da outra conta ou escreva para o suporte da Chateea em **soporte@mail.chateea.com** se não souber quem está com ele. |
+| O domínio raiz não conecta | Verifique se não há outros registros A, AAAA ou CNAME para o mesmo nome apontando para outro provedor. Exclua os duplicados. |
+| Não é possível mudar o domínio principal | Primeiro adicione e verifique um domínio adicional. Depois você poderá marcá-lo como principal. |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que o domínio principal pede registros TXT e os subdomínios não?">
+    Os TXT confirmam que você controla o domínio para que o certificado SSL possa ser emitido. Depois que o domínio principal é validado, os subdomínios são validados dentro da etapa de DNS.
+  </Accordion>
+  <Accordion title="Quanto tempo leva a propagação do DNS?">
+    Depende do provedor. Muitas mudanças aparecem em minutos, mas algumas levam até 48 horas. Com um TTL de uns 600 segundos, confira de novo depois de 10 ou 30 minutos.
+  </Accordion>
+  <Accordion title="Preciso de registros A e CNAME?">
+    Adicione exatamente os registros que o painel mostra para o seu site. Algumas configurações exigem os dois e outras só um. Os valores são únicos para a sua instalação.
+  </Accordion>
+  <Accordion title="Quantos domínios posso conectar a um site?">
+    Até 5 domínios ou subdomínios, e um deles é definido como principal.
+  </Accordion>
+  <Accordion title="Posso mudar o domínio principal depois?">
+    Sim. No menu de três pontos de um domínio verificado, escolha **Definir como domínio principal**.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Conectar seu domínio automaticamente" icon="globe" href="/pt/sitios/conectar-dominio-automaticamente">
+    Configure o DNS em poucos cliques com o Domain Connect.
+  </Card>
+  <Card title="Tipos de domínios" icon="globe" href="/pt/sitios/tipos-de-dominios">
+    De qual domínio você precisa para cada produto da Chateea.
+  </Card>
+  <Card title="Primeiros passos com a hospedagem WordPress" icon="wordpress" href="/pt/sitios/wordpress-primeros-pasos">
+    Crie seu site e conheça o painel.
+  </Card>
+  <Card title="Ambiente de testes (staging)" icon="flask" href="/pt/sitios/wordpress-entorno-de-pruebas">
+    Teste mudanças sem afetar seu site no ar.
+  </Card>
+</CardGroup>

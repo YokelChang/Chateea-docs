@@ -1,0 +1,67 @@
+---
+title: "Evento hydrationDone para código personalizado"
+description: "Execute seu JavaScript personalizado no momento certo ouvindo o evento hydrationDone em funis e sites."
+icon: "code"
+---
+
+Se você adiciona JavaScript personalizado aos seus funis ou sites, pode ser que o código rode antes de a página terminar de carregar e não encontre os elementos que quer modificar. Para evitar isso, as páginas da Chateea emitem o evento `hydrationDone` quando terminam o processo de carregamento (hidratação). Se você ouvir esse evento, seu código roda no momento certo.
+
+## O que é a hidratação
+
+Quando uma página é aberta, primeiro aparece o conteúdo e depois a parte interativa é “ativada”: botões, formulários, animações e outros componentes. Esse último passo se chama hidratação.
+
+Se o seu script rodar antes de ela terminar, pode falhar ou se comportar de forma inesperada, principalmente se tentar ler ou mudar elementos da página (o DOM). O evento `hydrationDone` é disparado assim que a hidratação termina, e assim você elimina esse problema de tempo.
+
+## Como usar
+
+<Steps>
+  <Step title="Adicione um elemento de código">
+    No editor do seu funil ou site, arraste um elemento de **Código** (HTML personalizado) para a página.
+  </Step>
+  <Step title="Ouça o evento">
+    Coloque seu código dentro de um listener do evento `hydrationDone`, como no exemplo abaixo.
+  </Step>
+  <Step title="Salve e teste">
+    Salve, abra a visualização ou a página publicada e confira se o código roda como você espera.
+  </Step>
+</Steps>
+
+Seu código dentro do elemento deve ficar assim:
+
+```html
+<script>
+  document.addEventListener("hydrationDone", () => {
+    // Escreva aqui seu JavaScript personalizado
+    // Por exemplo, modificar um elemento da página:
+    // document.querySelector("#mi-elemento").classList.add("activo");
+  });
+</script>
+```
+
+Depois que o conteúdo da página está carregado e o evento é recebido, seu código roda sem conflitos de tempo.
+
+## A opção Otimizar JavaScript
+
+Se a sua página estiver com a opção **Otimizar JavaScript** ativada, a hidratação pode ser adiada até o visitante interagir com a página (por exemplo, ao rolar ou tocar na tela). Nesse caso, o evento `hydrationDone` também é adiado.
+
+<Warning>
+Se o seu código for crítico e precisar rodar assim que a página carregar, desative **Otimizar JavaScript** nas configurações do funil ou site. Leve em conta que isso pode afetar um pouco a velocidade de carregamento.
+</Warning>
+
+## Boas práticas
+
+- Use `hydrationDone` sempre que o seu script ler ou mudar elementos da página.
+- Teste o código na página publicada, não só no editor.
+- Confira o console do navegador se algo não funcionar: os erros de JavaScript aparecem lá.
+- Mantenha seus scripts pequenos e documentados para que sua equipe consiga entendê-los.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Marketplace de widgets" icon="puzzle-piece" href="/pt/sitios/marketplace-de-widgets">
+    Adicione recursos sem escrever código.
+  </Card>
+  <Card title="Parâmetros de URL" icon="link" href="/pt/sitios/parametros-de-url">
+    Use parâmetros nos links das suas páginas.
+  </Card>
+</CardGroup>

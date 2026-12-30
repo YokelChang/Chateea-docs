@@ -1,0 +1,75 @@
+---
+title: "Aumentar o limite de envio de arquivos no WordPress"
+description: "Edite o arquivo .htaccess para enviar arquivos, temas e plugins maiores ao seu site WordPress, até 300 MB."
+icon: "upload"
+---
+
+Se ao enviar um arquivo, um tema ou um plugin grande para o seu site WordPress aparecer o erro "excede o tamanho máximo de envio para este site" (exceeds the maximum upload size for this site), você precisa aumentar os limites do PHP. Você mesmo pode fazer isso editando o arquivo `.htaccess` do site pelo administrador do WordPress, sem usar FTP.
+
+<Warning>
+  O limite máximo que dá para definir com segurança pelo `.htaccess` é de **300 MB**. Se você colocar um valor maior, a Biblioteca de mídia pode até mostrá-lo, mas o envio continuará falhando. Para arquivos com mais de 300 MB é preciso uma configuração no nível do servidor: escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+</Warning>
+
+## Passo a passo
+
+<Steps>
+  <Step title="Instale um gerenciador de arquivos">
+    Entre no administrador do WordPress, vá em **Plugins → Adicionar novo**, procure **WP File Manager** (ou outro gerenciador de arquivos confiável), clique em **Instalar agora** e depois em **Ativar**. Mais detalhes em [Plugin WP File Manager](/pt/sitios/wordpress-plugin-wp-file-manager).
+  </Step>
+  <Step title="Localize o arquivo .htaccess">
+    Abra o WP File Manager pelo menu lateral e entre na pasta raiz do site (normalmente `public_html`, onde ficam os arquivos principais do WordPress). Procure o arquivo `.htaccess`.
+  </Step>
+  <Step title="Edite o arquivo">
+    Clique com o botão direito em `.htaccess` e escolha **Editor de código** (Code Editor) ou **Editar**. Vá até o fim do arquivo e cole estas linhas:
+
+    ```text
+    php_value upload_max_filesize 128M
+    php_value post_max_size 128M
+    php_value memory_limit 2048M
+    php_value max_execution_time 600
+    php_value max_input_vars 10000
+    ```
+
+    Você pode mudar os valores de `128M` conforme a sua necessidade, até o máximo de `300M`. Depois clique em **Salvar e fechar** (ou **Atualizar**).
+  </Step>
+  <Step title="Confira o novo limite">
+    No WordPress, vá em **Mídia → Adicionar nova**. Abaixo da área de envio você deve ver "Tamanho máximo de arquivo: 128 MB" (ou o valor que você colocou).
+  </Step>
+</Steps>
+
+<Tip>
+  O `.htaccess` é um arquivo de sistema e às vezes fica oculto. Se não o vir, abra as preferências do WP File Manager e ative a opção para mostrar arquivos ocultos (Show Hidden Files).
+</Tip>
+
+## O que cada linha faz
+
+| Diretiva | Para que serve |
+| --- | --- |
+| `upload_max_filesize` | Tamanho máximo de um arquivo enviado. |
+| `post_max_size` | Tamanho máximo de tudo o que é enviado em uma solicitação. Deve ser igual ou maior que `upload_max_filesize`. |
+| `memory_limit` | Memória máxima que o PHP pode usar ao processar a solicitação. |
+| `max_execution_time` | Tempo máximo, em segundos, que um processo do PHP pode durar. |
+| `max_input_vars` | Número máximo de campos que podem ser enviados em um formulário (útil em menus e construtores de páginas grandes). |
+
+<Warning>
+  Faça um backup do site antes de editar o `.htaccess`. Um erro de digitação nesse arquivo pode impedir o site de carregar.
+</Warning>
+
+## Solução de problemas
+
+| Problema | O que fazer |
+| --- | --- |
+| Você continua vendo o limite antigo | Limpe o cache do navegador, dos plugins de cache e da CDN, e atualize a página. |
+| O envio falha mesmo com o limite já maior | Confira se o WordPress aceita esse tipo de arquivo. Por segurança, alguns formatos não são permitidos. |
+| Você precisa de mais de 300 MB | Não dá para forçar com o `.htaccess`. Escreva para o suporte da Chateea em **soporte@mail.chateea.com**. |
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Plugin WP File Manager" icon="folder-open" href="/pt/sitios/wordpress-plugin-wp-file-manager">
+    Gerencie arquivos pelo administrador do WordPress.
+  </Card>
+  <Card title="Mudar a versão do PHP" icon="code" href="/pt/sitios/wordpress-cambiar-version-de-php">
+    Escolha a versão do PHP do seu site.
+  </Card>
+</CardGroup>

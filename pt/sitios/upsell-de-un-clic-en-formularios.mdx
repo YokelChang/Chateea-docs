@@ -1,0 +1,101 @@
+---
+title: "Upsell de um clique depois de comprar por um formulário"
+description: "Ofereça um produto extra depois da compra e cobre com um clique, reutilizando o pagamento do cliente."
+icon: "arrow-up-right-dots"
+---
+
+O upsell de um clique permite oferecer um produto adicional logo depois que o cliente compra por um formulário. Como o sistema reutiliza a forma de pagamento da primeira compra, o cliente aceita a oferta com um só clique, sem digitar de novo os dados de pagamento nem os dados pessoais.
+
+É ideal para aumentar o valor médio de cada pedido no momento em que o comprador está mais disposto: ele acabou de decidir comprar de você.
+
+<Info>
+  O upsell de um clique funciona apenas em **funis V2** com o elemento **Formulário** nativo. Não está disponível em funis V1 nem em sites.
+</Info>
+
+## Vantagens
+
+- **Pedidos de maior valor:** você oferece um complemento relevante no melhor momento.
+- **Compra sem atrito:** o cliente não precisa inserir de novo dados de pagamento nem pessoais.
+- **Compatível com vários tipos de produto:** produtos normais e produtos adicionais (order bump).
+- **Vários gateways:** funciona com Stripe, Authorize.net, NMI, PayPal, Square e os provedores aprovados do Marketplace de aplicativos compatíveis com funis V2.
+- **Formulários reutilizáveis:** o mesmo formulário nativo serve em vários funis.
+- **Fácil de automatizar:** cada compra, a principal e a do upsell, ativa o gatilho **Pedido enviado**.
+
+## As peças do fluxo
+
+| Peça | Função |
+| --- | --- |
+| **Elemento Vender produtos** (no formulário) | Cobra a compra principal e salva a forma de pagamento reutilizada no upsell. Aceita preço, imagem, variantes, impostos e estoque |
+| **Botão de upsell** (na etapa seguinte do funil) | Com a ação de upsell de um clique, cobra o produto escolhido usando o pagamento da primeira compra |
+| **Resumo ou confirmação do pedido** (na página final) | Mostra ao cliente o produto principal e os upsells que ele aceitou |
+
+## Como configurar
+
+<Steps>
+  <Step title="Prepare o formulário com Vender produtos">
+    Abra ou crie o formulário em **Sites → Formulários**. Na seção de pagamentos, arraste o elemento **Vender produtos**. No painel dele, clique em **Adicionar produto**, escolha um produto existente ou crie um novo, indique se é produto principal ou adicional e decida o que mostrar (descrição, imagem ou quantidade). Clique em **Salvar**.
+  </Step>
+  <Step title="Adicione o formulário a um funil V2">
+    No construtor do funil, abra o painel de elementos e adicione o elemento **Formulário**. Selecione o formulário que você acabou de configurar.
+  </Step>
+  <Step title="Envie o cliente para a etapa do upsell">
+    Nas configurações do elemento Formulário, nas ações ao enviar, escolha **Ir para a próxima etapa**. Assim, ao concluir a compra, o cliente vai direto para a página do upsell.
+  </Step>
+  <Step title="Revise os produtos do funil">
+    Na aba **Produtos** da etapa do funil, verifique se aparecem os produtos corretos da compra principal.
+  </Step>
+  <Step title="Configure o botão de upsell">
+    Na página do upsell, adicione um **Botão**. Na ação dele, escolha a opção de **upsell ou downsell de um clique** e selecione o produto que você quer oferecer.
+  </Step>
+  <Step title="Adicione a confirmação do pedido">
+    Na página final do funil, adicione, a partir dos elementos de pedido, o componente **Confirmação do pedido**, que mostra o resumo de tudo o que foi comprado, incluindo os upsells aceitos.
+  </Step>
+</Steps>
+
+## Boas práticas
+
+- Mantenha todas as etapas do upsell no **mesmo domínio** para evitar problemas com cookies de terceiros.
+- Evite **esperas** longas nos fluxos de trabalho de **Pedido enviado** se você depende dos upsells.
+- Se o produto do upsell controla estoque, garanta que há unidades: sem estoque, a cobrança não pode ser feita.
+- Ofereça algo que complemente a compra e custe menos que o produto principal.
+
+<Tip>
+  Para enviar uma mensagem diferente a quem aceita o upsell, use o gatilho **Pedido enviado** com um **filtro de produto** que aponte para o produto do upsell.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso oferecer mais de um upsell?">
+    Sim. Cada etapa aceita um produto de upsell, mas você pode encadear várias etapas do funil para criar uma sequência de ofertas.
+  </Accordion>
+  <Accordion title="Funciona em funis V1 ou em sites?">
+    Não. Só em funis V2 com o elemento Formulário nativo.
+  </Accordion>
+  <Accordion title="Qual é a diferença para um order bump?">
+    O order bump aparece no mesmo formulário, antes de pagar. O upsell aparece depois da compra, na etapa seguinte do funil.
+  </Accordion>
+  <Accordion title="O cliente vai ver duas cobranças?">
+    Sim, ele vê duas cobranças, mas as duas ficam no mesmo registro de pedido e em um recibo unificado.
+  </Accordion>
+  <Accordion title="Posso disparar automações só quando comprarem o upsell?">
+    Sim. Use o gatilho **Pedido enviado** com um filtro de produto.
+  </Accordion>
+  <Accordion title="O cliente pode mudar a quantidade do upsell?">
+    Não. O botão de upsell sempre vende exatamente uma unidade.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Order bumps em formulários" icon="cart-plus" href="/pt/sitios/order-bumps-en-formularios">
+    Ofertas adicionais dentro do próprio formulário de pagamento.
+  </Card>
+  <Card title="Adicionar produtos a funis e sites" icon="box" href="/pt/sitios/agregar-productos-a-embudos-y-sitios">
+    Crie produtos e atribua-os às etapas do funil.
+  </Card>
+  <Card title="Gatilho de pedido enviado" icon="bolt" href="/pt/automatizaciones/disparador-pedido-enviado">
+    Automatize o acompanhamento de cada compra.
+  </Card>
+</CardGroup>

@@ -1,0 +1,84 @@
+---
+title: "Erro de fingerprint no formulário de pedido no WordPress"
+description: "Resolva o erro de fingerprint ao pagar em um funil incorporado no WordPress configurando cookies e subdomínios corretamente."
+icon: "wrench"
+---
+
+Se você incorporou um funil da Chateea com formulário de pedido no seu site WordPress e o formulário mostra um erro de **fingerprint** na hora de pagar, quase sempre o motivo é a configuração dos domínios ou as permissões de cookies do navegador. Aqui explicamos como identificar o caso e resolver.
+
+## Por que acontece
+
+Quando você mostra uma página de funil dentro do WordPress, ela é carregada em um **iframe**. Para processar o pagamento, o formulário precisa acessar o armazenamento do navegador (cookies). Os navegadores não permitem esse acesso entre domínios diferentes, então, se o funil e o WordPress usam domínios diferentes, o pagamento falha.
+
+## Identifique o seu caso
+
+| Sintoma | Causa provável |
+| --- | --- |
+| O erro aparece só para alguns clientes, em certos navegadores | A configuração do navegador desses clientes bloqueia os cookies. |
+| O erro aparece sempre, em todos os aparelhos e navegadores | O domínio do funil não está bem configurado em relação ao do WordPress. |
+
+## Caso 1: acontece só com alguns clientes
+
+É pouco comum. O navegador do cliente está com o acesso a cookies ou ao armazenamento bloqueado.
+
+**Solução rápida:** peça ao cliente que permita os cookies nas configurações do navegador (ou desative o bloqueio de cookies de terceiros para o seu site) e tente pagar de novo.
+
+## Caso 2: acontece com todos
+
+O funil e o site WordPress precisam compartilhar o **mesmo domínio**, mas usar **subdomínios diferentes**.
+
+Por exemplo, se o seu site WordPress está em `www.tudominio.com` (domínio `tudominio.com`, subdomínio `www`):
+
+- Não use `www.tudominio.com` nem `tudominio.com` para o funil.
+- Use outro subdomínio do mesmo domínio, por exemplo `pagos.tudominio.com` ou `embudos.tudominio.com`.
+
+### Conecte o subdomínio ao funil
+
+<Steps>
+  <Step title="Adicione o subdomínio">
+    Vá em **Configurações → Domínios** e adicione um subdomínio do mesmo domínio do seu site WordPress. Confira se esse subdomínio não está sendo usado em outro site.
+  </Step>
+  <Step title="Atribua-o ao funil">
+    Abra as configurações do funil que você usa no WordPress, escolha o novo domínio e salve.
+  </Step>
+  <Step title="Verifique a conexão">
+    Abra o funil pelo novo subdomínio e confirme que ele carrega corretamente.
+  </Step>
+</Steps>
+
+### Atualize a página no WordPress
+
+Depois de mudar o domínio do funil, atualize as páginas que você já tinha incorporado no WordPress:
+
+<Steps>
+  <Step title="Atualize as configurações do plugin">
+    No WordPress, abra as configurações do plugin da Chateea para WordPress. Se elas já estavam abertas, recarregue a página por completo. Clique em **Salvar** ao lado da chave de API.
+  </Step>
+  <Step title="Edite a página do funil">
+    Na lista de páginas do plugin, clique em **Editar** na página do funil que você quer corrigir.
+  </Step>
+  <Step title="Espere carregar">
+    Espere o carregamento terminar. A etapa do funil é preenchida automaticamente.
+  </Step>
+  <Step title="Salve">
+    Na URL de visualização você verá o mesmo domínio do seu WordPress com o subdomínio novo. Clique em **Salvar**.
+  </Step>
+</Steps>
+
+<Tip>
+Faça uma compra de teste depois da mudança, em um navegador no modo anônimo e no celular, para confirmar que o formulário de pedido já funciona.
+</Tip>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="WordPress: adicionar domínios ao seu site" icon="server" href="/pt/sitios/wordpress-agregar-dominios-a-tu-sitio">
+    Configure domínios no seu site WordPress.
+  </Card>
+  <Card title="Conectar um domínio automaticamente" icon="globe" href="/pt/sitios/conectar-dominio-automaticamente">
+    Conecte seu subdomínio em poucos cliques.
+  </Card>
+  <Card title="Adicionar produtos a funis e sites" icon="box" href="/pt/sitios/agregar-productos-a-embudos-y-sitios">
+    Configure o formulário de pedido.
+  </Card>
+</CardGroup>

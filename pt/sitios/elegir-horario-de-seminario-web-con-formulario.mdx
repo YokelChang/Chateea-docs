@@ -1,0 +1,120 @@
+---
+title: "Escolher o horário do webinar com um formulário"
+description: "Deixe cada pessoa escolher a sessão no formulário de inscrição e envie uma confirmação automática por e-mail."
+icon: "calendar-check"
+---
+
+Se você faz o mesmo webinar em vários horários, pode usar um único formulário de inscrição em que cada pessoa escolhe a sessão que prefere e recebe na hora um e-mail de confirmação com o horário. Este guia mostra como fazer isso com um campo personalizado, um formulário e uma automação.
+
+## Resumo do processo
+
+1. Crie um campo personalizado para guardar o horário escolhido.
+2. Adicione esse campo ao seu formulário de inscrição.
+3. Crie uma automação que envie o e-mail de confirmação quando o formulário for enviado.
+4. (Opcional) Adicione lembretes antes do webinar.
+
+## Etapa 1: crie o campo personalizado
+
+<Steps>
+  <Step title="Abra os campos personalizados">
+    Vá em **Configurações → Campos personalizados** e clique em **+ Adicionar campo**.
+  </Step>
+  <Step title="Escolha o tipo de campo">
+    Selecione **Menu suspenso** (Dropdown) ou **Seleção única** (Radio Select).
+  </Step>
+  <Step title="Configure o campo">
+    Dê um nome claro, como **Escolha o horário do seu webinar**, e atribua o objeto **Contato**.
+  </Step>
+  <Step title="Adicione as opções">
+    Escreva cada sessão como uma opção, por exemplo:
+
+    - Terça-feira, 19h00
+    - Quinta-feira, 14h00
+    - Sábado, 11h00
+  </Step>
+  <Step title="Limite as respostas e salve">
+    Deixe **desmarcada** a opção **Permitir valores personalizados** para que só seja possível escolher os seus horários. Salve o campo.
+  </Step>
+</Steps>
+
+<Tip>
+Inclua o fuso horário em cada opção (por exemplo, “Terça-feira, 19h00, horário de Bogotá”) se o seu público estiver em vários países.
+</Tip>
+
+## Etapa 2: adicione o campo ao formulário
+
+1. Vá em **Sites → Formulários** e crie um formulário novo ou edite um existente.
+2. Na aba **Campos personalizados**, arraste o campo **Escolha o horário do seu webinar** para o formulário.
+3. Adicione os outros campos de que precisar (nome, sobrenome, e-mail etc.).
+4. Salve o formulário e coloque-o na página de inscrição do seu webinar.
+
+A partir daqui, cada pessoa escolhe o horário ao se inscrever.
+
+## Etapa 3: envie o e-mail de confirmação
+
+A configuração do formulário só controla o que acontece na página depois do envio (mensagem de agradecimento, redirecionamento ou pixels). Para enviar um e-mail, você precisa de uma automação.
+
+<Steps>
+  <Step title="Crie o fluxo de trabalho">
+    Vá em **Automação → Fluxos de trabalho** e crie um fluxo novo.
+  </Step>
+  <Step title="Adicione o gatilho">
+    Adicione o gatilho **Formulário enviado** e selecione seu formulário de inscrição.
+  </Step>
+  <Step title="Adicione a ação de e-mail">
+    Adicione a ação **Enviar e-mail** com um assunto como “Sua inscrição no webinar está confirmada” e um corpo como este:
+
+    ```text
+    Olá, {{contact.first_name}},
+
+    Obrigado por se inscrever. Você escolheu esta sessão: {{contact.elige_tu_horario_del_seminario}}
+
+    Este é o link para participar: [cole aqui seu link do Zoom ou de outra plataforma]
+
+    Até breve!
+    ```
+
+    O nome exato do campo de mesclagem depende da chave do seu campo personalizado. Insira-o pelo seletor de campos do editor de e-mail para não errar.
+  </Step>
+  <Step title="Publique">
+    Salve e publique o fluxo.
+  </Step>
+</Steps>
+
+A partir desse momento, cada pessoa que se inscrever receberá um e-mail personalizado com a sessão escolhida.
+
+## Etapa 4 (opcional): lembretes por e-mail ou SMS
+
+Se você quiser enviar lembretes antes do webinar:
+
+1. No mesmo fluxo, adicione uma condição **Se/Senão** baseada no valor do campo **Escolha o horário do seu webinar**, com uma ramificação por sessão.
+2. Em cada ramificação, adicione ações de espera até o momento certo antes dessa sessão.
+3. Envie os lembretes por e-mail ou SMS, por exemplo:
+   - 24 horas antes.
+   - 1 hora antes.
+   - 10 minutos antes.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Devo permitir valores personalizados no campo?">
+    Não. Deixe desmarcado para que as pessoas só possam escolher entre os seus horários.
+  </Accordion>
+  <Accordion title="Posso fazer isso sem automação?">
+    Só se uma mensagem de agradecimento na página for suficiente. Para enviar e-mails de confirmação você sempre precisa de uma automação.
+  </Accordion>
+  <Accordion title="Posso enviar lembretes diferentes conforme o horário?">
+    Sim. Use uma condição **Se/Senão** no fluxo baseada no valor do campo de horário.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Guia para criar webinars" icon="video" href="/pt/sitios/guia-para-crear-seminarios-web">
+    Crie webinars ao vivo e sob demanda.
+  </Card>
+  <Card title="Formulários, pesquisas e QR" icon="file-lines" href="/pt/sitios/introduccion-2">
+    Tudo sobre os formulários da Chateea.
+  </Card>
+</CardGroup>

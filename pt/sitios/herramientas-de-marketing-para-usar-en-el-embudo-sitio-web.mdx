@@ -1,0 +1,181 @@
+---
+title: "Banner de cookies: integre suas ferramentas de marketing"
+description: "Códigos para conectar o banner de cookies ao pixel da Meta, Google Analytics e Google Tag Manager, e ler as categorias de consentimento."
+icon: "chart-line"
+---
+
+Se você usa ferramentas de análise ou publicidade nos seus funis, sites ou webinars, precisa carregá-las respeitando o consentimento que o visitante dá no banner de cookies. Neste guia você encontra os códigos prontos para o pixel da Meta, o Google Analytics e o Google Tag Manager.
+
+<Warning>
+  Remova as tags `<noscript>` dos seus códigos de rastreamento. O banner de cookies da Chateea funciona com JavaScript, e as tags `<noscript>` são feitas para navegadores sem JavaScript: se você as deixar, elas podem instalar cookies sem o consentimento do visitante.
+</Warning>
+
+## Como funciona a integração
+
+Ao conectar suas ferramentas de marketing ao banner de consentimento, cada ferramenta é carregada com o consentimento negado por padrão e só é ativada quando o visitante aceita a categoria correspondente.
+
+<Steps>
+  <Step title="Substitua seu código de rastreamento atual">
+    Os códigos abaixo **substituem** seus códigos de rastreamento do pixel da Meta, do Google Tag Manager (GTM) ou do Google Analytics (GA). Não os duplique.
+  </Step>
+  <Step title="Cole o código no cabeçalho">
+    Insira-o no código do cabeçalho (head) da página ou na configuração do código de rastreamento do cabeçalho do seu funil, site ou webinar.
+  </Step>
+  <Step title="Troque os identificadores">
+    Substitua o ID de exemplo pelo seu: `TU_ID_DE_PIXEL` no pixel da Meta, `TAG_ID` no Google Analytics ou `GTM-XXXXXX` no Google Tag Manager.
+  </Step>
+</Steps>
+
+<Note>
+  Os nomes de evento que aparecem nos códigos são os emitidos pelo banner de cookies. Copie-os exatamente como estão para a integração funcionar.
+</Note>
+
+## Pixel da Meta (Facebook)
+
+```javascript
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('consent', 'revoke');
+  fbq('init', 'TU_ID_DE_PIXEL');
+  fbq('track', 'PageView');
+  window.addEventListener('LCCookieConsentDoneFB',function(cookieConsent){
+  fbq('consent', cookieConsent.detail.fb)},!1)
+</script>
+```
+
+## Google Analytics
+
+```javascript
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied",
+  });
+  window.addEventListener(
+    "LCCookieConsentDoneGTag",
+    function (cookieConsent) {
+      if (cookieConsent.detail.gtag === 'grant'){
+        gtag("consent", "update", {
+          ad_storage: "granted",
+          ad_user_data: "granted",
+          ad_personalization: "granted",
+          analytics_storage: "granted",
+        });
+      }
+    },
+    !1
+  );
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=TAG_ID"></script>
+<script>
+  gtag("js", new Date());
+  gtag("config", "TAG_ID");
+</script>
+```
+
+## Google Tag Manager
+
+```javascript
+<!-- Google Tag Manager -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied",
+  });
+  window.addEventListener(
+    "LCCookieConsentDoneGTM",
+    function (cookieConsent) {
+      if (cookieConsent.detail.gtm === 'grant'){
+        gtag("consent", "update", {
+          ad_storage: "granted",
+          ad_user_data: "granted",
+          ad_personalization: "granted",
+          analytics_storage: "granted",
+        });
+      }
+    },
+    !1
+  );
+</script>
+
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-XXXXXX');</script>
+<!-- End Google Tag Manager -->
+```
+
+## Leitura das categorias de cookies
+
+Este código é opcional. Use-o se precisar saber quais categorias o visitante aceitou para ativar outro código personalizado ou JavaScript de terceiros.
+
+```javascript
+// Retorna as categorias aceitas pelo visitante
+function getConsentedCategories() {
+  const categoriesCookie = document.cookie
+    .split('; ')
+    .find(row => row.startsWith('cookie-categories='));
+
+  if (categoriesCookie) {
+    // Converte o valor do cookie em uma lista
+    return categoriesCookie.split('=')[1].split(',');
+  }
+  return [];
+}
+
+// Verifica se uma categoria é permitida
+function isCategoryAllowed(category) {
+  const categories = getConsentedCategories();
+  return categories.includes(category);
+}
+
+// Retorna a configuração de cookies escolhida
+function getCookieConfig() {
+  const cookieConfig = document.cookie
+    .split('; ')
+    .find(row => row.startsWith('cookie-config='));
+
+  if (cookieConfig) {
+    return cookieConfig.split('=')[1]; // Retorna: all, essential ou custom
+  }
+  return undefined; // undefined se o visitante ainda não escolheu
+}
+```
+
+## Leve em conta
+
+1. As categorias aceitas são salvas no cookie `cookie-categories`.
+2. Dentro do valor do cookie, as categorias são separadas por vírgulas.
+3. Sempre verifique o consentimento inicial ao carregar suas ferramentas de marketing.
+4. Escute os eventos de mudança de consentimento para atualizar a configuração de cada ferramenta.
+5. Remova qualquer tag `<noscript>`, porque ela pode burlar a verificação do consentimento.
+
+## Continue com
+
+<CardGroup cols={1}>
+  <Card title="Banner de consentimento de cookies em funis e sites" icon="shield-halved" href="/pt/sitios/como-utilizar-el-banner-de-consentimiento-de-cookies-en">
+    Configuração, personalização e gerenciamento da lista de cookies.
+  </Card>
+</CardGroup>

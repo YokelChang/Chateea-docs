@@ -1,0 +1,135 @@
+---
+title: "Meu plano do Stripe não aparece nos produtos do funil"
+description: "Quais preços do Stripe podem ser importados, como usá-los nos funis, o que verificar se um plano não aparece e por que aparece (null)."
+icon: "credit-card"
+---
+
+Um plano ou preço que existe no Stripe não aparece automaticamente nos seus funis. Para vendê-lo em um formulário de pedido, primeiro você precisa importá-lo para sua conta da Chateea como produto. Se ele não aparece, o mais provável é que ainda não tenha sido importado, que esteja em modo de teste, que já tenha sido importado antes ou que não cumpra os requisitos.
+
+Este guia explica quais preços do Stripe podem ser importados, como fazer isso, o que verificar quando um plano não aparece e por que às vezes aparece “(null)” ao lado do nome do produto.
+
+## Requisitos para importar um preço do Stripe
+
+A opção **Importar do Stripe** serve para preços recorrentes (assinaturas). Confira se o seu preço cumpre tudo isto:
+
+| Requisito | O que significa |
+| --- | --- |
+| **Preço recorrente** | O preço precisa ser de assinatura, com cobrança recorrente. |
+| **Modo de produção** | O preço precisa existir no modo de produção (Live) do Stripe. Preços em modo de teste não podem ser importados. |
+| **Sem medição por uso** | Preços recorrentes medidos por uso (metered) não podem ser importados. |
+| **Não importado antes** | Um preço que você já importou deixa de aparecer na lista de **Importar do Stripe**. |
+| **Conta do Stripe conectada** | Sua conta da Chateea precisa estar conectada à mesma conta do Stripe onde está o preço. |
+
+<Note>
+Os preços de pagamento único do Stripe não são importados com esta opção. Crie o produto ou o preço de pagamento único direto na Chateea, em **Pagamentos → Produtos**.
+</Note>
+
+## Importar um plano do Stripe e usá-lo em um funil
+
+<Steps>
+<Step title="Abra seus produtos">
+No menu lateral, vá em **Pagamentos → Produtos**.
+</Step>
+<Step title="Importe do Stripe">
+Clique em **Importar do Stripe**.
+</Step>
+<Step title="Encontre o produto">
+Busque o produto do Stripe e revise os preços recorrentes disponíveis.
+</Step>
+<Step title="Selecione e importe">
+Selecione o produto e o preço que você quer importar e conclua a importação.
+</Step>
+<Step title="Confirme que foi importado">
+Verifique se o produto aparece em **Pagamentos → Produtos**.
+</Step>
+<Step title="Adicione ao funil">
+Vá em **Sites → Funis**, abra o funil e a etapa onde está o formulário de pedido. Na aba **Produtos**, adicione o produto importado e o preço recorrente dele.
+</Step>
+<Step title="Teste e publique">
+Teste o pagamento na visualização e, quando tudo funcionar, publique o funil.
+</Step>
+</Steps>
+
+## Solução de problemas
+
+Primeiro, identifique onde o plano está faltando: não aparecer na lista de importação é diferente de não aparecer no funil depois de importado.
+
+| Problema | O que verificar |
+| --- | --- |
+| **O preço já foi importado** | Os preços importados somem da lista de **Importar do Stripe**. Procure-o em **Pagamentos → Produtos** antes de achar que a importação falhou. |
+| **O preço está em modo de teste** | A importação exige um preço em modo de produção. Crie ou use o preço no modo Live do Stripe. |
+| **O preço é de pagamento único** | Não é importado com esta opção. Crie o produto de pagamento único direto na Chateea. |
+| **O preço é medido por uso** | Preços medidos (metered) não são compatíveis com a importação. |
+| **Outra conta do Stripe** | Veja em **Pagamentos → Integrações** qual conta do Stripe está conectada e confirme que é a mesma onde você criou o preço. |
+| **Você mudou o preço no Stripe** | Mudanças feitas no Stripe não atualizam o produto na Chateea. Importe o novo preço como um preço ou produto novo. |
+| **O produto está em Produtos, mas não no funil** | Confirme que você o adicionou na aba **Produtos** da mesma etapa do funil onde está o formulário. |
+
+## O plano aparece como “(null)” no menu suspenso
+
+Às vezes, no menu suspenso de planos do Stripe de uma etapa do funil, o produto aparece com o texto **(null)** antes do nome, por exemplo `(null) Assinatura mensal`.
+
+**Não é um erro** e não afeta a cobrança: o plano funciona normalmente. Só indica que o preço não tem uma descrição interna no Stripe, então não há texto para mostrar nesse lugar.
+
+Se você quiser que apareça um nome claro:
+
+<Steps>
+<Step title="Abra o produto no Stripe">
+No seu painel do Stripe, vá em **Catálogo de produtos** e abra o produto.
+</Step>
+<Step title="Edite o preço">
+Na seção de preços, abra o preço recorrente que você usa no funil e edite-o.
+</Step>
+<Step title="Adicione uma descrição ao preço">
+Preencha a descrição do preço (Price description), por exemplo “Mensal” ou “Anual com desconto”, e salve.
+</Step>
+<Step title="Volte ao funil">
+Recarregue o editor do funil e confira o menu suspenso. Se ainda aparecer “(null)”, selecione o plano de novo ou importe-o novamente, como explicado acima.
+</Step>
+</Steps>
+
+<Tip>
+Diagnóstico rápido: se o produto aparece em **Pagamentos → Produtos**, mas não no funil, o problema está na configuração do funil. Se o preço não aparece em **Importar do Stripe**, verifique se é recorrente, se está em modo de produção, se já foi importado e qual conta do Stripe está conectada.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Por que vejo o produto no Stripe, mas não no meu funil?">
+Porque primeiro é preciso importar o preço recorrente para sua conta da Chateea. Verifique **Pagamentos → Produtos** antes de configurar o funil.
+</Accordion>
+<Accordion title="Por que não encontro meu preço em Importar do Stripe?">
+Confira se ele é recorrente, se está em modo de produção, se não é medido por uso e se você não o importou antes. Veja também se sua conta está conectada à conta correta do Stripe.
+</Accordion>
+<Accordion title="Posso importar um preço de pagamento único?">
+Não com esta opção. Crie os produtos ou preços de pagamento único direto na Chateea.
+</Accordion>
+<Accordion title="Posso importar um preço medido por uso?">
+Não. Preços recorrentes medidos não são compatíveis com a importação do Stripe.
+</Accordion>
+<Accordion title="Mudei o preço no Stripe. Ele é atualizado sozinho na Chateea?">
+Não. Mudanças no Stripe não são sincronizadas com o preço já importado. Importe o novo preço.
+</Accordion>
+<Accordion title="Por que meu plano aparece como (null)?">
+Porque o preço não tem descrição no Stripe. É só visual e não afeta o pagamento. Adicione uma descrição ao preço no Stripe se quiser que apareça um nome claro.
+</Accordion>
+<Accordion title="Por que um preço sumiu da lista de importação?">
+Porque você já o importou. Ele está em **Pagamentos → Produtos**.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Conecte o Stripe" icon="credit-card" href="/pt/primeros-pasos/conecta-stripe">
+Conecte sua conta do Stripe à Chateea.
+</Card>
+<Card title="Crie e venda produtos" icon="box" href="/pt/primeros-pasos/crea-y-vende-productos">
+Crie produtos e preços na Chateea.
+</Card>
+<Card title="Formulário de pedido em duas etapas" icon="cart-shopping" href="/pt/sitios/formulario-de-pedido-en-dos-pasos">
+Venda seus produtos a partir de um funil.
+</Card>
+<Card title="Integração de pagamentos com o Stripe" icon="credit-card" href="/pt/pagos/integracion-stripe">
+Como o Stripe funciona com a Chateea.
+</Card>
+</CardGroup>

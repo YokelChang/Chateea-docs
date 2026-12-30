@@ -1,0 +1,153 @@
+---
+title: "Rastreamento externo: capture formulários de outros sites"
+description: "Instale um script no seu site externo para registrar visitas e enviar ao CRM os formulários do WordPress, Shopify, Wix e outros."
+icon: "radar"
+---
+
+O rastreamento externo é um script leve que conecta seu site externo à sua conta da Chateea. Ele registra as visitas às suas páginas e captura automaticamente os envios dos formulários que você já tem no WordPress, Shopify, Wix, Webflow ou em um site feito sob medida, sem configurar nada à mão.
+
+Cada envio cria ou atualiza o contato no seu CRM na hora. Você não precisa de ferramentas intermediárias, webhooks nem integrações personalizadas.
+
+## Vantagens
+
+| Vantagem | O que significa |
+| --- | --- |
+| **Detecção automática** | Reconhece formulários compatíveis como Gravity Forms, WPForms, Contact Form 7 e HTML personalizado |
+| **Captura em tempo real** | Os envios chegam na hora |
+| **Contatos automáticos** | Cria ou atualiza o contato logo após o envio |
+| **Mapeamento inteligente de campos** | Relaciona os dados às propriedades do contato e aos seus campos personalizados |
+| **Atribuição** | Guarda parâmetros UTM, URL da página e dados da sessão |
+| **Vários formulários por página** | Cada um é rastreado separadamente |
+| **Zero configuração** | Sem ferramentas externas, webhooks nem mapeamentos manuais |
+
+## Como funciona a detecção
+
+O script procura na sua página os formulários que existem como elementos HTML legíveis (ou seja, no DOM). Por isso, a maioria dos construtores modernos funciona assim que você instala o script.
+
+<CardGroup cols={2}>
+  <Card title="Compatíveis" icon="circle-check">
+    - Formulários do WordPress: Gravity Forms, WPForms, Contact Form 7
+    - Formulários HTML personalizados
+    - Construtores de sites sem código
+  </Card>
+  <Card title="Não compatíveis" icon="circle-xmark">
+    - Formulários inseridos por iframe
+    - Pop-ups sem um formulário real
+    - Widgets de terceiros que não expõem os campos na página
+  </Card>
+</CardGroup>
+
+<Warning>
+  Formulários dentro de um **iframe** não são detectados, mesmo que apareçam perfeitamente na sua página. Se o seu formulário vem de outra ferramenta e você o colou como bloco incorporado, provavelmente é um iframe.
+</Warning>
+
+## Mapeamento inteligente de campos
+
+O mapeamento dos dados é automático:
+
+- Relaciona os campos pelo nome, pelo rótulo e pelos seus campos personalizados existentes.
+- Guarda com segurança os campos que não conseguiu mapear, para você usar depois.
+- Aceita vários tipos de campo: texto, menus suspensos, caixas de seleção, datas e mais.
+- Mostra na interface só os campos relevantes.
+
+## Como configurar
+
+<Steps>
+  <Step title="Copie seu script">
+    Vá em **Configurações → Rastreamento externo** e clique em **Copiar script**. O script é único para a sua conta.
+
+    <Warning>
+      Não modifique o identificador de rastreamento (`data-tracking-id`). É ele que conecta seu site à sua conta. Se você mudar, os envios deixam de chegar.
+    </Warning>
+  </Step>
+  <Step title="Instale no seu site">
+    Cole o script logo antes da tag de fechamento `</body>`, para que carregue em todas as páginas. O script tem este formato:
+
+    ```html
+    <script src="https://tu-dominio.com/js/external-tracking.js"
+            data-tracking-id="tk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"></script>
+    ```
+
+    Use sempre o script exato que você copiou da sua conta. Funciona no WordPress, Shopify, Wix, Webflow e em qualquer site HTML.
+  </Step>
+  <Step title="Opcional: adicione dentro de um formulário">
+    Embora o recomendado seja instalá-lo no site inteiro, você também pode colá-lo em um bloco HTML dentro do próprio formulário (por exemplo, no editor de formulários do WordPress). É útil para uma implementação rápida sem mexer no modelo do site.
+  </Step>
+  <Step title="Faça um envio de teste">
+    Preencha e envie o formulário como um visitante faria. Para a pessoa, o formulário funciona como sempre; em segundo plano, os dados viajam para a Chateea.
+  </Step>
+  <Step title="Revise os envios">
+    Vá em **Sites → Formulários → Envios** e filtre por **Formulários externos**.
+  </Step>
+  <Step title="Consulte o contato">
+    Cada envio fica associado a um contato, com os dados capturados, os campos não mapeados e a atividade. A partir dali, você pode segmentar, automatizar e acompanhar.
+  </Step>
+</Steps>
+
+## Requisitos do formulário
+
+| Requisito | Detalhe |
+| --- | --- |
+| Elemento `form` válido | Precisa ser um formulário HTML real |
+| Atributo `name` | Cada campo precisa ter |
+| Campo de e-mail | Necessário para criar ou encontrar o contato |
+| Campos visíveis | Precisam estar presentes na página, não escondidos dentro de um iframe ou widget fechado |
+
+<Tip>
+  Se um formulário não for capturado, verifique primeiro esses quatro pontos. A falha mais comum é um campo sem o atributo `name`.
+</Tip>
+
+## Automatize com os dados capturados
+
+O rastreamento externo habilita dois gatilhos para seus fluxos de trabalho:
+
+| Gatilho | Quando é ativado |
+| --- | --- |
+| **Visita à página** | Quando alguém chega a uma página com o script, mesmo de forma anônima |
+| **Envio de formulário** | Quando o envio de um formulário é detectado |
+
+Os dois aceitam filtros por **domínio**, **caminho da página**, **nome do formulário externo** e **parâmetros UTM**.
+
+<Tip>
+  O gatilho de visita à página é muito útil e pouco aproveitado: ele permite reagir a um comportamento, por exemplo quando um contato conhecido visita sua página de preços, antes de preencher qualquer formulário.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Preciso configurar algo depois de instalar o script?">
+    Não. A detecção de formulários e a captura dos envios são automáticas.
+  </Accordion>
+  <Accordion title="Funciona com Gravity Forms e WPForms?">
+    Sim. A maioria dos formulários do WordPress exibidos diretamente na página é compatível.
+  </Accordion>
+  <Accordion title="Posso rastrear vários formulários na mesma página?">
+    Sim. Cada um é detectado e rastreado separadamente.
+  </Accordion>
+  <Accordion title="Formulários em iframe são aceitos?">
+    Não. Só os formulários que estão diretamente na página.
+  </Accordion>
+  <Accordion title="Onde vejo os envios?">
+    Em **Sites → Formulários → Envios**, filtrando por formulários externos, e também na ficha e na atividade de cada contato.
+  </Accordion>
+  <Accordion title="O que acontece com os campos que não foram mapeados?">
+    Eles são guardados com segurança e você pode usá-los depois para mapear ou nos seus fluxos de trabalho.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Formulários, pesquisas e QR" icon="clipboard-list" href="/pt/sitios/introduccion-2">
+    Os formulários próprios da Chateea.
+  </Card>
+  <Card title="Inserir formulários em sites externos" icon="code" href="/pt/sitios/insertar-formularios-en-sitios-externos">
+    Use um formulário da Chateea no lugar do do seu site.
+  </Card>
+  <Card title="Envios de formulários e pesquisas" icon="inbox" href="/pt/sitios/envios-de-formularios-y-encuestas">
+    Revise, filtre e exporte as respostas.
+  </Card>
+  <Card title="Gatilho de visita à página" icon="eye" href="/pt/sitios/disparador-de-visita-a-pagina">
+    Automatize conforme as páginas que seus contatos visitam.
+  </Card>
+</CardGroup>

@@ -1,0 +1,76 @@
+---
+title: "Validação de segurança no editor HTML de formulários"
+description: "Qual código JavaScript o editor HTML de formulários, pesquisas e quizzes bloqueia e quais alternativas seguras você pode usar."
+icon: "shield-check"
+---
+
+O elemento **HTML** de formulários, pesquisas e quizzes permite adicionar código próprio: um widget, um texto com formatação especial ou um pequeno script. Para proteger sua conta e seus visitantes, a Chateea analisa esse código enquanto você escreve e não deixa salvar JavaScript inseguro. Assim se evitam ataques do tipo cross-site scripting (XSS), o roubo de cookies ou de tokens de sessão e tentativas de tomar o controle de uma conta.
+
+## Como funciona
+
+<Steps>
+  <Step title="Adicione o elemento HTML">
+    Abra seu formulário, pesquisa ou quiz no editor e arraste o elemento **HTML** para a tela.
+  </Step>
+  <Step title="Edite o código">
+    Clique em **Editar HTML** e escreva ou cole seu código.
+  </Step>
+  <Step title="Confira a validação">
+    O editor analisa o código em tempo real. Se detectar um padrão inseguro, aparece uma mensagem de erro em vermelho e o botão **Salvar** é desativado até você remover o trecho problemático.
+  </Step>
+</Steps>
+
+## O que é bloqueado
+
+| Padrão | Exemplo bloqueado | Por quê |
+| --- | --- | --- |
+| Acesso a cookies | `document.cookie` ou `document['cookie']` | Os cookies podem conter dados de autenticação |
+| Função `eval()` | `eval("alert('hola')")` | Executa qualquer texto como código |
+| `new Function()` | `new Function('return document.cookie')` | Mesmo risco do `eval()` |
+| `setTimeout()` com texto | `setTimeout("alert('hola')", 1000)` | O texto é executado como código |
+| `setInterval()` com texto | `setInterval("miFuncion()", 1000)` | O texto é executado como código |
+| Leitura de `localStorage` | `localStorage.getItem("authToken")` | Pode expor tokens salvos no navegador |
+
+## O que é permitido
+
+- HTML padrão, sem scripts.
+- Lógica JavaScript segura.
+- Funções de seta.
+- Temporizadores que recebem uma função em vez de texto, por exemplo `setTimeout(function () { alert('hola') }, 1000)` ou `setInterval(() => actualizar(), 1000)`.
+- Gravar no `localStorage` com `setItem()` e apagar com `removeItem()`.
+- Usar `sessionStorage`.
+
+## Detalhes importantes
+
+- A detecção não diferencia maiúsculas de minúsculas: `EVAL(` ou `Document.Cookie` também são bloqueados.
+- Você pode deixar o campo HTML vazio e salvar sem problema.
+- HTML puro, sem tags de script, é sempre aceito.
+
+<Tip>
+  Se o seu código usa um temporizador com texto, reescreva passando uma função. Por exemplo, troque `setTimeout("mostrar()", 500)` por `setTimeout(mostrar, 500)`. O resultado é o mesmo e o editor vai deixar salvar.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que o botão Salvar está desativado?">
+    Porque o editor encontrou um dos padrões bloqueados. Leia a mensagem em vermelho, localize o trecho indicado e remova-o ou reescreva-o com uma alternativa permitida.
+  </Accordion>
+  <Accordion title="Isso afeta scripts de terceiros, como um pixel ou um widget?">
+    Só se esses scripts usarem algum dos padrões bloqueados dentro do elemento HTML. Os códigos de rastreamento gerais são melhor adicionados nas configurações de rastreamento do seu site ou formulário.
+  </Accordion>
+  <Accordion title="Meu código já salvo deixa de funcionar?">
+    A validação é aplicada quando você edita e salva o elemento HTML. Se você editar novamente um código antigo com um padrão bloqueado, vai precisar corrigi-lo para poder salvar.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="CSS personalizado em formulários" icon="code" href="/pt/sitios/css-personalizado-en-formularios">
+    Ajuste o design de formulários, pesquisas e quizzes com CSS.
+  </Card>
+  <Card title="Proteger seus formulários contra spam" icon="shield-check" href="/pt/sitios/proteger-formularios-contra-spam">
+    Evite envios falsos e automatizados.
+  </Card>
+</CardGroup>
