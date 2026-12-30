@@ -1,0 +1,182 @@
+---
+title: "Your first automation"
+description: "Build the automation that replies instantly to every new lead and follows up until they answer."
+icon: "bolt"
+---
+
+Together we're going to build the most profitable automation a business can have: the one that replies immediately to every new lead by email, SMS, or WhatsApp and doesn't let go until they answer.
+
+It takes about 20 minutes and starts working the same day. At the end, you'll also see how to get started faster with a recipe and how to spread your sends out in batches when you have a lot of leads.
+
+## Why this one and not another
+
+- Response speed decides who wins the customer. Replying in minutes instead of hours completely changes the outcome.
+- Very few sales close on first contact. Almost everything closes in the follow-up, and manual follow-up simply doesn't happen when the day fills up.
+
+## Build it
+
+<Steps>
+  <Step title="Create the workflow">
+    Go to **Automation → Workflows** and click **Create Workflow → Start from Scratch**.
+
+    Give it a name you'll still understand six months from now. `New lead follow-up - web` is better than `Workflow 1`.
+  </Step>
+  <Step title="Add the trigger">
+    Choose the one that matches how your leads reach you:
+
+    - **Form Submitted**: for leads from your website or ads. Click **Add Filter**, choose **Form Is**, and select the specific form.
+    - **Inbound Message**: for people who write on WhatsApp or social media.
+    - **Tag Added**: useful if you mark leads manually.
+
+    You can add several triggers to the same workflow.
+  </Step>
+  <Step title="Immediate reply">
+    Add a send action (**Send SMS**, **Send Email**, or WhatsApp). Write something human and specific:
+
+    ```text
+    Hi {{contact.first_name}}, thanks for writing to us.
+    I'm part of the [your business] team and I'll be helping you personally.
+    So I can point you in the right direction, tell me: what exactly are you looking for?
+    ```
+
+    In emails you can also personalize the subject line and add attachments. Click **Save Action** when you're done.
+
+    <Tip>
+      Always end with a question. A message that asks for a reply converts far better than one that only informs.
+    </Tip>
+  </Step>
+  <Step title="Notify your team">
+    Add an **internal notification** with the lead's name, phone number, and source, so whoever handles it doesn't have to look it up.
+  </Step>
+  <Step title="Add the first wait">
+    Add a 24-hour **wait**.
+
+    In its settings, turn on the option to continue only if the contact **hasn't replied**. This keeps you from writing again to someone who's already talking with you.
+  </Step>
+  <Step title="Second message">
+    ```text
+    Hi {{contact.first_name}}, I wrote to you yesterday and you may have missed it.
+    I'm still here to help. Would you rather talk here,
+    or would you prefer that I call you?
+    ```
+
+    Giving two options that are easy to answer works better than insisting with the same question.
+  </Step>
+  <Step title="Second wait and final message">
+    Another wait, this time 3 days, with the same condition. Then a no-pressure closing:
+
+    ```text
+    Hi {{contact.first_name}}, I don't want to keep writing if now
+    isn't the right time. The door is open: whenever you need us,
+    we're here. All the best!
+    ```
+
+    <Tip>
+      This goodbye message usually generates more replies than the previous two. It takes the pressure off, and many people answer right at that point.
+    </Tip>
+  </Step>
+  <Step title="Tag the result">
+    At the end, apply a tag such as `no-reply-3-attempts`. That way you can build a smart list and work on them later in a re-engagement campaign.
+  </Step>
+  <Step title="Publish the workflow">
+    Change the status from **Draft** to **Publish** and click **Save**.
+
+    <Warning>
+      A workflow in draft never runs. It's the number one reason for “I built the automation and nothing happened.”
+    </Warning>
+  </Step>
+</Steps>
+
+## Shortcut: start with a recipe
+
+If you'd rather not build the workflow from scratch, Chateea includes **recipes**: predesigned workflows you only have to adjust. For a follow-up email sequence:
+
+<Steps>
+  <Step title="Choose the recipe">
+    Go to **Automation**, click **Create Workflow → Select a Recipe**, and choose **Email Drip Sequence**.
+  </Step>
+  <Step title="Set up the trigger">
+    In the **Form Submitted** trigger, click **Add Filter**, choose **Form Is**, select your form, and save.
+  </Step>
+  <Step title="Customize the emails">
+    Open each email action and adjust the subject, content, and attachments. Click **Save Action** on each one.
+  </Step>
+  <Step title="Publish">
+    Switch the workflow to **Publish** and click **Save**.
+  </Step>
+</Steps>
+
+<Note>
+  Recipes come with generic text. Always rewrite it in your business's voice before publishing.
+</Note>
+
+## Send in batches with the drip action
+
+When many contacts come in at the same time (for example, because you uploaded a large list or launched a very successful ad), sending hundreds of SMS all at once can affect deliverability. The **Drip** action spreads the sends out in batches.
+
+<Steps>
+  <Step title="Add the drip action">
+    Place the **Drip** action **before** the **Send SMS** action.
+  </Step>
+  <Step title="Set the batch size">
+    Enter how many contacts go through in each batch, for example **100**.
+  </Step>
+  <Step title="Set the interval">
+    Choose how often the next batch is released, for example **every 1 day**. Click **Save Action**.
+  </Step>
+</Steps>
+
+With this setup, the workflow sends the SMS to 100 contacts per day until everyone has been reached.
+
+## Test it before you rely on it
+
+<Steps>
+  <Step title="Create a test contact for yourself">
+    Use your own phone number and an email you have access to.
+  </Step>
+  <Step title="Trigger the workflow for real">
+    Fill out your own form or write to the business WhatsApp from another number.
+  </Step>
+  <Step title="Confirm that the first message arrived">
+    It should arrive in seconds. If it doesn't, check the workflow's execution history, which tells you exactly which step it stopped at.
+  </Step>
+  <Step title="Check that it stops when you reply">
+    Reply to the message and check in the history that the workflow has stopped for that contact.
+
+    This test is the most important one. A workflow that keeps sending messages to someone who has already replied makes your business look careless.
+  </Step>
+</Steps>
+
+## Common mistakes
+
+<AccordionGroup>
+  <Accordion title="The workflow doesn't run">
+    Check in this order: that it's published and not in draft, that the trigger matches what the contact did (for example, that the filter points to the right form), and that the contact meets the entry conditions.
+  </Accordion>
+  <Accordion title="Messages reach people who already replied">
+    The no-reply condition is missing from the waits.
+  </Accordion>
+  <Accordion title="Messages go out in the early hours of the morning">
+    Check your account's time zone and add an allowed time window to the send actions.
+  </Accordion>
+  <Accordion title="The name comes out blank or as raw text">
+    The variable is misspelled or the contact doesn't have that detail. Set a fallback value.
+  </Accordion>
+  <Accordion title="A contact entered the workflow twice">
+    Adjust the re-entry settings so the same contact can't enter more than once.
+  </Accordion>
+  <Accordion title="SMS are going out more slowly than expected">
+    If you use the drip action, this is normal: check the batch size and interval you set.
+  </Accordion>
+</AccordionGroup>
+
+## Next step
+
+<CardGroup cols={2}>
+  <Card title="Checklist for your first 7 days" icon="list-check" href="/en/primeros-pasos/checklist-primeros-dias">
+    What to do each day of your first week in Chateea.
+  </Card>
+  <Card title="Essential workflows" icon="diagram-project" href="/automatizaciones/flujos-esenciales">
+    Other automations every business should have.
+  </Card>
+</CardGroup>

@@ -1,0 +1,191 @@
+---
+title: "Importe seus contatos"
+description: "Traga sua base de clientes completa e evite os erros de importação que depois saem caro para corrigir."
+icon: "file-import"
+---
+
+Sua base de clientes atual é provavelmente o ativo mais valioso que você tem. Importá-la para a Chateea permite escrever para essas pessoas, segmentá-las e automatizar o acompanhamento desde o primeiro dia. Este guia explica como trazê-la completa e, principalmente, como evitar os erros que depois custam muito caro para desfazer.
+
+<Warning>
+  **Leia a seção de origem antes de importar.** É a única etapa deste guia que não se conserta facilmente depois. Se você importar milhares de contatos sem marcar de onde vieram, perde a capacidade de medir qual canal gera suas vendas, e recuperá-la exige revisar contato por contato.
+</Warning>
+
+## Prepare seu arquivo
+
+A Chateea importa arquivos em formato **CSV** de até **50 MB**. Se os seus dados estão no Excel ou no Google Sheets, exporte-os como CSV antes de começar. Dentro do importador, você pode clicar em **Baixar arquivo de exemplo** para ver a estrutura com os campos padrão.
+
+### Estrutura recomendada
+
+| Coluna | Obrigatória | Observações |
+| --- | --- | --- |
+| Nome | Recomendada | Primeiro nome, separado do sobrenome |
+| Sobrenome | Recomendada | Permite personalizar melhor as mensagens |
+| Telefone | Sim\* | Com código do país |
+| E-mail | Sim\* | Um único endereço por célula |
+| Etiquetas | Muito recomendada | Separadas por vírgulas |
+| Origem | Muito recomendada | De onde veio este contato |
+| Empresa | Opcional | Útil em vendas B2B |
+| Cidade e País | Opcional | Para segmentar por região |
+
+\*Você precisa de pelo menos telefone **ou** e-mail. Um contato sem nenhum dos dois não pode ser contatado e só ocupa espaço.
+
+### Campos padrão que você pode importar
+
+Além de nome, telefone e e-mail, o importador reconhece estes campos padrão. Tudo o que não estiver aqui pode ser guardado em um campo personalizado.
+
+| Dados da pessoa | Dados de contato | Localização e outros |
+| --- | --- | --- |
+| ID do contato | Telefone | Endereço |
+| Nome completo | Telefones adicionais | Cidade |
+| Nome | E-mail | Estado ou província |
+| Sobrenome | E-mails adicionais | Código postal |
+| Data de nascimento | Site | País |
+| Proprietário do contato | Não perturbe (DND) | Fuso horário |
+| Origem do contato | Nome da empresa | Notas |
+| Tipo de contato | | |
+
+### Formato dos telefones
+
+Este detalhe quebra mais importações do que qualquer outro. Os telefones devem incluir o **código do país** com o sinal de mais.
+
+<CodeGroup>
+
+```text Correto
++18095551234
++525512345678
++573001234567
+```
+
+```text Incorreto
+809-555-1234
+(809) 555 1234
+8095551234
+```
+
+</CodeGroup>
+
+<Warning>
+  O Excel tende a apagar o sinal de mais e a converter telefones longos em notação científica. Antes de exportar, selecione a coluna de telefones e aplique o formato de **texto**.
+</Warning>
+
+### Limpe antes de importar
+
+- Exclua linhas duplicadas.
+- Apague contatos sem telefone nem e-mail.
+- Remova espaços no início e no fim das células.
+- Padronize as maiúsculas nos nomes.
+- Revise e-mails evidentemente inválidos.
+
+## Marque a origem de cada contato
+
+Esta é a parte que quase todo mundo pula e depois lamenta.
+
+Cada contato que você importar deve levar uma marca de **onde veio**. Sem isso, daqui a três meses você vai ver um relatório dizendo que tem milhares de contatos, sem nenhuma forma de saber quais vieram do Instagram, quais de uma feira e quais de uma base antiga.
+
+```text
+importacao-2026-08-clientes-antigos
+importacao-2026-08-feira-santo-domingo
+importacao-2026-08-base-instagram
+```
+
+<Tip>
+  Inclua a data no nome da etiqueta. Quando você tiver cinco importações acumuladas, vai agradecer por conseguir distingui-las num relance.
+</Tip>
+
+## Faça a importação
+
+<Steps>
+  <Step title="Abra o importador">
+    Vá para **Contatos** e clique em **Importar** (o ícone de uma seta que aponta para uma caixa).
+  </Step>
+  <Step title="Escolha o que vai importar">
+    Selecione **Contatos** e clique em **Próximo**. Confirme o formato do arquivo.
+  </Step>
+  <Step title="Envie o arquivo CSV">
+    Arraste o arquivo ou selecione-o no seu computador.
+  </Step>
+  <Step title="Associe as colunas">
+    A Chateea mostra cada coluna do seu arquivo ao lado de um menu para indicar a que campo ela corresponde.
+
+    Se uma coluna não tiver um campo equivalente, você tem duas opções:
+
+    - Criar um **campo personalizado** na hora, para não perder o dado.
+    - Marcar **Não importar os dados das colunas não associadas**, se essa informação não for útil para você.
+  </Step>
+  <Step title="Defina como tratar os duplicados">
+    Decida se a importação deve criar contatos novos, atualizar os que já existem ou as duas coisas. Na maioria dos casos, convém **criar e atualizar**: você completa os dados que faltam sem gerar registros repetidos.
+
+    A forma como a Chateea detecta duplicados (por e-mail, por telefone ou por ambos) depende das preferências de duplicados da sua conta.
+  </Step>
+  <Step title="Preencha os detalhes da importação">
+    Dê um nome à importação, adicione a **etiqueta de origem** que você definiu, crie ou escolha uma lista se quiser agrupar os contatos e revise as preferências de consentimento para mensagens.
+  </Step>
+  <Step title="Faça primeiro um teste com 10 contatos">
+    Antes de importar milhares de registros, crie um arquivo com 10 e processe-o.
+
+    Se algo ficar errado, corrigir dez contatos leva um minuto. Corrigir cinco mil, não.
+  </Step>
+  <Step title="Importe o arquivo completo">
+    Com o teste validado, envie o arquivo definitivo e clique em **Importação em massa** (Bulk Import). Espere o processo terminar antes de trabalhar com esses contatos.
+  </Step>
+</Steps>
+
+## Criar campos personalizados antes de importar
+
+Se você já sabe que o seu arquivo traz dados próprios do seu negócio (tipo de cliente, orçamento, data da última compra), pode deixar os campos prontos antes de importar.
+
+<Steps>
+  <Step title="Abra as configurações de campos">
+    Vá para **Configurações → Campos personalizados**.
+  </Step>
+  <Step title="Adicione o campo">
+    Clique em **Adicionar campo** e escolha o tipo de que precisa (texto, número, data, lista suspensa etc.).
+  </Step>
+  <Step title="Preencha os detalhes">
+    Defina o nome, o grupo a que pertence e, se quiser, um texto de exemplo. Clique em **Salvar**.
+  </Step>
+</Steps>
+
+## Depois de importar
+
+<AccordionGroup>
+  <Accordion title="Confira o resultado da importação">
+    A Chateea informa quantos contatos foram criados, quantos foram atualizados e quantos falharam. Baixe o arquivo de erros, corrija-o e envie de novo só essas linhas.
+  </Accordion>
+  <Accordion title="Verifique uma amostra aleatória">
+    Abra cinco ou seis contatos de partes diferentes do arquivo e confirme que ficaram como você esperava.
+  </Accordion>
+  <Accordion title="Crie uma lista inteligente com a etiqueta de importação">
+    Assim, você pode trabalhar esse grupo separadamente e compará-lo com outras origens. Consulte [Listas inteligentes](/contactos/listas-inteligentes).
+  </Accordion>
+  <Accordion title="Use as ações em massa">
+    Em **Contatos**, filtre pela etiqueta de importação, marque as caixas dos contatos e use os botões de ação em massa para adicioná-los a uma automação, enviar um SMS ou um e-mail, ou adicionar e remover etiquetas.
+  </Accordion>
+</AccordionGroup>
+
+## Antes de escrever para eles
+
+<Warning>
+  Importar contatos não é o mesmo que ter permissão para escrever para eles.
+
+  Enviar campanhas em massa a pessoas que nunca aceitaram receber suas mensagens prejudica a reputação do seu domínio, dispara denúncias de spam e pode provocar a suspensão do seu número de WhatsApp.
+
+  Escreva primeiro para quem já teve uma relação real com o seu negócio e comece com volumes baixos.
+</Warning>
+
+```text
+Olá, aqui é da [seu negócio]. Você é nosso cliente há algum tempo
+e queremos manter você por dentro de novidades e promoções.
+Se preferir não receber estas mensagens, responda SAIR e não escreveremos mais.
+```
+
+## Próximo passo
+
+<CardGroup cols={2}>
+  <Card title="Criar e gerenciar contatos" icon="address-book" href="/pt/primeros-pasos/crear-y-gestionar-contactos">
+    Adicione, edite e exclua contatos um por um.
+  </Card>
+  <Card title="Convide sua equipe" icon="user-plus" href="/pt/primeros-pasos/invita-a-tu-equipo">
+    Defina quem entra, o que pode ver e o que pode fazer.
+  </Card>
+</CardGroup>
