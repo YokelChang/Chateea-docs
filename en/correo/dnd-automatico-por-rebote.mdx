@@ -1,0 +1,101 @@
+---
+title: "Turn on DND automatically when an email bounces"
+description: "Create a workflow that turns on email Do Not Disturb for every contact whose email bounces."
+icon: "ban"
+---
+
+Every time an email bounces, that address isn’t receiving your messages, either permanently (the mailbox doesn’t exist) or temporarily (full inbox, server error). Continuing to send to addresses that bounce damages your sender reputation. With a very simple workflow you can automatically turn on email **Do Not Disturb (DND)** for every contact whose email bounces, without touching their other channels.
+
+## Why turn on DND on bounce
+
+- **Sending reputation:** email providers use the bounce rate as a spam signal.
+- **Deliverability:** a high bounce rate can slow or block your domain, and that also affects valid contacts.
+- **Wasted sends:** every email to a dead address reaches no one.
+- **Clean data:** your list stays healthy without reviewing it by hand.
+
+## Create the workflow
+
+You only need two pieces: the **Email Events** trigger filtered to "Bounced" and the **Contact DND** action limited to outbound email.
+
+<Steps>
+  <Step title="Add the Email Events trigger">
+    Go to **Automation → Workflows**, create a new workflow (or open an existing one), and click **Add New Trigger**. Search for and choose **Email Events**. This trigger fires on opens, clicks, bounces, or replies.
+  </Step>
+  <Step title="Filter only bounces">
+    Give the trigger a clear name. Under **Filters**, add a filter for **Event** and choose **Bounced**. That way the workflow only runs when the email bounces.
+  </Step>
+  <Step title="Add the Contact DND action">
+    Click **+** below the trigger and add the **Contact DND** action (on the canvas it appears as **Enable/disable DND**).
+  </Step>
+  <Step title="Configure the action">
+    Fill in these fields:
+    - **DND direction:** **Outbound**, because you want to stop sending to the contact, not block what they send you.
+    - **DND:** **Enable DND for specific channels**, so only email is affected.
+    - **Channels:** **Email**.
+  </Step>
+  <Step title="Save and publish">
+    Save the trigger and action. When the workflow shows Email Events (Bounced) → Enable/disable DND → End, change the status from **Draft** to **Published**.
+  </Step>
+</Steps>
+
+<Tip>
+  Also add an action that applies a tag such as "email bounced". That way you can filter, measure, and review these contacts later.
+</Tip>
+
+## Hard bounces and soft bounces
+
+Not every bounce means the address is useless:
+
+| Type | Examples | What happens |
+| --- | --- | --- |
+| **Hard bounce** | Nonexistent mailbox, domain that doesn’t exist. | Chateea automatically marks the email as **invalid**. It’s the clearest case for turning on DND. |
+| **Soft bounce** | Full inbox, temporary server error. | It’s usually temporary and may resolve on its own. |
+
+<Warning>
+  This workflow turns on DND for **all** bounces alike, and email validation doesn’t remove DND afterward. If you want to distinguish hard from soft bounces, add an extra filter or a condition before the action, and plan a periodic review to remove DND from contacts whose addresses work again.
+</Warning>
+
+## Example
+
+A business sends a monthly newsletter to its whole database. Over time, some addresses stopped existing. Instead of cleaning the list by hand every month:
+
+- **Trigger:** Email Events, with the filter Event is Bounced.
+- **Action:** Contact DND, outbound, turned on only for the Email channel.
+- **Result:** as soon as an email bounces, that contact stops receiving emails, but is still reachable by SMS, calls, and other channels.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does the workflow remove DND if the email becomes valid again?">
+    No. Neither email validation nor a later successful send removes it. To reactivate a contact’s email, use another workflow or do it manually with the disable DND option of the same action.
+  </Accordion>
+  <Accordion title="Does it affect SMS, calls, or other channels?">
+    No. Since DND is limited to the Email channel, the contact is still reachable on the other channels.
+  </Accordion>
+  <Accordion title="What’s the difference between inbound and outbound DND?">
+    **Outbound** controls whether you can send communications to the contact. **Inbound** controls whether messages or calls coming from them are accepted. For bounces, always use outbound.
+  </Accordion>
+  <Accordion title="Can I wait for several bounces before turning on DND?">
+    Yes. The trigger fires on every bounce, so you can add a condition or a counter (for example, a field that adds one on each bounce) and run the DND action only when it reaches the number you set.
+  </Accordion>
+  <Accordion title="What happens to contacts who are in other workflows?">
+    With email DND active, any email sending step in any workflow is skipped for that contact. Non-email steps (SMS, tasks, tags) keep working.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Do Not Disturb (DND)" icon="ban" href="/en/contactos/no-molestar-dnd">
+    How to block channels per contact.
+  </Card>
+  <Card title="Sending suspension for bounces" icon="triangle-exclamation" href="/correo/suspension-por-rebotes">
+    Bounce thresholds and how to avoid blocks.
+  </Card>
+  <Card title="Getting started with workflows" icon="diagram-project" href="/en/automatizaciones/primeros-pasos-con-flujos-de-trabajo">
+    Create your first automation.
+  </Card>
+  <Card title="Email verification action in workflows" icon="shield-check" href="/en/automatizaciones/accion-verificacion-de-correo">
+    Check addresses before sending to them.
+  </Card>
+</CardGroup>

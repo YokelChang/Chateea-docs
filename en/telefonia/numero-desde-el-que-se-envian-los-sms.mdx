@@ -1,0 +1,122 @@
+---
+title: "Which number your contacts receive SMS from"
+description: "The priority order Chateea uses to choose the sender number for each SMS, and how to control it for users and workflows."
+icon: "phone"
+---
+
+If your Chateea account has more than one phone number, it's natural to wonder which one your contact receives each SMS from. Chateea doesn't choose it at random: it follows a priority order to always use the most suitable number and keep each conversation continuous. Knowing that order lets you predict and control which number your customers see.
+
+## The short version
+
+Chateea checks this list in order and uses the **first** number that applies:
+
+1. **A number chosen for that message:** the one you or an automation selects.
+2. **The number assigned to the user** sending the message.
+3. **The number already used in that conversation.**
+4. **The default outbound number** of your account.
+
+## The priority order, explained
+
+### 1. A number chosen for that message
+
+If you or an automation specify a particular **From** number (for example, by choosing it in a workflow's **Send SMS** action or by specifying it through the Chateea API), that number is always used. This is the option that gives you full control.
+
+<Note>
+  The chosen number must belong to your account.
+</Note>
+
+### 2. The number assigned to the user
+
+If no number was chosen, Chateea looks at which user is sending the message. If that user is part of your team and has their own assigned number, the SMS goes out from that number. It's ideal when each salesperson has their own line: replies feel personal and go back to the right person.
+
+If the user's assigned number can't send SMS, Chateea uses the default outbound number.
+
+### 3. The conversation's number
+
+If there's no assigned number, Chateea checks whether the conversation with that contact is already tied to one of your numbers (the first one used with them). If so, it keeps sending from the same number so the contact always sees you the same way. If that number was deleted from your account, it moves on to the next step.
+
+### 4. The default outbound number
+
+If none of the above applies, the message goes out from your account's default outbound number. It's the one used for most automated and system messages when no other is specified.
+
+<Tip>
+  Set as default the number you most want your contacts to see when no other is specified.
+</Tip>
+
+## Assign a number to a user
+
+<Steps>
+  <Step title="Open your team">
+    Go to **Settings → My Staff**.
+  </Step>
+  <Step title="Edit the user">
+    Click **Edit** next to the user.
+  </Step>
+  <Step title="Expand the call settings">
+    Open the **Call & Voicemail Settings** section.
+  </Step>
+  <Step title="Assign the number">
+    Choose the phone number from your account that this user will use and save the changes.
+  </Step>
+</Steps>
+
+More details in [Assign numbers to users](/telefonia/asignar-numeros-a-usuarios).
+
+## Choose the number in a workflow
+
+In the workflow builder, the **Send SMS** action has a **From Number** drop-down. If you choose a number there, all SMS from that action will go out from it, regardless of the assigned user or the conversation's number.
+
+## Check which number an SMS was sent from
+
+1. In **Conversations**, open the contact's conversation.
+2. Hover over the SMS.
+3. Click the three dots and choose **Details**.
+4. You'll see the number that message was sent from.
+
+## How to control which number your contacts see
+
+| If you want... | Do this |
+| --- | --- |
+| A specific number every time | Choose it in the message or the workflow action: it always wins |
+| Personal messages per salesperson | Assign each user their own number |
+| To keep the same line in each conversation | You don't need to do anything: it happens automatically |
+| Everything else | Set a good default outbound number |
+
+To choose the number manually in a conversation, see [Choose the sending and receiving number for an SMS](/en/conversaciones/numeros-sms-de-envio-y-destino).
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="I bought a new number, but my SMS still go out from the old one. Why?">
+    Because of the continuity rule: when a conversation is already tied to a number, Chateea keeps using it. To change it, choose the new number in the message or automation, or update the number assigned to the user.
+  </Accordion>
+  <Accordion title="Can I force all SMS in a workflow to go out from one number?">
+    Yes. In the **Send SMS** action, choose the number in the **From Number** drop-down. It takes priority over the user's number and the conversation's number.
+  </Accordion>
+  <Accordion title="What happens if a user's assigned number can't send SMS?">
+    Chateea automatically uses the default outbound number so the message still goes out.
+  </Accordion>
+  <Accordion title="Can I use any number as the sender?">
+    No. It must be a number in your Chateea account.
+  </Accordion>
+  <Accordion title="Which number do automated messages use?">
+    If no number is specified and neither the user's nor the conversation's applies, your account's default outbound number is used.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Choose the From and To number" icon="phone" href="/en/conversaciones/numeros-sms-de-envio-y-destino">
+    Choose the sender manually in Conversations.
+  </Card>
+  <Card title="Assign numbers to users" icon="user" href="/telefonia/asignar-numeros-a-usuarios">
+    Give each team member their own line.
+  </Card>
+  <Card title="Automatic SMS for missed calls" icon="phone-slash" href="/telefonia/sms-automatico-por-llamada-perdida">
+    How the reply message's number is chosen.
+  </Card>
+  <Card title="SMS in Mexico from another number" icon="mobile-screen" href="/telefonia/sms-en-mexico-remitente-diferente">
+    When the carrier changes your sender.
+  </Card>
+</CardGroup>

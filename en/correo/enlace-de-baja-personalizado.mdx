@@ -1,0 +1,112 @@
+---
+title: "Create a custom unsubscribe link"
+description: "Replace the default unsubscribe link with a branded page that turns on Do Not Disturb automatically."
+icon: "link"
+---
+
+You can replace the default unsubscribe link in your emails with a custom one that takes your contacts to a branded page and, at the same time, automatically turns on **Do Not Disturb** (DND) for the email channel. It’s useful if you want to say goodbye with your own message, offer preference options, or record the unsubscribe with tags in your CRM.
+
+The process has five parts: create the unsubscribe page, create a trigger link, build the workflow that turns on Do Not Disturb, publish it, and place the link in your email footer.
+
+## Step 1: create the unsubscribe page
+
+In your funnels or websites, create a simple page that confirms the unsubscribe, thanks the contact, or offers to let them manage their preferences. It’s the page people will reach when they click your unsubscribe link.
+
+<Note>
+Publish the page and copy its URL: you’ll need it in the next step. The page must be published on a connected domain and accessible from the internet. If you don’t have a domain yet, set it up first in **Settings → Domains**.
+</Note>
+
+## Step 2: create the trigger link
+
+A [trigger link](/marketing/enlaces-de-disparo-casos-de-uso) (Trigger Link) is a tracked link that records every click and can start a workflow. This way Chateea knows exactly when someone clicks your unsubscribe link.
+
+<Steps>
+<Step title="Open trigger links">
+Go to **Marketing → Trigger links** and click **Add Link**.
+</Step>
+<Step title="Fill in the details">
+In **Name**, enter `Unsubscribe link`. In **Link URL**, paste your unsubscribe page URL.
+</Step>
+<Step title="Save">
+Click **Save**.
+</Step>
+</Steps>
+
+## Step 3: create the workflow that turns on Do Not Disturb
+
+This workflow listens for clicks on your unsubscribe link and turns on Do Not Disturb for the contact’s email channel.
+
+<Steps>
+<Step title="Create a workflow from scratch">
+Go to **Automation**, click **Create workflow**, and choose **Start from scratch**.
+</Step>
+<Step title="Name the workflow and add the trigger">
+Give it a name such as `Unsubscribe via trigger link`. Click **Add Trigger**, and search for and select **Trigger Link Clicked**.
+</Step>
+<Step title="Filter by your unsubscribe link">
+Click **Add filters** and, under **Trigger link**, choose **Unsubscribe link**, the one you created in step 2.
+</Step>
+<Step title="Add the Do Not Disturb action">
+Click **+** to add the first action. Find the action to turn on **Do Not Disturb** (Set Contact DND), choose **Enable Do Not Disturb for specific channels**, select **Email**, and click **Save action**.
+</Step>
+<Step title="Save and publish">
+Click **Save** and change the workflow to **Published**. The workflow doesn’t run until you publish it.
+</Step>
+</Steps>
+
+<Tip>
+You can add more actions after Do Not Disturb, for example **Add tag** with the value `unsubscribed`, to segment those contacts in your reports or suppression lists.
+</Tip>
+
+## Step 4: place the link in your email footer
+
+<Steps>
+<Step title="Open your email template">
+Find the unsubscribe text in the footer.
+</Step>
+<Step title="Select the link text">
+Highlight the word that will work as the link, for example **here**.
+</Step>
+<Step title="Insert the trigger link">
+Click the **link** icon in the editor toolbar, choose **Unsubscribe link** from the list of links, and click **Save**.
+</Step>
+</Steps>
+
+Done: anyone who clicks the unsubscribe link in your emails will land on your custom page and have Do Not Disturb turned on for email, without you doing anything by hand.
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Do I still need the default unsubscribe link?">
+The trigger link fulfills the role of the unsubscribe link in your email footer. But anti-spam rules such as CAN-SPAM require a working unsubscribe mechanism in every commercial email, so always confirm that your link works and the workflow is published before sending.
+</Accordion>
+<Accordion title="What happens if a contact clicks and the workflow isn’t published?">
+The contact reaches your unsubscribe page, but the Do Not Disturb action doesn’t run and their status doesn’t change. Check that the workflow is **Published** before sending campaigns.
+</Accordion>
+<Accordion title="Can I turn on Do Not Disturb on other channels?">
+Yes. In the action, choose **Enable Do Not Disturb for specific channels** and select any combination of channels: SMS, calls, email, and more. See [Do Not Disturb (DND)](/en/contactos/no-molestar-dnd).
+</Accordion>
+<Accordion title="Does it affect contacts who already unsubscribed with the default link?">
+No. The workflow only acts on future clicks on your trigger link. Those who unsubscribed before keep their current status.
+</Accordion>
+<Accordion title="Can I use different unsubscribe links for each campaign?">
+Yes. Create several trigger links, one per campaign or list, each with its own page if you want. In the workflow filter, specify the exact link so the action only applies to those who clicked that link.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Trigger links: what they are and how to use them" icon="link" href="/marketing/enlaces-de-disparo-casos-de-uso">
+Track clicks and start automations.
+</Card>
+<Card title="Do Not Disturb (DND)" icon="bell-slash" href="/en/contactos/no-molestar-dnd">
+Block channels per contact.
+</Card>
+<Card title="Email best practices and warm-up" icon="envelope" href="/en/correo/buenas-practicas-y-calentamiento-de-correo">
+The unsubscribe link is key to your deliverability.
+</Card>
+<Card title="List of triggers" icon="bolt" href="/en/automatizaciones/lista-de-disparadores">
+All available triggers.
+</Card>
+</CardGroup>

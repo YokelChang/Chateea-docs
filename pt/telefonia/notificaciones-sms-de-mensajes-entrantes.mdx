@@ -1,0 +1,136 @@
+---
+title: "Receber avisos por SMS quando um contato escreve"
+description: "Crie um fluxo de trabalho que avise sua equipe por SMS sempre que um contato responder, com o texto da mensagem."
+icon: "bell"
+---
+
+Os SMS que seus contatos enviam chegam às **Conversas**. O desvio de chamadas do seu número não encaminha as mensagens de texto para outro telefone. Se você quer que sua equipe receba um aviso por SMS sempre que um contato responder, crie um fluxo de trabalho com o gatilho **Cliente respondeu** que envie uma notificação interna com o conteúdo da mensagem.
+
+Assim ninguém perde uma resposta, mesmo sem estar olhando as Conversas naquele momento.
+
+## Como funciona
+
+A mensagem original fica nas Conversas. O fluxo de trabalho cria um **aviso novo e independente** para sua equipe:
+
+1. Um contato envia um SMS.
+2. A mensagem aparece nas Conversas.
+3. O gatilho **Cliente respondeu** detecta a resposta.
+4. O filtro **Canal de resposta = SMS** confirma que chegou por SMS.
+5. O fluxo envia uma **notificação interna** com os dados da mensagem.
+
+<Note>
+O fluxo não encaminha a conversa original: ele envia um SMS novo para sua equipe com as informações que você escolher.
+</Note>
+
+## Benefícios
+
+- **Respostas mais rápidas:** sua equipe fica sabendo assim que um contato escreve.
+- **Contexto no aviso:** você inclui o nome do contato e o texto da mensagem.
+- **Destinatários flexíveis:** avise os usuários, funções ou equipes que a notificação interna aceitar.
+- **Controle por canal:** com o filtro de canal, respostas por outros meios não disparam este aviso.
+
+## Como configurar
+
+<Steps>
+  <Step title="Crie o fluxo de trabalho">
+    Acesse **Automação → Fluxos de trabalho → Criar fluxo de trabalho**, escolha **Começar do zero** e crie o fluxo.
+  </Step>
+  <Step title="Adicione o gatilho Cliente respondeu">
+    Clique em **Adicionar gatilho** e selecione **Cliente respondeu** (Customer Replied).
+  </Step>
+  <Step title="Filtre apenas as respostas por SMS">
+    Clique em **Adicionar filtros**, escolha **Canal de resposta** e selecione **SMS**. Salve o gatilho.
+  </Step>
+  <Step title="Adicione a notificação interna">
+    Abaixo do gatilho, adicione a ação **Enviar notificação interna**, escolha **SMS** como tipo de notificação e selecione quem avisar.
+  </Step>
+  <Step title="Insira o texto da mensagem">
+    No corpo da notificação, abra o seletor de valores personalizados e escolha **Mensagem → Corpo da mensagem**. É inserido `{{message.body}}`, que contém o que o contato escreveu.
+  </Step>
+  <Step title="Adicione os dados do contato">
+    Acrescente valores como **Contato → Nome** para saber quem escreveu. Por exemplo:
+
+    ```text
+    Novo SMS de {{contact.first_name}}:
+    {{message.body}}
+    ```
+  </Step>
+  <Step title="Publique e teste">
+    Salve a ação, publique o fluxo e envie um SMS de teste a partir de um contato. Confirme que a mensagem aparece nas Conversas e que o destinatário interno recebe o aviso.
+  </Step>
+</Steps>
+
+<Warning>
+Cada notificação interna por SMS é um envio de saída e é descontada da **carteira** da sua conta. Se você espera muitos avisos, considere uma notificação dentro do aplicativo ou por e-mail.
+</Warning>
+
+## Permita que o contato entre de novo
+
+Um contato pode responder várias vezes, então revise a opção **Permitir reentrada** nas configurações do fluxo:
+
+- **Ativada:** o contato pode entrar de novo no fluxo depois de concluí-lo ou de ter sido removido.
+- **Desativada:** o contato só pode passar pelo fluxo uma vez.
+
+Um contato não pode entrar de novo enquanto continuar ativo dentro do fluxo. Mantenha este fluxo curto para que termine antes da próxima resposta.
+
+## Solução de problemas
+
+<AccordionGroup>
+  <Accordion title="O fluxo não dispara">
+    - Confirme que o gatilho é **Cliente respondeu**.
+    - Confirme o filtro **Canal de resposta = SMS**.
+    - Confirme que o fluxo está publicado.
+    - Se o contato já concluiu o fluxo, confira se **Permitir reentrada** está ativado.
+  </Accordion>
+  <Accordion title="A ação é executada, mas o usuário não recebe o SMS">
+    - Confirme que o usuário tem um número de telefone válido no perfil.
+    - Revise o histórico de execução do fluxo em busca de erros.
+    - Procure o SMS com falha nas Conversas e revise o código de erro.
+  </Accordion>
+  <Accordion title="A notificação é longa demais">
+    Se o SMS passar de cerca de **1.600 caracteres**, pode não ser enviado. Isso acontece quando o contato escreve uma mensagem muito longa e ela é inserida inteira com `{{message.body}}`. Mantenha o modelo curto ou use outro canal de notificação se espera textos longos.
+  </Accordion>
+</AccordionGroup>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Cada notificação interna por SMS é cobrada?">
+    Sim. São SMS de saída e geram consumo na sua carteira. Para avisos frequentes, use notificações dentro do aplicativo ou por e-mail.
+  </Accordion>
+  <Accordion title="O SMS original é encaminhado?">
+    Não. A mensagem original fica nas Conversas e o fluxo cria um aviso à parte que pode incluir o conteúdo dela.
+  </Accordion>
+  <Accordion title="Serei avisado toda vez que o mesmo contato escrever?">
+    Só se ele puder entrar de novo no fluxo. Ative **Permitir reentrada** para isso.
+  </Accordion>
+  <Accordion title="O que contém o valor do corpo da mensagem?">
+    O texto da resposta que disparou o fluxo. Se o aviso ficar longo demais, pode falhar.
+  </Accordion>
+  <Accordion title="Posso avisar várias pessoas?">
+    Sim. A notificação interna pode ser enviada a vários usuários, funções ou equipes. Cada SMS enviado soma consumo.
+  </Accordion>
+  <Accordion title="Posso receber avisos de respostas por e-mail ou chat?">
+    Sim. O gatilho **Cliente respondeu** aceita outros canais. Configure os filtros de canal necessários ou crie fluxos separados para cada canal.
+  </Accordion>
+  <Accordion title="O contato recebe alguma confirmação?">
+    Não. A notificação interna só avisa sua equipe. Se quiser responder automaticamente ao contato, adicione uma ação **Enviar SMS**.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Configurações do fluxo de trabalho" icon="gear" href="/pt/automatizaciones/configuracion-del-flujo-de-trabajo-descripcion-general">
+    Reentrada e outros ajustes do fluxo.
+  </Card>
+  <Card title="Resolver problemas de entrega de SMS" icon="screwdriver-wrench" href="/telefonia/solucionar-problemas-de-entrega-de-sms">
+    Se seus avisos não chegam.
+  </Card>
+  <Card title="Erros comuns de entrega de SMS" icon="triangle-exclamation" href="/telefonia/errores-comunes-de-entrega-de-sms">
+    O que significa cada código de erro.
+  </Card>
+  <Card title="Ações manuais de chamada e SMS" icon="message" href="/pt/conversaciones/acciones-manuales-llamada-y-sms">
+    Tarefas de acompanhamento para sua equipe.
+  </Card>
+</CardGroup>

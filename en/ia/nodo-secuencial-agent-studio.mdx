@@ -1,0 +1,113 @@
+---
+title: "Sequential node in Agent Studio"
+description: "Run steps in a fixed order to capture data, call APIs, and generate content."
+icon: "list-ol"
+---
+
+The **Sequential** node runs several steps in a fixed order, from top to bottom, within a single Agent Studio node. It doesn't make decisions with AI: it always follows the same path. That's why it's ideal for predictable processes, such as asking for email and phone, sending that data to another system, and confirming to the customer.
+
+<Note>
+Before using the sequential node, make sure the agent has a trigger configured.
+</Note>
+
+## What it's for
+
+- Runs steps in a clear, defined order.
+- Gives predictable, repeatable results.
+- Groups several steps into a single node and simplifies the canvas.
+- Captures data in a clean, orderly way.
+- Reduces complexity compared with managing many separate nodes.
+
+## How it works
+
+Each step of the sequential node is a **processing node**. The node starts when it receives input from the trigger or the previous node and runs its steps in the order you added them. Each step finishes before the next one begins. At the end, it passes its result to the next node in the flow.
+
+Each step automatically creates a **runtime variable** with its result, which you can use in later steps.
+
+## Step types
+
+| Group | Step | What it does | What you configure |
+| --- | --- | --- | --- |
+| Capture information | **Email** | Asks for an email and validates its format before continuing. | Request message and error message. |
+| Capture information | **Phone number** | Asks for a phone number and validates the format, usually with a country code. | Request message and error message. |
+| Capture information | **Free text** | Collects an open-ended answer. | Message and minimum and maximum length. |
+| Capture information | **Single choice** | Shows buttons to pick one option. | Message and list of options. |
+| Actions and API | **API call** | Sends a request to another system and receives the response, with no AI interpretation. | Endpoint, headers, and body. |
+| Actions and API | **Actions** | Makes changes in Chateea, such as updating records or starting workflows. | The operation to perform. |
+| Generative AI | **Text generation** | Creates replies or summaries. | Prompt and variables. |
+| Generative AI | **Image generation** | Creates an image and returns it as a link or asset. | Prompt and variables. |
+| Generative AI | **Video generation** | Creates a video. | Prompt, resolution, and aspect ratio. |
+| Generative AI | **Audio generation** | Turns text into speech. | Text and voice settings. |
+
+## How to configure the sequential node
+
+<Steps>
+  <Step title="Add the node">
+    From the node panel, add **Sequential** to the canvas and connect it to the trigger or the previous node.
+  </Step>
+  <Step title="Add the steps">
+    Click **Add a processing node** or drag steps into the node. Click each step to configure it; to remove one, hover over it and delete it.
+  </Step>
+  <Step title="Configure each step">
+    Define the messages, validation rules, and behavior of each step.
+  </Step>
+  <Step title="Check the order">
+    Confirm that the steps are in the right sequence, because they run in that order. Plan the sequence before you build it: reordering steps later may not be easy.
+  </Step>
+  <Step title="Use variables between steps">
+    In a later step, click a field (message, API body, etc.), open the variable picker, and choose the variable from the previous step.
+  </Step>
+  <Step title="Add actions or API calls">
+    Use the collected data to do something with it: save it in the CRM, send it to another platform, or start an automation.
+  </Step>
+  <Step title="Connect the next node">
+    Link the sequential node to the next step in the flow.
+  </Step>
+</Steps>
+
+## Example: capture an email and use it later
+
+1. **Step 1, email:** the user types `rahul@email.com`. The value is saved in a variable.
+2. **Step 2, message:** “Thanks! We'll write to `{{email}}` shortly.”
+3. **Step 3, API call:** send the email to your external system using the same variable in the request body.
+
+<Info>
+API calls inside the sequential node run as they are, with no AI interpretation. The response is saved as a runtime variable and you have to use it explicitly in later steps. If you need something to reason about that response, use an [AI Agent node](/en/ia/nodo-agente-ia-agent-studio).
+</Info>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="When do I use the sequential node and when the AI Agent?">
+    Use the sequential node when you need a structured, predictable process. Use the AI Agent when the interaction requires conversation or context-based decisions.
+  </Accordion>
+  <Accordion title="Why doesn't my API call adapt like an AI reply?">
+    Because in the sequential node the API only sends the request and returns the response, without interpreting it. If you need reasoning, process it in an AI Agent node.
+  </Accordion>
+  <Accordion title="What happens if I don't use variables?">
+    The flow will be static and always give the same result. Variables let the user's answers and each step's results influence what comes next.
+  </Accordion>
+  <Accordion title="Can I reorder steps after adding them?">
+    It isn't always easy. It's best to plan the sequence in advance and add the steps in the right order.
+  </Accordion>
+  <Accordion title="Can I make decisions inside the sequential node?">
+    Yes. You can use a router inside the sequential node so the process splits before continuing. See [Router node](/en/ia/nodo-enrutador-agent-studio).
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="AI Agent node" icon="robot" href="/en/ia/nodo-agente-ia-agent-studio">
+    Your agent's intelligence.
+  </Card>
+  <Card title="Variables and custom values" icon="code" href="/ia/variables-y-valores-personalizados-agent-studio">
+    Pass data from one step to another.
+  </Card>
+  <Card title="Flow agents in Agent Studio" icon="diagram-project" href="/en/ia/agentes-de-flujo-agent-studio">
+    Get to know the builder and its nodes.
+  </Card>
+  <Card title="Router node" icon="route" href="/en/ia/nodo-enrutador-agent-studio">
+    Split the conversation by intent or by rules.
+  </Card>
+</CardGroup>

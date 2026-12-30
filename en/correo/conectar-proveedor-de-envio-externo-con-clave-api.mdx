@@ -1,0 +1,122 @@
+---
+title: "Connect an external sending provider with an API key"
+description: "Connect your own sending provider to Chateea with its private API key and choose which provider your account uses."
+icon: "key"
+---
+
+By default, your account sends with Chateea email. If you already have your own account with an external sending provider that connects by API, you can connect it to Chateea with its **private API key** so your emails go out through your own infrastructure and verified domain.
+
+In this article you’ll see what to prepare before connecting, how to add the service, which provider your account uses when several are set up, and how to solve the most common problems.
+
+<Warning>
+  The private API key is a secret. Don’t share it in screenshots, emails, chats, or support tickets. If you think it was exposed, generate a new one with your provider and update it in Chateea.
+</Warning>
+
+## Before you start
+
+- Have an active account with your external sending provider.
+- Have at least one **verified domain or subdomain** with that provider, created in the **United States (US)** region. Domains from the Europe region don’t appear in Chateea.
+- Complete all the DNS records the provider asks for (SPF, DKIM, MX, and CNAME). If your domain is on SiteGround, see [Email DNS records in SiteGround](/correo/registros-dns-de-correo-en-siteground).
+- Have your **private API key** (not the public one) at hand.
+
+<Tip>
+  If your main domain already receives email in Google Workspace or Microsoft 365, use a subdomain for sending, for example `mg.tunegocio.com`. That way you don’t interfere with your current mailbox.
+</Tip>
+
+## Connect the provider
+
+<Steps>
+  <Step title="Copy your private API key">
+    Sign in to your sending provider, go to the API keys section (usually **Settings → API Keys**), create a private key if you don’t have one, and copy it somewhere safe.
+  </Step>
+  <Step title="Open your account’s email services">
+    In Chateea, go to **Settings → Email Services**.
+  </Step>
+  <Step title="Add the service">
+    Click **Add Service**, choose your provider in the **Add your own email service** window, paste the **API key**, and select the verified **domain**. Save the changes.
+  </Step>
+  <Step title="Mark it as the default provider">
+    Saving the service doesn’t activate it. Find the service you added and mark it as **default** so your account starts sending with it.
+  </Step>
+</Steps>
+
+<Note>
+  If you don’t see the option to add your own email service, email Chateea support at **soporte@mail.chateea.com**.
+</Note>
+
+## Which provider your account uses to send
+
+When you send an email, Chateea chooses the provider in this order:
+
+| Priority | Provider |
+| --- | --- |
+| 1 | The provider you marked as **default** in **Settings → Email Services**. |
+| 2 | If none is marked, **Chateea email**. |
+
+You can have several services saved, but only one works as default at a time. To go back to Chateea email, mark it as default again on the same screen.
+
+## Check that it works
+
+1. Confirm that the service appears as **default** and with the correct domain.
+2. Create or open a test contact with an email you have access to.
+3. Send an email from the contact’s conversation and confirm that it arrives.
+4. Reply to that email and verify that the reply appears in **Conversations**.
+
+If you need the step-by-step, see [Send a test email from Conversations](/correo/enviar-correo-de-prueba-desde-conversaciones).
+
+<Info>
+  Connecting the API key sets up sending, but receiving replies also depends on the receiving route at your provider and on the MX records. If emails go out but replies don’t arrive, check [Email replies don’t reach Conversations](/correo/respuestas-no-llegan-a-conversaciones).
+</Info>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="My domain doesn’t appear in the list">
+    - Confirm that the domain belongs to the same provider account as the API key.
+    - Check that it’s fully verified.
+    - Make sure you created it in the United States (US) region.
+    - Check that all DNS records are complete.
+  </Accordion>
+  <Accordion title="The API key doesn’t retrieve the domains">
+    - Use the **private** key, not the public one.
+    - Confirm that the key belongs to the correct account and wasn’t deleted or replaced.
+    - If your provider has IP restrictions, turn them off temporarily, reconnect, and restore them after validating.
+  </Accordion>
+  <Accordion title="I saved the service but emails go out through another provider">
+    Check that the service you added is marked as **default** in **Settings → Email Services**.
+  </Accordion>
+  <Accordion title="Emails go out, but replies don’t reach Conversations">
+    Check the receiving route and the domain’s MX records. See [Email replies don’t reach Conversations](/correo/respuestas-no-llegan-a-conversaciones).
+  </Accordion>
+</AccordionGroup>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I use the public or private API key?">
+    The **private** one. The public key can’t authenticate the connection.
+  </Accordion>
+  <Accordion title="Why doesn’t my Europe-region domain appear?">
+    Chateea only reads verified domains from the United States region. Create a domain or subdomain in that region.
+  </Accordion>
+  <Accordion title="Can I go back to Chateea email later?">
+    Yes. In **Settings → Email Services**, mark Chateea email as default.
+  </Accordion>
+  <Accordion title="Who charges me for sends when I use my own provider?">
+    Your external provider. Billing, volume limits, and restrictions on that account are managed directly with them.
+  </Accordion>
+  <Accordion title="Can I use the same domain in several Chateea accounts?">
+    For sending, yes. But if you want to receive emails that contacts write directly to your domain (without replying to one of yours), use an exclusive domain or subdomain for each account. See [Receive inbound emails with an external provider](/correo/recibir-correos-entrantes-con-proveedor-externo).
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="What is Chateea email?" icon="envelope" href="/correo/que-es-el-correo-de-chateea">
+    The sending service included in your account.
+  </Card>
+  <Card title="Add your own SMTP service" icon="server" href="/en/correo/agregar-tu-propio-servicio-smtp">
+    Connect a provider by SMTP instead of API.
+  </Card>
+</CardGroup>

@@ -1,0 +1,193 @@
+---
+title: "DMARC: what it is and how to set it up"
+description: "Understand the DMARC record, its tags and policies, and fix the DMARC error when sending from the shared domain."
+icon: "shield-check"
+---
+
+DMARC is the DNS record that tells Gmail, Outlook, Yahoo, and other providers what to do with emails that claim to come from your domain but fail authentication. Setting it up correctly protects your brand against spoofing and helps your emails reach the inbox.
+
+In this guide you’ll see what DMARC is, how to read and write a record, how validation works, and how to fix the DMARC error that appears when you send from the Chateea email shared domain.
+
+<Warning>
+Since February 2024, [Gmail](https://blog.google/products/gmail/gmail-security-authentication-spam-protection/) and [Yahoo](https://blog.postmaster.yahooinc.com/post/730172167494483968/more-secure-less-spam) require DKIM and DMARC from senders, and they’re mandatory for those who send more than 5,000 emails per day. Set up both even if you send less: your deliverability will thank you.
+</Warning>
+
+## What is DMARC
+
+DMARC (Domain-based Message Authentication, Reporting and Conformance) is a free standard that combines the results of **SPF** and **DKIM** to verify that an email really comes from who says they sent it. With the `p=` policy tag, you decide what happens to emails that fail the check:
+
+| Policy | What it does | When to use it |
+| --- | --- | --- |
+| `p=none` | Monitoring only. No action is taken on emails that fail. | When starting out, to understand your traffic without affecting delivery. |
+| `p=quarantine` | Sends failing emails to the spam or junk folder. | Intermediate phase, once you’ve validated your legitimate sources. |
+| `p=reject` | Completely blocks failing emails. They never reach the recipient. | Final goal: maximum protection for your domain. |
+
+## What a DMARC record looks like
+
+The DMARC record is a **TXT** DNS entry named `_dmarc`. It’s made of tags with values, separated by semicolons. The minimum valid record is:
+
+```text
+v=DMARC1; p=none;
+```
+
+These are all the available tags and their default values:
+
+| Tag | Name | Default value | Description |
+| --- | --- | --- | --- |
+| `v` | Version | DMARC1 | Must always be `DMARC1`. If missing or incorrect, the whole record is ignored. |
+| `p` | Policy | none | Action for failing emails: `none` (monitor), `quarantine` (spam), or `reject` (block). |
+| `adkim` | DKIM alignment | r | `r` (relaxed): DKIM domains that share the same organizational domain pass. `s` (strict): requires an exact match. |
+| `aspf` | SPF alignment | r | Same as `adkim`, but for SPF: compares the SPF domain with the sender’s domain (From). |
+| `sp` | Subdomain policy | value of `p` | Specific policy for subdomains. If you don’t define it, they inherit `p`. |
+| `fo` | Forensic report options | 0 | `0`: reports if all mechanisms fail. `1`: if any fails. `d`: if DKIM fails. `s`: if SPF fails. |
+| `ruf` | Forensic report destination | none | Address that receives individual failure reports. Format: `mailto:direccion@tudominio.com` |
+| `rua` | Aggregate report destination | none | Address that receives periodic XML reports. Format: `mailto:direccion@tudominio.com` |
+| `rf` | Report format | afrf | Format of individual forensic reports. |
+| `pct` | Percentage | 100 | Percentage of failing emails the policy applies to. Only valid with `quarantine` or `reject`. |
+| `ri` | Report interval | 86400 | How often, in seconds, you receive aggregate reports. 86400 equals 24 hours. |
+
+<Tip>
+If you’re not sure how to build your record, use a free generator such as the [dmarcian DMARC record wizard](https://dmarcian.com/dmarc-record-wizard/).
+</Tip>
+
+## How DMARC works
+
+### 1. Authentication
+
+The server receiving your email runs three checks:
+
+- **SPF or DKIM:** verifies that at least one of the two authentication methods passes.
+- **Domain alignment:** checks that the SPF domain (Return-Path) or the DKIM domain (`d=`) matches the sender domain the recipient sees (From).
+- **DMARC policy:** reads the sender domain’s DMARC record and applies the defined policy.
+
+Examples:
+
+```text
+v=DMARC1; p=none; aspf=r;
+```
+SPF passes and is aligned with the sender domain: DMARC passes.
+
+```text
+v=DMARC1; p=none; adkim=s;
+```
+DKIM passes and exactly matches the sender domain: DMARC passes.
+
+```text
+v=DMARC1; p=reject;
+```
+If SPF and DKIM fail, DMARC fails and the email is blocked.
+
+### 2. Alignment modes
+
+- **Relaxed (`r`):** accepts subdomains. For example, a DKIM signed by `mail.tudominio.com` aligns with a sender `hola@tudominio.com`.
+- **Strict (`s`):** requires the SPF or DKIM domain to be exactly the same as the sender’s, with no exceptions for subdomains.
+
+### 3. Reports
+
+- **Aggregate reports (`rua`):** periodic XML summaries with pass and fail results.
+- **Forensic reports (`ruf`):** details of each failure. Many providers limit them for privacy.
+- **Interval (`ri`):** frequency of aggregate reports.
+
+```text
+v=DMARC1; p=none; rua=mailto:postmaster@tudominio.com; ri=86400;
+```
+Aggregate reports every 24 hours.
+
+```text
+v=DMARC1; p=none; ruf=mailto:postmaster@tudominio.com; ri=604800;
+```
+Forensic reports every 7 days.
+
+### 4. Policy enforcement
+
+- **Policy (`p`):** defines what the receiving server does with failing emails.
+- **Percentage (`pct`):** applies the policy to only part of the failing emails, ideal for a gradual rollout.
+
+```text
+v=DMARC1; p=quarantine; pct=50;
+```
+Test: sends only half of failing emails to spam.
+
+```text
+v=DMARC1; p=reject;
+```
+Full enforcement.
+
+## How to get to p=reject step by step
+
+<Steps>
+<Step title="Start in monitoring mode">
+Publish `v=DMARC1; p=none; rua=mailto:tu-direccion@tudominio.com;` and review the aggregate reports for a few weeks to identify all the legitimate sources that send with your domain (Chateea, your business email, your billing system, etc.).
+</Step>
+<Step title="Move to quarantine gradually">
+When all your legitimate sources pass aligned SPF or DKIM, switch to `p=quarantine; pct=25` and raise the percentage over time.
+</Step>
+<Step title="Turn on rejection">
+When you’re sure all your legitimate email passes, switch to `p=reject` for maximum protection.
+</Step>
+</Steps>
+
+## DMARC error when sending from the shared domain
+
+If you haven’t set up a dedicated sending domain yet (or your own SMTP), your emails go out from a Chateea email **shared domain**. You don’t need DMARC to send from the shared domain. But if your sender address domain has a strict policy (`p=reject` or `p=quarantine`), you’ll see a notice like this:
+
+```text
+Your sender address domain has a DMARC policy of p=reject. Without a dedicated sending domain, most providers will reject your messages and bounces will increase.
+```
+
+This happens because the email goes out from a domain other than your sender’s, so it can’t align with your DMARC policy.
+
+### How to fix it
+
+<Steps>
+<Step title="Set up a dedicated sending domain (recommended)">
+Add and verify your own sending domain or subdomain. That way your emails are aligned with your DMARC and you can keep a strict policy. Follow the guide [Add and verify your sending domain](/en/correo/agregar-y-verificar-dominio-de-envio).
+</Step>
+<Step title="In the meantime, relax your policy temporarily">
+Go to your DNS provider’s dashboard and change your `_dmarc` TXT record so the policy is `p=none`. That way your messages will be delivered even if DMARC fails while you finish setting up your dedicated domain.
+</Step>
+</Steps>
+
+<Warning>
+Switching to `p=none` reduces your domain’s protection against spoofing. Use it only as a temporary measure and go back to a strict policy as soon as your dedicated domain is working.
+</Warning>
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Do I need DMARC to send email?">
+It’s not strictly required to send, but Gmail and Yahoo require it from those who send more than 5,000 emails per day. Even if you send less, setting it up improves your deliverability and protects your domain.
+</Accordion>
+<Accordion title="What’s the difference between p=quarantine and p=reject?">
+With `p=quarantine`, failing emails go to the spam folder: the recipient can still find them. With `p=reject`, the receiving server blocks them and they never arrive.
+</Accordion>
+<Accordion title="Where do I add my DMARC record?">
+In your domain’s DNS settings, as a **TXT** record. In the name or host field, enter `_dmarc`, and in the value your policy, for example `v=DMARC1; p=none;`.
+</Accordion>
+<Accordion title="Why does DMARC fail if I already have SPF and DKIM?">
+DMARC requires authentication and also alignment. SPF or DKIM may technically pass, but if the authenticated domain doesn’t match the sender domain, DMARC fails. Check that the Return-Path domain or the DKIM `d=` matches your sending domain.
+</Accordion>
+<Accordion title="Can I use a Gmail or Yahoo address as sender?">
+It’s not recommended. Gmail and Yahoo apply `p=reject` to their own domains, so emails sent from third-party platforms with an `@gmail.com` or `@yahoo.com` address may be rejected. Always use your own domain.
+</Accordion>
+<Accordion title="How long does a DMARC change take to apply?">
+Usually 15 minutes to 1 hour, although full propagation can take up to 48 hours depending on your DNS provider and the record’s TTL.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Add and verify your sending domain" icon="globe" href="/en/correo/agregar-y-verificar-dominio-de-envio">
+Set up SPF, DKIM, and DMARC for your dedicated domain.
+</Card>
+<Card title="Email best practices and warm-up" icon="envelope" href="/en/correo/buenas-practicas-y-calentamiento-de-correo">
+Everything you need to reach the inbox.
+</Card>
+<Card title="Why are my emails going to spam?" icon="circle-question" href="/correo/por-que-mis-correos-llegan-a-spam">
+Step-by-step diagnosis guide.
+</Card>
+<Card title="Google Postmaster Tools" icon="chart-line" href="/correo/google-postmaster-tools">
+Monitor your reputation and authentication in Gmail.
+</Card>
+</CardGroup>

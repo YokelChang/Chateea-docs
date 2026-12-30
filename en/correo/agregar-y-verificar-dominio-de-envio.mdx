@@ -1,0 +1,149 @@
+---
+title: "Add and verify your sending domain"
+description: "Add your sending domain or subdomain and verify its SPF, DKIM, and DMARC records automatically or manually."
+icon: "globe"
+---
+
+Adding and verifying your own sending domain is the most important step to get your emails into the inbox. By authenticating it with SPF, DKIM, and DMARC, you prove to Gmail, Outlook, and Yahoo that your emails are legitimate, protect your brand against spoofing, and build a reputation that’s yours alone.
+
+## Before you start
+
+You need:
+
+- Access to your DNS provider’s dashboard (Cloudflare, GoDaddy, AWS Route 53, Namecheap, Hostinger, etc.), that is, where your domain is hosted.
+- Permissions to add and edit DNS records.
+- The domain or subdomain you’ll use to send.
+- Basic knowledge of DNS record types (TXT, CNAME, MX).
+
+<Tip>
+Use a **subdomain**, such as `mail.tunegocio.com`, instead of your root domain. If you ever have deliverability problems, they stay isolated on the subdomain and don’t affect your main domain.
+</Tip>
+
+## Step 1: add your domain
+
+<Steps>
+<Step title="Open your dedicated domains">
+Go to **Settings → Email Services → Dedicated Domain & IP**.
+</Step>
+<Step title="Add the domain">
+Under **Dedicated domains**, click **+ Add Domain**, at the top right.
+</Step>
+<Step title="Enter the domain or subdomain">
+Enter the domain or subdomain you’ll use to send and click **Add & Verify**.
+</Step>
+</Steps>
+
+## Step 2: verify your domain
+
+Verification consists of publishing in your DNS the records Chateea gives you. These handle authentication:
+
+| Record | What it’s for |
+| --- | --- |
+| **SPF** | Authorizes which servers can send email on behalf of your domain. |
+| **DKIM** | Adds a digital signature proving the email wasn’t altered along the way. |
+| **DMARC** | Defines what to do with emails that fail authentication and sends you reports. |
+
+The list may also include **CNAME** and **MX** records needed for tracking and bounces.
+
+To see the records, open the **three-dot menu** next to your domain and click **Verify domain**. You’ll see all the records your domain needs, with their verification status and a **Copy** button to paste each value into your DNS provider.
+
+### Option 1: automatic setup
+
+It’s the simplest method if your DNS provider is supported.
+
+<Steps>
+<Step title="Continue after adding the domain">
+Click **Continue**. Chateea will detect your DNS provider (for example, Cloudflare, GoDaddy, or Namecheap).
+</Step>
+<Step title="Authorize the connection">
+Sign in to your DNS provider and authorize Chateea to create the records for you.
+</Step>
+<Step title="Done">
+When it finishes, your domain will appear as **Verified**.
+</Step>
+</Steps>
+
+<Note>
+If your provider doesn’t support automatic setup, you’ll be asked to add the records manually.
+</Note>
+
+### Option 2: manual setup
+
+Add each record Chateea shows you in your DNS provider, following these rules:
+
+- **Type:** TXT, CNAME, or MX, exactly as indicated.
+- **Name or host:** for a root domain, use `@`. For a subdomain such as `mail.tunegocio.com`, enter only the subdomain part (for example, `mail`), since most providers add the domain automatically.
+- **Value:** copy and paste the value as is, without changing it.
+- **TTL:** 5 minutes (300 seconds) if your provider allows it.
+
+#### Instructions by provider
+
+| Provider | Where to add the records |
+| --- | --- |
+| **Cloudflare** | Go to your domain’s **DNS** settings and add the records. Leave them as **DNS only** (gray cloud), never **Proxied** (orange cloud). |
+| **GoDaddy** | Go to **Domains → Manage DNS** and click **Add** for each record. |
+| **AWS Route 53** | Open **Route 53 → Hosted zones** and create the record sets. |
+| **Namecheap** | Go to **Domain List → Manage → Advanced DNS** and add the records. |
+
+When you’re done, wait a few minutes and click **Verify domain** again from the three-dot menu.
+
+## After verification
+
+- **SSL certificate:** it’s issued automatically, usually 1 to 10 minutes after verification. See [SSL certificate for your dedicated domain](/en/correo/certificado-ssl-dominio-dedicado).
+- **Domain status:** it appears as **Verified** or **Active**.
+- **Warm-up:** new domains automatically start [staged warm-up](/en/correo/calentamiento-de-dominio-por-etapas).
+- **Send test:** send test emails and check in the headers that SPF and DKIM return **PASS**.
+- **Monitoring:** review your DMARC reports and connect [Google Postmaster Tools](/correo/google-postmaster-tools) to track your reputation.
+
+## Troubleshooting
+
+If verification fails, check:
+
+- That each record matches the indicated value exactly. A single different character makes it fail.
+- That you chose the correct **type** (TXT, CNAME, or MX).
+- That the **name or host** field is correct: no extra `@` and the subdomain part not left out.
+- That the **TTL** isn’t too high. Lower it to 300 seconds to speed up propagation.
+- That enough time has passed: DNS propagation can take 24 to 48 hours with some providers.
+- That you have **only one DMARC record** per domain. Multiple records make authentication fail.
+- That you have **only one SPF record**. If you already had one, combine the values into a single TXT record instead of creating another.
+- In Cloudflare, that the records are set to **DNS only** and not **Proxied**.
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Should I use my root domain or a subdomain?">
+A subdomain, such as `mail.tunegocio.com`. That protects your main domain’s reputation if deliverability problems arise.
+</Accordion>
+<Accordion title="How long does verification take?">
+Usually 1 to 10 minutes, but in rare cases DNS propagation can take 24 to 48 hours depending on your provider’s TTL.
+</Accordion>
+<Accordion title="Do I need a DMARC record on both the root domain and the subdomain?">
+No. If your root domain already has DMARC, its policy applies to subdomains by default.
+</Accordion>
+<Accordion title="What happens if I set up SPF or DKIM incorrectly?">
+Your emails may fail authentication or end up in spam, which greatly reduces your deliverability. Always check the values before verifying.
+</Accordion>
+<Accordion title="Can I add several domains?">
+Yes. You can add and verify several domains or subdomains from **Settings → Email Services → Dedicated Domain & IP**. Each one goes through the same process.
+</Accordion>
+<Accordion title="Why does verification fail in Cloudflare?">
+Because Cloudflare’s proxy (orange cloud) isn’t compatible with email authentication CNAME records. Switch them to **DNS only** (gray cloud) and verify again.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="DMARC: what it is and how to set it up" icon="shield-check" href="/en/correo/dmarc-autenticacion-de-correo">
+Understand and adjust your DMARC policy.
+</Card>
+<Card title="SSL certificate for your dedicated domain" icon="lock" href="/en/correo/certificado-ssl-dominio-dedicado">
+Keep the links in your emails secure.
+</Card>
+<Card title="Staged domain warm-up" icon="fire" href="/en/correo/calentamiento-de-dominio-por-etapas">
+How your daily sending volume grows.
+</Card>
+<Card title="Sending domain in campaigns" icon="paper-plane" href="/en/correo/dominio-de-envio-en-campanas">
+Choose which domain each campaign uses.
+</Card>
+</CardGroup>

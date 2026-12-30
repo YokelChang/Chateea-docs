@@ -1,0 +1,136 @@
+---
+title: "Get SMS alerts when a contact writes to you"
+description: "Create a workflow that alerts your team by SMS every time a contact replies, with the text of their message."
+icon: "bell"
+---
+
+SMS messages your contacts send you arrive in **Conversations**. Your number's call forwarding doesn't forward text messages to another phone. If you want your team to get an SMS alert every time a contact replies, you can create a workflow with the **Customer Replied** trigger that sends an internal notification with the message content.
+
+That way no one misses a reply, even if they aren't looking at Conversations at that moment.
+
+## How it works
+
+The original message stays in Conversations. The workflow creates a **new, separate alert** for your team:
+
+1. A contact sends you an SMS.
+2. The message appears in Conversations.
+3. The **Customer Replied** trigger detects the reply.
+4. The **Reply channel = SMS** filter confirms it arrived by SMS.
+5. The workflow sends an **internal notification** with the message details.
+
+<Note>
+The workflow doesn't forward the original thread: it sends a new SMS to your team with the information you choose.
+</Note>
+
+## Benefits
+
+- **Faster replies:** your team finds out as soon as a contact writes.
+- **Context in the alert:** you include the contact's name and the text of their message.
+- **Flexible recipients:** you alert the users, roles, or teams that the internal notification supports.
+- **Control by channel:** with the channel filter, replies through other channels don't trigger this alert.
+
+## How to set it up
+
+<Steps>
+  <Step title="Create the workflow">
+    Go to **Automation → Workflows → Create workflow**, choose **Start from scratch**, and create the workflow.
+  </Step>
+  <Step title="Add the Customer Replied trigger">
+    Click **Add trigger** and select **Customer Replied**.
+  </Step>
+  <Step title="Filter for SMS replies only">
+    Click **Add filters**, choose **Reply channel**, and select **SMS**. Save the trigger.
+  </Step>
+  <Step title="Add the internal notification">
+    Below the trigger, add the **Send internal notification** action, choose **SMS** as the notification type, and select who to alert.
+  </Step>
+  <Step title="Insert the message text">
+    In the notification body, open the custom values picker and choose **Message → Message body**. This inserts `{{message.body}}`, which contains what the contact wrote.
+  </Step>
+  <Step title="Add the contact details">
+    Add values such as **Contact → First name** to know who wrote. For example:
+
+    ```text
+    New SMS from {{contact.first_name}}:
+    {{message.body}}
+    ```
+  </Step>
+  <Step title="Publish and test">
+    Save the action, publish the workflow, and send a test SMS from a contact. Confirm that the message appears in Conversations and that the internal recipient gets the alert.
+  </Step>
+</Steps>
+
+<Warning>
+Each internal SMS notification is an outbound send and is deducted from your account **wallet**. If you expect many alerts, consider an in-app or email notification.
+</Warning>
+
+## Let the contact enter again
+
+A contact may reply several times, so check the **Allow re-entry** option in the workflow settings:
+
+- **On:** the contact can enter the workflow again after completing it or being removed.
+- **Off:** the contact can only go through the workflow once.
+
+A contact can't enter again while still active inside the workflow. Keep this workflow short so it finishes before the next reply.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The workflow doesn't trigger">
+    - Confirm that the trigger is **Customer Replied**.
+    - Confirm the **Reply channel = SMS** filter.
+    - Confirm that the workflow is published.
+    - If the contact already completed the workflow, check that **Allow re-entry** is on.
+  </Accordion>
+  <Accordion title="The action runs but the user doesn't get the SMS">
+    - Confirm that the user has a valid phone number in their profile.
+    - Check the workflow execution history for errors.
+    - Find the failed SMS in Conversations and check its error code.
+  </Accordion>
+  <Accordion title="The notification is too long">
+    If the SMS exceeds about **1,600 characters**, it may not send. This happens when the contact writes a very long message and it's inserted in full with `{{message.body}}`. Keep the template brief or use another notification channel if you expect long texts.
+  </Accordion>
+</AccordionGroup>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Is each internal SMS notification charged?">
+    Yes. They're outbound SMS and are charged to your wallet. For frequent alerts, use in-app or email notifications.
+  </Accordion>
+  <Accordion title="Is the original SMS forwarded?">
+    No. The original message stays in Conversations and the workflow creates a separate alert that can include its content.
+  </Accordion>
+  <Accordion title="Will it alert me every time the same contact writes?">
+    Only if they can enter the workflow again. Turn on **Allow re-entry** for that to happen.
+  </Accordion>
+  <Accordion title="What does the message body value contain?">
+    The text of the reply that triggered the workflow. If the alert turns out too long, it may fail.
+  </Accordion>
+  <Accordion title="Can I alert several people?">
+    Yes. The internal notification can go to several users, roles, or teams. Each SMS sent adds to your usage.
+  </Accordion>
+  <Accordion title="Can I get alerts for email or chat replies?">
+    Yes. The **Customer Replied** trigger supports other channels. Set the channel filters you need or create separate workflows for each channel.
+  </Accordion>
+  <Accordion title="Does the contact receive any confirmation?">
+    No. The internal notification only alerts your team. If you want to reply to the contact automatically, add a **Send SMS** action.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Workflow settings" icon="gear" href="/en/automatizaciones/configuracion-del-flujo-de-trabajo-descripcion-general">
+    Re-entry and other workflow settings.
+  </Card>
+  <Card title="Troubleshoot SMS delivery problems" icon="screwdriver-wrench" href="/telefonia/solucionar-problemas-de-entrega-de-sms">
+    If your alerts don't arrive.
+  </Card>
+  <Card title="Common SMS delivery errors" icon="triangle-exclamation" href="/telefonia/errores-comunes-de-entrega-de-sms">
+    What each error code means.
+  </Card>
+  <Card title="Manual call and SMS actions" icon="message" href="/en/conversaciones/acciones-manuales-llamada-y-sms">
+    Follow-up tasks for your team.
+  </Card>
+</CardGroup>

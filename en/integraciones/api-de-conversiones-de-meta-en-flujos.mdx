@@ -1,0 +1,96 @@
+---
+title: "Meta Conversions API in workflows"
+description: "Supported triggers, parameters, deduplication, and FAQs for the Facebook Conversions API action."
+icon: "bolt"
+---
+
+The **Facebook Conversions API** action in workflows sends your conversions directly to Meta from the server, without depending on the visitor having the pixel cookie in their browser. That way Meta receives conversions that would otherwise be lost (because of blockers, privacy-hardened browsers, or purchases made outside your site) and optimizes your ads better.
+
+Here you’ll find which triggers you can use, which parameters are sent, and answers to the most common questions.
+
+<Info>
+To set it up step by step, see [Funnel events with the Conversions API](/en/integraciones/eventos-de-embudo-api-de-conversiones-de-meta) or [Meta conversion leads](/integraciones/leads-de-conversion-de-meta).
+</Info>
+
+## Which triggers you can use
+
+### Funnel events
+
+Use one of these triggers:
+
+- **Form submitted**
+- **Survey submitted**
+- **Customer Booked Appointment**
+- **Order Form Submission**
+
+<Note>
+For appointments, it works with **Customer Booked Appointment**, which fires when the customer books from your calendar widget. It doesn’t work with the general appointment trigger.
+</Note>
+
+### Lead events
+
+The most used triggers are **Facebook lead form submitted** and **Pipeline stage changed**, but they aren’t the only ones. You can also use **Contact tag added**, **Opportunity status changed**, **Contact changed**, or other contact-based triggers, as long as the contact has Facebook attribution data, for example:
+
+- the `fbclid` or Facebook click identifier (`fbc`), or
+- a paid social (Facebook) attribution associated with the contact.
+
+<Warning>
+The trigger doesn’t create attribution data. The contact must already have it from an earlier interaction with Facebook. Without it, the workflow runs in Chateea, but Meta may not receive the conversion or may not attribute it correctly.
+</Warning>
+
+### Examples
+
+**A contact who comes from a Facebook ad.** The contact is created when they submit a Facebook form, so their first attribution source is paid social (Facebook) and they have an `fbclid`. A workflow with the **Facebook lead form submitted** trigger sends the event to Meta. Later, when that contact becomes an opportunity and changes status, another workflow with **Opportunity status changed** can also send the conversion, because the contact keeps their `fbclid`.
+
+**A contact who arrives through another channel and later interacts with Facebook.** The contact comes in through Google Ads, organic search, or direct traffic. Some time later they fill out a Facebook form, and their latest attribution becomes paid social (Facebook), with an `fbclid`. From then on, workflows with **Facebook lead form submitted** or **Opportunity status changed** can send their conversions to Meta.
+
+## Which parameters are used
+
+| Type | Parameters |
+| --- | --- |
+| Event details | Event source URL |
+| Customer information | Client IP address (unhashed), client user agent (unhashed), email, first name, last name, browser ID or `fbp` cookie (unhashed), click ID or `fbc` cookie (unhashed) |
+
+## Duplicate event removal
+
+Chateea handles it automatically. Your funnels generate an `eventId` and store it with the contact’s attribution data. When the Conversions API action runs, that same `eventId` is sent to Meta (if it exists), and Meta can recognize that the browser event and the server event are the same. You don’t have to set up anything.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I use custom values in the access token and pixel ID?">
+    Yes. Custom values work in both fields, which makes it easy to reuse them in several workflows.
+  </Accordion>
+  <Accordion title="Why doesn’t the order value work with the Order Form Submission trigger?">
+    The custom value `{{Order.Amount}}` only works with the **Order Submitted** trigger, because it depends on a completed payment. The **Order Form Submission** trigger fires before the payment is processed, so the amount isn’t defined yet.
+  </Accordion>
+  <Accordion title="I don’t see my test events in Meta">
+    Check the **Diagnostics** tab in Events Manager. A common problem is Meta having blocked your domain: in **Settings**, scroll to **Domains in your allow list** and approve the domain.
+  </Accordion>
+  <Accordion title="Does the Test workflow button work with the Conversions API?">
+    Yes.
+  </Accordion>
+  <Accordion title="I chose Lead but Meta shows it as a custom event">
+    It happens with test data. With real conversions, Meta shows it as **Lead**.
+  </Accordion>
+  <Accordion title="Can I send offline events with triggers such as calls, tags, or opportunity status changes?">
+    Yes, as long as the contact already has Facebook attribution data. Chateea uses that data to send the conversion to Meta. For example, a contact comes in from a Facebook ad and, some time later, gets a tag added: a workflow with that trigger can send the conversion using the attribution they already have.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Funnel events with the Conversions API" icon="chart-line" href="/en/integraciones/eventos-de-embudo-api-de-conversiones-de-meta">
+    Pixel on your funnels and a step-by-step workflow.
+  </Card>
+  <Card title="Meta conversion leads" icon="filter" href="/integraciones/leads-de-conversion-de-meta">
+    Send your pipeline stages to Meta.
+  </Card>
+  <Card title="Conversions API isn’t working" icon="circle-question" href="/en/automatizaciones/conversion-api-de-facebook-no-funciona">
+    Common causes when events don’t arrive.
+  </Card>
+  <Card title="Set up the access token" icon="key" href="/sitios/configurar-el-token-de-acceso-a-la-api-de-meta-conversions">
+    Generate the token in Events Manager.
+  </Card>
+</CardGroup>

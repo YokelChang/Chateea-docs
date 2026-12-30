@@ -1,0 +1,165 @@
+---
+title: "Nó Agente de IA no Agent Studio"
+description: "Configure o prompt, o modelo, o modo, as ferramentas e as variáveis do nó Agente de IA."
+icon: "robot"
+---
+
+O nó **Agente de IA** é a inteligência de um agente de fluxo no Agent Studio. Ele recebe o que chega do gatilho ou do nó anterior, entende a intenção, segue suas instruções, decide se precisa de uma ferramenta, captura dados e passa o resultado para o próximo passo. Diferente da lógica fixa, ele se adapta ao contexto de cada conversa.
+
+<Note>
+O Agent Studio é usado para manter seus agentes de fluxo existentes. Os agentes novos são criados como [agentes gerenciados](/pt/ia/agentes-gestionados-agent-studio).
+</Note>
+
+## Os cinco elementos do nó
+
+| Elemento | O que define |
+| --- | --- |
+| **Prompt** (instrução) | O papel, o tom, as tarefas e quando usar ferramentas. |
+| **Modelo** | A capacidade de raciocínio e a velocidade de resposta. |
+| **Modo** | Se o nó conversa com o usuário ou trabalha em segundo plano. |
+| **Ferramentas** | O que ele pode fazer além de responder: pesquisar, rotear, chamar APIs, gerar conteúdo. |
+| **Variáveis** | Os dados que ele usa como contexto e os que extrai durante a conversa. |
+
+### Prompt
+
+O prompt diz ao nó como se comportar. Um bom prompt inclui:
+
+- O papel do agente e o objetivo do nó.
+- O que ele deve e o que não deve fazer.
+- O tom ou estilo.
+- Quando usar cada ferramenta.
+- Quais informações deve capturar.
+- Qual resultado deve passar para o próximo nó.
+
+Exemplo:
+
+```text
+Você é um assistente que qualifica solicitações de suporte. Faça perguntas para esclarecer quando necessário, identifique o tipo de problema do cliente, salve a categoria do problema em uma variável de execução e use a base de conhecimento quando perguntarem sobre o produto.
+```
+
+### Modelo
+
+Os modelos de maior capacidade (como GPT-5 ou GPT-4.1) raciocinam melhor. Os modelos Mini e Nano são mais rápidos e leves, e o GPT-4o oferece baixa latência. Por exemplo, diante de “estou vendo opções para minha empresa”, um modelo potente percebe melhor que se trata de um possível cliente, enquanto um leve pode responder de forma mais genérica.
+
+### Modo
+
+- **Conversacional:** o nó responde ao usuário e conduz a interação. Ideal para responder perguntas sobre preços ou serviços.
+- **Baseado em tarefas:** o nó trabalha em silêncio, sem enviar respostas. Ideal para extrair o e-mail do usuário e atualizar o CRM em segundo plano.
+
+### Ferramentas
+
+Conforme o prompt e o contexto, o nó decide quando precisa de uma ferramenta e qual usar:
+
+| Ferramenta | Use para |
+| --- | --- |
+| **Roteador** | Levar a conversa para outro caminho (vendas, suporte, alternativa) conforme a intenção. |
+| **Pesquisar na base de conhecimento** | Responder perguntas frequentes, detalhes de produto, preços ou suporte com suas informações. |
+| **Pesquisar na web** | Responder perguntas que exigem dados atuais ou externos. |
+| **Servidor MCP** | Conectar a sistemas externos ou ferramentas personalizadas por meio do Model Context Protocol. |
+| **Ações** | Fazer mudanças reais na Chateea: atualizar dados do CRM, enviar notificações ou iniciar fluxos de trabalho. |
+| **Chamada de API** | Enviar e receber dados de outros aplicativos. Você configura o endpoint e usa variáveis para os dados dinâmicos. |
+| **Geração de texto** | Criar respostas, resumos ou saídas estruturadas. |
+| **Geração de imagem** | Criar imagens a partir de um prompt. |
+| **Geração de vídeo** | Criar vídeos, com ajustes como resolução e proporção. |
+| **Geração de áudio** | Converter texto em voz com ajustes de voz. |
+
+### Variáveis
+
+- As **variáveis de entrada** dão contexto ao nó (dados do gatilho ou de nós anteriores).
+- As **variáveis de execução** capturam dados estruturados durante a conversa. Por exemplo, se alguém escreve “Oi, sou o Rahul e quero uma demo”, o nó pode salvar Nome = Rahul e Necessidade = Demo para usar depois.
+
+## Quando usar o nó Agente de IA
+
+Use quando a decisão depende do contexto: respostas conversacionais, qualificação de leads, classificação de solicitações de suporte, consultas à base de conhecimento, pesquisas na web, extração de dados, atualizações do CRM ou roteamento dinâmico.
+
+Se os passos sempre precisam ser executados na mesma ordem, use o [nó sequencial](/pt/ia/nodo-secuencial-agent-studio).
+
+## Como configurar o nó
+
+<Steps>
+  <Step title="Adicione o nó">
+    No painel de nós, adicione **Agente de IA** à tela e conecte-o ao gatilho inicial ou ao nó anterior.
+  </Step>
+  <Step title="Escreva o prompt">
+    No painel de configurações, descreva o papel, as responsabilidades, o tom e quando usar ferramentas. Para inserir dados dinâmicos, use o ícone de variáveis do campo. Por exemplo, com `{{contact.name}}` o nó pode cumprimentar “Oi, Rahul, como posso ajudar?”. Adicione apenas as variáveis necessárias para que o prompt continue claro.
+  </Step>
+  <Step title="Melhore o prompt (opcional)">
+    Use **Melhorar prompt** para obter uma versão mais clara e estruturada. Revise a sugestão e aceite ou recuse para manter a sua.
+  </Step>
+  <Step title="Escolha o modelo">
+    Use um modelo potente para raciocínios complexos e um leve para tarefas simples e rápidas.
+  </Step>
+  <Step title="Escolha o modo">
+    **Conversacional** se o nó deve responder ao usuário, ou **Baseado em tarefas** se deve trabalhar em segundo plano.
+  </Step>
+  <Step title="Conecte apenas as ferramentas necessárias">
+    Adicione as ferramentas que o seu caso exige, como base de conhecimento, roteador ou pesquisa na web. Com menos ferramentas, o nó escolhe melhor.
+  </Step>
+  <Step title="Defina as variáveis de execução">
+    Para cada dado que quiser capturar, defina o **Nome** (por exemplo, `user_name` ou `email`), o **Tipo** e uma **Descrição** clara do que deve ser extraído. O nó usa o nome e a descrição para encontrar o dado na conversa.
+  </Step>
+  <Step title="Conecte o próximo passo">
+    Ligue o nó ao próximo passo do fluxo para que a resposta, a ação ou os dados extraídos sigam adiante.
+  </Step>
+</Steps>
+
+### Tipos de variável
+
+| Tipo | Para quê | Exemplo |
+| --- | --- | --- |
+| Texto (String) | Valores de texto | Nome, e-mail, consulta |
+| Número (Number) | Valores numéricos | Orçamento, quantidade |
+| Booleano (Boolean) | Verdadeiro ou falso | Tem interesse? |
+| JSON | Dados estruturados complexos | Vários dados agrupados |
+
+### Fontes de variáveis disponíveis
+
+- **Configuração global:** valores compartilhados por todo o agente.
+- **Variáveis de entrada:** dados que chegam de nós anteriores ou do gatilho.
+- **Variáveis de execução:** dados extraídos durante a conversa.
+- **Conta:** dados da sua empresa.
+- **Valores personalizados:** constantes que você define.
+- **Agora:** data e hora atuais.
+- **Contato:** nome, e-mail, telefone e outros dados do contato.
+
+Mais detalhes em [Variáveis e valores personalizados no Agent Studio](/ia/variables-y-valores-personalizados-agent-studio).
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Vale a pena um nó fazer muitas tarefas?">
+    É melhor que cada nó Agente de IA tenha um papel principal. Tarefas demais e muito diferentes tornam o nó mais difícil de controlar e de testar.
+  </Accordion>
+  <Accordion title="Como ele decide qual ferramenta usar?">
+    Conforme o prompt, as ferramentas conectadas, o que o usuário escreve e o contexto. Instruções claras sobre quando usar cada ferramenta melhoram a escolha.
+  </Accordion>
+  <Accordion title="Ele pode usar minha base de conhecimento?">
+    Sim, se você conectar a ferramenta **Pesquisar na base de conhecimento** e o prompt explicar quando usá-la.
+  </Accordion>
+  <Accordion title="Ele pode se conectar a sistemas externos?">
+    Sim, com as ferramentas de chamada de API ou servidor MCP.
+  </Accordion>
+  <Accordion title="Por que minha variável de execução fica vazia?">
+    Talvez o usuário não tenha informado o dado, a descrição da variável esteja confusa ou o prompt não peça para capturá-lo. Ajuste o prompt e a descrição e teste de novo.
+  </Accordion>
+  <Accordion title="Preciso testar depois de cada mudança?">
+    Sim. Teste sempre que mudar o prompt, o modelo, o modo, as ferramentas, as variáveis ou as conexões.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Nó sequencial" icon="list-ol" href="/pt/ia/nodo-secuencial-agent-studio">
+    Execute passos em uma ordem fixa.
+  </Card>
+  <Card title="Nó roteador" icon="route" href="/pt/ia/nodo-enrutador-agent-studio">
+    Divida a conversa por intenção ou por regras.
+  </Card>
+  <Card title="Agentes de fluxo no Agent Studio" icon="diagram-project" href="/pt/ia/agentes-de-flujo-agent-studio">
+    Conheça o construtor e seus nós.
+  </Card>
+  <Card title="Teste e depure agentes" icon="bug" href="/pt/ia/probar-y-depurar-agentes-agent-studio">
+    Revise cada passo antes de colocar no ar.
+  </Card>
+</CardGroup>

@@ -1,0 +1,142 @@
+---
+title: "Action platform in Agent Studio"
+description: "Have your AI agents send messages, tag contacts, and update CRM fields."
+icon: "bolt"
+---
+
+The action platform connects Agent Studio directly to your CRM so your AI agents don't just answer questions but also **do things**: send messages, tag contacts, save data in fields, or alert your team. Everything is logged and configured from the same Agent Studio canvas, with no code or external integrations.
+
+## What it is
+
+It's a set of built-in CRM actions that agents can run in real time. Agent Studio already gives you a visual node builder to respond to events, route conversations, and use tools; the action platform adds a standard way to run CRM operations within those flows.
+
+The result is a digital assistant that reasons and acts: it detects what the customer wants and carries out the next step.
+
+## Benefits
+
+- **Instant updates:** the agent tags, fills in fields, and logs activity as soon as someone submits a form or writes in the chat.
+- **Timelier follow-ups:** the agent sends SMS or emails with context from the conversation it just had.
+- **Less technical setup:** many cases that used to require API calls or several chained workflows are solved with a single agent.
+- **Tidy data:** tags, custom fields, and custom values are created and updated in a structured way, which keeps your reports and segments clean.
+- **Built for AI that decides:** combined with the AI Agent, Sequential, and Router nodes, it enables flows where the agent chooses what to do and does it.
+
+## Available actions
+
+| Action | What it's for |
+| --- | --- |
+| **Send SMS** | Instant confirmations, reminders, or follow-ups to the current contact, using Chateea's phone system. Your SMS rates and A2P compliance rules apply |
+| **Send email** | Transactional or nurture emails, optionally with your templates; AI personalizes the subject or snippets with variables |
+| **Tag contact** | Apply tags based on the conversation outcome (“Hot lead”, “Asked for demo”) so other workflows, pipelines, or reports react |
+| **Create new tags** | If you allow it, the agent creates tags that didn't exist, useful for very specific campaigns or topics |
+| **Create custom fields and values** | Save data that comes up in the conversation (preferred product, budget, onboarding stage) as permanent CRM information |
+| **Send internal notifications** | Alert your team when something important happens, such as a lead asking to talk to sales |
+| **Generate content** | Write blog articles, Facebook posts, or ad copy and save them, send them for review, or email them |
+
+SMS example with variables:
+
+```text
+Thanks for booking, {{contact.first_name}}! Here's your confirmation link: {{calendar_link}}
+```
+
+## Decision nodes and sequential nodes
+
+### Decision nodes
+
+With the action platform inside Agent Studio nodes:
+
+1. An AI node interprets intent or context.
+2. A router chooses the right branch.
+3. A node with actions runs the exact CRM operation.
+
+Examples:
+
+- If a lead shows strong intent: tag them and instantly send an SMS with your calendar link.
+- If a customer asks for a refund: alert the support team and apply the “Refund requested” tag.
+- If someone asks about pricing: generate a personalized email summarizing what they asked in the chat.
+
+### Sequential nodes
+
+They group several steps that must go in a fixed order, perfect for repeatable mini-processes. They can chain actions (save fields, tag, send email), mix reasoning with concrete actions, and return to the main flow when done.
+
+**New lead sequence:** create or update the contact, apply the “New lead” tag, send a confirmation SMS, and alert the team if the budget exceeds a certain threshold.
+
+**Post-support follow-up:** ask for the satisfaction level; if it's low, hand off to a person and apply an escalation tag; if it's high, send an email asking for a review and apply the “Review nurture” tag.
+
+## What sets actions in motion
+
+Actions run every time an agent runs, so the triggers decide when the AI acts. Agents can be started:
+
+- With triggers on the start node: **Form submitted**, **Tag added or removed**, and **Chat message**.
+- From a workflow, with the **Invoke Agent Studio agent** action, so a normal automation hands the reasoning or complex actions to an agent.
+- From Ask AI, so a chat starts multi-step processes built in Agent Studio.
+
+## Generate content with actions
+
+- **Generate and send:** write an article and email it to yourself, or create an Instagram caption and send it as an internal notification for your team to approve.
+- **Generate and save:** store long text in custom fields or contact notes to reuse it.
+- **Generate and branch:** decide with AI what type of content to create based on what the user asked for, and run the matching action.
+
+That way the agent produces content, but publishing and final approval stay with your team.
+
+## Configure actions in an agent
+
+<Steps>
+  <Step title="Check the requirements">
+    Confirm you have access to **AI → Agent Studio** in your account and that your SMS, phone, and email setup already works, so sends go out properly.
+  </Step>
+  <Step title="Open or create an agent">
+    In **AI → Agent Studio**, create an agent (you can start from a template) or open an existing one.
+  </Step>
+  <Step title="Decide where to act">
+    On the canvas, choose the point where the agent should run the action: after a qualifying question, when summarizing the chat, at the end of a sequential node, or after the router identifies intent.
+  </Step>
+  <Step title="Add a node with actions">
+    Insert the node that can run actions and, in its panel, choose the type: send SMS, send email, tag contact, create custom field, or send internal notification.
+  </Step>
+  <Step title="Assign variables">
+    Use variables and custom values to fill in name, email, phone, or data collected in the conversation. For example, save the value the agent detected in the “Interest level” field.
+  </Step>
+  <Step title="Connect the triggers">
+    On a new agent, set up the start node triggers. If you want a workflow to invoke it, add the **Invoke Agent Studio agent** action and choose the published agent.
+  </Step>
+  <Step title="Test">
+    Simulate the trigger with the test tools and review the execution timeline. Check that SMS and emails go out with the right content, that tags and fields are applied correctly, and that notifications reach the right people.
+  </Step>
+  <Step title="Publish and monitor">
+    Publish the agent so it responds to real triggers. Review the contact history, workflow logs, and [agent logs](/ia/registros-de-agentes), and adjust as needed.
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does it replace workflows?">
+    No, it complements them. You keep using normal workflow actions, and now you can also invoke an agent from a workflow when you need AI reasoning and CRM actions in the same process.
+  </Accordion>
+  <Accordion title="How are the SMS and emails the agent sends billed?">
+    Just like any other send from your account: they're deducted from your wallet based on your messaging rates. The action platform doesn't change rates, it only automates when and how they're sent. See current rates in **Settings → Billing**.
+  </Accordion>
+  <Accordion title="Can I control which actions the agent takes?">
+    Yes. You decide which nodes and actions to add, and you can condition them with routers, conditions, or variables so they run only when certain criteria are met.
+  </Accordion>
+  <Accordion title="I don't see the action options in my agents">
+    They depend on Agent Studio and your AI products being active in your account. Email Chateea support at **soporte@mail.chateea.com** to confirm.
+  </Accordion>
+  <Accordion title="Can I use it to update contacts in bulk?">
+    It isn't ideal. Actions run for each agent execution (a form, a chat), so they're meant for one-to-one real-time automation. For imports or bulk tagging use workflows, lists, or the import tools.
+  </Accordion>
+  <Accordion title="How do I review what the agent did?">
+    SMS, emails, tags, and fields appear where Chateea normally records those events, such as the contact history and workflow logs. In addition, Agent Studio execution logs show which nodes and actions ran in each conversation.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Web search in Agent Studio" icon="globe" href="/en/ia/busqueda-web-en-agent-studio">
+    Give your agent access to real-time information.
+  </Card>
+  <Card title="Custom MCP connectors" icon="plug" href="/en/ia/conectores-mcp-agentes-gestionados">
+    Connect your agents to external services.
+  </Card>
+</CardGroup>

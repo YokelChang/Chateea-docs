@@ -1,0 +1,135 @@
+---
+title: "Nó roteador no Agent Studio"
+description: "Direcione a conversa do seu agente por intenção com IA, por regras ou sem condição."
+icon: "route"
+---
+
+O nó roteador decide para onde a conversa vai dentro de um agente do Agent Studio. Conforme o que o usuário diz, os dados que você já capturou ou uma regra fixa, o roteador envia o fluxo para o próximo nó certo. É o que permite criar agentes que não seguem um único caminho, mas se adaptam a cada pessoa.
+
+## Tipos de roteamento
+
+| Tipo | Como decide | Use quando |
+| --- | --- | --- |
+| **Roteador de IA** | Analisa a última mensagem do usuário e a compara com as intenções que você definiu. | As pessoas podem dizer a mesma coisa com palavras diferentes, ou você quer dividir por interesse, sentimento ou intenção. |
+| **Roteador condicional** | Avalia uma variável salva com uma regra (variável, operador e valor). | Você já tem um dado capturado, como “Sim” ou “Não”, e precisa de uma regra explícita. |
+| **Sem condição** | Não avalia nada: sempre passa para o próximo nó conectado. | O próximo passo deve ser executado sempre, como uma ponte entre etapas. |
+
+Você também pode usar o roteador dentro de um **nó sequencial**, para que um processo praticamente linear tome uma decisão antes de continuar.
+
+## Para que serve
+
+- **Ramificações mais inteligentes:** você direciona cada pessoa pelo que ela quer dizer, não por palavras-chave exatas.
+- **Mais controle:** você usa variáveis e regras para levar o contato ao passo certo.
+- **Telas mais organizadas:** você conecta os nós com intenção em vez de forçar tudo por um único caminho.
+- **Flexibilidade:** combine roteamento por IA, por regras e sem condição no mesmo agente.
+- **Melhor experiência:** seus contatos chegam antes ao resultado que procuram, com menos passos desnecessários.
+
+## Roteador de IA
+
+Você define intenções com nomes claros e a IA classifica a mensagem do usuário na hora, usando esses nomes e o contexto da conversa. Não é preciso treiná-la.
+
+Por exemplo, para um agente que orienta sobre investimentos em prata:
+
+- **O usuário quer investir em prata**
+- **O usuário não quer investir em prata**
+
+Cada intenção é uma ramificação conectada a um nó diferente.
+
+## Roteador condicional
+
+Cada condição tem três partes: **variável**, **operador** e **valor**. Por exemplo:
+
+```text
+Variável: {{runtime.userChoice_eyro}}
+Operador: igual a (EQ)
+Valor: Yes
+```
+
+Se a condição for atendida, o fluxo segue por essa ramificação; outra condição pode enviar o usuário a um resultado diferente. Em cada ramificação, você pode combinar várias regras e decidir se **todas** (E) ou **qualquer uma** (OU) precisam ser atendidas.
+
+## Como configurar o roteador
+
+<Steps>
+  <Step title="Abra o agente">
+    Vá em **IA → Agent Studio** e abra o agente em que você quer adicionar a decisão.
+  </Step>
+  <Step title="Confira se há gatilho e agente de IA">
+    O agente precisa ter um gatilho (por exemplo, **Mensagem de chat** ou **Formulário enviado**) e um nó **Agente de IA** configurado.
+  </Step>
+  <Step title="Adicione o roteador">
+    No painel **Controle de fluxo**, à esquerda, arraste o nó **Roteador** (Router) para a tela. O painel **Editar roteador** será aberto à direita.
+  </Step>
+  <Step title="Escolha o tipo">
+    Em **Tipo de roteador**, escolha **Roteador de IA** ou **Roteador condicional**.
+  </Step>
+  <Step title="Configure as ramificações">
+    - **Roteador de IA:** adicione as intenções que definem cada caminho.
+    - **Roteador condicional:** escreva um **Rótulo** claro para a ramificação (ele aparece sobre a conexão), escolha o **Tipo de condição** (E ou OU) e defina a **Variável**, o **Operador** e o **Valor**.
+    - **Sem condição:** ative o botão para que a rota sempre siga para o próximo nó.
+  </Step>
+  <Step title="Conecte cada saída">
+    Ligue cada ramificação ao nó de destino na tela e salve a configuração do roteador.
+  </Step>
+  <Step title="Teste e publique">
+    Teste a conversa para confirmar que cada rota leva ao passo certo. Depois salve, publique e implante o agente.
+  </Step>
+</Steps>
+
+## Exemplo de fluxo completo
+
+1. O agente pergunta se o usuário quer saber o preço da prata e usa **Pesquisar na web** para informar o dado atual.
+2. Depois pergunta se ele quer investir.
+3. Um **roteador de IA** avalia a resposta: se quiser investir, segue para o próximo nó; se não, vai para um nó de agradecimento.
+4. O próximo nó captura o e-mail do usuário.
+5. Uma rota **sem condição** leva sempre a um passo de confirmação.
+6. Um nó de **opção única** pergunta se ele quer continuar.
+7. Um **roteador condicional** verifica a resposta salva: se for **Sim**, segue pelo caminho de avanço; se for **Não**, vai para outro resultado.
+
+## Boas práticas
+
+- Use o roteador de IA quando as respostas variam nas palavras, mas têm a mesma intenção.
+- Use o roteador condicional quando a decisão depende de um dado salvo.
+- Use sem condição quando o fluxo sempre deve continuar.
+- Dê nomes claros às intenções e aos rótulos; isso facilita entender por que alguém chegou a uma ramificação.
+- Conecte uma ramificação padrão para os casos que não se encaixam em nenhuma intenção ou condição.
+- Teste cada caminho antes de publicar.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Qual é a diferença entre o roteador de IA e o condicional?">
+    O de IA interpreta a intenção da mensagem em linguagem natural. O condicional verifica um valor salvo com uma regra de variável, operador e valor.
+  </Accordion>
+  <Accordion title="Preciso de uma variável para o roteador de IA?">
+    Não. Ele usa a resposta do usuário e as intenções que você definiu. Já o condicional precisa de um valor capturado antes.
+  </Accordion>
+  <Accordion title="O que acontece se nenhuma intenção ou condição corresponder?">
+    O fluxo segue pela ramificação **Padrão** (Default). Se não houver nenhuma conectada, a conversa termina e um erro fica no registro. Por isso, vale a pena sempre conectar uma ramificação padrão.
+  </Accordion>
+  <Accordion title="O roteador consome créditos de IA?">
+    Só o roteador de IA conta como uso do modelo. Os modos condicional e sem condição não têm custo.
+  </Accordion>
+  <Accordion title="Posso misturar IA e condições no mesmo nó?">
+    Cada roteador funciona com um único modo, mas você pode encadear vários roteadores, um depois do outro.
+  </Accordion>
+  <Accordion title="Uma rota não vai para o nó esperado. Como verifico?">
+    Abra o registro de execução e vá para a aba de roteamento. Lá você verá a intenção detectada, o raciocínio e o nível de confiança, ou a condição avaliada. Confira também se as conexões vão para o nó certo.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Agentes de fluxo no Agent Studio" icon="diagram-project" href="/pt/ia/agentes-de-flujo-agent-studio">
+    Conheça o construtor e seus nós.
+  </Card>
+  <Card title="Variáveis e valores personalizados" icon="code" href="/ia/variables-y-valores-personalizados-agent-studio">
+    Salve e reutilize dados no seu agente.
+  </Card>
+  <Card title="Gatilhos para agentes de fluxo" icon="bolt" href="/pt/ia/disparadores-agentes-de-flujo">
+    Inicie seu agente com formulários, tags ou chats.
+  </Card>
+  <Card title="Teste e depure agentes" icon="bug" href="/pt/ia/probar-y-depurar-agentes-agent-studio">
+    Revise cada passo antes de colocar no ar.
+  </Card>
+</CardGroup>

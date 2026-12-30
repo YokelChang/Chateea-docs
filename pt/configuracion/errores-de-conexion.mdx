@@ -1,0 +1,312 @@
+---
+title: "Resolver erros de conexão de domínio"
+description: "O que significa cada erro ao conectar um domínio, incluindo conflitos entre produtos e de DNS, e como resolvê-los."
+icon: "triangle-exclamation"
+---
+
+Conectar um domínio costuma levar alguns minutos. Quando não funciona, quase sempre é por um destes motivos: o domínio **já está em uso** em outro produto ou em outra conta, há **registros DNS que se contradizem** ou os **valores não coincidem** com os que a Chateea pede.
+
+Este guia passa por cada erro, o que ele significa e como resolvê-lo.
+
+<Note>
+  A maioria das alterações de DNS começa a fazer efeito em questão de minutos, mas a propagação completa pode levar até 48 horas.
+</Note>
+
+## Identifique seu erro
+
+| Mensagem que você vê | O que significa | Onde resolver |
+| --- | --- | --- |
+| O domínio já está conectado a outro produto | Ele é usado por um funil, site, loja ou outro produto, e conectá-lo aqui quebraria essa configuração | [Conflitos entre produtos](#conflitos-entre-produtos) |
+| Conflito de registro A. Foram encontrados vários registros A | Seu domínio aponta para mais de um endereço IPv4 | [Vários registros A](#vários-registros-a) |
+| Conflito de registro AAAA. Exclua todos os registros AAAA | Existe um registro IPv6 onde só se esperam IPv4 | [Registros AAAA](#registros-aaaa) |
+| Os registros CAA bloqueiam a emissão | Seu domínio não autoriza a entidade que emite o certificado SSL | [Registros CAA](#registros-caa) |
+| Não foi encontrado um registro CNAME ou A apontando para… | Falta o registro ou o valor não coincide | [Os registros não coincidem](#os-registros-não-coincidem) |
+| O domínio já está em uso | Está conectado a outra conta | [Domínio conectado em outra conta](#domínio-conectado-em-outra-conta) |
+
+---
+
+## Conflitos entre produtos
+
+Antes de conectar um domínio a um produto, a Chateea verifica se outro produto já usa esse domínio. Se conectá-lo quebraria uma configuração que está funcionando, ela **bloqueia a conexão** e mostra uma mensagem explicando o conflito. Assim você evita derrubar sem querer um funil ou um site que está no ar.
+
+Essa verificação acontece **antes** de conferir os registros DNS e, quando detecta um conflito:
+
+- Bloqueia a tentativa de conexão.
+- Informa qual produto está usando o domínio.
+- Mostra orientações para resolver.
+- Quando possível, inclui um link direto para a configuração desse domínio.
+
+Por exemplo, se um domínio já está conectado a um funil, talvez você não consiga conectá-lo ao portal do cliente se isso quebrar o funil.
+
+### Produtos verificados
+
+| Produtos incluídos na verificação | Produtos excluídos |
+| --- | --- |
+| Funis, sites, lojas, blogs, webinars, WordPress, portal do cliente e domínio de marca | Produtos de e-mail (por exemplo, domínios de envio) |
+
+### Como resolver
+
+<Steps>
+  <Step title="Leia a mensagem de erro">
+    Ela indica qual produto usa o domínio. Se o produto estiver na sua própria conta, a mensagem inclui um link (por exemplo, "aqui") que leva você direto a essa conexão.
+  </Step>
+  <Step title="Revise a configuração atual">
+    Pelo link ou em **Configurações → Domínios**, confirme o que está usando o domínio e se ele ainda está em uso.
+  </Step>
+  <Step title="Decida o que fazer">
+    Desconecte o domínio do produto anterior se não precisar mais dele, ou use outro domínio ou subdomínio para o produto novo (por exemplo, `portal.seudominio.com`).
+  </Step>
+  <Step title="Tente conectar de novo">
+    Depois que o domínio for liberado, conecte-o novamente ao produto que quiser.
+  </Step>
+</Steps>
+
+<Tip>
+  Os subdomínios são seus aliados: com um mesmo domínio você pode ter `www.seudominio.com` para o seu site, `pagar.seudominio.com` para um funil e `clientes.seudominio.com` para o portal, sem conflitos.
+</Tip>
+
+Se o conflito estiver em **outra conta da Chateea**, a conexão também é bloqueada, mas a mensagem não traz link direto. Verifique nessa conta ou siga os passos de [Domínio conectado em outra conta](#domínio-conectado-em-outra-conta).
+
+<Note>
+  Essa verificação não altera as conexões que você já tem. Seus domínios atuais continuam funcionando do mesmo jeito até que você os mude. Também não é possível pular essa etapa: você precisa resolver o conflito para continuar.
+</Note>
+
+---
+
+## Vários registros A
+
+Um **registro A** conecta seu domínio a um endereço IPv4 específico: ele diz à internet em qual servidor seu site está.
+
+Se houver vários registros A para o mesmo domínio raiz, os provedores de DNS não sabem qual servidor deve responder. O resultado são falhas de verificação ou problemas para carregar o site.
+
+### Como resolver
+
+<Steps>
+  <Step title="Entre no painel DNS do seu provedor">
+    Onde você comprou o domínio ou onde gerencia o DNS dele.
+  </Step>
+  <Step title="Procure todos os registros A">
+    Verifique três lugares onde eles costumam se esconder:
+
+    - O host `@`
+    - Seu domínio raiz
+    - Subdomínios que apontem para endereços IP diferentes
+  </Step>
+  <Step title="Exclua os duplicados e os conflitantes">
+    Deixe apenas o registro A com o valor que a Chateea indicar.
+  </Step>
+  <Step title="Salve e aguarde alguns minutos">
+    Depois, tente a verificação de novo.
+  </Step>
+</Steps>
+
+---
+
+## Registros AAAA
+
+Um **registro AAAA** faz o mesmo que um registro A, mas para endereços IPv6.
+
+Se existir um registro AAAA quando o sistema espera apenas IPv4, a conexão falha.
+
+### Como resolver
+
+<Steps>
+  <Step title="Abra seu painel DNS">
+    Localize os registros marcados como `AAAA` ou `IPv6`.
+  </Step>
+  <Step title="Exclua o registro AAAA conflitante">
+    Se a sua configuração usa só IPv4, você não precisa dele.
+  </Step>
+  <Step title="Salve e tente de novo">
+    Aguarde alguns minutos e verifique o domínio novamente.
+  </Step>
+</Steps>
+
+<Warning>
+  **Se você usa a Cloudflare:** às vezes a Cloudflare mostra resultados de IPv6 mesmo sem nenhum registro AAAA visível, por causa de como o proxy dela funciona.
+
+  Antes de mudar qualquer coisa, confira direto na sua lista de registros DNS se realmente existe um registro AAAA. Se não houver, o problema não está aí, e apagar coisas ao acaso só piora a situação.
+</Warning>
+
+---
+
+## Registros CAA
+
+Um **registro CAA** define quais autoridades certificadoras têm permissão para emitir certificados SSL para o seu domínio. É uma medida de segurança: impede que qualquer um emita um certificado em seu nome.
+
+O problema aparece quando seu registro CAA atual **não autoriza** a entidade que precisa emitir o certificado do seu site. Sem essa permissão, o SSL não é gerado.
+
+### Solução recomendada
+
+<Steps>
+  <Step title="Abra sua configuração DNS">
+    Entre no painel do provedor do seu domínio.
+  </Step>
+  <Step title="Localize o registro CAA">
+    Costuma aparecer com o tipo `CAA` na lista de registros.
+  </Step>
+  <Step title="Exclua o registro CAA conflitante">
+    Sem a restrição, qualquer autoridade pode emitir o certificado e a verificação avança.
+  </Step>
+  <Step title="Salve e tente a verificação de novo">
+    Aguarde alguns minutos antes de tentar novamente.
+  </Step>
+</Steps>
+
+### Opção avançada
+
+Se você prefere **manter** suas restrições CAA em vez de excluí-las, pode autorizar apenas a entidade necessária adicionando este valor ao seu registro CAA:
+
+```text
+pki.goog
+```
+
+Assim o certificado SSL é emitido sem abrir mão das suas outras restrições de segurança.
+
+<Tip>
+  A opção avançada é a certa se você configurou os registros CAA de propósito. Se nunca mexeu neles e eles apareceram por padrão, excluí-los é mais simples e você não perde nada.
+</Tip>
+
+---
+
+## Os registros não coincidem
+
+Este erro aparece quando a Chateea não encontra os registros que espera ou os encontra com valores diferentes.
+
+As causas comuns:
+
+- Valores mal copiados
+- Registros faltando
+- Registros que se contradizem
+- Propagação do DNS ainda em andamento
+- Configurações antigas guardadas em cache
+
+### Como resolver
+
+<Steps>
+  <Step title="Verifique seus registros com uma ferramenta de consulta DNS">
+    Serve para confirmar que seus registros estão visíveis publicamente, e não só dentro do painel do seu provedor. Confira três coisas:
+
+    - Se o registro A aponta para o endereço IP correto
+    - Se os registros CNAME apontam para o destino correto
+    - Se não existem registros que se contradizem
+  </Step>
+  <Step title="Elimine os conflitos">
+    - Registros A duplicados, se só for preciso um
+    - Registros AAAA, se você usa só IPv4
+    - Entradas CNAME que conflitem entre si
+  </Step>
+  <Step title="Salve, aguarde alguns minutos e tente de novo">
+    Se você acabou de fazer alterações, dê tempo à propagação antes de mexer em outra coisa.
+  </Step>
+</Steps>
+
+<Warning>
+  **Se você usa a GoDaddy:** um domínio com o estacionamento ativado não se conecta corretamente, mesmo que os registros pareçam certos.
+
+  Entre na configuração do seu domínio, **desative o estacionamento**, salve e tente a verificação de novo.
+</Warning>
+
+<Tip>
+  O erro mais comum de todos é o mais simples: copiar um valor com um espaço a mais no início ou no fim. Ele é invisível na tela. Apague o campo por completo e cole de novo.
+</Tip>
+
+---
+
+## Domínio conectado em outra conta
+
+Às vezes o domínio já está conectado a outra conta da Chateea, e ele não pode estar em dois lugares ao mesmo tempo. Nesse caso, a mensagem de erro não inclui um link direto.
+
+Você tem dois caminhos:
+
+<CardGroup cols={2}>
+  <Card title="Desconecte você mesmo" icon="link-slash">
+    Entre na conta anterior e libere o domínio em **Configurações → Domínios**. É o mais rápido se você tiver acesso.
+  </Card>
+  <Card title="Fale com a gente" icon="headset">
+    Se você não tem acesso a essa conta, nossa equipe ajuda a liberar a conexão.
+  </Card>
+</CardGroup>
+
+---
+
+## Sobre a propagação do DNS
+
+As alterações de DNS não são instantâneas, e isso gera muita confusão desnecessária.
+
+| O que esperar | Detalhe |
+| --- | --- |
+| Tempo comum | A maioria das alterações aparece em minutos |
+| Tempo máximo | A propagação global pode levar até 48 horas |
+| Cache do navegador | Pode continuar mostrando resultados antigos mesmo com a mudança já feita |
+| Modo anônimo | Ajuda a conferir o comportamento real, sem cache |
+| Ferramenta de consulta DNS | A forma mais confiável de confirmar se a mudança já se propagou |
+
+<Warning>
+  Não faça alterações em cima de alterações. Se você mudou um registro há cinco minutos e ele ainda não é verificado, **espere** antes de mexer em outra coisa. Encadear modificações torna impossível saber qual era o problema de verdade.
+</Warning>
+
+---
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O que acontece se eu tentar conectar um domínio que já está em uso?">
+    A Chateea bloqueia a conexão e mostra uma mensagem explicando qual produto usa o domínio e como resolver.
+  </Accordion>
+  <Accordion title="Posso ignorar o aviso de conflito?">
+    Não. Você precisa resolver o conflito (liberar o domínio ou usar outro) antes de continuar.
+  </Accordion>
+  <Accordion title="A verificação de conflitos altera meus domínios atuais?">
+    Não. As conexões existentes ficam como estão até que você as modifique.
+  </Accordion>
+  <Accordion title="Por que alguns erros trazem um link e outros não?">
+    O link aparece quando o produto que usa o domínio está na sua própria conta. Se estiver em outra conta, a mensagem apenas descreve o conflito.
+  </Accordion>
+  <Accordion title="Os domínios de e-mail entram nessa verificação?">
+    Não. Os produtos de e-mail não acionam a verificação de conflitos entre produtos.
+  </Accordion>
+  <Accordion title="Atualizei o DNS e meu domínio continua sem verificar">
+    O mais provável é que a propagação ainda esteja em andamento. Aguarde alguns minutos e tente de novo.
+  </Accordion>
+  <Accordion title="O que é um registro A?">
+    Ele conecta seu domínio a um endereço de servidor IPv4.
+  </Accordion>
+  <Accordion title="O que é um registro AAAA?">
+    Faz o mesmo que um registro A, mas com um endereço IPv6.
+  </Accordion>
+  <Accordion title="Posso manter meus registros CAA?">
+    Sim. Em vez de excluí-los, você pode modificá-los para autorizar a entidade necessária. Consulte a opção avançada mais acima.
+  </Accordion>
+  <Accordion title="Por que a Cloudflare continua mostrando IPv6?">
+    Por causa do comportamento do proxy dela, que pode mostrar roteamento IPv6 mesmo sem um registro AAAA visível. Confira direto na sua lista de registros.
+  </Accordion>
+  <Accordion title="Quanto tempo levam as alterações de DNS?">
+    Normalmente, minutos. A propagação global completa pode chegar a 48 horas.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Ainda não conecta?
+
+Se você corrigiu os registros, esperou a propagação e o domínio continua sem verificar, escreva para o suporte da Chateea em **soporte@mail.chateea.com** com estas informações:
+
+- O domínio exato
+- Qual mensagem de erro aparece
+- Quem é seu provedor de DNS
+- Quais registros você tem configurados agora
+- Quando fez a última alteração
+
+Escreva para **soporte@mail.chateea.com** (um ticket é aberto). Suporte 24/7.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Domínios e e-mail" icon="globe" href="/pt/configuracion/introduccion">
+    Configuração de domínio, e-mail e entregabilidade.
+  </Card>
+  <Card title="Tipos de domínios" icon="sitemap" href="/sitios/tipos-de-dominios">
+    Domínio raiz, subdomínios e quando usar cada um.
+  </Card>
+</CardGroup>

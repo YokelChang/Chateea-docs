@@ -1,0 +1,113 @@
+---
+title: "Funnel events with the Meta Conversions API"
+description: "Create the pixel in Meta, add it to your funnel or site, and send events from a workflow with the Conversions API."
+icon: "chart-line"
+---
+
+The Meta Conversions API (CAPI) sends your site’s events directly from the server to Meta, without relying only on browser cookies. Combined with the Meta pixel on your Chateea funnels and websites, it gives Meta more complete data about who signs up, books, or buys, which helps your ads optimize better, lower your cost per result, and measure more accurately.
+
+In this guide you set up a **funnel event**: events on your site such as a form submission, a booking, or an order, sent to Meta from a workflow.
+
+<Info>
+Chateea supports two types of events for the Conversions API: **funnel events** (what happens on your website) and **lead events** (how a lead moves through your pipeline). For the latter, see [Meta conversion leads](/integraciones/leads-de-conversion-de-meta).
+</Info>
+
+## Step 1: Create the pixel (dataset) in Meta
+
+<Steps>
+  <Step title="Open Events Manager">
+    Go to [Meta Business Suite](https://business.facebook.com) and open [Events Manager](https://www.facebook.com/events_manager2/). Confirm that you’re in the right ad account and that you have full access to the page.
+  </Step>
+  <Step title="Connect a data source">
+    In the sidebar, click **Connect data sources**, choose **Web**, and click **Next**.
+  </Step>
+  <Step title="Create or choose the pixel">
+    Click **Create new pixel** or choose one you already have, then click **Continue**.
+  </Step>
+  <Step title="Add your domain">
+    Type the domain of the Chateea funnel or website where you’ll place the pixel and click **Check**. If the green check mark appears, click **Next**.
+  </Step>
+  <Step title="Choose the connection method">
+    Select **Meta Pixel and Conversions API**. Then, under Conversions API, click **View instructions**; the manual implementation opens. Read the overview and click **Continue**.
+  </Step>
+  <Step title="Select the events">
+    Choose your business’s industry and check the events you want to send to Meta. Click **Continue**.
+  </Step>
+  <Step title="Select the parameters">
+    Under **Event detail parameters**, also check **Event ID** (Meta recommends it to avoid duplicates). Under **Customer information parameters**, in addition to the user agent that’s already checked, check **client IP address**, **first name**, **last name**, **email**, **customer ID**, and **business ID**.
+  </Step>
+  <Step title="Review and finish">
+    Review each event’s parameters, click **Continue**, and then **Finish**.
+  </Step>
+  <Step title="Copy the pixel code">
+    Click **Set up Meta Pixel**, choose **Install code manually**, and click **Copy code**. Leave this tab open.
+  </Step>
+</Steps>
+
+## Step 2: Add the pixel to your funnel or website
+
+<Steps>
+  <Step title="Open your site in Chateea">
+    Go to **Sites** and open **Funnels** or **Websites**, depending on where you created the page that uses the domain you registered in Meta.
+  </Step>
+  <Step title="Choose where to measure">
+    - **On just one page or step**: click **Edit** (preferably in a new tab) to open the builder, click the code icon, and paste the code into **Header Tracking**. Save.
+    - **On all pages**: open the funnel or website settings and paste the code into **Head tracking code**.
+  </Step>
+  <Step title="Save your changes">
+    Save and publish your funnel or site.
+  </Step>
+</Steps>
+
+## Step 3: Create the Conversions API workflow
+
+<Steps>
+  <Step title="Create a workflow">
+    Go to **Automation → Workflows** and create a new workflow.
+  </Step>
+  <Step title="Add the trigger">
+    Click **Add trigger** and use one or more of these: **Form submitted**, **Customer Booked Appointment**, **Survey submitted**, or **Order Form Submission**. Add filters to choose the specific form, calendar, survey, or order form you want to measure.
+  </Step>
+  <Step title="Add the action">
+    Add the **Facebook Conversion API** action. If you like, give it a name and, under **Event type**, choose **Funnel Event**.
+  </Step>
+  <Step title="Paste the access token">
+    In Events Manager, open your data source, go to **Settings**, scroll down, and click **Generate access token**. Copy it and paste it into the action’s **Access token** field.
+  </Step>
+  <Step title="Paste the pixel ID">
+    On the same **Settings** screen, copy the **Dataset ID** (it’s the pixel ID) and paste it into the action’s **Pixel ID** field.
+  </Step>
+  <Step title="Save and publish">
+    Save the action, then save and publish the workflow.
+  </Step>
+</Steps>
+
+<Tip>
+If you don’t sell online, assign an estimated value to each lead (for example, 1000 or 2000). That way you can see in Meta how much each lead contributes to your pipeline and compare campaigns by value, not just volume.
+</Tip>
+
+## Custom parameter mapping
+
+The Conversions API action allows custom mapping of tracking parameters, just like in Google Ads.
+
+- It’s **off** by default. Turn it on with the toggle to use it.
+- With mapping on, you can specify where to take the **FBCLID** (Facebook click identifier) from for funnel events, or the **Facebook lead ID** for lead events.
+- If you fill in these fields, they take priority over the system values.
+- If you leave them empty, Chateea uses its internal default values.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Meta Conversions API in workflows" icon="bolt" href="/en/integraciones/api-de-conversiones-de-meta-en-flujos">
+    Supported triggers, parameters, and FAQs.
+  </Card>
+  <Card title="Set up the Conversions API access token" icon="key" href="/sitios/configurar-el-token-de-acceso-a-la-api-de-meta-conversions">
+    Generate the token and find the options in Events Manager.
+  </Card>
+  <Card title="Tracking codes and pixels" icon="code" href="/sitios/codigos-de-seguimiento-y-pixeles">
+    Where to paste tracking codes on your sites.
+  </Card>
+  <Card title="Conversions API isn’t working" icon="circle-question" href="/en/automatizaciones/conversion-api-de-facebook-no-funciona">
+    Common causes when events don’t arrive.
+  </Card>
+</CardGroup>

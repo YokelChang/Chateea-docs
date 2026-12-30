@@ -1,0 +1,407 @@
+---
+title: "Merge field list"
+description: "Complete reference of merge fields by category: contact, user, appointments, invoices, attribution, bookings, and AI."
+icon: "list"
+---
+
+Merge fields insert saved data into your messages and documents: the contact’s name, the assigned user’s email, the time of an appointment, or an invoice total. When the message is sent or the document is generated, each field is replaced with the value for that recipient or record.
+
+This page is the complete reference, organized by category. To learn how to insert them and set up fallback text, see [Merge fields and fallback values](/en/configuracion/campos-de-combinacion-y-valores-de-reemplazo).
+
+<Tip>
+Always insert fields from the editor’s field picker (the **Merge fields** icon, **Custom values**, or `{ }`). That way you use the exact name that editor supports and avoid typos. Fields are case-sensitive.
+</Tip>
+
+## Raw phone format
+
+Fields ending in `_raw` show the phone number without spaces, parentheses, or dashes, with the country code. Use them in links (for example, `tel:` or `https://wa.me/`), in tracking parameters, and for international numbers.
+
+| Field | Example |
+| --- | --- |
+| `{{contact.phone}}` | (809) 555-2345 |
+| `{{contact.phone_raw}}` | +18095552345 |
+
+## Contact
+
+These pull the data saved on the contact record. They’re the most used in greetings, confirmations, and follow-ups.
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Full name | `{{contact.name}}` | Ana Pérez |
+| First name | `{{contact.first_name}}` | Ana |
+| Last name | `{{contact.last_name}}` | Pérez |
+| Email | `{{contact.email}}` | ana@ejemplo.com |
+| Phone | `{{contact.phone}}` | (809) 555-2345 |
+| Raw phone | `{{contact.phone_raw}}` | +18095552345 |
+| Company | `{{contact.company_name}}` | Pérez Plumbing |
+| Full address | `{{contact.full_address}}` | Av. Principal 123, Santo Domingo |
+| Address (line 1) | `{{contact.address1}}` | Av. Principal 123 |
+| City | `{{contact.city}}` | Santo Domingo |
+| State or region | `{{contact.state}}` | Distrito Nacional |
+| Postal code | `{{contact.postal_code}}` | 10101 |
+| Time zone | `{{contact.timezone}}` | GMT-04:00 America/Santo_Domingo |
+| Date of birth | `{{contact.date_of_birth}}` | January 3, 1980 |
+| Source | `{{contact.source}}` | Referral |
+| Website | `{{contact.website}}` | www.ejemplo.com |
+| Contact ID | `{{contact.id}}` | FZDn5mYlkZuCCQe5Bep8 |
+
+## User
+
+These pull the data of the assigned user or the sender linked to the activity, conversation, or appointment.
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Full name | `{{user.name}}` | Juan Gómez |
+| First name | `{{user.first_name}}` | Juan |
+| Last name | `{{user.last_name}}` | Gómez |
+| Email | `{{user.email}}` | juan@ejemplo.com |
+| Phone | `{{user.phone}}` | (809) 555-9876 |
+| Raw phone | `{{user.phone_raw}}` | +18095559876 |
+| Email signature | `{{user.email_signature}}` | Juan Gómez, juan@ejemplo.com |
+| Booking link | `{{user.calendar_link}}` | Link to the user’s booking page |
+| External calling number | `{{user.call_provider_phone_number}}` | (809) 555-4321 |
+| Raw external calling number | `{{user.call_provider_phone_number_raw}}` | +18095554321 |
+
+User fields also work after a booking: in the **thank-you message** on the calendar confirmation page and in the next funnel step when the calendar element redirects with **Go to next step**.
+
+<Note>
+The field name for the external calling number may vary depending on your account settings. Insert it from the picker to use the exact name available.
+</Note>
+
+## Appointment
+
+These pull the data of an appointment. Use them in confirmations, reminders, and rescheduling messages.
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Title | `{{appointment.title}}` | Appointment with Roberto |
+| Start date and time | `{{appointment.start_time}}` | Wed, Nov 5, 2025 3:30 PM |
+| Start date only | `{{appointment.only_start_date}}` | Nov 5, 2025 |
+| Start time only | `{{appointment.only_start_time}}` | 3:30 PM |
+| End date and time | `{{appointment.end_time}}` | Wed, Nov 5, 2025 4:00 PM |
+| End date only | `{{appointment.only_end_date}}` | Nov 5, 2025 |
+| End time only | `{{appointment.only_end_time}}` | 4:00 PM |
+| Day of the week | `{{appointment.day_of_week}}` | Monday |
+| Month number | `{{appointment.month}}` | 11 |
+| Time zone | `{{appointment.timezone}}` | AST |
+| Cancellation link | `{{appointment.cancellation_link}}` | Appointment cancellation link |
+| Reschedule link | `{{appointment.reschedule_link}}` | Appointment reschedule link |
+| Meeting location | `{{appointment.meeting_location}}` | Av. Principal 123, Santo Domingo |
+| Notes | `{{appointment.notes}}` | This is our second meeting. |
+| Add-to-calendar link | `{{appointment.add_to_calendar}}` | Link to add the appointment |
+| Google Calendar link | `{{appointment.add_to_google_calendar}}` | Link to add the appointment to Google Calendar |
+| iCal (ICS) link | `{{appointment.add_to_ical}}` | Link to download the ICS file |
+| Recurring appointment repeats | `{{appointment.recurring.repeats}}` | 0 |
+| Times it repeats | `{{appointment.recurring.times_to_repeat}}` | 1 |
+| Assigned user’s name | `{{appointment.user.name}}` | Juan Gómez |
+| Assigned user’s email | `{{appointment.user.email}}` | juan@ejemplo.com |
+| Assigned user’s phone | `{{appointment.user.phone}}` | (809) 555-9876 |
+| Assigned user’s raw phone | `{{appointment.user.phone_raw}}` | +18095559876 |
+| Assigned user’s signature | `{{appointment.user.email_signature}}` | Juan Gómez, juan@ejemplo.com |
+
+## Calendar
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Calendar name | `{{calendar.name}}` | Gardening calendar |
+
+## Campaign
+
+For scheduled campaign events and time variables.
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Event date and time | `{{campaign.event_date_time}}` | Nov 5, 2025 3:30 PM |
+| Event date | `{{campaign.event_date}}` | Nov 5, 2025 |
+| Event time | `{{campaign.event_time}}` | 3:30 PM |
+
+## Message
+
+Useful in automations that need to reuse the content of a message.
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Message body | `{{message.body}}` | A reminder about our call tomorrow. |
+| Message subject | `{{message.subject}}` | Meeting reminder |
+
+## Your account (business data)
+
+These pull your business data saved in your account profile. Use them for email footers, receipts, and your brand identity.
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Business name | `{{location.name}}` | Estética Brillo |
+| Full address | `{{location.full_address}}` | Calle 5 #20, Santiago |
+| Address (line 1) | `{{location.address}}` | Calle 5 #20 |
+| City | `{{location.city}}` | Santiago |
+| State or region | `{{location.state}}` | Santiago |
+| Country | `{{location.country}}` | DO |
+| Postal code | `{{location.postal_code}}` | 51000 |
+| Email | `{{location.email}}` | hola@ejemplo.com |
+| Phone | `{{location.phone}}` | (809) 555-3344 |
+| Raw phone | `{{location.phone_raw}}` | +18095553344 |
+| Website | `{{location.website}}` | www.ejemplo.com |
+| Logo URL | `{{location.logo_url}}` | Link to your logo image |
+| Owner’s first name | `{{location_owner.first_name}}` | Lucía |
+| Owner’s last name | `{{location_owner.last_name}}` | Blanco |
+| Owner’s email | `{{location_owner.email}}` | lucia@ejemplo.com |
+| Account ID | `{{location.id}}` | DP4mTqaz7L9XpweFvRjC |
+
+## Current date and time
+
+These insert the date and time at the moment the message is generated.
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Second | `{{right_now.second}}` | 9 |
+| Minute | `{{right_now.minute}}` | 10 |
+| Hour (24h) | `{{right_now.hour}}` | 14 |
+| Hour (12h) | `{{right_now.hour_ampm}}` | 2 |
+| AM or PM | `{{right_now.ampm}}` | PM |
+| Day of the week | `{{right_now.day_of_week}}` | Tuesday |
+| Month name | `{{right_now.month_name}}` | November |
+| Day | `{{right_now.day}}` | 4 |
+| Month (number) | `{{right_now.month}}` | 11 |
+| Year | `{{right_now.year}}` | 2025 |
+| MM/DD/YYYY date | `{{right_now.middle_endian_date}}` | 11/4/2025 |
+| DD/MM/YYYY date | `{{right_now.little_endian_date}}` | 4/11/2025 |
+
+<Tip>
+In Latin America, dates are read as day, month, and year. Use `{{right_now.little_endian_date}}` so your customers don’t mistake November 4 for April 11.
+</Tip>
+
+## Attribution
+
+These store where the contact came from. The values usually come from the tracking parameters (UTM) in your links. There are two groups: **first attribution** (how they arrived the first time) and **last attribution** (their most recent interaction).
+
+### First attribution
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Session source | `{{contact.attributionSource.sessionSource}}` | Referral |
+| Landing URL | `{{contact.attributionSource.url}}` | https://ejemplo.com/formulario?utm_source=ads |
+| Campaign | `{{contact.attributionSource.campaign}}` | oferta_otono |
+| UTM source | `{{contact.attributionSource.utmSource}}` | ads |
+| UTM medium | `{{contact.attributionSource.utmMedium}}` | banner |
+| UTM content | `{{contact.attributionSource.utmContent}}` | anuncio12 |
+| Referrer | `{{contact.attributionSource.referrer}}` | https://referente.ejemplo.com |
+| Campaign ID | `{{contact.attributionSource.campaignId}}` | 23849260571384729 |
+| Ad click ID | `{{contact.attributionSource.clickId}}` | ABC123XYZ |
+| UTM keyword | `{{contact.attributionSource.utmKeyword}}` | zapatos_deportivos |
+| UTM match type | `{{contact.attributionSource.utmMatchType}}` | exact |
+| Ad group ID | `{{contact.attributionSource.adGroupId}}` | 123456 |
+| Ad ID | `{{contact.attributionSource.adId}}` | 78910 |
+
+### Last attribution
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Session source | `{{contact.lastAttributionSource.sessionSource}}` | Referral |
+| Landing URL | `{{contact.lastAttributionSource.url}}` | https://ejemplo.com/formulario?utm_source=ads |
+| Campaign | `{{contact.lastAttributionSource.campaign}}` | oferta_navidad |
+| UTM source | `{{contact.lastAttributionSource.utmSource}}` | ads |
+| UTM medium | `{{contact.lastAttributionSource.utmMedium}}` | banner |
+| UTM content | `{{contact.lastAttributionSource.utmContent}}` | anuncio18 |
+| Referrer | `{{contact.lastAttributionSource.referrer}}` | https://referente.ejemplo.com |
+| Campaign ID | `{{contact.lastAttributionSource.campaignId}}` | 23850176293047583 |
+| Ad click ID | `{{contact.lastAttributionSource.clickId}}` | XYZ789ABC |
+| UTM campaign | `{{contact.lastAttributionSource.utmCampaign}}` | gran_liquidacion |
+| UTM keyword | `{{contact.lastAttributionSource.utmKeyword}}` | reparacion_aire |
+| UTM match type | `{{contact.lastAttributionSource.utmMatchType}}` | broad |
+| Ad group ID | `{{contact.lastAttributionSource.adGroupId}}` | 654321 |
+| Ad ID | `{{contact.lastAttributionSource.adId}}` | 10987 |
+
+<Note>
+Some accounts show attribution fields specific to each ad platform (for example, the Facebook or Google click ID). Insert them from the picker to use the exact name available in your account.
+</Note>
+
+## Invoice
+
+These pull the values from the invoice. Use them in invoices, receipts, payment confirmations, and payment reminders.
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Invoice name | `{{invoice.name}}` | Consulting contract |
+| Number | `{{invoice.number}}` | 43255 |
+| Issue date | `{{invoice.issue_date}}` | 2025-04-05 |
+| Due date | `{{invoice.due_date}}` | 2025-10-05 |
+| Subtotal | `{{invoice.sub_total}}` | 500.00 |
+| Discount | `{{invoice.discount_amount}}` | 50.00 |
+| Tax | `{{invoice.tax_amount}}` | 25.00 |
+| Total | `{{invoice.total_amount}}` | 475.00 |
+| Title | `{{invoice.title}}` | Consulting invoice |
+| Invoice link | `{{invoice.url}}` | Link to view and pay the invoice |
+
+### Your company data on the invoice
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Name | `{{invoice.company.name}}` | Soluciones Test |
+| Phone | `{{invoice.company.phone}}` | (809) 555-9876 |
+| Address | `{{invoice.company.address}}` | Calle Arce 1234 |
+| City | `{{invoice.company.city}}` | La Romana |
+| State or region | `{{invoice.company.state}}` | La Romana |
+| Country | `{{invoice.company.country}}` | DO |
+| Website | `{{invoice.company.website}}` | www.ejemplo.com |
+| Logo URL | `{{invoice.company.logo}}` | Link to your logo image |
+
+### Customer data on the invoice
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Full name | `{{invoice.customer.name}}` | Tomás Toledo |
+| First name | `{{invoice.customer.first_name}}` | Tomás |
+| Last name | `{{invoice.customer.last_name}}` | Toledo |
+| Phone | `{{invoice.customer.phone}}` | (809) 555-3456 |
+| Email | `{{invoice.customer.email}}` | tomas@ejemplo.com |
+| Company | `{{invoice.customer.company}}` | Toledo Construction |
+| Address | `{{invoice.customer.address}}` | Calle Norte 3333 |
+| City | `{{invoice.customer.city}}` | Santiago |
+| State or region | `{{invoice.customer.state}}` | Santiago |
+| Postal code | `{{invoice.customer.postal_code}}` | 51000 |
+
+### Sender and card
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Sender name | `{{invoice.sender.name}}` | Bruno Brito |
+| Sender email | `{{invoice.sender.email}}` | bruno@ejemplo.com |
+| Card brand | `{{invoice.card.brand}}` | Visa |
+| Last 4 digits | `{{invoice.card.last4}}` | 7654 |
+
+## Courses
+
+For enrollment or content messages from your courses.
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Category title | `{{courses.categoryTitle}}` | Getting started with knitting |
+| Product title | `{{courses.productTitle}}` | Basic knitting |
+| Lesson title | `{{courses.postTitle}}` | The best types of yarn |
+
+## Service bookings
+
+These pull the data of a service booking: time, price, and assigned user.
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Title | `{{servicebooking.title}}` | Men’s haircut |
+| Start time | `{{servicebooking.start_time}}` | 3:30 PM |
+| End time | `{{servicebooking.end_time}}` | 4:30 PM |
+| Start date | `{{servicebooking.start_date}}` | March 6, 2026 |
+| End date | `{{servicebooking.only_end_date}}` | March 7, 2026 |
+| End time only | `{{servicebooking.only_end_time}}` | 4:30 PM |
+| Day of the week | `{{servicebooking.day_of_week}}` | Monday |
+| Month (number) | `{{servicebooking.month}}` | 3 |
+| Month name | `{{servicebooking.month_name}}` | March |
+| Time zone | `{{servicebooking.timezone}}` | AST |
+| Total price | `{{servicebooking.total_price}}` | 55 |
+| Location | `{{servicebooking.meeting_location}}` | Av. Principal 123, Santo Domingo |
+| Location name | `{{servicebooking.meeting_location_name}}` | Chair 4 |
+| Reschedule link | `{{servicebooking.reschedule_link}}` | Booking reschedule link |
+| Cancellation link | `{{servicebooking.cancellation_link}}` | Booking cancellation link |
+
+### Services, add-ons, and assigned user
+
+These fields describe each service included in the booking.
+
+| Data | Field | Example |
+| --- | --- | --- |
+| Service name | `{{this.name}}` | Regular haircut |
+| Service price | `{{this.price}}` | 125 |
+| Service duration | `{{this.duration}}` | 45 min |
+| Start date | `{{this.only_start_date}}` | March 6, 2026 |
+| Start time | `{{this.only_start_time}}` | 4:30 PM |
+| Time zone | `{{this.timezone}}` | GMT-04:00 America/Santo_Domingo |
+| Add-on name | `{{this.addonName}}` | Hair color |
+| Add-on price | `{{this.addonPrice}}` | 25 |
+| Add-on duration | `{{this.addonDuration}}` | 15 min |
+| Add-on quantity | `{{this.addonQuantity}}` | 1 |
+| Assigned user’s name | `{{this.user.name}}` | Juana Soto |
+| Assigned user’s email | `{{this.user.email}}` | juana@ejemplo.com |
+| Assigned user’s phone | `{{this.user.phone}}` | (809) 555-2345 |
+| Assigned user’s raw phone | `{{this.user.phone_raw}}` | +18095552345 |
+| Assigned user’s signature | `{{this.user.email_signature}}` | Juana Soto, juana@ejemplo.com |
+
+## Voice AI
+
+In the prompts for your voice AI agents, you can use merge fields to personalize the call with data about the contact, company, appointment, calendar, or your business, as long as they’re available in the call context. Insert them from the custom values picker in the voice AI builder.
+
+| Data | Field | Usage example |
+| --- | --- | --- |
+| Contact’s first name | `{{contact.first_name}}` | "Hi, `{{contact.first_name}}`, thanks for calling." |
+| Full name | `{{contact.name}}` | "I see your name is `{{contact.name}}`." |
+| Contact’s email | `{{contact.email}}` | "We have your email as `{{contact.email}}`." |
+| Contact’s phone | `{{contact.phone}}` | "Is `{{contact.phone}}` still the best number for you?" |
+| Company name | `{{company.name}}` | "I see you’re calling from `{{company.name}}`." |
+| Business name | `{{location.name}}` | "Thanks for calling `{{location.name}}`." |
+| Business phone | `{{location.phone}}` | "You can also call us at `{{location.phone}}`." |
+| Business email | `{{location.email}}` | "We’ll email you from `{{location.email}}`." |
+| Appointment start | `{{appointment.start_time}}` | "Your appointment is on `{{appointment.start_time}}`." |
+| Calendar name | `{{calendar.name}}` | "The appointment is on the `{{calendar.name}}` calendar." |
+
+The available fields depend on the prompt field, on whether the call is inbound or outbound, and on the data that exists. If a piece of data is missing, the field stays empty during the conversation. More details in [Custom values in voice AI](/ia/valores-personalizados-en-voz-ia).
+
+## Conversation AI
+
+In conversation AI, you can use merge fields in the bot’s prompts, goals, generated responses, and supported actions. Insert them from the picker to make sure that part of the setup supports them.
+
+| Data | Field | Usage example |
+| --- | --- | --- |
+| Contact’s first name | `{{contact.first_name}}` | "Hi, `{{contact.first_name}}`, how can I help you?" |
+| Full name | `{{contact.name}}` | "Thanks, `{{contact.name}}`. I’ll help you with that." |
+| Contact’s email | `{{contact.email}}` | "I have your email as `{{contact.email}}`." |
+| Contact’s phone | `{{contact.phone}}` | "Is `{{contact.phone}}` the best number to continue?" |
+| Company name | `{{company.name}}` | "I see this is about `{{company.name}}`." |
+| Company email | `{{company.email}}` | "The company email is `{{company.email}}`." |
+| Company phone | `{{company.phone}}` | "The company phone is `{{company.phone}}`." |
+| Business name | `{{location.name}}` | "You’re talking to `{{location.name}}`." |
+| Business email | `{{location.email}}` | "We’ll email you from `{{location.email}}`." |
+| Business phone | `{{location.phone}}` | "You can also call us at `{{location.phone}}`." |
+
+Availability depends on the area you’re editing, the channel, the bot settings, and whether the contact, company, or business data exists. After adding fields, test the bot’s responses before turning it on for real customers.
+
+## Empty fields and fallback values
+
+If a record doesn’t have the data, the field is replaced with an empty space and the sentence may be left incomplete (for example, "Hi ,"). In emails, you can prevent this with **fallback text**: click the field tag inside the email editor and type the text that should appear when the data is missing. See [Merge fields and fallback values](/en/configuracion/campos-de-combinacion-y-valores-de-reemplazo).
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What happens if a field has no value?">
+    It’s replaced with an empty space, which can leave broken sentences like "Hi ,". In emails, set up fallback text. In other channels, use conditional content blocks or check that the data exists before sending.
+  </Accordion>
+  <Accordion title="What’s the difference between the regular phone and the raw phone?">
+    The raw format (`_raw`) removes parentheses, spaces, and dashes and includes the country code. It’s better for links, tracking parameters, and international numbers.
+  </Accordion>
+  <Accordion title="Can I use fields in invoices and payment messages?">
+    Yes. You can insert the invoice number, totals, due dates, customer data, and the payment link.
+  </Accordion>
+  <Accordion title="Why do I see different fields than in another account or editor?">
+    The available fields change depending on the active features, your account settings, and the type of record you’re editing. That’s why it’s best to always insert them from the picker.
+  </Accordion>
+  <Accordion title="How do I avoid empty greetings when the name is missing?">
+    In emails, add fallback text to the name field. You can also use conditional blocks: one with the name, shown if the data exists, and another with a generic greeting, shown if it’s empty.
+  </Accordion>
+</AccordionGroup>
+
+## If a field doesn’t fill in correctly
+
+Confirm that the record has the required data (name, email, appointment time), that you inserted the field from the picker, and that the message is sent from the right context (contact, appointment, invoice, or booking). If the problem continues, contact Chateea support at **soporte@mail.chateea.com** and include the field name, where you use it, and an example of the result you get.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Merge fields and fallback values" icon="code" href="/en/configuracion/campos-de-combinacion-y-valores-de-reemplazo">
+    How to insert them, test them, and avoid gaps.
+  </Card>
+  <Card title="Variables and custom fields" icon="code" href="/en/configuracion/introduccion-3">
+    All the variable types and when to use each one.
+  </Card>
+  <Card title="Use custom values" icon="tags" href="/en/configuracion/usar-valores-personalizados">
+    Reusable data you change in one place.
+  </Card>
+  <Card title="Create and manage custom fields" icon="list-check" href="/en/configuracion/crear-y-gestionar-campos-personalizados">
+    Store your business’s own data on each record.
+  </Card>
+</CardGroup>

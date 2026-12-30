@@ -1,0 +1,165 @@
+---
+title: "AI Agent node in Agent Studio"
+description: "Configure the prompt, model, mode, tools, and variables of the AI Agent node."
+icon: "robot"
+---
+
+The **AI Agent** node is the intelligence of a flow agent in Agent Studio. It receives what comes from the trigger or the previous node, understands intent, follows your instructions, decides whether it needs a tool, captures data, and passes the result to the next step. Unlike fixed logic, it adapts to the context of each conversation.
+
+<Note>
+Agent Studio is used to maintain your existing flow agents. New agents are created as [managed agents](/en/ia/agentes-gestionados-agent-studio).
+</Note>
+
+## The node's five elements
+
+| Element | What it defines |
+| --- | --- |
+| **Prompt** | The role, tone, tasks, and when to use tools. |
+| **Model** | Reasoning ability and response speed. |
+| **Mode** | Whether the node chats with the user or works in the background. |
+| **Tools** | What it can do besides replying: search, route, call APIs, generate content. |
+| **Variables** | The data it uses as context and the data it extracts during the conversation. |
+
+### Prompt
+
+The prompt tells the node how to behave. A good prompt includes:
+
+- The agent's role and the node's goal.
+- What it should and shouldn't do.
+- The tone or style.
+- When to use each tool.
+- What information it should capture.
+- What result it should pass to the next node.
+
+Example:
+
+```text
+You are an assistant that qualifies support requests. Ask clarifying questions when needed, identify the customer's type of problem, save the problem category in a runtime variable, and use the knowledge base when they ask about the product.
+```
+
+### Model
+
+Higher-capability models (such as GPT-5 or GPT-4.1) reason better. Mini and Nano models are faster and lighter, and GPT-4o offers low latency. For example, faced with “I'm looking at options for my business,” a powerful model is better at detecting that this is a potential customer, while a light one may answer more generically.
+
+### Mode
+
+- **Conversational:** the node replies to the user and handles the interaction. Ideal for answering questions about pricing or services.
+- **Task-based:** the node works silently, without sending replies. Ideal for extracting the user's email and updating the CRM in the background.
+
+### Tools
+
+Based on the prompt and context, the node decides when it needs a tool and which one to use:
+
+| Tool | Use it to |
+| --- | --- |
+| **Router** | Take the conversation down another path (sales, support, fallback) based on intent. |
+| **Search knowledge base** | Answer FAQs, product details, pricing, or support questions with your information. |
+| **Web search** | Answer questions that need current or external data. |
+| **MCP server** | Connect to external systems or custom tools through Model Context Protocol. |
+| **Actions** | Make real changes in Chateea: update CRM data, send notifications, or start workflows. |
+| **API call** | Send and receive data from other applications. You configure the endpoint and use variables for dynamic data. |
+| **Text generation** | Create replies, summaries, or structured output. |
+| **Image generation** | Create images from a prompt. |
+| **Video generation** | Create videos, with settings such as resolution and aspect ratio. |
+| **Audio generation** | Turn text into speech with voice settings. |
+
+### Variables
+
+- **Input variables** give the node context (data from the trigger or previous nodes).
+- **Runtime variables** capture structured data during the conversation. For example, if someone writes “Hi, I'm Rahul and I want a demo,” the node can save Name = Rahul and Requirement = Demo to use later.
+
+## When to use the AI Agent node
+
+Use it when the decision depends on context: conversational replies, lead qualification, support request classification, knowledge base lookups, web searches, data extraction, CRM updates, or dynamic routing.
+
+If the steps must always run in the same order, use the [sequential node](/en/ia/nodo-secuencial-agent-studio).
+
+## How to configure the node
+
+<Steps>
+  <Step title="Add the node">
+    From the node panel, add **AI Agent** to the canvas and connect it to the start trigger or the previous node.
+  </Step>
+  <Step title="Write the prompt">
+    In the settings panel, describe the role, responsibilities, tone, and when to use tools. To insert dynamic data, use the variables icon on the field. For example, with `{{contact.name}}` the node can greet “Hi Rahul, how can I help?” Add only the variables you need so the prompt stays clear.
+  </Step>
+  <Step title="Improve the prompt (optional)">
+    Use **Improve prompt** to get a clearer, more structured version. Review the suggestion and accept it, or reject it to keep yours.
+  </Step>
+  <Step title="Choose the model">
+    Use a powerful model for complex reasoning and a light one for simple, fast tasks.
+  </Step>
+  <Step title="Choose the mode">
+    **Conversational** if the node should reply to the user, or **Task-based** if it should work in the background.
+  </Step>
+  <Step title="Connect only the tools you need">
+    Add the tools your case requires, such as knowledge base, router, or web search. Fewer tools help the node choose better.
+  </Step>
+  <Step title="Define the runtime variables">
+    For each piece of data you want to capture, define the **Name** (for example, `user_name` or `email`), the **Type**, and a clear **Description** of what it should extract. The node uses the name and description to find the data in the conversation.
+  </Step>
+  <Step title="Connect the next step">
+    Link the node to the next step in the flow so its reply, action, or extracted data carries on.
+  </Step>
+</Steps>
+
+### Variable types
+
+| Type | What it's for | Example |
+| --- | --- | --- |
+| Text (String) | Text values | Name, email, question |
+| Number (Number) | Numeric values | Budget, quantity |
+| Boolean (Boolean) | True or false | Are they interested? |
+| JSON | Complex structured data | Several grouped values |
+
+### Available variable sources
+
+- **Global settings:** values shared across the whole agent.
+- **Input variables:** data coming from previous nodes or the trigger.
+- **Runtime variables:** data extracted during the conversation.
+- **Account:** your business data.
+- **Custom values:** constants you define.
+- **Right now:** current date and time.
+- **Contact:** name, email, phone, and other contact data.
+
+More details in [Variables and custom values in Agent Studio](/ia/variables-y-valores-personalizados-agent-studio).
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Should one node do many tasks?">
+    It's better for each AI Agent node to have one main role. Too many different tasks make it harder to control and test.
+  </Accordion>
+  <Accordion title="How does it decide which tool to use?">
+    Based on the prompt, the connected tools, what the user writes, and the context. Clear instructions on when to use each tool improve the choice.
+  </Accordion>
+  <Accordion title="Can it use my knowledge base?">
+    Yes, if you connect the **Search knowledge base** tool and the prompt explains when to use it.
+  </Accordion>
+  <Accordion title="Can it connect to external systems?">
+    Yes, with the API call or MCP server tools.
+  </Accordion>
+  <Accordion title="Why is my runtime variable empty?">
+    The user may not have given that data, the variable description may be confusing, or the prompt may not ask the node to capture it. Adjust the prompt and the description and test again.
+  </Accordion>
+  <Accordion title="Should I test after every change?">
+    Yes. Test every time you change the prompt, model, mode, tools, variables, or connections.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Sequential node" icon="list-ol" href="/en/ia/nodo-secuencial-agent-studio">
+    Run steps in a fixed order.
+  </Card>
+  <Card title="Router node" icon="route" href="/en/ia/nodo-enrutador-agent-studio">
+    Split the conversation by intent or by rules.
+  </Card>
+  <Card title="Flow agents in Agent Studio" icon="diagram-project" href="/en/ia/agentes-de-flujo-agent-studio">
+    Get to know the builder and its nodes.
+  </Card>
+  <Card title="Test and debug agents" icon="bug" href="/en/ia/probar-y-depurar-agentes-agent-studio">
+    Review every step before going live.
+  </Card>
+</CardGroup>

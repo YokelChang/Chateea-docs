@@ -1,0 +1,191 @@
+---
+title: "Test and improve your agent with the Prompt Optimizer"
+description: "Test your AI agent with realistic scenarios and apply only the prompt improvements you approve."
+icon: "flask"
+---
+
+The Prompt Optimizer lets you test and improve your Conversation AI agent before it talks to real customers. It generates realistic customer scenarios, runs test chats, evaluates each result with AI, and suggests prompt improvements that are applied only when you approve them.
+
+Instead of testing by hand, message by message, you get a repeatable process for spotting weaknesses in the prompt and fixing them.
+
+<Note>
+  The Prompt Optimizer is a **Labs** feature. It may change over time based on user feedback. Turn it on from **Settings → Labs** if you don't see it in your bot.
+</Note>
+
+## What it's for
+
+- **Automatic scenarios:** creates customer situations from your prompt, actions, knowledge base, appointments, and business context.
+- **Real chats:** runs actual conversations with the agent, not static previews.
+- **Action validation:** checks whether each action happens at the expected moment.
+- **AI evaluation:** explains what happened, what failed, and why.
+- **Prompt improvement:** generates variants from the failed chats and tests them.
+- **Change comparison:** shows exactly what changed before anything is applied.
+- **Your production bot, untouched:** the real prompt doesn't change until you click **Use prompt**.
+- **Multiple languages:** scenarios, messages, evaluations, and prompts follow the language configured in the agent.
+- **Reusable scenarios:** repeat the same tests to measure whether a change improved the result.
+
+<Warning>
+  Tests use a copy of the agent, but **configured actions can actually run**: booking appointments, triggering workflows, transferring, following up, or updating fields. Use test calendars, workflows, and destinations whenever you can.
+</Warning>
+
+## The three-phase process
+
+| Phase | What you do |
+| --- | --- |
+| **1. Configure** | Generate or reuse scenarios, choose how many runs to do, and review usage. |
+| **2. Test** | Run the chats, review transcripts, validate actions, and see the evaluated results. |
+| **3. Improve** | Analyze failures, generate prompt variants, compare changes, and apply the one you prefer. |
+
+## Phase 1: Configure
+
+### Generate test scenarios
+
+The optimizer creates scenarios from your agent's setup: the prompt and its language, the knowledge base, the appointment settings, the configured actions, and the business context. Each scenario can include a customer profile, an opening message, the expected agent behavior, and a priority.
+
+### Reuse previous scenarios
+
+If you changed the prompt or settings, reuse the scenarios from a previous test to compare performance in the same situations.
+
+### Choose how many runs per scenario
+
+Running the same scenario several times helps you detect inconsistent behavior. Choose the number before you start.
+
+### Review usage
+
+Before starting, you'll see a summary with the selected scenarios, the estimated message usage, and how temporary contacts are handled. Usage is deducted from your account's wallet.
+
+### Temporary contacts
+
+The optimizer creates temporary contacts for the test chats and deletes them when it's done, so they don't get mixed with your real customers. This doesn't stop configured actions from running.
+
+## Phase 2: Test
+
+The optimizer sends messages as if it were a customer, waits for the agent's replies, records actions, and evaluates the full chat against the expected behavior.
+
+Each run goes through statuses such as **Queued**, **In progress**, **Evaluating**, **Completed**, or **Failed**.
+
+### Actions it can track
+
+- Appointment booking.
+- Transfer to a person.
+- Triggering a workflow.
+- Transfer to another bot.
+- Stopping the bot.
+- Auto follow-up.
+- Contact field updates.
+- Knowledge base lookup.
+
+### Review transcripts
+
+Open each run to see the customer's messages, the agent's replies, and the evidence of actions. That way you know whether a failure comes from the prompt, the knowledge base, or an action's settings.
+
+### Evaluation and scoring
+
+Each chat gets a pass or fail result, with an explanation from the AI. Since language models don't always answer the same way, repeating a scenario can give different results. Use the score as guidance and always check the transcript.
+
+### Overall results
+
+When it finishes you'll see overall accuracy, passed and failed chats, results by scenario, and details of each run.
+
+## Phase 3: Improve
+
+### Manual improvement
+
+<Steps>
+  <Step title="Review the failures">
+    Read the failed chats and the AI's explanation.
+  </Step>
+  <Step title="Generate a variant">
+    Click **Improvise**. The optimizer creates a new version of the prompt.
+  </Step>
+  <Step title="Review the result">
+    The variant is tested with the same scenarios. Review the new accuracy, the chats, the explanations, and the change comparison.
+  </Step>
+</Steps>
+
+### Automatic optimization
+
+With **Auto**, the optimizer generates and tests several variants in a row until it reaches the target accuracy, hits the variant limit, or stops for another reason.
+
+### What problems it detects
+
+- Actions that don't trigger.
+- Weak clarifying questions.
+- Answers that aren't in the knowledge base.
+- Incomplete booking flows.
+- Poorly handled transfers.
+- Missing or ambiguous instructions.
+
+The optimizer rewrites the editable part of the prompt to fix those points, keeping the structure Conversation AI needs.
+
+### Compare and choose the best variant
+
+The **Prompt Diff** shows the original prompt and the optimized one side by side. When there are several, the best performing one is marked as **Best variant**, and the history keeps the accuracy, results, explanations, and changes of each.
+
+### Apply the optimized prompt
+
+<Steps>
+  <Step title="Choose the variant">
+    Select the one you want to use.
+  </Step>
+  <Step title="Review the changes">
+    Read the change comparison and the AI's explanation.
+  </Step>
+  <Step title="Confirm it fits your business">
+    Make sure the new instructions match the experience you want to deliver.
+  </Step>
+  <Step title="Apply">
+    Click **Use prompt** to push it to the production agent.
+  </Step>
+</Steps>
+
+## Keep in mind
+
+- Evaluations and rewrites can vary between runs. Treat accuracy as a guide, not a guarantee.
+- Automatic optimization works within a variant limit and may stop before reaching the target.
+- Chats have a time limit so a stuck conversation doesn't block the whole test.
+- A failure may be due to strict evaluation criteria, an ambiguous expected behavior, missing information, an action's settings, or the wording of the prompt.
+
+<Tip>
+  The optimizer only improves the prompt. If the problem is in a calendar, a workflow, a transfer destination, the knowledge base, or a field mapping, fix that setting directly.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does the optimizer change my live agent automatically?">
+    No. Tests run on a copy. The real prompt only changes when you choose a variant and click **Use prompt**.
+  </Accordion>
+  <Accordion title="Can I test the same scenario several times?">
+    Yes. It helps you see whether the agent behaves consistently or whether failures are intermittent.
+  </Accordion>
+  <Accordion title="Can I reuse scenarios from a previous test?">
+    Yes. It's useful for comparing performance after changing the prompt, knowledge base, actions, or appointments.
+  </Accordion>
+  <Accordion title="What do I do if a chat fails?">
+    First check the transcript, the actions, and the AI's explanation. The failure may come from the prompt, the knowledge base, a misconfigured action, or strict evaluation criteria.
+  </Accordion>
+  <Accordion title="Why do repeated tests give different results?">
+    Language models are probabilistic: the customer simulation, the agent's reply, and the evaluation can vary. Several runs give a more useful picture than a single chat.
+  </Accordion>
+  <Accordion title="Does it work in multiple languages?">
+    Yes. Everything stays in the language configured in the agent.
+  </Accordion>
+  <Accordion title="Should I use my real calendars and workflows during tests?">
+    It's better to use test resources. Real actions can run during tests.
+  </Accordion>
+  <Accordion title="When should I use it?">
+    After major changes to the prompt, knowledge base, actions, appointments, or any setting that changes the customer experience.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Introduction to AI prompts" icon="pen" href="/en/ia/introduccion-indicaciones">
+    How to write good instructions for your bot.
+  </Card>
+  <Card title="Agent logs" icon="list-timeline" href="/ia/registros-del-agente-ia-conversacional">
+    Review step by step how the AI replied.
+  </Card>
+</CardGroup>

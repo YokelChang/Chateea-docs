@@ -1,0 +1,175 @@
+---
+title: "SMS messaging quality monitoring: warnings and restrictions"
+description: "How your opt-out rate and error 30007 are measured, when bulk SMS is paused, and how to restore sending."
+icon: "gauge-high"
+---
+
+The Chateea phone system monitors the quality of your SMS sends to protect your numbers' reputation with carriers. It measures two things in your account: how many people reply **STOP** and how many of your messages carriers block as spam. If either figure rises too high, you receive a warning email. If it keeps rising, bulk and automated sends are paused for a while as you fix the cause.
+
+<Info>
+  Replying one-on-one to your contacts from **Conversations** is never paused, not even during a restriction.
+</Info>
+
+This article covers only quality monitoring (opt-out rate and 30007 errors). The rules on consent, opt-out language, sender identification, and daily limits are in the **Messaging policy** of the Chateea phone system.
+
+## Why quality is monitored
+
+Mobile carriers, not Chateea, decide whether your SMS messages arrive. When many people reply STOP or many messages are flagged as spam, carriers start limiting your numbers or block them permanently. Those blocks are hard to reverse.
+
+Monitoring warns you while the problem can still be fixed, slows high-risk bulk sends before the damage grows, and helps you get back to healthy delivery rates before the carrier makes the decision for you.
+
+## What is measured
+
+| Metric | What it measures |
+| --- | --- |
+| Opt-out rate | Percentage of contacts who reply with a standard opt-out word (for example, STOP) after receiving your SMS |
+| Error 30007 rate | Percentage of messages that carriers filtered or blocked (error 30007, “message filtered”) |
+
+- Both rates are calculated over a **rolling 7-day window**.
+- They're only evaluated when your account sent at least **500 SMS** in that window. Below that volume, no warnings or restrictions are generated.
+- **RCS** messages don't count toward these calculations or restrictions.
+
+## What triggers a warning or a restriction
+
+The thresholds depend on how long your account has been sending SMS. A new sender has no history with carriers, so stricter limits apply.
+
+- **New**: less than 7 days of SMS sending history.
+- **Established**: 7 days or more of history.
+
+| Account type and metric | Warning from | Restriction from |
+| --- | --- | --- |
+| New, opt-out rate | 3% | 10% |
+| New, error 30007 rate | 10% | 50% |
+| Established, opt-out rate | 4% | 6% |
+| Established, error 30007 rate | 15% | 25% |
+
+Each metric is evaluated separately: either one can trigger a warning or a restriction. Your account moves from New to Established automatically; you don't need to set anything up.
+
+## How measures escalate
+
+The first restriction is short. If problems repeat, the pauses get longer and eventually a manual review by the support team is required.
+
+| Stage | Effect on sending | How it ends |
+| --- | --- | --- |
+| Warning | None. Everything keeps sending and you receive an email. | It disappears on its own when your rates drop |
+| First restriction | Bulk, workflow, and campaign SMS are paused | After **12 hours**, or sooner if support lifts it |
+| Next restriction | Bulk, workflow, and campaign SMS are paused | After **24 hours**, or sooner if support lifts it |
+| Repeated problems | Bulk, workflow, and campaign SMS are paused | Only with a **support review**. It doesn't expire on its own. |
+
+When a restriction is lifted, your rates are watched more closely for **72 hours**. If they stay healthy, nothing else happens. If they rise again during that period, the next restriction applies immediately. That's why you should fix the cause before resuming bulk sends.
+
+<Warning>
+  If your account has less than 7 days of sending history, it does **not** recover on its own after its first restriction. You'll need to request a support review to restore bulk and automated sending.
+</Warning>
+
+## What keeps working during a restriction
+
+A restriction stops bulk outbound sends, but it doesn't stop you from helping people who are already writing to you.
+
+| Keeps working | Paused |
+| --- | --- |
+| One-on-one messages in **Conversations** | Bulk actions from **Contacts** |
+| Automatic missed call message (if you have it set up) | **Send SMS** actions in workflows |
+| RCS messaging | Campaigns |
+
+## How to restore sending
+
+First of all, fix what caused the restriction: pause the workflows or campaigns that pushed up the rate and clean the list they were sending to. If you restore sending without fixing the cause, you'll usually get another, longer restriction.
+
+<Steps>
+  <Step title="Wait for it to expire">
+    12-hour and 24-hour restrictions lift on their own and sending resumes automatically, unless there's an open support review.
+  </Step>
+  <Step title="Ask to have it lifted early">
+    If you need to resume before a 12-hour or 24-hour restriction expires, write to Chateea support at **soporte@mail.chateea.com**. Keep in mind that lifting it restores sending but **doesn't reset your rates**: if the same messages go out again, the next restriction will come quickly. This isn't possible while a manual review is open.
+  </Step>
+  <Step title="Request a manual review">
+    It's required when a New account doesn't recover after its first restriction or when problems repeat on an Established account. It also opens automatically if the opt-out rate reaches **12%** or more, or the error 30007 rate reaches **45%** or more.
+
+    Go to **Settings → Phone System → Phone Numbers** and submit the **Messaging Quality Review** form. The form creates the support request for you. Only one review can be open at a time.
+  </Step>
+</Steps>
+
+<Note>
+  Submitting the review request doesn't guarantee that sending will be restored immediately. Support first reviews your messaging practices, your contacts' consent, and your recent history. Only support can close a review restriction, and bulk sends stay paused until then.
+</Note>
+
+## How to avoid restrictions
+
+Almost all restrictions have the same cause: writing to people who didn't clearly ask to hear from you. These habits keep both rates low:
+
+- **Send only with consent**: write to contacts who opted in, never to purchased lists or lists scraped from the internet.
+- **Say who you are**: identify your business by name in the first message.
+- **Include how to unsubscribe** and honor every opt-out request instantly.
+- **Clean your lists**: remove invalid numbers, landlines, and previous opt-outs before a bulk send.
+- **Watch your content**: highly promotional language in cold messages is exactly what carrier filters look for.
+- **Don't over-message**: repetitive messages are the fastest way to rack up opt-outs.
+- **Act on the first warning**: pause the campaign that caused it before scaling sends up again.
+
+<Tip>
+  The warning is your free chance to fix things. Accounts that act on the first email almost never reach a restriction.
+</Tip>
+
+## Where to see your restriction history
+
+Go to **Settings → Phone System → Messaging → Restriction History**. Each record shows:
+
+- Date and time of the event.
+- Restriction type: temporary or support review.
+- The reason and the rate or amount that triggered it.
+- How it ended, including whether it was lifted early.
+
+You can filter by date to review a specific period.
+
+## Emails you'll receive
+
+All three emails go to your account administrators. Make sure those addresses are checked daily: they're the first sign that a campaign is headed for a restriction.
+
+| Email | What it means |
+| --- | --- |
+| Messaging quality alert | A rate passed the warning threshold. Nothing was paused: this is the time to fix it. |
+| SMS temporarily paused | A restriction was applied. Bulk and automated sends are paused. |
+| Support review required | Your account needs a support review, or a review result requires your attention. |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I keep replying to my contacts during a restriction?">
+    Yes. One-on-one messages in **Conversations** always work, as do the missed call message and RCS. Only bulk actions, workflow SMS, and campaigns are paused.
+  </Accordion>
+  <Accordion title="How long does a restriction last?">
+    The first one lasts **12 hours** and the next one **24 hours**. A support review restriction has no fixed duration: it lasts until support closes it.
+  </Accordion>
+  <Accordion title="Is there a minimum volume for it to apply?">
+    Yes. Your account must have sent at least **500 SMS** in the rolling 7-day window. Below that volume, rates aren't evaluated.
+  </Accordion>
+  <Accordion title="Why does a new account have stricter limits?">
+    New numbers have no history with carriers, which check them more harshly and block them sooner. The lower thresholds for the first 7 days catch problems before a number is blocked for good.
+  </Accordion>
+  <Accordion title="If the restriction is lifted, is everything resolved?">
+    Not necessarily. Lifting it restores sending but doesn't reset your rates. If the same campaign resumes without changes, the rate stays high and another, longer restriction arrives. Fix the cause first.
+  </Accordion>
+  <Accordion title="What rates do I need to get back to?">
+    A **warning** disappears when the opt-out rate drops below **4%** and the error 30007 rate below **15%**. A **restriction** clears when opt-outs drop below **10%** and error 30007 below **40%**. Aim well below: these are ceilings, not healthy targets.
+  </Accordion>
+  <Accordion title="Are RCS messages affected?">
+    No. RCS is excluded from the calculations and restrictions, and keeps sending during a pause.
+  </Accordion>
+  <Accordion title="I just received a warning email. What do I do now?">
+    1. Pause workflows, campaigns, and bulk actions aimed at contacts without clear consent.
+    2. Check that your messages include the business name and how to unsubscribe.
+    3. Clean your contact list: invalid numbers, landlines, and previous opt-outs.
+    4. Resume bulk sends only once you've fixed the cause.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Error 30007: SMS filtering" icon="filter" href="/telefonia/error-30007-como-evitar-el-filtrado-de-sms-por-los-operadores">
+    Why carriers filter messages and how to avoid it.
+  </Card>
+  <Card title="Common SMS delivery errors" icon="triangle-exclamation" href="/telefonia/errores-comunes-de-entrega-de-sms">
+    What each delivery error means and how to fix it.
+  </Card>
+</CardGroup>

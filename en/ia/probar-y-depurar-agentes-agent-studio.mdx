@@ -1,0 +1,115 @@
+---
+title: "Test and debug agents in Agent Studio"
+description: "Use the chat emulator and execution timeline to review every step of your agent."
+icon: "bug"
+---
+
+Before putting an Agent Studio agent in front of your customers, it's a good idea to see exactly what it does at each step. For that you have two tools that work together: the **chat emulator**, where you simulate conversations, and the **execution timeline**, which records every node, tool, and decision of the agent with its metrics. That way AI stops being a black box and you fix problems with real data.
+
+## What it's for
+
+- **Full transparency:** follow every node transition and tool in the exact order they run.
+- **Spot slow steps:** identify prompts, API calls, or tools that delay the reply.
+- **Control model and usage:** see the model, tokens, and settings for each message.
+- **Fix right away:** jump from a log to the responsible node on the canvas.
+- **Realistic tests:** the conversation looks the way the end user will see it.
+
+## The testing tools
+
+### Execution timeline
+
+It appears next to the emulator and updates live while the agent works.
+
+- Each event card shows the node name, model, input and output tokens, and execution time.
+- Color tags show latency: red for slow steps and green for fast ones.
+- Hovering over a card shows the input and output data in JSON.
+- If the agent works with multi-step tasks, each task appears with a descriptive label and its status (active or completed), so you know where in the plan it is.
+
+### Transition labels
+
+Each timeline step has a purple label with the node the conversation moved to. Clicking it centers the canvas on that node and highlights it, so you can review or change its logic without hunting for it.
+
+### Metrics panel
+
+Below each message you'll see:
+
+- Model and version.
+- Input and output tokens.
+- Temperature, max tokens, top-p, and frequency and presence penalties.
+- Estimated cost, if billing is on.
+
+### Chat emulator
+
+It's a simulated chat window, mobile-friendly and with an avatar, that reproduces the real experience. It has a **Restart** button to clear context between tests and sits next to the timeline.
+
+## How to test and debug an agent
+
+<Steps>
+  <Step title="Open the testing environment">
+    Go to **AI → Agent Studio**, open the agent, and click the **Test** tab at the top right. Agent Studio checks for missing required fields.
+  </Step>
+  <Step title="Review missing field warnings">
+    If something's missing, an orange notice appears at the top of the screen with the exact node and field. It doesn't block testing, but completing it prevents confusing errors during execution.
+  </Step>
+  <Step title="Start a test session">
+    Click **Start** to open the emulator. Send a test message (or run the agent through the API) and watch every transition, tool, and model step get logged in real time.
+  </Step>
+  <Step title="Review the logs">
+    Look at the nodes that ran, tool activity, tokens, timings, and latency labels.
+  </Step>
+  <Step title="Analyze the metrics">
+    Open each log to see the model, tokens, temperature, and estimated cost. Use it to adjust prompts or tools.
+  </Step>
+  <Step title="Go to the source node">
+    Click the log card to highlight the node on the canvas and fix its logic, prompts, or variables.
+  </Step>
+  <Step title="Restart and test again">
+    Use **Restart** to clear the conversation and logs. Repeat the test to confirm the change solved the problem.
+  </Step>
+  <Step title="Publish with confidence">
+    When everything works as you expect, move the agent to staging or production as usual.
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does the timeline work with Voice AI agents?">
+    Yes. When you open the **Test** tab of a voice agent, you'll see the same log once the test call ends.
+  </Accordion>
+  <Accordion title="Does the timeline use more tokens?">
+    No. It only shows data the model and tools already return.
+  </Accordion>
+  <Accordion title="Can I export the logs?">
+    Yes. Click the download icon at the top right of the timeline to save a JSON file with the whole execution.
+  </Accordion>
+  <Accordion title="Why don't I see the button to go to the node?">
+    It only appears once the agent has been saved at least once. Save your changes and test again.
+  </Accordion>
+  <Accordion title="Does restarting the emulator clear the timeline?">
+    Yes. The conversation and its logs are cleared to start a clean session.
+  </Accordion>
+  <Accordion title="Do I need a specific plan?">
+    The emulator and timeline are included with the same plan that gives you access to Agent Studio.
+  </Accordion>
+  <Accordion title="Why does the missing required fields warning appear?">
+    One or more nodes have empty required fields. Open the indicated node, fill them in, and save so the warning disappears.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Flow agents in Agent Studio" icon="diagram-project" href="/en/ia/agentes-de-flujo-agent-studio">
+    Get to know the builder and its nodes.
+  </Card>
+  <Card title="Agent logs" icon="list" href="/ia/registros-de-agentes">
+    See what your agents did in real conversations.
+  </Card>
+  <Card title="Router node" icon="route" href="/en/ia/nodo-enrutador-agent-studio">
+    Split the conversation by intent or by rules.
+  </Card>
+  <Card title="Log metrics" icon="chart-line" href="/en/ia/metricas-registros-de-agentes">
+    Analyze your agents' performance.
+  </Card>
+</CardGroup>

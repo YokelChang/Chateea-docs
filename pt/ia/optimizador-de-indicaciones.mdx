@@ -1,0 +1,191 @@
+---
+title: "Teste e melhore seu agente com o otimizador de prompts"
+description: "Teste seu agente de IA com cenários realistas e aplique apenas as melhorias de prompt que você aprovar."
+icon: "flask"
+---
+
+O otimizador de prompts (Prompt Optimizer) permite testar e melhorar seu agente de IA conversacional antes que ele fale com clientes reais. Ele gera cenários realistas de clientes, executa chats de teste, avalia cada resultado com IA e propõe melhorias no prompt que só são aplicadas quando você aprova.
+
+Em vez de testar na mão, mensagem por mensagem, você tem um processo repetível para detectar pontos fracos do prompt e corrigi-los.
+
+<Note>
+  O otimizador de prompts é um recurso do **Labs**. Ele pode mudar com o tempo conforme o feedback dos usuários. Ative-o em **Configurações → Labs** se não o vir no seu bot.
+</Note>
+
+## Para que serve
+
+- **Cenários automáticos:** cria situações de clientes a partir do seu prompt, ações, base de conhecimento, agendamentos e contexto da empresa.
+- **Chats reais:** executa conversas de verdade com o agente, não prévias estáticas.
+- **Validação de ações:** verifica se cada ação acontece no momento esperado.
+- **Avaliação com IA:** explica o que aconteceu, o que falhou e por quê.
+- **Melhoria do prompt:** gera variações a partir dos chats que falharam e as testa.
+- **Comparação de alterações:** mostra exatamente o que mudou antes de aplicar qualquer coisa.
+- **Seu bot em produção, intacto:** o prompt real não muda até você clicar em **Usar prompt**.
+- **Vários idiomas:** cenários, mensagens, avaliações e prompts seguem o idioma configurado no agente.
+- **Cenários reutilizáveis:** repita os mesmos testes para medir se uma mudança melhorou o resultado.
+
+<Warning>
+  Os testes usam uma cópia do agente, mas **as ações configuradas podem, sim, ser executadas**: agendar, acionar fluxos, transferir, fazer follow-up ou atualizar campos. Use calendários, fluxos e destinos de teste sempre que puder.
+</Warning>
+
+## O processo em três fases
+
+| Fase | O que você faz |
+| --- | --- |
+| **1. Configurar** | Gera ou reutiliza cenários, escolhe quantas execuções fazer e revisa o consumo. |
+| **2. Testar** | Executa os chats, revisa transcrições, valida ações e vê os resultados avaliados. |
+| **3. Melhorar** | Analisa as falhas, gera variações do prompt, compara alterações e aplica a que preferir. |
+
+## Fase 1: Configurar
+
+### Gerar cenários de teste
+
+O otimizador cria cenários a partir da configuração do seu agente: o prompt e o idioma, a base de conhecimento, a configuração de agendamentos, as ações configuradas e o contexto da empresa. Cada cenário pode incluir um perfil de cliente, uma mensagem inicial, o comportamento esperado do agente e uma prioridade.
+
+### Reutilizar cenários anteriores
+
+Se você mudou o prompt ou a configuração, reutilize os cenários de um teste anterior para comparar o desempenho nas mesmas situações.
+
+### Escolher quantas execuções por cenário
+
+Executar o mesmo cenário várias vezes ajuda a detectar comportamentos inconsistentes. Escolha o número antes de começar.
+
+### Revisar o consumo
+
+Antes de iniciar, você verá um resumo com os cenários escolhidos, o consumo estimado de mensagens e o tratamento dos contatos temporários. O consumo é descontado da carteira da sua conta.
+
+### Contatos temporários
+
+O otimizador cria contatos temporários para os chats de teste e os exclui ao terminar, para que não se misturem com seus clientes reais. Isso não impede que as ações configuradas sejam executadas.
+
+## Fase 2: Testar
+
+O otimizador envia mensagens como se fosse um cliente, espera as respostas do agente, registra as ações e avalia o chat completo em relação ao comportamento esperado.
+
+Cada execução passa por status como **Aguardando**, **Em andamento**, **Avaliando**, **Concluído** ou **Falhou**.
+
+### Ações que ele pode rastrear
+
+- Agendamento.
+- Transferência para uma pessoa.
+- Acionamento de um fluxo de trabalho.
+- Transferência para outro bot.
+- Parada do bot.
+- Follow-up automático.
+- Atualização de campos do contato.
+- Consulta à base de conhecimento.
+
+### Revisar transcrições
+
+Abra cada execução para ver as mensagens do cliente, as respostas do agente e as evidências das ações. Assim você sabe se uma falha vem do prompt, da base de conhecimento ou da configuração de uma ação.
+
+### Avaliação e pontuação
+
+Cada chat recebe um resultado de aprovado ou reprovado, com uma explicação da IA. Como os modelos de linguagem nem sempre respondem do mesmo jeito, repetir um cenário pode gerar resultados diferentes. Use a pontuação como orientação e sempre revise a transcrição.
+
+### Resultados gerais
+
+Ao terminar, você verá a precisão geral, os chats aprovados e reprovados, os resultados por cenário e o detalhe de cada execução.
+
+## Fase 3: Melhorar
+
+### Melhoria manual
+
+<Steps>
+  <Step title="Revise as falhas">
+    Leia os chats reprovados e a explicação da IA.
+  </Step>
+  <Step title="Gere uma variação">
+    Clique em **Melhorar** (Improvise). O otimizador cria uma nova versão do prompt.
+  </Step>
+  <Step title="Revise o resultado">
+    A variação é testada com os mesmos cenários. Revise a nova precisão, os chats, as explicações e a comparação de alterações.
+  </Step>
+</Steps>
+
+### Otimização automática
+
+Com **Auto**, o otimizador gera e testa várias variações em sequência até atingir a precisão desejada, chegar ao limite de variações ou parar por outro motivo.
+
+### Quais problemas ele detecta
+
+- Ações que não são acionadas.
+- Perguntas de esclarecimento fracas.
+- Respostas que não estão na base de conhecimento.
+- Fluxos de agendamento incompletos.
+- Transferências mal conduzidas.
+- Instruções que faltam ou são ambíguas.
+
+O otimizador reescreve a parte editável do prompt para corrigir esses pontos, respeitando a estrutura de que a IA conversacional precisa.
+
+### Comparar e escolher a melhor variação
+
+A **comparação de alterações** (Prompt Diff) mostra lado a lado o prompt original e o otimizado. Quando há várias, a de melhor desempenho aparece marcada como **Melhor variação**, e o histórico guarda a precisão, os resultados, as explicações e as alterações de cada uma.
+
+### Aplicar o prompt otimizado
+
+<Steps>
+  <Step title="Escolha a variação">
+    Selecione a que você quer usar.
+  </Step>
+  <Step title="Revise as alterações">
+    Leia a comparação de alterações e a explicação da IA.
+  </Step>
+  <Step title="Confirme que combina com sua empresa">
+    Verifique se as novas instruções seguem a experiência que você quer oferecer.
+  </Step>
+  <Step title="Aplique">
+    Clique em **Usar prompt** para levá-lo ao agente em produção.
+  </Step>
+</Steps>
+
+## Leve em conta
+
+- As avaliações e reescritas podem variar entre execuções. Encare a precisão como um guia, não como uma garantia.
+- A otimização automática trabalha dentro de um limite de variações e pode parar antes de atingir a meta.
+- Os chats têm um tempo máximo para que uma conversa travada não bloqueie o teste inteiro.
+- Uma falha pode ser causada por critérios de avaliação rígidos, um comportamento esperado ambíguo, falta de informação, a configuração de uma ação ou a redação do prompt.
+
+<Tip>
+  O otimizador só melhora o prompt. Se o problema estiver em um calendário, um fluxo, no destino de uma transferência, na base de conhecimento ou no mapeamento de um campo, corrija essa configuração diretamente.
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O otimizador muda meu agente no ar automaticamente?">
+    Não. Os testes são feitos em uma cópia. O prompt real só muda quando você escolhe uma variação e clica em **Usar prompt**.
+  </Accordion>
+  <Accordion title="Posso testar o mesmo cenário várias vezes?">
+    Sim. Isso ajuda a ver se o agente se comporta de forma consistente ou se as falhas são intermitentes.
+  </Accordion>
+  <Accordion title="Posso reutilizar cenários de um teste anterior?">
+    Sim. É útil para comparar o desempenho depois de mudar o prompt, a base de conhecimento, as ações ou os agendamentos.
+  </Accordion>
+  <Accordion title="O que faço se um chat falhar?">
+    Revise primeiro a transcrição, as ações e a explicação da IA. A falha pode vir do prompt, da base de conhecimento, de uma ação mal configurada ou de critérios de avaliação rígidos.
+  </Accordion>
+  <Accordion title="Por que testes repetidos dão resultados diferentes?">
+    Os modelos de linguagem são probabilísticos: a simulação do cliente, a resposta do agente e a avaliação podem variar. Várias execuções dão uma visão mais útil que um único chat.
+  </Accordion>
+  <Accordion title="Funciona em vários idiomas?">
+    Sim. Tudo se mantém no idioma configurado no agente.
+  </Accordion>
+  <Accordion title="Devo usar meus calendários e fluxos reais durante os testes?">
+    É melhor usar recursos de teste. As ações reais podem ser executadas durante os testes.
+  </Accordion>
+  <Accordion title="Quando vale a pena usar?">
+    Depois de mudanças importantes no prompt, na base de conhecimento, nas ações, nos agendamentos ou em qualquer ajuste que mude a experiência do cliente.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Introdução aos prompts para IA" icon="pen" href="/pt/ia/introduccion-indicaciones">
+    Como escrever boas instruções para o seu bot.
+  </Card>
+  <Card title="Registros do agente" icon="list-timeline" href="/ia/registros-del-agente-ia-conversacional">
+    Revise passo a passo como a IA respondeu.
+  </Card>
+</CardGroup>

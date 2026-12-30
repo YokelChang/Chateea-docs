@@ -1,0 +1,90 @@
+---
+title: "Reverse DNS (rDNS) for your dedicated IP"
+description: "Set up the PTR record for your dedicated IP so it identifies itself with your own domain and improves your deliverability."
+icon: "server"
+---
+
+If you have a dedicated sending IP, setting up its reverse DNS (rDNS) makes that IP identify itself with a name from your own domain, such as `mail.tunegocio.com`, instead of a generic third-party service name. Email providers use this check to confirm that the sending server is legitimate, so correct rDNS improves your deliverability, lowers the risk of spam, and strengthens your brand image.
+
+<Note>
+Reverse DNS can only be set up on a **dedicated IP**. Shared IPs don’t support it, because each IP can only resolve to a single hostname.
+</Note>
+
+## What is reverse DNS
+
+A normal DNS lookup translates a domain name into an IP address. Reverse DNS does the opposite: it translates an IP address (IPv4 or IPv6) into its associated hostname, using a **PTR** (pointer) record.
+
+When your email arrives, the recipient’s provider looks up the rDNS of the sending IP to confirm it belongs to a legitimate domain. If the answer is a name from your domain, your sender identity is backed up.
+
+<Info>
+Setting up rDNS for your dedicated IP isn’t the same as the CNAME records you add when verifying your sending domain. They’re different settings: rDNS only controls which hostname appears when someone looks up your sending IP.
+</Info>
+
+## Common mistakes
+
+| Mistake | What happens | How to avoid it |
+| --- | --- | --- |
+| **Incorrect or missing PTR record** | The provider can’t confirm that the server matches the email’s IP. | Make sure the PTR returns a valid hostname for your IP. |
+| **Hostname mismatch (FCrDNS failure)** | The name returned by the PTR must resolve back to the same IP. If they don’t match, the lookup fails and trust drops. | If the PTR for IP `203.0.113.10` returns `mail.tunegocio.com`, that name must resolve to `203.0.113.10`. |
+| **Hostname that doesn’t resolve** | If the PTR name doesn’t point to any IP, the provider treats it as a serious trust problem and may reject your emails. | Publish the A record before requesting the rDNS setup. |
+
+In short: the PTR must point to a valid hostname, and that name’s A record must resolve to the same IP. Both directions must be consistent.
+
+## How to set up reverse DNS
+
+<Steps>
+<Step title="Choose the hostname">
+Use a subdomain of your sending domain, for example `mail.tunegocio.com`. It doesn’t have to be identical to your sender domain, but it must be a domain you control.
+</Step>
+<Step title="Create an A record in your DNS provider">
+Go to your DNS provider’s dashboard and add an A record pointing that hostname to your dedicated IP:
+
+```text
+Type: A
+Name: mail
+Value: 203.0.113.10 (your dedicated IP)
+```
+</Step>
+<Step title="Request the PTR record update">
+Email Chateea support at **soporte@mail.chateea.com** with your dedicated IP and the hostname you set in the A record. The team will update the PTR record so your IP points to that name.
+</Step>
+<Step title="Check the result">
+Once the change is applied, do a reverse lookup of your IP with [MXToolbox](https://mxtoolbox.com/ReverseLookup.aspx) or from the command line. It should return your hostname, and a normal lookup of that name should return your IP.
+
+```text
+dig -x 203.0.113.10
+nslookup mail.tunegocio.com
+```
+</Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Can I set up rDNS on a shared IP?">
+No. An IP can only resolve to one hostname, and shared IPs are used by several senders. You need a dedicated IP.
+</Accordion>
+<Accordion title="Does rDNS replace SPF or DKIM?">
+No, they complement each other. DKIM signs the email content, SPF authorizes the IPs that can send for your domain, and rDNS verifies the identity of the sending IP. For the best deliverability, set up all three.
+</Accordion>
+<Accordion title="How long does the change take to apply?">
+The PTR update usually applies quickly, but DNS propagation can take from a few minutes to 48 hours, depending on the TTL and server caches.
+</Accordion>
+<Accordion title="Will my contacts notice the difference?">
+With correct rDNS, your domain appears in the email’s technical headers instead of a third-party provider’s name. This improves perceived legitimacy, especially in email clients that show sending server details.
+</Accordion>
+<Accordion title="How do I get a dedicated IP?">
+It’s an add-on with a monthly cost. Email Chateea support at **soporte@mail.chateea.com** to request it.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Microsoft SNDS: monitor your dedicated IP" icon="chart-line" href="/correo/microsoft-snds">
+Check your IP’s health with Outlook and Hotmail.
+</Card>
+<Card title="Email best practices and warm-up" icon="envelope" href="/en/correo/buenas-practicas-y-calentamiento-de-correo">
+Everything you need to reach the inbox.
+</Card>
+</CardGroup>

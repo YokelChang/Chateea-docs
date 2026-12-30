@@ -1,0 +1,208 @@
+---
+title: "Merge fields and fallback values"
+description: "Insert merge fields from the picker, add fallback text in emails, and fix fields that come out empty."
+icon: "code"
+---
+
+A merge field is a placeholder that fills in automatically with information stored in Chateea. You use it in emails, SMS, documents, workflows, calendars, and AI prompts. When the content is generated, a code like `{{contact.first_name}}` is replaced with the data from the matching record.
+
+This guide shows you how to insert them, how to set fallback text in emails so you never get a blank spot, and what to check when a field doesn’t fill in.
+
+## How it works
+
+**Template:**
+
+```text
+Hi {{contact.first_name}}, your appointment starts at {{appointment.only_start_time}}.
+```
+
+**Message the customer receives:**
+
+```text
+Hi Sara, your appointment starts at 3:30 PM.
+```
+
+This way a single message works for hundreds of customers, each with their own data, without editing anything by hand.
+
+## Merge fields, custom fields, and custom values
+
+The three work together, but they do different jobs:
+
+| Type | What it’s for | Example |
+| --- | --- | --- |
+| **Custom field** | Stores data that changes from one record to another (contact, opportunity, company, or other object). | Preferred service |
+| **Custom value** | Stores a fixed piece of data you reuse in many templates. | Support email |
+| **Merge field** | Inserts a standard field, a custom field, or a custom value into content. | `{{contact.first_name}}` |
+
+## Where each piece of data comes from
+
+A field only fills in if the record it needs is available at that moment. A correctly written field can come out empty if the record or the data is missing.
+
+- **Contact fields:** need a contact.
+- **Appointment fields:** need an appointment.
+- **Invoice fields:** need an invoice.
+- **Company fields:** use the company associated with the contact. If the contact has no company, they’re left empty.
+- **Service booking fields:** need a service booking.
+- **Fields in AI:** depend on the records available during the conversation or call.
+
+For example, a workflow that only works with contacts fills `{{contact.first_name}}`, but leaves `{{appointment.start_time}}` empty because that workflow has no associated appointment.
+
+<Info>
+Fields ending in `_raw` show the phone number without spaces, parentheses, or dashes. Use them in links, tracking parameters, and anywhere that needs the clean number.
+</Info>
+
+## Most used fields
+
+| Category | Common fields |
+| --- | --- |
+| Contact | `{{contact.first_name}}`, `{{contact.name}}`, `{{contact.email}}`, `{{contact.phone_raw}}` |
+| User | `{{user.name}}`, `{{user.email}}`, `{{user.calendar_link}}` |
+| Appointment | `{{appointment.start_time}}`, `{{appointment.reschedule_link}}`, `{{appointment.cancellation_link}}` |
+| Calendar | `{{calendar.name}}` |
+| Your business | `{{location.name}}`, `{{location.email}}`, `{{location.phone}}` |
+| Current date | `{{right_now.little_endian_date}}`, `{{right_now.year}}` |
+| Message | `{{message.subject}}`, `{{message.body}}` |
+| Invoice | `{{invoice.number}}`, `{{invoice.total_amount}}`, `{{invoice.url}}` |
+| Service booking | `{{servicebooking.title}}`, `{{servicebooking.start_time}}`, `{{servicebooking.total_price}}` |
+
+The full list is in [Merge field list](/en/configuracion/lista-de-campos-de-combinacion).
+
+## Insert a merge field
+
+<Steps>
+  <Step title="Open the content you want to personalize">
+    It can be an email, a message, a workflow action, a document, a calendar setting, or an AI prompt.
+  </Step>
+  <Step title="Place the cursor">
+    Put it exactly where the data should appear.
+  </Step>
+  <Step title="Open the picker">
+    Click the **Merge Fields**, **Custom Values**, or `{ }` icon.
+  </Step>
+  <Step title="Find and choose the field">
+    Type the name or open its category and select it. The code is inserted at the cursor.
+  </Step>
+  <Step title="Review the whole sentence">
+    Read the sentence with the field in it and confirm it makes sense, with correct spacing and punctuation.
+  </Step>
+  <Step title="Save and test">
+    Save your changes and run a test with a record that has the data. Confirm the right value appears before publishing or turning on the automation.
+  </Step>
+</Steps>
+
+<Tip>
+Always use the picker instead of typing or copying codes by hand. Available fields change depending on the feature, your account settings, and the record type, and the picker only shows you the ones that work in that spot.
+</Tip>
+
+## Add fallback text in emails
+
+Fallback text is what appears when the field is empty. It avoids the classic “Hi , your appointment is confirmed”. It works in email templates, workflow emails, campaigns, and bulk sends, in the subject as well as the preview text and body.
+
+<Steps>
+  <Step title="Open the email">
+    Create or edit the email.
+  </Step>
+  <Step title="Locate the field tag">
+    Insert the field or find the one you already have in the text.
+  </Step>
+  <Step title="Click the tag">
+    The **Default Text** editor opens.
+  </Step>
+  <Step title="Enter the fallback text">
+    For example, for the name you can use “customer” or “friend”.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+  <Step title="Test with a contact missing the data">
+    Send a test to a contact with that field empty to confirm the fallback text appears.
+  </Step>
+</Steps>
+
+**Example:**
+
+```text
+Hi {{contact.first_name}}, your appointment is confirmed.
+```
+
+With the fallback text “there”, if the name is missing the email says:
+
+```text
+Hi there, your appointment is confirmed.
+```
+
+<Note>
+The fallback text only applies to that instance of the field. It doesn’t change the contact record, and the same field can have a different fallback elsewhere in the email.
+</Note>
+
+In channels without fallback text (such as SMS), check that the data exists before sending or write the message so it reads well even if the field is empty.
+
+## Format lists in workflow text fields
+
+Some data arrives as lists with several items, for example, the lines of an order or data received by an inbound webhook. When the workflow has a list available and you pick it in the custom values picker, instead of inserting it right away a formatter opens. There you set:
+
+- **Field:** which piece of data to pull from each item in the list.
+- **Format:** comma-separated text, bulleted list, numbered list, or a custom separator.
+- **Empty list fallback:** optional text that appears if the list has no items.
+- **Preview:** how the result will look before you insert it.
+
+Click **Insert** to add it at the cursor. Chateea saves the formatting rules along with the value and, every time the workflow runs, shows the current data from the list. Single-value fields (text, number, date) are still inserted right away, as always.
+
+**Example:** an inbound webhook sends a `line_items` list with the `sku` field. You choose `sku`, select the comma-separated format, and insert it into the workflow action’s text.
+
+## Troubleshooting
+
+Most problems happen because the data is missing, the record is missing in that context, or the field isn’t supported in that place.
+
+| Problem | What to check |
+| --- | --- |
+| The value comes out empty | That the record has the data and the action has access to that record (contact, appointment, invoice). |
+| The raw code shows | Delete it and insert it again from the picker. Confirm the editor supports that field. |
+| The wrong user appears | The assigned user, the appointment owner, or the sender available for that action. |
+| A company field comes out empty | That the contact is associated with the right company and the field has data. |
+| The fallback text doesn’t appear | That you saved it on that specific tag and in a part of the email that supports it. |
+| An AI agent uses the data oddly | Add to the prompt what to do when the data is missing and test again. |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Are all fields available in all editors?">
+    No. It depends on the feature, the editor, the active features, permissions, and the available record. The picker shows the ones you can use in each place.
+  </Accordion>
+  <Accordion title="Can I type a field by hand?">
+    Yes, but it’s more reliable to insert it from the picker, because it adds the exact code. Remember that fields are case-sensitive: `{{contact.name}}` works and `{{Contact.Name}}` doesn’t.
+  </Accordion>
+  <Accordion title="Does fallback text update CRM data?">
+    No. It only changes what’s shown in that email when the data is empty.
+  </Accordion>
+  <Accordion title="Can the same field have different fallback texts?">
+    Yes. Each instance of the field in an email can have its own text.
+  </Accordion>
+  <Accordion title="What’s the difference between company fields and your account fields?">
+    Company fields take data from the company associated with the contact. Your account fields, such as `{{location.name}}`, take data from your own business.
+  </Accordion>
+  <Accordion title="Do Voice AI and Conversation AI use merge fields?">
+    Yes, in prompts and supported message fields. Insert them from the custom values picker and test the conversation before turning it on.
+  </Accordion>
+</AccordionGroup>
+
+## Need help?
+
+Before writing to support, confirm that the field has a saved value, that the action has access to the required record, that you inserted the field from the picker, and that your test record has the data. If the problem continues, write to Chateea support at **soporte@mail.chateea.com** with the field code, where you use it, the source record, and the result you got.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Merge field list" icon="list" href="/en/configuracion/lista-de-campos-de-combinacion">
+    All available fields by category.
+  </Card>
+  <Card title="Variables and custom fields" icon="code" href="/en/configuracion/introduccion-3">
+    Variable types and when to use each one.
+  </Card>
+  <Card title="Use custom values" icon="tags" href="/en/configuracion/usar-valores-personalizados">
+    Fixed data you change in one place.
+  </Card>
+  <Card title="Inbound webhook" icon="bolt" href="/en/automatizaciones/activador-premium-webhook-entrante">
+    Receive external data in your workflows.
+  </Card>
+</CardGroup>

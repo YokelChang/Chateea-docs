@@ -1,0 +1,208 @@
+---
+title: "Campos de mesclagem e textos de substituição"
+description: "Insira campos de mesclagem pelo seletor, adicione textos de substituição em e-mails e resolva campos que saem vazios."
+icon: "code"
+---
+
+Um campo de mesclagem é um espaço que se preenche sozinho com um dado salvo na Chateea. Você o usa em e-mails, SMS, documentos, fluxos de trabalho, calendários e prompts de IA. Quando o conteúdo é gerado, um código como `{{contact.first_name}}` é substituído pelo dado do registro correspondente.
+
+Este guia mostra como inseri-los, como colocar um texto de substituição nos e-mails para que nunca fique um buraco, e o que verificar quando um campo não é preenchido.
+
+## Como funciona
+
+**Modelo:**
+
+```text
+Olá {{contact.first_name}}, seu atendimento começa às {{appointment.only_start_time}}.
+```
+
+**Mensagem que o cliente recebe:**
+
+```text
+Olá Sara, seu atendimento começa às 3:30 PM.
+```
+
+Assim, uma única mensagem serve para centenas de clientes, cada um com os próprios dados, sem editar nada à mão.
+
+## Campos de mesclagem, campos personalizados e valores personalizados
+
+Os três trabalham juntos, mas têm funções diferentes:
+
+| Tipo | Para que serve | Exemplo |
+| --- | --- | --- |
+| **Campo personalizado** | Guarda um dado que muda de um registro para outro (contato, oportunidade, empresa ou outro objeto). | Serviço preferido |
+| **Valor personalizado** | Guarda um dado fixo que você reutiliza em muitos modelos. | E-mail de suporte |
+| **Campo de mesclagem** | Insere um campo padrão, um campo personalizado ou um valor personalizado dentro do conteúdo. | `{{contact.first_name}}` |
+
+## De onde vem cada dado
+
+Um campo só é preenchido se o registro de que ele precisa estiver disponível naquele momento. Um campo escrito corretamente pode sair vazio se faltar o registro ou o dado.
+
+- **Campos de contato:** precisam de um contato.
+- **Campos de agendamento:** precisam de um agendamento.
+- **Campos de fatura:** precisam de uma fatura.
+- **Campos de empresa:** usam a empresa associada ao contato. Se o contato não tiver empresa, ficam vazios.
+- **Campos de reserva de serviços:** precisam de uma reserva de serviços.
+- **Campos na IA:** dependem dos registros disponíveis durante a conversa ou a ligação.
+
+Por exemplo, um fluxo que trabalha só com contatos preenche `{{contact.first_name}}`, mas deixa vazio `{{appointment.start_time}}`, porque esse fluxo não tem nenhum agendamento associado.
+
+<Info>
+Os campos que terminam em `_raw` mostram o telefone sem espaços, parênteses nem hifens. Use-os em links, parâmetros de rastreamento e qualquer lugar que precise do número limpo.
+</Info>
+
+## Campos mais usados
+
+| Categoria | Campos comuns |
+| --- | --- |
+| Contato | `{{contact.first_name}}`, `{{contact.name}}`, `{{contact.email}}`, `{{contact.phone_raw}}` |
+| Usuário | `{{user.name}}`, `{{user.email}}`, `{{user.calendar_link}}` |
+| Agendamento | `{{appointment.start_time}}`, `{{appointment.reschedule_link}}`, `{{appointment.cancellation_link}}` |
+| Calendário | `{{calendar.name}}` |
+| Seu negócio | `{{location.name}}`, `{{location.email}}`, `{{location.phone}}` |
+| Data atual | `{{right_now.little_endian_date}}`, `{{right_now.year}}` |
+| Mensagem | `{{message.subject}}`, `{{message.body}}` |
+| Fatura | `{{invoice.number}}`, `{{invoice.total_amount}}`, `{{invoice.url}}` |
+| Reserva de serviços | `{{servicebooking.title}}`, `{{servicebooking.start_time}}`, `{{servicebooking.total_price}}` |
+
+A lista completa está em [Lista de campos de mesclagem](/configuracion/lista-de-campos-de-combinacion).
+
+## Inserir um campo de mesclagem
+
+<Steps>
+  <Step title="Abra o conteúdo que você vai personalizar">
+    Pode ser um e-mail, uma mensagem, uma ação de fluxo, um documento, um ajuste do calendário ou um prompt de IA.
+  </Step>
+  <Step title="Posicione o cursor">
+    Coloque-o exatamente onde o dado deve aparecer.
+  </Step>
+  <Step title="Abra o seletor">
+    Clique no ícone de **Campos de mesclagem**, **Valores personalizados** ou `{ }`.
+  </Step>
+  <Step title="Busque e escolha o campo">
+    Digite o nome ou abra a categoria e selecione-o. O código é inserido onde está o cursor.
+  </Step>
+  <Step title="Revise a frase completa">
+    Leia a frase com o campo dentro e confirme que faz sentido, com os espaços e a pontuação corretos.
+  </Step>
+  <Step title="Salve e teste">
+    Salve as alterações e faça um teste com um registro que tenha o dado. Confirme que o valor correto aparece antes de publicar ou ativar a automação.
+  </Step>
+</Steps>
+
+<Tip>
+Sempre use o seletor em vez de digitar ou copiar códigos à mão. Os campos disponíveis mudam conforme o recurso, a configuração da sua conta e o tipo de registro, e o seletor mostra apenas os que funcionam naquele lugar.
+</Tip>
+
+## Adicionar um texto de substituição em e-mails
+
+O texto de substituição é o que aparece quando o campo está vazio. Ele evita o clássico "Olá , seu agendamento está confirmado". Funciona em modelos de e-mail, e-mails de fluxos, campanhas e envios em massa, tanto no assunto quanto no texto de pré-visualização e no corpo.
+
+<Steps>
+  <Step title="Abra o e-mail">
+    Crie ou edite o e-mail.
+  </Step>
+  <Step title="Localize a etiqueta do campo">
+    Insira o campo ou encontre o que já está no texto.
+  </Step>
+  <Step title="Clique na etiqueta">
+    O editor de **Texto padrão** (Default Text) é aberto.
+  </Step>
+  <Step title="Digite o texto de substituição">
+    Por exemplo, para o nome você pode usar "cliente" ou "amigo".
+  </Step>
+  <Step title="Salve">
+    Clique em **Salvar**.
+  </Step>
+  <Step title="Teste com um contato sem o dado">
+    Envie um teste para um contato que tenha esse campo vazio para confirmar que o texto de substituição aparece.
+  </Step>
+</Steps>
+
+**Exemplo:**
+
+```text
+Olá {{contact.first_name}}, seu agendamento está confirmado.
+```
+
+Com o texto de substituição "cliente", se faltar o nome o e-mail diz:
+
+```text
+Olá cliente, seu agendamento está confirmado.
+```
+
+<Note>
+O texto de substituição vale só para aquela ocorrência do campo. Ele não altera a ficha do contato, e o mesmo campo pode ter uma substituição diferente em outra parte do e-mail.
+</Note>
+
+Em canais que não têm texto de substituição (como SMS), confira se o dado existe antes de enviar ou escreva a mensagem de um jeito que fique boa mesmo com o campo vazio.
+
+## Formatar listas em campos de texto de fluxos
+
+Alguns dados chegam como listas com vários itens, por exemplo, as linhas de um pedido ou os dados recebidos por um webhook de entrada. Quando o fluxo tem uma lista disponível e você a escolhe no seletor de valores personalizados, em vez de ela ser inserida de imediato, um formatador é aberto. Nele você configura:
+
+- **Campo:** qual dado extrair de cada item da lista.
+- **Formato:** texto separado por vírgulas, lista com marcadores, lista numerada ou um separador personalizado.
+- **Substituição para lista vazia:** texto opcional que aparece se a lista não tiver itens.
+- **Pré-visualização:** como o resultado vai ficar antes de inseri-lo.
+
+Clique em **Inserir** para adicioná-lo onde está o cursor. A Chateea salva as regras de formato junto com o valor e, cada vez que o fluxo é executado, mostra os dados atuais da lista. Os campos de um só valor (texto, número, data) continuam sendo inseridos de imediato, como sempre.
+
+**Exemplo:** um webhook de entrada envia uma lista `line_items` com o campo `sku`. Você escolhe `sku`, seleciona o formato separado por vírgulas e insere no texto da ação do fluxo.
+
+## Solução de problemas
+
+A maioria dos problemas acontece porque falta o dado, falta o registro naquele contexto ou o campo não é aceito naquele lugar.
+
+| Problema | O que verificar |
+| --- | --- |
+| O valor sai vazio | Se o registro tem o dado e se a ação tem acesso a esse registro (contato, agendamento, fatura). |
+| Aparece o código cru | Apague-o e insira de novo pelo seletor. Confirme que o editor aceita esse campo. |
+| Aparece o usuário errado | O usuário atribuído, o responsável pelo agendamento ou o remetente disponível para essa ação. |
+| Um campo de empresa sai vazio | Se o contato está associado à empresa correta e se o campo tem dados. |
+| O texto de substituição não aparece | Se você o salvou naquela etiqueta específica e em uma parte do e-mail que o aceita. |
+| Um agente de IA usa o dado de forma estranha | Adicione ao prompt o que fazer quando faltar o dado e teste de novo. |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Todos os campos estão disponíveis em todos os editores?">
+    Não. Eles dependem do recurso, do editor, das funções ativas, das permissões e do registro disponível. O seletor mostra os que você pode usar em cada lugar.
+  </Accordion>
+  <Accordion title="Posso digitar um campo à mão?">
+    Sim, mas é mais confiável inseri-lo pelo seletor, porque ele coloca o código exato. Lembre-se de que os campos diferenciam maiúsculas de minúsculas: `{{contact.name}}` funciona e `{{Contact.Name}}` não.
+  </Accordion>
+  <Accordion title="O texto de substituição atualiza os dados do CRM?">
+    Não. Ele só muda o que é exibido naquele e-mail quando o dado está vazio.
+  </Accordion>
+  <Accordion title="Um mesmo campo pode ter textos de substituição diferentes?">
+    Sim. Cada ocorrência do campo em um e-mail pode ter o próprio texto.
+  </Accordion>
+  <Accordion title="Qual é a diferença entre os campos de empresa e os da sua conta?">
+    Os campos de empresa usam os dados da empresa associada ao contato. Os campos da sua conta, como `{{location.name}}`, usam os dados do seu próprio negócio.
+  </Accordion>
+  <Accordion title="A IA de voz e a IA conversacional usam campos de mesclagem?">
+    Sim, nos prompts e nos campos de mensagem compatíveis. Insira-os pelo seletor de valores personalizados e teste a conversa antes de ativá-la.
+  </Accordion>
+</AccordionGroup>
+
+## Precisa de ajuda?
+
+Antes de escrever para o suporte, confirme que o campo tem um valor salvo, que a ação tem acesso ao registro necessário, que você inseriu o campo pelo seletor e que seu registro de teste tem os dados. Se o problema continuar, escreva para o suporte da Chateea em **soporte@mail.chateea.com** com o código do campo, onde você o usa, o registro de origem e o resultado obtido.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Lista de campos de mesclagem" icon="list" href="/configuracion/lista-de-campos-de-combinacion">
+    Todos os campos disponíveis por categoria.
+  </Card>
+  <Card title="Variáveis e campos personalizados" icon="code" href="/pt/configuracion/introduccion-3">
+    Tipos de variáveis e quando usar cada um.
+  </Card>
+  <Card title="Usar valores personalizados" icon="tags" href="/configuracion/usar-valores-personalizados">
+    Dados fixos que você altera em um só lugar.
+  </Card>
+  <Card title="Webhook de entrada" icon="bolt" href="/pt/automatizaciones/activador-premium-webhook-entrante">
+    Receba dados externos nos seus fluxos.
+  </Card>
+</CardGroup>

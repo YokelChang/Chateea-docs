@@ -1,0 +1,215 @@
+---
+title: "Channels and routing for Conversation AI bots"
+description: "Decide which bot replies, on which channels, and to which contacts, without creating workflows just to turn it on."
+icon: "route"
+---
+
+Conversation AI channel management lets you decide **which bot replies, where it replies, and which contacts it serves**. Each bot is assigned directly to its channels from its **Deploy** tab, with no need to create a workflow just to turn it on. You can also route messages by page, number, widget, and contact tags to build setups with several bots.
+
+<Info>
+  The core change: **the “primary bot” no longer exists**. Each bot replies independently based on the channels and conditions you assign to it.
+</Info>
+
+## What it's for
+
+- **Simpler deployment:** you assign the bot to its channels from the Deploy tab.
+- **Precise routing:** combine channel, connected destination, and contact tags.
+- **Better segmentation:** send premium customers, new leads, or support requests to different bots.
+- **Multiple bots without the mess:** one bot for sales, another for support, another per location, page, or widget.
+- **Fewer conflicts:** Chateea prevents two bots from having exactly the same settings.
+- **Automatic migration:** the old primary bot's channels move to the new experience.
+
+## Supported channels
+
+- SMS
+- Email
+- Facebook
+- Instagram
+- WhatsApp
+- Live chat
+- Chat widget
+
+The options for each channel depend on the type of connection: on one you choose a phone number; on another, a page or a widget.
+
+## Before and now
+
+|  | Previous experience | New experience |
+| --- | --- | --- |
+| **Who replied on its own** | Only the primary bot, on its channels | Any bot, based on its assigned channels |
+| **Non-primary bots** | Needed a workflow to reply | Reply directly through channel assignment |
+| **Where channels are assigned** | In the agent list | In each bot's **Deploy** tab |
+| **Bot in the chat widget** | Chosen in the widget builder | Assigned from the bot, under Deploy |
+
+The **Agent list** now shows the bot name, status, last update, and available actions. Channels are no longer managed from that list.
+
+## How it decides which bot replies
+
+When a message arrives, Chateea first checks whether the contact has a **directly assigned** bot. If not, it looks for the bot whose deployment rule matches the message. A rule can combine:
+
+- The messaging channel.
+- The connected destination (page, number, account, or widget).
+- Tags the contact **has**.
+- Tags the contact **doesn't have**.
+
+### Direct assignment takes priority
+
+A bot assigned directly to a contact handles them even if another bot matches by channel and tags. Direct assignment happens when:
+
+- You assign a bot to the contact manually.
+- A workflow uses the **Update Conversation AI bot and status** action.
+- Another bot does a **bot transfer**.
+
+The contact stays with that bot on all supported channels until the assignment or bot status changes.
+
+<Warning>
+  If you want a bot to activate **only** through a workflow, don't assign it any channel under Deploy. If you assign it channels, it will also reply through channel routing.
+</Warning>
+
+### Tag-based routing
+
+In the channel edit window you have two controls:
+
+- **Has tags:** the contact must meet the condition.
+- **Doesn't have tags:** the contact must not meet it.
+
+And two ways to combine them:
+
+- **AND:** the contact must meet all conditions.
+- **OR:** meeting one is enough.
+
+### No duplicate settings
+
+Two bots can't share exactly the same combination of channel, destination, “has tags” conditions, and “doesn't have tags” conditions. If Chateea won't let you save, change the destination or tags so the rule is different.
+
+<Tip>
+  Avoid rules that could match the same contact on two bots. If it happens, the more specific rule wins, but it's better for each group of contacts to have only one possible bot.
+</Tip>
+
+## Turn on channel management
+
+If your account still shows the primary bot setup, turn it on from Labs:
+
+<Steps>
+  <Step title="Open Labs">
+    Go to **Settings → Labs** and find **Conversation AI channel management**.
+  </Step>
+  <Step title="Turn it on">
+    Enable the feature and wait about five minutes while your current settings are migrated.
+  </Step>
+  <Step title="Check your bots">
+    Go to **AI → Conversation AI → Agent list** and check each bot's **Deploy** tab.
+  </Step>
+</Steps>
+
+If you no longer see the option in Labs, the feature is on by default in your account.
+
+### What happens with the migration
+
+| Situation | Result |
+| --- | --- |
+| **Old primary bot** | It's assigned the channels it already handled, so it keeps replying the same way. |
+| **Other bots** | They're left without assigned channels. Set them up under Deploy if you want them to reply by channel. |
+| **Account with a single bot** | Its operating mode and channels are kept. |
+
+After migrating, open the old primary bot, confirm it has the expected channels, and distribute channels or customer groups among your other bots.
+
+## Configure a bot's deployment
+
+<Steps>
+  <Step title="Open the bot">
+    Go to **AI → Conversation AI → Agent list** and select the bot.
+  </Step>
+  <Step title="Go to Deploy">
+    Click the **Deploy** tab.
+  </Step>
+  <Step title="Turn on the channel">
+    Enable the channel you need. The card shows a summary such as “All numbers”, “All pages”, or “All widgets”.
+  </Step>
+  <Step title="Fine-tune the destination">
+    Click the channel's edit icon, turn on **Assign channel**, and choose the page, number, account, or widget.
+  </Step>
+  <Step title="Add tag conditions">
+    Set **Has tags** and **Doesn't have tags**, and choose **AND** or **OR** as needed.
+  </Step>
+  <Step title="Save">
+    Click **Update** and then **Save**. Repeat for the other channels.
+  </Step>
+</Steps>
+
+## Connect a bot to your site's chat widget
+
+The widget controls how the chat looks on your site; the bot is assigned from the bot itself.
+
+<Steps>
+  <Step title="Prepare the widget">
+    Go to **Sites → Chat widgets**, create or open a widget, configure it, and save it.
+  </Step>
+  <Step title="Assign the bot">
+    In **AI → Conversation AI**, open the bot, go to **Deploy**, and turn on **Chat widget**.
+  </Step>
+  <Step title="Choose the widget">
+    Click the edit icon, turn on **Assign channel**, select the widget, and add tag conditions if needed.
+  </Step>
+  <Step title="Save and test">
+    Click **Update**, save the bot, and test the widget on your site.
+  </Step>
+</Steps>
+
+## Example: regular and premium customers on the same widget
+
+Two bots can share a widget if their tag conditions are different.
+
+| Bot | Channel | Destination | Has tags |
+| --- | --- | --- | --- |
+| Regular customers bot | Chat widget | Widget 1 | `cliente-regular` |
+| Premium customers bot | Chat widget | Widget 1 | `cliente-premium` |
+
+For each bot: open **Deploy**, turn on **Chat widget**, open the edit view, turn on **Assign channel**, choose **Widget 1**, select the tag under **Has tags**, click **Update**, and save.
+
+### Check which bot replied
+
+1. Open a contact with the tag `cliente-regular` and send a message through the widget.
+2. In the contact's **Conversation AI bot** panel, confirm that the regular customers bot is assigned.
+3. Open the AI reply information and confirm the bot name and reply mode.
+4. Repeat with a contact that has `cliente-premium`.
+
+## Transfers between bots
+
+When a bot transfers the conversation to another:
+
+- It applies **only to that contact**.
+- The destination bot is assigned directly, so it takes priority over deployment rules.
+- The destination bot **doesn't need** to have that channel assigned.
+
+<Card title="Bot transfer action" icon="arrow-right-arrow-left" href="/ia/transferir-accion-bot">
+  How to move a conversation from one bot to another.
+</Card>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="I no longer see the Agent tab in my chat widget. How do I choose the bot?">
+    Bots are no longer chosen from the widget builder. Create the widget in **Sites → Chat widgets** and then assign the bot from **AI → Conversation AI → Deploy**.
+  </Accordion>
+  <Accordion title="Do I still need a workflow for a second bot to reply?">
+    No. Assign the bot to its channels from Deploy. Workflows are still useful for assigning a bot to a specific contact.
+  </Accordion>
+  <Accordion title="Can two bots use the same channel or widget?">
+    Yes, as long as they use different destinations or tag conditions.
+  </Accordion>
+  <Accordion title="What happens if I assign a bot directly to a contact?">
+    That bot takes priority over normal routing by channel and tags.
+  </Accordion>
+  <Accordion title="Why can't I save a channel's settings?">
+    Another bot probably already uses the same combination of channel, destination, and tags. Change a setting so the rule is different.
+  </Accordion>
+  <Accordion title="What happens if no bot matches the contact's tags?">
+    No bot replies through that rule. Review your general assignments and define which bot or person handles those contacts.
+  </Accordion>
+  <Accordion title="If I turn off a channel, does the bot stop replying there?">
+    It stops replying through channel routing. If the contact has that bot assigned directly, the direct assignment may still apply.
+  </Accordion>
+  <Accordion title="How do I confirm which bot generated a reply?">
+    Open the AI reply information in the conversation and check the bot name.
+  </Accordion>
+</AccordionGroup>

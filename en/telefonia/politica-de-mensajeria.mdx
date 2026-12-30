@@ -1,0 +1,208 @@
+---
+title: "Chateea messaging policy"
+description: "Rules on consent, opt-outs, and sender, sending limits, compliance restrictions, DND, and how to recover if your SMS are blocked."
+icon: "scale-balanced"
+---
+
+The Chateea messaging policy brings together the rules and safeguards that keep your SMS compliant and deliverable. It applies to all application-to-person (A2P) messages you send with the Chateea phone system: one-on-one conversations, workflows, bulk actions, and any other automated send. Understanding it helps you avoid blocks and, if they happen, recover quickly without rebuilding your automations.
+
+## The five principles of the policy
+
+- **Consent:** send SMS only to contacts who gave you permission. Consent isn't bought, sold, or transferred.
+- **Opt-out:** your contacts must have a clear way to stop receiving messages, for example by replying STOP.
+- **Sender identification:** the first messages must identify the business that obtained the consent.
+- **Acceptable content:** messages must comply with carrier, industry, and legal rules.
+- **No filter evasion:** practices that try to get around carrier filters are prohibited.
+
+Following these rules improves your reputation with carriers, reduces blocks, and prevents interruptions in your conversations and automations.
+
+## Types of sending restriction
+
+Not all restrictions have the same cause. Knowing which one affects you tells you what to do next.
+
+| Type | What triggers it | Effect |
+| --- | --- | --- |
+| **Sending limit (ramp-up)** | You reached your level's daily SMS limit | Additional outbound SMS and MMS fail while the restriction lasts |
+| **Compliance restriction** | Your opt-out rate, delivery error rate, or another policy signal passed the threshold | Outbound SMS fail until the temporary restriction is lifted |
+| **Contact's Do Not Disturb (DND)** | The contact opted out or their number can't receive SMS | SMS are blocked for that contact only, not for your whole account |
+
+<Note>
+  The sending limit controls **volume**. The compliance restriction responds to the **health** of your sends. They're different things and are resolved differently.
+</Note>
+
+## Daily sending limit (ramp-up)
+
+New accounts start with a daily limit that rises by levels as you show good sending habits. The limit applies to all outbound SMS: manual, bulk, and automated.
+
+| Level | SMS limit in 24 hours |
+| --- | --- |
+| 1 | 500 |
+| 2 | 750 |
+| 3 | 1,000 |
+| 4 | 1,500 |
+| 5 | 2,000 |
+| 6 | 3,500 |
+| 7 | 5,000 |
+| 8 | More than 5,000 |
+
+When you reach the limit, additional outbound SMS show as **not sent** until there's capacity again. If you launch a bulk action that exceeds the available limit, the confirmation window tells you how many messages will fail if you continue.
+
+<Info>
+  Inbound messages keep arriving even if your sending is restricted. You don't lose conversations or contacts either.
+</Info>
+
+See the details of each level and how to move up in [Daily SMS limit and sending ramp-up](/telefonia/limite-diario-de-sms-y-rampa-de-envio).
+
+## What happens to your workflows during a restriction
+
+A restriction affects outbound SMS, but it doesn't pause the whole automation engine. Keep this in mind if there are contacts inside your workflows:
+
+- If a workflow reaches a **Send SMS** action while sending is restricted, that SMS may fail.
+- Failed SMS **aren't retried** on their own when the restriction ends.
+- Don't assume the contact stays waiting at the SMS action until sending resumes.
+- The rest of the workflow's actions continue as you designed it.
+
+New contacts can keep entering your funnels and moving through the workflow logic. For urgent journeys, add alternatives such as an email, an internal notification, a wait, or a branch that handles delivery errors, so the customer journey doesn't depend on an SMS that won't be resent.
+
+### Find the affected contacts
+
+<Steps>
+  <Step title="Open the workflow">
+    Go to **Automation → Workflows** and open the affected workflow.
+  </Step>
+  <Step title="Check the execution logs">
+    Open **Execution Logs** and find the contacts whose SMS action ran during the restriction.
+  </Step>
+  <Step title="View the details">
+    Open the execution to see the action's result and the path each contact followed.
+  </Step>
+</Steps>
+
+More information in [Execution logs and enrollment history](/en/automatizaciones/registros-de-ejecucion-e-historial-de-inscripcion).
+
+## How to recover after a restriction
+
+1. **Identify the type of restriction.** Check your ramp-up level and the restriction history to know whether it's about volume or compliance.
+2. **Wait for it to end.** Don't attempt repeated bulk sends while sending is restricted.
+3. **Fix the cause.** If it was compliance, review consent, list quality, sender identification, opt-out text, content, and delivery errors.
+4. **Check the execution logs** to find the SMS actions that failed.
+5. **Resend or re-enroll only where it makes sense,** avoiding duplicate messages.
+6. **Watch the next sends** and confirm they're delivered before returning to high volumes.
+
+<Tip>
+  You don't need to rebuild a workflow because SMS was restricted for a while. Review the affected executions and recover only the contacts that need follow-up.
+</Tip>
+
+## Compliance restrictions
+
+A high opt-out or delivery error rate usually indicates consent problems, invalid numbers, or carrier filtering. Chateea monitors these signals and may temporarily restrict your outbound SMS when these thresholds are reached:
+
+| Metric | Recommended | Temporary restriction |
+| --- | --- | --- |
+| Opt-out rate | 0 to 1% | Around 3% |
+| Delivery error rate | 0 to 6% | Around 10% |
+
+To see the exact reason, go to **Settings → Phone System → Messaging** and open the **Restriction History** tab. There you'll see the type, reason, date, and metrics of each event. More details in [SMS restriction history](/telefonia/historial-de-restricciones-de-sms).
+
+## Do Not Disturb (DND) and delivery errors
+
+Do Not Disturb mode protects each contact: it blocks SMS to them without affecting the rest of your account.
+
+- **By channel:** you can turn off SMS for a contact without touching their email, calls, or other channels.
+- **By opt-out:** if the contact replies with a standard opt-out word, SMS DND is turned on.
+- **Outbound block:** with DND on, further SMS to that contact are blocked and show a DND error.
+
+In addition, Chateea uses the error codes of undelivered messages to turn on DND automatically and stop spending on numbers that can't receive SMS:
+
+| Code | Meaning | What Chateea does |
+| --- | --- | --- |
+| 30003 | Unreachable or out-of-service number | Turns on temporary DND |
+| 30004 | The recipient doesn't want to receive SMS | Turns on permanent DND |
+| 30005 | Inactive or nonexistent number | Turns on temporary DND |
+| 30006 | Landline or no SMS capability | Turns on temporary DND |
+| 30008 | Unknown error | Does nothing |
+
+- **Temporary DND:** you can remove it yourself from the contact record.
+- **Permanent DND:** it can't be removed from the interface, because the contact opted out. It's only removed if the contact replies to your number with **START**, **YES**, or **UNSTOP**. If messages still fail even so, write to Chateea support at **soporte@mail.chateea.com**.
+
+When a contact replies **STOP** or another opt-out word, their consent is revoked: pending or queued messages to them fail and permanent DND is turned on. Workflows and bulk sends automatically skip contacts with DND.
+
+## Sender identification, consent, and opt-outs
+
+- **Consent must be yours:** don't use purchased or transferred lists.
+- **Identify yourself:** the first message must make clear which business obtained the consent.
+- **Include how to unsubscribe:** the first message must offer a clear way to stop receiving messages.
+- **Respect opt-outs:** when someone opts out, don't send them any more SMS unless they validly subscribe again.
+
+### Set up automatic SMS compliance
+
+Chateea can add the sender identification and opt-out text for you:
+
+<Steps>
+  <Step title="Open the compliance settings">
+    Go to **Settings → Phone System**, open the **Messaging** tab, and go to **Messaging Compliance**.
+  </Step>
+  <Step title="Turn on the opt-out text">
+    Turn on **Make SMS compliant by adding an opt-out message** and click **Customize** if you want to change the text.
+  </Step>
+  <Step title="Turn on the sender information">
+    Turn on **Make SMS compliant by adding sender information**. Customize the sender identifier and the accompanying text. If you edit the general text, keep the `{{senderID}}` variable so your identifier is inserted.
+  </Step>
+  <Step title="Choose the frequency">
+    Set how many days apart the identifier and opt-out text are included again in ongoing conversations.
+  </Step>
+  <Step title="Save and test">
+    Save the changes and send a test SMS to your phone to confirm that the first message includes your identification and the opt-out instructions.
+  </Step>
+</Steps>
+
+If your message already contains an opt-out word, Chateea doesn't add another.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Outbound SMS stopped going out after reaching a certain volume | Your ramp-up level and the day's available limit |
+| A workflow SMS failed during the restriction | The workflow's execution logs. Remember it isn't retried on its own |
+| The account was restricted for compliance | The **Restriction History**: reason and metrics. Fix the cause before sending in volume again |
+| Only one contact isn't receiving SMS | That contact's SMS DND status and the failed message's error |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I lose contacts who enter a workflow during a restriction?">
+    No. The restriction doesn't delete contacts. But SMS actions that run while sending is down may fail, so check the execution logs.
+  </Accordion>
+  <Accordion title="Are failed SMS sent on their own when the restriction ends?">
+    No. Failed SMS aren't retried. Review the affected executions and resend or re-enroll contacts only when appropriate.
+  </Accordion>
+  <Accordion title="Is the whole workflow paused when SMS is restricted?">
+    Don't assume so. The restriction controls outbound SMS. Use the execution logs to see how each contact progressed.
+  </Accordion>
+  <Accordion title="Can my contacts keep writing to me?">
+    Yes. Inbound SMS keep arriving even if your sending is restricted.
+  </Accordion>
+  <Accordion title="How do I know why my sending was restricted?">
+    Go to **Settings → Phone System → Messaging → Restriction History** and check the reason and metrics.
+  </Accordion>
+  <Accordion title="Do I have to rebuild my workflows after a restriction?">
+    No. Check the execution logs, identify the SMS actions that failed, and decide whether those contacts need a resend or re-enrollment.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Daily SMS limit and sending ramp-up" icon="gauge" href="/telefonia/limite-diario-de-sms-y-rampa-de-envio">
+    Levels, limits, and how to increase your capacity.
+  </Card>
+  <Card title="SMS restriction history" icon="clock-rotate-left" href="/telefonia/historial-de-restricciones-de-sms">
+    See warnings and temporary blocks.
+  </Card>
+  <Card title="Do Not Disturb (DND)" icon="bell-slash" href="/en/contactos/no-molestar-dnd">
+    Block channels per contact.
+  </Card>
+  <Card title="Error 30007: carrier filtering" icon="filter" href="/telefonia/error-30007-como-evitar-el-filtrado-de-sms-por-los-operadores">
+    How to keep carriers from blocking your SMS.
+  </Card>
+</CardGroup>

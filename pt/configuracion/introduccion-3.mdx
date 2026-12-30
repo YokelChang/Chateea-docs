@@ -1,0 +1,187 @@
+---
+title: "Variáveis e campos personalizados"
+description: "O que são as variáveis, os tipos que existem (campos, valores, objetos e links) e como evitar mensagens com buracos ou código cru."
+icon: "code"
+---
+
+Uma variável (ou campo de mesclagem) é um espaço que se preenche sozinho com o dado de cada contato. Você escreve a mensagem uma vez e cada pessoa a recebe com o próprio nome, a data do agendamento ou o serviço. As variáveis puxam as informações do seu CRM e de outros módulos da Chateea, e funcionam em e-mails, SMS, fluxos de trabalho, documentos, sites e funis.
+
+Bem usadas, fazem um envio em massa parecer pessoal. Mal usadas, seu cliente recebe uma mensagem com código cru ou com um buraco, e seu negócio passa uma imagem de descuido. Esta página explica que tipos de variáveis existem, para que serve cada um e como evitar os erros mais comuns.
+
+## Como são escritas
+
+Todas vão entre chaves duplas, com a categoria e o dado separados por um ponto:
+
+```text
+Olá {{contact.first_name}}, seu agendamento em {{location.name}}
+foi confirmado.
+```
+
+<Tip>
+**Não as digite à mão.** Insira-as com o seletor de variáveis do editor (o ícone `{ }`, **Campos de mesclagem** ou **Valores personalizados**). As variáveis diferenciam maiúsculas de minúsculas: `{{contact.name}}` funciona, `{{Contact.Name}}` não. Um espaço a mais ou uma chave faltando faz sair o texto literal em vez do dado.
+</Tip>
+
+## Para que servem
+
+- **Personalizar a comunicação:** nomes, datas e detalhes de cada cliente em e-mails e SMS, sem editar nada à mão.
+- **Automatizar processos:** os fluxos de trabalho usam variáveis para decidir e para escrever mensagens por você.
+- **Manter os dados consistentes:** a informação vem sempre do mesmo lugar e está atualizada.
+- **Economizar tempo em tarefas repetitivas:** você reutiliza valores e links em todos os seus modelos.
+
+## Tipos de variáveis
+
+| Tipo | O que é | Exemplo de uso |
+| --- | --- | --- |
+| **Campos padrão** | Vêm incluídos em todas as contas e não podem ser editados nem apagados. | Nome do contato, data do agendamento, nome do usuário atribuído |
+| **Campos personalizados** | Dados que você cria e que mudam de um registro para outro. | Aniversário, nível de assinatura, data de renovação |
+| **Valores personalizados** | Dados fixos que você reutiliza em muitos modelos e atualiza em um só lugar. | Telefone de suporte, horário, aviso legal |
+| **Objetos personalizados** | Estruturas de dados próprias, além de contatos e oportunidades. | Imóveis, veículos, planos de assinatura |
+| **Links de gatilho** | Links que, ao serem clicados, ativam ações nos seus fluxos. | Confirmar presença em um evento |
+| **Links de pagamento** | Links para o cliente pagar um produto ou serviço. | Ingressos, sinais, doações |
+
+### Campos padrão
+
+São os dados básicos que a Chateea sempre guarda: nome, e-mail e telefone do contato, data e hora do agendamento, dados do usuário atribuído e dados do seu negócio. Não podem ser modificados nem excluídos, mas você decide se os usa ou não. Consulte a [lista completa de campos de mesclagem](/configuracion/lista-de-campos-de-combinacion).
+
+### Campos personalizados
+
+Quando um dado não existe por padrão, você o cria em **Configurações → Campos personalizados**. Alguns usos comuns:
+
+- **Preferências do cliente:** canal preferido para contato (e-mail, SMS, ligação).
+- **Assinatura:** nível Ouro, Prata ou Platina para promoções por nível.
+- **Interesse em produtos:** qual serviço interessa, para fazer acompanhamentos direcionados.
+- **Eventos:** inscrição ou presença, para personalizar convites.
+- **Responsável pela conta:** quem atende esse cliente.
+- **Renovações:** data de vencimento de um contrato, para lembretes na hora certa.
+- **Origem do lead:** Facebook, Google, indicação, para medir suas campanhas.
+
+Exemplos por tipo de negócio:
+
+- **Oficina:** marca, modelo, placa, última quilometragem.
+- **Clínica:** plano de saúde, alergias, última consulta.
+- **Imobiliária:** orçamento, região, quartos.
+- **Salão:** tipo de cabelo, cabeleireiro preferido.
+- **Academia:** plano, data de renovação, objetivo.
+
+<Tip>
+Sempre que puder, prefira um campo de **seleção** a um de **texto livre**. Um campo de texto acaba com "Toyota", "toyota", "TOYOTA" e "toyot", e nenhuma lista inteligente os agrupa. Um campo de seleção mantém os dados limpos sozinho.
+</Tip>
+
+Mais detalhes em [Criar e gerenciar campos personalizados](/pt/configuracion/crear-y-gestionar-campos-personalizados).
+
+### Valores personalizados
+
+São dados que não dependem do contato: o telefone do seu negócio, o endereço, o link da sua página de suporte, uma despedida padrão, um aviso legal, seu slogan ou uma saudação de temporada. Se o dado mudar, você o atualiza uma vez e ele muda em todos os modelos, fluxos, sites e funis onde é usado. Veja [Usar valores personalizados](/configuracion/usar-valores-personalizados).
+
+### Objetos personalizados
+
+Permitem criar estruturas de dados próprias, por exemplo: planos de assinatura com tipo, data de renovação e frequência de cobrança; estoque com SKU, quantidade e fornecedor; imóveis com localização, preço e características; ou fornecedores com contratos e condições de pagamento. Veja [Introdução aos objetos personalizados](/pt/crm/introduccion-a-objetos-personalizados).
+
+### Links de gatilho
+
+São links que, quando o contato clica, ativam ações nos seus fluxos e campanhas. Servem para confirmar a inscrição em um webinar, agradecer quem abriu uma pesquisa, medir downloads de um e-book, acompanhar quem se interessou em uma melhoria do serviço, registrar confirmações de presença ou enviar um lembrete a quem não abriu uma oferta. Veja [Links de gatilho](/pt/conversaciones/enlaces-de-disparo).
+
+### Links de pagamento
+
+Permitem cobrar produtos ou serviços com um link: ingressos para workshops, assinaturas, produtos físicos ou digitais, sinais de reserva ou doações. Veja [Links de pagamento](/pagos/enlaces-de-pago).
+
+## Variáveis em fluxos de trabalho
+
+Em um fluxo baseado em contatos, o seletor de variáveis também mostra os campos de **empresa**. Se o contato estiver associado a uma empresa, as ações e condições do fluxo podem usar o nome, telefone, e-mail, site e endereço dela. Se não houver empresa associada, esses campos ficam vazios.
+
+O seletor dos fluxos inclui ainda alguns campos do sistema, úteis para variáveis e para condições **Se/Senão**:
+
+- **Pontuação de engajamento do contato:** disponível quando a [pontuação de engajamento](/pt/conversaciones/puntuacion-de-interaccion) está ativada.
+- **Contato → ID da mídia de atribuição.**
+- **Nota criada por (nome):** aparece em fluxos relacionados a notas.
+- **ID da tarefa:** aparece em fluxos relacionados a tarefas.
+
+## Quando falta o dado: o texto de substituição
+
+Esta é a parte que quase todo mundo esquece e a que causa as mensagens com má aparência. Se um contato não tem nome cadastrado e sua mensagem começa com a variável de nome, o cliente recebe:
+
+```text
+Olá , seu agendamento foi confirmado.
+```
+
+Há duas formas de evitar isso:
+
+- **Em e-mails, use um texto de substituição.** Clique na etiqueta da variável dentro do editor de e-mail e digite o texto que será exibido quando o dado estiver vazio (por exemplo, "cliente"). Veja [Campos de mesclagem e textos de substituição](/pt/configuracion/campos-de-combinacion-y-valores-de-reemplazo).
+- **Mostre ou oculte blocos de conteúdo.** No editor de e-mail você pode usar o envio condicional: um bloco com "Olá `{{contact.first_name}}`," enviado só se o nome não estiver vazio, e outro com "Olá," ou "Olá, tudo bem?" enviado quando o nome estiver vazio.
+
+<Warning>
+Revise isso em **todas** as variáveis dos seus envios em massa. Em uma base de milhares de contatos sempre há dados incompletos, e são justamente essas as mensagens que ficam ruins.
+</Warning>
+
+## Exceção importante: modelos do WhatsApp
+
+Os modelos do WhatsApp **não** usam variáveis com nome. Usam variáveis numeradas: `{{1}}`, `{{2}}`, `{{3}}`.
+
+```text
+Olá {{1}}, seu agendamento em {{2}} é no dia {{3}} às {{4}}.
+```
+
+Se você colocar campos com nome em um modelo, a Meta o rejeita ou a mensagem sai ilegível. Veja [Modelos do WhatsApp](/pt/whatsapp/plantillas).
+
+## Teste sempre antes de enviar
+
+<Steps>
+  <Step title="Envie a mensagem para você mesmo">
+    Use um contato de teste **completo** e outro **incompleto**, para ver os dois casos. Você também pode usar a pré-visualização do editor de modelos.
+  </Step>
+  <Step title="Confira se não sobrou texto cru">
+    Se você vir chaves na mensagem recebida, a variável está escrita errado. Apague-a e insira de novo pelo seletor.
+  </Step>
+  <Step title="Confira a pontuação">
+    "Olá , tudo bem?" entrega que falta um texto de substituição.
+  </Step>
+</Steps>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Qual é a diferença entre um campo personalizado e um valor personalizado?">
+    O campo personalizado guarda um dado próprio de cada contato ou oportunidade, como o aniversário. O valor personalizado guarda um dado fixo que se repete em todas as suas comunicações, como o telefone do seu negócio.
+  </Accordion>
+  <Accordion title="Por que minha variável não funciona ou não aparece direito?">
+    Costuma ser um formato incorreto ou a falta do dado. Confirme que você está usando a sintaxe correta (por exemplo, `{{contact.email}}`) e que o contato ou usuário tem esse dado salvo.
+  </Accordion>
+  <Accordion title="As variáveis diferenciam maiúsculas de minúsculas?">
+    Sim. `{{contact.name}}` funciona e `{{Contact.Name}}` não.
+  </Accordion>
+  <Accordion title="Se eu mudar um valor personalizado, ele é atualizado em toda parte?">
+    Sim. Todos os modelos, fluxos, sites e funis que o usam mostram o novo valor automaticamente.
+  </Accordion>
+  <Accordion title="Qual é a diferença entre campos padrão e personalizados?">
+    Os padrão vêm incluídos e não podem ser editados nem apagados. Os personalizados são criados por você para guardar dados próprios do seu negócio.
+  </Accordion>
+  <Accordion title="Em que os objetos personalizados se diferenciam dos campos e valores?">
+    Os objetos personalizados são estruturas completas, com seus próprios campos e relações com outros registros. Servem para gerenciar dados mais complexos que um simples campo.
+  </Accordion>
+  <Accordion title="Há um limite de campos ou valores personalizados?">
+    Não há um limite rígido, mas é recomendável mantê-los organizados em pastas para que sua conta continue fácil de usar.
+  </Accordion>
+  <Accordion title="Posso usar valores personalizados em sites e funis?">
+    Sim. Assim você mostra dados consistentes, como seu telefone ou endereço, em todas as suas páginas.
+  </Accordion>
+  <Accordion title="Posso criar ou importar campos ou valores em massa?">
+    Não. Por enquanto, são criados um a um.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Lista de campos de mesclagem" icon="list" href="/configuracion/lista-de-campos-de-combinacion">
+    Todos os campos disponíveis por categoria.
+  </Card>
+  <Card title="Campos de mesclagem e textos de substituição" icon="code" href="/pt/configuracion/campos-de-combinacion-y-valores-de-reemplazo">
+    Como inseri-los e evitar buracos nos seus e-mails.
+  </Card>
+  <Card title="Criar e gerenciar campos personalizados" icon="list-check" href="/pt/configuracion/crear-y-gestionar-campos-personalizados">
+    Salve os dados próprios do seu negócio.
+  </Card>
+  <Card title="Usar valores personalizados" icon="tags" href="/configuracion/usar-valores-personalizados">
+    Dados fixos que você altera em um só lugar.
+  </Card>
+</CardGroup>

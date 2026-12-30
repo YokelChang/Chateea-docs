@@ -1,0 +1,187 @@
+---
+title: "Variables and custom fields"
+description: "What variables are, which types exist (fields, values, objects, and links), and how to avoid messages with blanks or raw code."
+icon: "code"
+---
+
+A variable (or merge field) is a placeholder that fills in automatically with each contact’s data. You write the message once and each person receives it with their name, appointment date, or service. Variables pull information from your CRM and other Chateea modules, and they work in emails, SMS, workflows, documents, sites, and funnels.
+
+Used well, a bulk send feels personal. Used badly, your customer gets a message with raw code or a blank, and your business looks careless. This page explains which types of variables exist, what each one is for, and how to avoid the most common mistakes.
+
+## How they’re written
+
+They all go between double curly braces, with the category and the piece of data separated by a period:
+
+```text
+Hi {{contact.first_name}}, your appointment at {{location.name}}
+is confirmed.
+```
+
+<Tip>
+**Don’t type them by hand.** Insert them with the editor’s variable picker (the `{ }` icon, **Merge Fields**, or **Custom Values**). Variables are case-sensitive: `{{contact.name}}` works, `{{Contact.Name}}` doesn’t. An extra space or a missing brace makes the literal text show instead of the data.
+</Tip>
+
+## What they do for you
+
+- **Personalize communication:** each customer’s names, dates, and details in emails and SMS, without editing anything by hand.
+- **Automate processes:** workflows use variables to make decisions and to write messages for you.
+- **Keep data consistent:** information always comes from the same place and is up to date.
+- **Save time on repetitive tasks:** you reuse values and links across all your templates.
+
+## Types of variables
+
+| Type | What it is | Example use |
+| --- | --- | --- |
+| **Standard fields** | Included in all accounts and can’t be edited or deleted. | Contact name, appointment date, assigned user’s name |
+| **Custom fields** | Data you create that changes from one record to another. | Birthday, membership level, renewal date |
+| **Custom values** | Fixed data you reuse in many templates and update in one place. | Support phone, hours, legal notice |
+| **Custom objects** | Your own data structures, beyond contacts and opportunities. | Properties, vehicles, subscription plans |
+| **Trigger links** | Links that, when clicked, trigger actions in your workflows. | Confirm attendance at an event |
+| **Payment links** | Links for the customer to pay for a product or service. | Tickets, deposits, donations |
+
+### Standard fields
+
+These are the basic data Chateea always stores: the contact’s name, email, and phone, appointment date and time, assigned user details, and your business details. They can’t be modified or deleted, but you decide whether to use them. See the [full merge field list](/en/configuracion/lista-de-campos-de-combinacion).
+
+### Custom fields
+
+When a piece of data doesn’t exist by default, you create it in **Settings → Custom Fields**. Some common uses:
+
+- **Customer preferences:** preferred contact channel (email, SMS, call).
+- **Membership:** Gold, Silver, or Platinum level for tiered promotions.
+- **Product interest:** which service they’re interested in, for targeted follow-ups.
+- **Events:** registration or attendance, to personalize invitations.
+- **Account owner:** who handles that customer.
+- **Renewals:** a contract’s expiration date, for timely reminders.
+- **Lead source:** Facebook, Google, referral, to measure your campaigns.
+
+Examples by type of business:
+
+- **Auto shop:** make, model, license plate, last mileage.
+- **Clinic:** health insurance, allergies, last visit.
+- **Real estate:** budget, area, bedrooms.
+- **Salon:** hair type, preferred stylist.
+- **Gym:** plan, renewal date, goal.
+
+<Tip>
+Prefer a **selection** field over **free text** whenever you can. A text field ends up with “Toyota”, “toyota”, “TOYOTA”, and “toyot”, and no smart list groups them. A selection field keeps data clean on its own.
+</Tip>
+
+More details in [Create and manage custom fields](/en/configuracion/crear-y-gestionar-campos-personalizados).
+
+### Custom values
+
+These are data that don’t depend on the contact: your business phone, address, the link to your support page, a standard sign-off, a legal notice, your slogan, or a seasonal greeting. If the data changes, you update it once and it updates in all the templates, workflows, sites, and funnels where you use it. See [Use custom values](/en/configuracion/usar-valores-personalizados).
+
+### Custom objects
+
+They let you create your own data structures, for example: subscription plans with type, renewal date, and billing frequency; inventory with SKU, quantity, and supplier; properties with location, price, and features; or vendors with contracts and payment terms. See [Introduction to custom objects](/en/crm/introduccion-a-objetos-personalizados).
+
+### Trigger links
+
+These are links that, when the contact clicks them, trigger actions in your workflows and campaigns. Use them to confirm a webinar registration, thank someone who opened a survey, measure ebook downloads, follow up with someone interested in a service upgrade, record attendance confirmations, or send a reminder to someone who didn’t open an offer. See [Trigger links](/en/conversaciones/enlaces-de-disparo).
+
+### Payment links
+
+They let you charge for products or services with a link: workshop tickets, subscriptions or memberships, physical or digital products, booking deposits, or donations. See [Payment links](/pagos/enlaces-de-pago).
+
+## Variables in workflows
+
+In a contact-based workflow, the variable picker also shows **company** fields. If the contact is associated with a company, the workflow’s actions and conditions can use its name, phone, email, website, and address. If there’s no associated company, those fields are left empty.
+
+The workflow picker also includes some system fields, useful for variables and **If/Else** conditions:
+
+- **Contact engagement score:** available when you have [engagement score](/en/conversaciones/puntuacion-de-interaccion) turned on.
+- **Contact → Attribution medium ID.**
+- **Note created by (name):** appears in note-related workflows.
+- **Task ID:** appears in task-related workflows.
+
+## When the data is missing: the fallback value
+
+This is the part almost everyone forgets and the one that causes messages that look bad. If a contact has no name on file and your message starts with the name variable, the customer gets:
+
+```text
+Hi , your appointment is confirmed.
+```
+
+You have two ways to avoid it:
+
+- **In emails, use fallback text.** Click the variable tag inside the email editor and enter the text to show when the data is empty (for example, “customer”). See [Merge fields and fallback values](/en/configuracion/campos-de-combinacion-y-valores-de-reemplazo).
+- **Show or hide content blocks.** In the email editor you can use conditional sending: a block with “Hi `{{contact.first_name}}`,” that’s sent only if the name isn’t empty, and another with “Hi,” or “Hi there,” that’s sent when the name is empty.
+
+<Warning>
+Check this in **every** variable in your bulk sends. A database of thousands of contacts always has incomplete data, and those are exactly the messages that look bad.
+</Warning>
+
+## Important exception: WhatsApp templates
+
+WhatsApp templates **don’t** use named variables. They use numbered variables: `{{1}}`, `{{2}}`, `{{3}}`.
+
+```text
+Hi {{1}}, your appointment at {{2}} is on {{3}} at {{4}}.
+```
+
+If you put named fields in a template, Meta rejects it or the message comes out unreadable. See [WhatsApp templates](/en/whatsapp/plantillas).
+
+## Always test before sending
+
+<Steps>
+  <Step title="Send the message to yourself">
+    Use a **complete** test contact and an **incomplete** one, to see both cases. You can also use the template editor’s preview.
+  </Step>
+  <Step title="Check that no raw text is left">
+    If you see braces in the received message, the variable is written wrong. Delete it and insert it again from the picker.
+  </Step>
+  <Step title="Check the punctuation">
+    “Hi , how are you?” gives away a missing fallback value.
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What’s the difference between a custom field and a custom value?">
+    A custom field stores data specific to each contact or opportunity, such as their birthday. A custom value stores a fixed piece of data repeated across all your communications, such as your business phone.
+  </Accordion>
+  <Accordion title="Why doesn’t my variable work or look right?">
+    It’s usually a wrong format or missing data. Confirm you’re using the right syntax (for example, `{{contact.email}}`) and that the contact or user has that data saved.
+  </Accordion>
+  <Accordion title="Are variables case-sensitive?">
+    Yes. `{{contact.name}}` works and `{{Contact.Name}}` doesn’t.
+  </Accordion>
+  <Accordion title="If I change a custom value, does it update everywhere?">
+    Yes. All templates, workflows, sites, and funnels that use it show the new value automatically.
+  </Accordion>
+  <Accordion title="What’s the difference between standard and custom fields?">
+    Standard fields are included and can’t be edited or deleted. You create custom ones to store data specific to your business.
+  </Accordion>
+  <Accordion title="How are custom objects different from fields and values?">
+    Custom objects are complete structures, with their own fields and relationships to other records. They’re used to manage data more complex than a single field.
+  </Accordion>
+  <Accordion title="Is there a limit on custom fields or values?">
+    There’s no strict limit, but it’s best to keep them organized in folders so your account stays easy to use.
+  </Accordion>
+  <Accordion title="Can I use custom values in sites and funnels?">
+    Yes. That way you show consistent data, such as your phone or address, on all your pages.
+  </Accordion>
+  <Accordion title="Can I create or import fields or values in bulk?">
+    No. For now they’re created one by one.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Merge field list" icon="list" href="/en/configuracion/lista-de-campos-de-combinacion">
+    All available fields by category.
+  </Card>
+  <Card title="Merge fields and fallback values" icon="code" href="/en/configuracion/campos-de-combinacion-y-valores-de-reemplazo">
+    How to insert them and avoid blanks in your emails.
+  </Card>
+  <Card title="Create and manage custom fields" icon="list-check" href="/en/configuracion/crear-y-gestionar-campos-personalizados">
+    Store data specific to your business.
+  </Card>
+  <Card title="Use custom values" icon="tags" href="/en/configuracion/usar-valores-personalizados">
+    Fixed data you change in one place.
+  </Card>
+</CardGroup>

@@ -1,0 +1,176 @@
+---
+title: "Email provider blocks: warnings and restrictions"
+description: "Understand warnings and blocks caused by Gmail, Yahoo, and Outlook rejections, and what to do to get sending again."
+icon: "ban"
+---
+
+When Gmail, Yahoo, Outlook, or other providers reject your emails because of reputation, authentication, or content problems, an **email provider block** (ESP block) occurs. If the share of these rejections climbs too high, Chateea temporarily restricts email sending on your account to protect your reputation and that of other senders. This guide explains how the warning and block system works, what you’ll see if it affects you, and what to do to get sending again.
+
+<Warning>
+If you received a warning or your account already has sending restricted, act within the next 24 to 48 hours. The sooner you fix the cause, the lower your risk of reaching a permanent suspension.
+</Warning>
+
+## What are provider blocks
+
+They’re rejections by major email providers for reasons such as:
+
+- Authentication failures (DMARC, SPF, or DKIM).
+- Poor sender reputation.
+- Content that looks like spam.
+- Policy violations.
+- Technical configuration problems.
+
+Unlike regular bounces (invalid addresses, full mailboxes), provider blocks are calculated separately and have their own restriction system, because they damage your reputation much more seriously.
+
+## How the block system works
+
+The system escalates through three levels, with an email warning before each block:
+
+| Provider block rate | Action | Duration | Level |
+| --- | --- | --- | --- |
+| 3% | Warning email | Immediate notification | Advance warning |
+| 5% | Email sending suspended | 12 hours | First block |
+| 3% (after the first block) | Critical warning email | Immediate notification | Warning before the second block |
+| 5% (after the first block) | Email sending suspended | 24 hours | Second block |
+| 3% (after the second block) | Final warning email | Immediate notification | Final warning |
+| 5% (after the second block) | Permanent suspension | Permanent | Third block |
+
+<Info>
+All blocks reset if you keep a provider block rate below 1% for **7 consecutive days**. If you accumulate 3 blocks within the same 7-day period, the suspension becomes permanent.
+</Info>
+
+### When a block is evaluated
+
+To keep a one-off sending spike from triggering a block by mistake, the system only acts when there’s enough evidence:
+
+| Parameter | Threshold |
+| --- | --- |
+| Minimum sends before evaluating | Tiered, up to 500 sends depending on the block rate |
+| Minimum provider blocks | 25 |
+
+This way, a legitimate bulk send that produces an isolated spike is much less likely to cause a block. Accounts with a sustained pattern of blocks are restricted.
+
+## What you’ll see if your account is blocked
+
+A notice like this will appear at the top of your account:
+
+```text
+Email sending is blocked due to a high number of spam blocks from email providers.
+```
+
+The block protects your deliverability and prevents further damage to your reputation with providers. Warning emails also have different subject lines depending on your situation, so you know right away whether it’s a 12-hour block, a 24-hour block, or a permanent suspension pending review.
+
+## What to do now
+
+<Steps>
+<Step title="Check the bounce classification">
+Go to **Settings → Email Services → Bounce Classification**. There you’ll see:
+
+- The provider block categories (DMARC failures, reputation problems, etc.).
+- The error volume by provider (Gmail, Yahoo, Outlook).
+- Detailed error messages with the exact reason for each block.
+- Recommended actions for each type of block.
+</Step>
+<Step title="Identify your main problems">
+Find the 3 block categories with the most volume. Those are the ones you should fix first.
+</Step>
+<Step title="Fix the cause">
+Depending on what you find, work on authentication (SPF, DKIM, DMARC), content and templates, list cleanup, and any technical configuration problem. There’s a checklist below.
+</Step>
+<Step title="Monitor and verify">
+Track your progress in the bounce classification and confirm the changes work before returning to your normal sending pace.
+</Step>
+</Steps>
+
+### Recommended timelines
+
+| When | What to do |
+| --- | --- |
+| **Within 24 hours of a warning** | Check the bounce classification, identify your top 3 categories, and start with the critical fixes (authentication and serious content problems). |
+| **Within 48 hours of a block** | Complete the technical fixes, clean your lists, remove problematic content, and send tests to the main providers. |
+| **Ongoing** | Check the bounce classification daily, keep up best practices, and watch your list engagement. |
+
+## Checklist to fix the cause
+
+### Authentication
+
+- Set up SPF, DKIM, and DMARC on your sending domain. See [Add and verify your sending domain](/en/correo/agregar-y-verificar-dominio-de-envio).
+- If you’re just starting with DMARC, use `p=none` to monitor. See [DMARC: what it is and how to set it up](/en/correo/dmarc-autenticacion-de-correo).
+- Verify that all your DNS records are set up correctly.
+
+### List quality
+
+- Remove all addresses that bounced or are invalid.
+- Use double opt-in for new subscribers.
+- Segment your lists by engagement.
+- Stop sending to people who haven’t engaged for 6 months or more.
+- Turn on [email verification](/correo/verificacion-de-correos).
+
+### Content
+
+- Avoid words that trigger spam filters and overly promotional language.
+- Keep a text-to-image ratio of about 60:40.
+- Always include a visible unsubscribe link.
+- Use professional templates with your branding.
+- Test your content with spam detection tools before sending.
+
+### Testing and monitoring
+
+- Send test emails to Gmail, Yahoo, and Outlook.
+- Watch your delivery, open, click, and unsubscribe rates.
+- Confirm in the headers of your test emails that authentication works.
+
+## How to request removal of a permanent suspension
+
+A permanent suspension **can’t be lifted automatically**. Email Chateea support at **soporte@mail.chateea.com** and include:
+
+- Your account details.
+- Screenshots of the bounce classification.
+- The error messages you’re seeing.
+- What changes you made to fix the cause.
+
+The team reviews each request manually. Removal isn’t guaranteed: it depends on whether you’ve fixed the underlying problems and follow sending best practices.
+
+## Why it matters
+
+- Provider blocks damage your reputation long term, and a bad reputation sends your emails to spam.
+- Lower deliverability directly affects your sales.
+- Without the right actions, recovery can take weeks or months.
+- Providers are increasingly strict: authentication is now mandatory and their content filters are more sophisticated.
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="How do blocks reset?">
+They reset after **7 consecutive days** with a provider block rate below 1%. If you accumulate 3 blocks within a 7-day period, the suspension is permanent.
+</Accordion>
+<Accordion title="Will I get a warning before each block?">
+Yes. You receive a warning email when your rate reaches 3%, so you have time to fix things before 5% triggers the block.
+</Accordion>
+<Accordion title="Can a permanent suspension be reversed?">
+Only through a manual review by the support team. Email **soporte@mail.chateea.com**. Removal isn’t guaranteed and depends on you following sending best practices.
+</Accordion>
+<Accordion title="How is this different from normal bounce handling?">
+Regular bounces are caused by invalid addresses or full mailboxes. Provider blocks are caused by reputation, authentication, or policies, are calculated separately, and have their own restriction system.
+</Accordion>
+<Accordion title="Can a large bulk send block my account?">
+It’s unlikely if it’s an isolated spike. The system requires a minimum number of sends (tiered up to 500) and at least 25 provider blocks before acting. Accounts with a sustained pattern of blocks are restricted.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Why are my emails going to spam?" icon="circle-question" href="/correo/por-que-mis-correos-llegan-a-spam">
+Step-by-step diagnosis guide.
+</Card>
+<Card title="Email best practices and warm-up" icon="envelope" href="/en/correo/buenas-practicas-y-calentamiento-de-correo">
+Avoid getting blocked.
+</Card>
+<Card title="Daily sending limit on the shared domain" icon="gauge" href="/correo/limite-de-envio-dominio-compartido">
+How stages and limits work.
+</Card>
+<Card title="Email verification" icon="envelope-circle-check" href="/correo/verificacion-de-correos">
+Reduce bounces by sending only to valid addresses.
+</Card>
+</CardGroup>

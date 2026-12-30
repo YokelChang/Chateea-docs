@@ -1,0 +1,142 @@
+---
+title: "Plataforma de ações no Agent Studio"
+description: "Faça seus agentes de IA enviarem mensagens, adicionarem tags a contatos e atualizarem campos do CRM."
+icon: "bolt"
+---
+
+A plataforma de ações conecta o Agent Studio diretamente ao seu CRM para que seus agentes de IA não apenas respondam perguntas, mas também **façam coisas**: enviar mensagens, adicionar tags a contatos, salvar dados em campos ou avisar sua equipe. Tudo fica registrado e é configurado na própria tela do Agent Studio, sem código nem integrações externas.
+
+## O que é
+
+É um conjunto de ações do CRM integradas que os agentes podem executar em tempo real. O Agent Studio já oferece um construtor visual por nós para responder a eventos, direcionar conversas e usar ferramentas; a plataforma de ações acrescenta uma forma padrão de executar operações do CRM dentro desses fluxos.
+
+O resultado é um assistente digital que raciocina e age: identifica o que o cliente quer e executa o próximo passo.
+
+## Vantagens
+
+- **Atualizações na hora:** o agente adiciona tags, preenche campos e registra a atividade assim que alguém envia um formulário ou escreve no chat.
+- **Follow-ups mais oportunos:** o agente envia SMS ou e-mails com o contexto da conversa que acabou de ter.
+- **Menos configuração técnica:** muitos casos que antes exigiam chamadas de API ou vários fluxos encadeados se resolvem com um único agente.
+- **Dados organizados:** tags, campos personalizados e valores personalizados são criados e atualizados de forma estruturada, o que mantém limpos seus relatórios e segmentos.
+- **Feita para IA que decide:** combinada com os nós Agente de IA, Sequencial e Roteador, permite fluxos em que o agente escolhe o que fazer e executa.
+
+## Ações disponíveis
+
+| Ação | Para que serve |
+| --- | --- |
+| **Enviar SMS** | Confirmações, lembretes ou follow-ups imediatos ao contato atual, usando o sistema de telefonia da Chateea. Valem suas tarifas de SMS e as regras de conformidade A2P |
+| **Enviar e-mail** | E-mails transacionais ou de nutrição, opcionalmente com seus modelos; a IA personaliza o assunto ou trechos com variáveis |
+| **Adicionar tag ao contato** | Aplicar tags conforme o resultado da conversa (“Lead quente”, “Pediu demo”) para que outros fluxos, pipelines ou relatórios reajam |
+| **Criar tags novas** | Se você permitir, o agente cria tags que não existiam, útil para campanhas ou assuntos muito específicos |
+| **Criar campos e valores personalizados** | Salvar dados que surgem na conversa (produto preferido, orçamento, etapa de integração) como informação permanente do CRM |
+| **Enviar notificações internas** | Avisar sua equipe quando acontece algo importante, como um lead que pede para falar com vendas |
+| **Gerar conteúdo** | Redigir artigos de blog, publicações do Facebook ou textos de anúncios e salvá-los, enviá-los para revisão ou por e-mail |
+
+Exemplo de SMS com variáveis:
+
+```text
+Obrigado por agendar, {{contact.first_name}}! Aqui está seu link de confirmação: {{calendar_link}}
+```
+
+## Nós que decidem e nós sequenciais
+
+### Nós com decisão
+
+Com a plataforma de ações dentro dos nós do Agent Studio:
+
+1. Um nó de IA interpreta a intenção ou o contexto.
+2. Um roteador escolhe a ramificação adequada.
+3. Um nó com ações executa a operação exata do CRM.
+
+Exemplos:
+
+- Se um lead demonstra muita intenção: adicionar uma tag e enviar na hora um SMS com o link do seu calendário.
+- Se um cliente pede reembolso: avisar a equipe de suporte e aplicar a tag “Reembolso solicitado”.
+- Se alguém pergunta sobre preços: gerar um e-mail personalizado que resuma o que a pessoa perguntou no chat.
+
+### Nós sequenciais
+
+Agrupam vários passos que precisam seguir uma ordem fixa, perfeitos para miniprocessos repetíveis. Podem encadear ações (salvar campos, adicionar tags, enviar e-mail), misturar raciocínio com ações concretas e voltar ao fluxo principal ao terminar.
+
+**Sequência de lead novo:** criar ou atualizar o contato, aplicar a tag “Lead novo”, enviar um SMS de confirmação e avisar a equipe se o orçamento passar de um certo limite.
+
+**Follow-up depois do suporte:** perguntar o nível de satisfação; se for baixo, passar para uma pessoa e aplicar uma tag de escalonamento; se for alto, enviar um e-mail pedindo uma avaliação e aplicar a tag “Nutrição de avaliações”.
+
+## O que dispara as ações
+
+As ações são executadas cada vez que um agente roda, então são os gatilhos que decidem quando a IA age. Os agentes podem ser iniciados:
+
+- Com gatilhos do nó inicial: **Formulário enviado**, **Tag adicionada ou removida** e **Mensagem de chat**.
+- A partir de um fluxo de trabalho, com a ação **Invocar agente do Agent Studio**, para que uma automação comum passe a um agente o raciocínio ou as ações complexas.
+- A partir do Ask AI, para que um chat inicie processos de vários passos criados no Agent Studio.
+
+## Gerar conteúdo com ações
+
+- **Gerar e enviar:** redigir um artigo e mandá-lo para você por e-mail, ou criar um texto para o Instagram e enviá-lo como notificação interna para sua equipe aprovar.
+- **Gerar e salvar:** salvar textos longos em campos personalizados ou notas do contato para reutilizar.
+- **Gerar e ramificar:** decidir com IA que tipo de conteúdo criar conforme o que o usuário pediu e executar a ação correspondente.
+
+Assim, o agente produz conteúdo, mas a publicação e a aprovação final continuam nas mãos da sua equipe.
+
+## Configurar ações em um agente
+
+<Steps>
+  <Step title="Confira os requisitos">
+    Confirme que você tem acesso a **IA → Agent Studio** na sua conta e que sua configuração de SMS, telefone e e-mail já funciona, para que os envios saiam corretamente.
+  </Step>
+  <Step title="Abra ou crie um agente">
+    Em **IA → Agent Studio**, crie um agente (você pode partir de um modelo) ou abra um existente.
+  </Step>
+  <Step title="Decida onde agir">
+    Na tela, escolha o ponto em que o agente deve executar a ação: depois de uma pergunta de qualificação, ao resumir o chat, no final de um nó sequencial ou depois que o roteador identificar a intenção.
+  </Step>
+  <Step title="Adicione um nó com ações">
+    Insira o nó que pode executar ações e, no painel dele, escolha o tipo: enviar SMS, enviar e-mail, adicionar tag ao contato, criar campo personalizado ou enviar notificação interna.
+  </Step>
+  <Step title="Atribua variáveis">
+    Use variáveis e valores personalizados para preencher nome, e-mail, telefone ou dados coletados na conversa. Por exemplo, salvar no campo “Nível de interesse” o valor que o agente detectou.
+  </Step>
+  <Step title="Conecte os gatilhos">
+    Em um agente novo, configure os gatilhos do nó inicial. Se quiser que um fluxo de trabalho o invoque, adicione a ação **Invocar agente do Agent Studio** e escolha o agente publicado.
+  </Step>
+  <Step title="Teste">
+    Simule o gatilho com as ferramentas de teste e revise a linha do tempo da execução. Confira se os SMS e e-mails saem com o conteúdo certo, se as tags e os campos são aplicados corretamente e se as notificações chegam a quem devem.
+  </Step>
+  <Step title="Publique e acompanhe">
+    Publique o agente para que ele responda a gatilhos reais. Revise o histórico do contato, os registros de fluxos e os [registros de agentes](/ia/registros-de-agentes) e ajuste o necessário.
+  </Step>
+</Steps>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Ela substitui os fluxos de trabalho?">
+    Não, ela os complementa. Você continua usando as ações normais dos fluxos e agora também pode invocar um agente a partir de um fluxo quando precisar de raciocínio de IA e ações do CRM no mesmo processo.
+  </Accordion>
+  <Accordion title="Como são cobrados os SMS e e-mails que o agente envia?">
+    Igual a qualquer outro envio da sua conta: são descontados da sua carteira conforme suas tarifas de mensagens. A plataforma de ações não muda as tarifas, apenas automatiza quando e como as mensagens são enviadas. Confira as tarifas vigentes em **Configurações → Faturamento**.
+  </Accordion>
+  <Accordion title="Posso controlar quais ações o agente faz?">
+    Sim. Você decide quais nós e ações adicionar e pode condicioná-los com roteadores, condições ou variáveis para que só sejam executados quando certos critérios forem atendidos.
+  </Accordion>
+  <Accordion title="Não vejo as opções de ações nos meus agentes">
+    Elas dependem de o Agent Studio e seus produtos de IA estarem ativos na sua conta. Escreva para o suporte da Chateea em **soporte@mail.chateea.com** para confirmar.
+  </Accordion>
+  <Accordion title="Serve para atualizar contatos em massa?">
+    Não é o ideal. As ações rodam a cada execução do agente (um formulário, um chat), então foram pensadas para automação um a um em tempo real. Para importações ou aplicação de tags em massa, use fluxos de trabalho, listas ou as ferramentas de importação.
+  </Accordion>
+  <Accordion title="Como reviso o que o agente fez?">
+    Os SMS, e-mails, tags e campos aparecem onde a Chateea normalmente registra esses eventos, como o histórico do contato e os registros de fluxos. Além disso, os registros de execução do Agent Studio mostram quais nós e ações rodaram em cada conversa.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Pesquisa na web no Agent Studio" icon="globe" href="/pt/ia/busqueda-web-en-agent-studio">
+    Dê ao seu agente acesso a informações em tempo real.
+  </Card>
+  <Card title="Conectores MCP personalizados" icon="plug" href="/pt/ia/conectores-mcp-agentes-gestionados">
+    Conecte seus agentes a serviços externos.
+  </Card>
+</CardGroup>

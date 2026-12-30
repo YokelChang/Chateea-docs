@@ -1,0 +1,312 @@
+---
+title: "Fix domain connection errors"
+description: "What each error means when connecting a domain, including product and DNS conflicts, and how to fix it."
+icon: "triangle-exclamation"
+---
+
+Connecting a domain usually takes a few minutes. When it doesn’t work, it’s almost always for one of these reasons: the domain **is already in use** in another product or account, there are **DNS records that contradict each other**, or the **values don’t match** what Chateea asks for.
+
+This guide walks through each error, what it means, and how to fix it.
+
+<Note>
+  Most DNS changes start taking effect within minutes, although full propagation can take up to 48 hours.
+</Note>
+
+## Identify your error
+
+| Message you see | What it means | Where to fix it |
+| --- | --- | --- |
+| The domain is already connected to another product | A funnel, website, store, or other product uses it, and connecting it here would break that setup | [Conflicts between products](#conflicts-between-products) |
+| A record conflict. Multiple A records found | Your domain points to more than one IPv4 address | [Multiple A records](#multiple-a-records) |
+| AAAA record conflict. Delete all AAAA records | There’s an IPv6 record where only IPv4 is expected | [AAAA records](#aaaa-records) |
+| CAA records are blocking issuance | Your domain doesn’t authorize the authority that issues the SSL certificate | [CAA records](#caa-records) |
+| No CNAME or A record pointing to… was found | The record is missing, or the value doesn’t match | [Records don’t match](#records-don’t-match) |
+| The domain is already in use | It’s connected to another account | [Domain connected to another account](#domain-connected-to-another-account) |
+
+---
+
+## Conflicts between products
+
+Before connecting a domain to a product, Chateea checks whether another product already uses that domain. If connecting it would break a working setup, it **blocks the connection** and shows you a message explaining the conflict. That way you avoid accidentally taking down a live funnel or site.
+
+This check happens **before** verifying the DNS records, and when it detects a conflict:
+
+- It blocks the connection attempt.
+- It tells you which product is using the domain.
+- It shows you instructions to resolve it.
+- When possible, it includes a direct link to that domain’s settings.
+
+For example, if a domain is already connected to a funnel, you may not be able to connect it to the Client Portal if that would break the funnel.
+
+### Products that are checked
+
+| Products included in the check | Products excluded |
+| --- | --- |
+| Funnels, websites, stores, blogs, webinars, WordPress, Client Portal, and branded domain | Email products (for example, sending domains) |
+
+### How to fix it
+
+<Steps>
+  <Step title="Read the error message">
+    It says which product uses the domain. If the product is in your own account, the message includes a link (for example, “here”) that takes you straight to that connection.
+  </Step>
+  <Step title="Review the current setup">
+    From the link or from **Settings → Domains**, confirm what’s using the domain and whether it’s still in use.
+  </Step>
+  <Step title="Decide what to do">
+    Disconnect the domain from the previous product if you no longer need it, or use a different domain or subdomain for the new product (for example, `portal.yourdomain.com`).
+  </Step>
+  <Step title="Try connecting again">
+    Once the domain is freed, connect it again to the product you want.
+  </Step>
+</Steps>
+
+<Tip>
+  Subdomains are your allies: with a single domain you can have `www.yourdomain.com` for your site, `pay.yourdomain.com` for a funnel, and `clients.yourdomain.com` for the portal, with no conflicts.
+</Tip>
+
+If the conflict is in **another Chateea account**, the connection is also blocked, but the message doesn’t include a direct link. Check that account or follow the steps in [Domain connected to another account](#domain-connected-to-another-account).
+
+<Note>
+  This check doesn’t modify the connections you already have. Your current domains keep working the same until you change them. It also can’t be skipped: you have to resolve the conflict to continue.
+</Note>
+
+---
+
+## Multiple A records
+
+An **A record** connects your domain to a specific IPv4 address: it tells the internet which server your site lives on.
+
+If there are several A records for the same root domain, DNS providers don’t know which server should respond. The result is failed verification or problems loading the site.
+
+### How to fix it
+
+<Steps>
+  <Step title="Go to your provider’s DNS panel">
+    Where you bought the domain or where you manage its DNS.
+  </Step>
+  <Step title="Find all the A records">
+    Check three places where they usually hide:
+
+    - The `@` host
+    - Your root domain
+    - Subdomains pointing to different IP addresses
+  </Step>
+  <Step title="Delete the duplicates and conflicting ones">
+    Keep only the A record with the value Chateea gives you.
+  </Step>
+  <Step title="Save and wait a few minutes">
+    Then retry verification.
+  </Step>
+</Steps>
+
+---
+
+## AAAA records
+
+An **AAAA record** does the same as an A record, but for IPv6 addresses.
+
+If there’s an AAAA record when the system expects only IPv4, the connection fails.
+
+### How to fix it
+
+<Steps>
+  <Step title="Open your DNS panel">
+    Find the records labeled `AAAA` or `IPv6`.
+  </Step>
+  <Step title="Delete the conflicting AAAA record">
+    If your setup only uses IPv4, you don’t need it.
+  </Step>
+  <Step title="Save and retry">
+    Wait a few minutes and verify the domain again.
+  </Step>
+</Steps>
+
+<Warning>
+  **If you use Cloudflare:** sometimes Cloudflare shows IPv6 results even though no AAAA record is visible, because of how its proxy works.
+
+  Before changing anything, confirm directly in your list of DNS records whether an AAAA record really exists. If there isn’t one, the problem isn’t there, and deleting things at random only makes it worse.
+</Warning>
+
+---
+
+## CAA records
+
+A **CAA record** defines which certificate authorities are allowed to issue SSL certificates for your domain. It’s a security measure: it keeps anyone from issuing a certificate in your name.
+
+The problem appears when your existing CAA record **doesn’t authorize** the authority that needs to issue your site’s certificate. Without that permission, the SSL isn’t generated.
+
+### Recommended solution
+
+<Steps>
+  <Step title="Open your DNS settings">
+    Go to your domain provider’s panel.
+  </Step>
+  <Step title="Find the CAA record">
+    It usually appears with type `CAA` in the list of records.
+  </Step>
+  <Step title="Delete the conflicting CAA record">
+    With no restriction in place, any authority can issue the certificate and verification moves forward.
+  </Step>
+  <Step title="Save and retry verification">
+    Wait a few minutes before trying again.
+  </Step>
+</Steps>
+
+### Advanced option
+
+If you’d rather **keep** your CAA restrictions instead of deleting them, you can authorize only the authority that’s needed by adding this value to your CAA record:
+
+```text
+pki.goog
+```
+
+That way the SSL certificate is issued without giving up the rest of your security restrictions.
+
+<Tip>
+  The advanced option is the right one if you set up the CAA records on purpose. If you never touched them and they appeared by default, deleting them is simpler and you lose nothing.
+</Tip>
+
+---
+
+## Records don’t match
+
+This error appears when Chateea can’t find the records it expects, or finds them with different values.
+
+The usual causes:
+
+- Values copied incorrectly
+- Missing records
+- Records that contradict each other
+- DNS propagation still in progress
+- Old settings saved in cache
+
+### How to fix it
+
+<Steps>
+  <Step title="Check your records with a DNS lookup tool">
+    It confirms your records are publicly visible, not just inside your provider’s panel. Check three things:
+
+    - That the A record points to the correct IP address
+    - That CNAME records point to the correct destination
+    - That there are no contradicting records
+  </Step>
+  <Step title="Remove conflicts">
+    - Duplicate A records, if only one is needed
+    - AAAA records, if you only use IPv4
+    - CNAME entries that clash with each other
+  </Step>
+  <Step title="Save, wait a few minutes, and retry">
+    If you just made changes, give propagation time before touching anything else.
+  </Step>
+</Steps>
+
+<Warning>
+  **If you use GoDaddy:** a domain with parking turned on doesn’t connect properly, even if the records look fine.
+
+  Go to your domain settings, **turn off parking**, save, and retry verification.
+</Warning>
+
+<Tip>
+  The most common error of all is the simplest: copying a value with an extra space at the beginning or end. It’s invisible on screen. Clear the field completely and paste it again.
+</Tip>
+
+---
+
+## Domain connected to another account
+
+Sometimes the domain is already connected to another Chateea account, and it can’t be in two places at once. In this case the error message doesn’t include a direct link.
+
+You have two options:
+
+<CardGroup cols={2}>
+  <Card title="Disconnect it yourself" icon="link-slash">
+    Go to the previous account and free up the domain from **Settings → Domains**. It’s the fastest way if you have access.
+  </Card>
+  <Card title="Contact us" icon="headset">
+    If you don’t have access to that account, our team will help you free up the connection.
+  </Card>
+</CardGroup>
+
+---
+
+## About DNS propagation
+
+DNS changes aren’t instant, and this causes a lot of unnecessary confusion.
+
+| What to expect | Detail |
+| --- | --- |
+| Typical time | Most changes show up within minutes |
+| Maximum time | Global propagation can take up to 48 hours |
+| Browser cache | It may keep showing you old results even though the change is done |
+| Incognito mode | Helps check real behavior, without cache |
+| DNS lookup tool | The most reliable way to confirm whether the change has propagated |
+
+<Warning>
+  Don’t pile changes on changes. If you edited a record five minutes ago and it still doesn’t verify, **wait** before touching anything else. Chaining edits makes it impossible to know what the real problem was.
+</Warning>
+
+---
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What happens if I try to connect a domain that’s already in use?">
+    Chateea blocks the connection and shows you a message explaining which product uses the domain and how to resolve it.
+  </Accordion>
+  <Accordion title="Can I skip the conflict warning?">
+    No. You have to resolve the conflict (free up the domain or use another one) before continuing.
+  </Accordion>
+  <Accordion title="Does the conflict check change my current domains?">
+    No. Existing connections stay as they are until you change them.
+  </Accordion>
+  <Accordion title="Why do some errors include a link and others don’t?">
+    The link appears when the product using the domain is in your own account. If it’s in another account, the message only describes the conflict.
+  </Accordion>
+  <Accordion title="Are email domains part of this check?">
+    No. Email products don’t trigger the conflict check between products.
+  </Accordion>
+  <Accordion title="I updated the DNS and my domain still isn’t verified">
+    Most likely propagation is still in progress. Wait a few minutes and retry.
+  </Accordion>
+  <Accordion title="What is an A record?">
+    It connects your domain to an IPv4 server address.
+  </Accordion>
+  <Accordion title="What is an AAAA record?">
+    It does the same as an A record, but with an IPv6 address.
+  </Accordion>
+  <Accordion title="Can I keep my CAA records?">
+    Yes. Instead of deleting them, you can edit them to authorize the required authority. See the advanced option above.
+  </Accordion>
+  <Accordion title="Why does Cloudflare keep showing me IPv6?">
+    Because of how its proxy behaves: it can show IPv6 routing even without a visible AAAA record. Check directly in your list of records.
+  </Accordion>
+  <Accordion title="How long do DNS changes take?">
+    Usually minutes. Full global propagation can reach 48 hours.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Still not connecting?
+
+If you fixed the records, waited for propagation, and the domain still doesn’t verify, write to Chateea support at **soporte@mail.chateea.com** with this information:
+
+- The exact domain
+- Which error message appears
+- Who your DNS provider is
+- Which records you currently have set up
+- When you made the last change
+
+Write to us at **soporte@mail.chateea.com** (a ticket is opened). 24/7 support.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Domains and email" icon="globe" href="/en/configuracion/introduccion">
+    Domain, email, and deliverability setup.
+  </Card>
+  <Card title="Domain types" icon="sitemap" href="/sitios/tipos-de-dominios">
+    Root domain, subdomains, and when to use each.
+  </Card>
+</CardGroup>

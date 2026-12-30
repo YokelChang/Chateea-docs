@@ -1,0 +1,122 @@
+---
+title: "De qual número seus contatos recebem os SMS"
+description: "A ordem de prioridade que a Chateea usa para escolher o número remetente de cada SMS e como controlá-la em usuários e fluxos."
+icon: "phone"
+---
+
+Se sua conta da Chateea tem mais de um número de telefone, é normal se perguntar de qual deles seu contato recebe cada SMS. A Chateea não escolhe ao acaso: ela segue uma ordem de prioridade para usar sempre o número mais adequado e manter a continuidade de cada conversa. Conhecer essa ordem permite prever e controlar qual número seus clientes veem.
+
+## A versão curta
+
+A Chateea percorre esta lista em ordem e usa o **primeiro** número que se aplicar:
+
+1. **Um número escolhido para aquela mensagem:** o que você ou uma automação seleciona.
+2. **O número atribuído ao usuário** que envia a mensagem.
+3. **O número já usado naquela conversa.**
+4. **O número de saída padrão** da sua conta.
+
+## A ordem de prioridade, explicada
+
+### 1. Um número escolhido para aquela mensagem
+
+Se você ou uma automação indicar um número **De** específico (por exemplo, ao escolhê-lo na ação **Enviar SMS** de um fluxo ou ao informá-lo pela API da Chateea), esse número é sempre usado. É a opção que dá controle total.
+
+<Note>
+  O número escolhido precisa pertencer à sua conta.
+</Note>
+
+### 2. O número atribuído ao usuário
+
+Se nenhum número foi escolhido, a Chateea verifica qual usuário está enviando a mensagem. Se esse usuário faz parte da sua equipe e tem um número próprio atribuído, o SMS sai desse número. É ideal quando cada vendedor tem sua linha: as respostas soam pessoais e voltam para a pessoa certa.
+
+Se o número atribuído ao usuário não puder enviar SMS, a Chateea usa o número de saída padrão.
+
+### 3. O número da conversa
+
+Se não há número atribuído, a Chateea verifica se a conversa com aquele contato já está ligada a um dos seus números (o primeiro usado com ele). Se sim, continua enviando pelo mesmo número para que o contato sempre veja você igual. Se esse número foi excluído da conta, passa para o próximo passo.
+
+### 4. O número de saída padrão
+
+Se nada do anterior se aplica, a mensagem sai do número de saída padrão da sua conta. É o usado na maioria das mensagens automáticas e do sistema quando nenhum outro é indicado.
+
+<Tip>
+  Defina como padrão o número que você mais quer que seus contatos vejam quando nenhum outro for especificado.
+</Tip>
+
+## Atribuir um número a um usuário
+
+<Steps>
+  <Step title="Abra sua equipe">
+    Acesse **Configurações → Minha equipe**.
+  </Step>
+  <Step title="Edite o usuário">
+    Clique em **Editar** ao lado do usuário.
+  </Step>
+  <Step title="Expanda as configurações de chamadas">
+    Abra a seção **Configurações de chamadas e correio de voz**.
+  </Step>
+  <Step title="Atribua o número">
+    Escolha o número de telefone da sua conta que esse usuário vai usar e salve as alterações.
+  </Step>
+</Steps>
+
+Mais detalhes em [Atribuir números a usuários](/telefonia/asignar-numeros-a-usuarios).
+
+## Escolher o número em um fluxo de trabalho
+
+No construtor de fluxos de trabalho, a ação **Enviar SMS** tem um menu suspenso **Número de origem** (From Number). Se você escolher um número ali, todos os SMS dessa ação sairão dele, sem importar o usuário atribuído nem o número da conversa.
+
+## Conferir de qual número um SMS foi enviado
+
+1. Em **Conversas**, abra a conversa do contato.
+2. Passe o cursor sobre o SMS.
+3. Clique nos três pontos e escolha **Detalhes**.
+4. Você verá o número de onde aquela mensagem foi enviada.
+
+## Como controlar qual número seus contatos veem
+
+| Se você quer... | Faça isto |
+| --- | --- |
+| Sempre um número específico | Escolha-o na mensagem ou na ação do fluxo: ele sempre prevalece |
+| Mensagens pessoais por vendedor | Atribua a cada usuário um número próprio |
+| Manter a mesma linha em cada conversa | Não precisa fazer nada: acontece automaticamente |
+| Todo o resto | Defina um bom número de saída padrão |
+
+Para escolher o número manualmente em uma conversa, consulte [Escolher o número de envio e de destino de um SMS](/pt/conversaciones/numeros-sms-de-envio-y-destino).
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Comprei um número novo, mas meus SMS continuam saindo do antigo. Por quê?">
+    Pela regra de continuidade: quando uma conversa já está ligada a um número, a Chateea continua usando-o. Para mudar, escolha o novo número na mensagem ou na automação, ou atualize o número atribuído ao usuário.
+  </Accordion>
+  <Accordion title="Posso obrigar todos os SMS de um fluxo a sair de um número?">
+    Sim. Na ação **Enviar SMS**, escolha o número no menu suspenso **Número de origem**. Ele tem prioridade sobre o número do usuário e o da conversa.
+  </Accordion>
+  <Accordion title="O que acontece se o número atribuído a um usuário não puder enviar SMS?">
+    A Chateea usa automaticamente o número de saída padrão para que a mensagem saia mesmo assim.
+  </Accordion>
+  <Accordion title="Posso usar qualquer número como remetente?">
+    Não. Precisa ser um número da sua conta da Chateea.
+  </Accordion>
+  <Accordion title="Que número as mensagens automáticas usam?">
+    Se nenhum número for indicado e não se aplicarem o do usuário nem o da conversa, usa-se o número de saída padrão da sua conta.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Escolher o número De e Para" icon="phone" href="/pt/conversaciones/numeros-sms-de-envio-y-destino">
+    Escolha o remetente manualmente nas Conversas.
+  </Card>
+  <Card title="Atribuir números a usuários" icon="user" href="/telefonia/asignar-numeros-a-usuarios">
+    Dê a cada membro da equipe sua própria linha.
+  </Card>
+  <Card title="SMS automático por chamada perdida" icon="phone-slash" href="/telefonia/sms-automatico-por-llamada-perdida">
+    Como é escolhido o número da mensagem de resposta.
+  </Card>
+  <Card title="SMS no México a partir de outro número" icon="mobile-screen" href="/telefonia/sms-en-mexico-remitente-diferente">
+    Quando a operadora muda seu remetente.
+  </Card>
+</CardGroup>

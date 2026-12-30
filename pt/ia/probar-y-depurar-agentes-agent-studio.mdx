@@ -1,0 +1,115 @@
+---
+title: "Teste e depure agentes no Agent Studio"
+description: "Use o emulador de chat e a linha do tempo de execução para revisar cada passo do seu agente."
+icon: "bug"
+---
+
+Antes de colocar um agente do Agent Studio diante dos seus clientes, vale a pena ver exatamente o que ele faz em cada passo. Para isso, você tem duas ferramentas que trabalham juntas: o **emulador de chat**, onde simula conversas, e a **linha do tempo de execução**, que registra cada nó, ferramenta e decisão do agente com suas métricas. Assim, você deixa de ver a IA como uma caixa-preta e corrige problemas com dados reais.
+
+## Para que serve
+
+- **Transparência total:** acompanhe cada transição de nó e cada ferramenta na ordem exata em que são executadas.
+- **Detecte passos lentos:** identifique prompts, chamadas de API ou ferramentas que atrasam a resposta.
+- **Controle modelo e consumo:** veja o modelo, os tokens e a configuração de cada mensagem.
+- **Corrija na hora:** pule de um registro para o nó responsável na tela.
+- **Testes realistas:** a conversa aparece como o usuário final vai vê-la.
+
+## As ferramentas de teste
+
+### Linha do tempo de execução
+
+Aparece ao lado do emulador e é atualizada ao vivo enquanto o agente trabalha.
+
+- Cada cartão de evento mostra o nome do nó, o modelo, os tokens de entrada e saída e o tempo de execução.
+- Rótulos coloridos indicam a latência: vermelho para passos lentos e verde para passos rápidos.
+- Ao passar o cursor sobre um cartão, você vê os dados de entrada e saída em JSON.
+- Se o agente trabalha com tarefas de vários passos, cada tarefa aparece com um rótulo descritivo e o status (ativa ou concluída), para você saber em que parte do plano ele está.
+
+### Rótulos de transição
+
+Cada passo da linha do tempo tem um rótulo roxo com o nó para o qual a conversa passou. Ao clicar, a tela se centraliza nesse nó e o destaca, para você revisar ou mudar a lógica sem procurá-lo manualmente.
+
+### Painel de métricas
+
+Abaixo de cada mensagem, você verá:
+
+- Modelo e versão.
+- Tokens de entrada e saída.
+- Temperatura, máximo de tokens, top-p e penalidades de frequência e presença.
+- Custo estimado, se o faturamento estiver ativo.
+
+### Emulador de chat
+
+É uma janela de chat simulada, adaptada para celular e com avatar, que reproduz a experiência real. Tem um botão **Reiniciar** para apagar o contexto entre os testes e é exibida ao lado da linha do tempo.
+
+## Como testar e depurar um agente
+
+<Steps>
+  <Step title="Abra o ambiente de testes">
+    Vá em **IA → Agent Studio**, abra o agente e clique na aba **Testar**, no canto superior direito. O Agent Studio verifica se faltam campos obrigatórios.
+  </Step>
+  <Step title="Revise os avisos de campos faltantes">
+    Se faltar algo, aparece um aviso laranja no topo da tela com o nó e o campo exatos. Ele não bloqueia o teste, mas preencher o campo evita erros confusos durante a execução.
+  </Step>
+  <Step title="Inicie uma sessão de teste">
+    Clique em **Iniciar** para abrir o emulador. Envie uma mensagem de teste (ou execute o agente por API) e observe como cada transição, ferramenta e passo do modelo são registrados em tempo real.
+  </Step>
+  <Step title="Revise os registros">
+    Veja os nós que foram executados, a atividade das ferramentas, os tokens, os tempos e os rótulos de latência.
+  </Step>
+  <Step title="Analise as métricas">
+    Entre em cada registro para ver o modelo, os tokens, a temperatura e o custo estimado. Use isso para ajustar prompts ou ferramentas.
+  </Step>
+  <Step title="Vá ao nó de origem">
+    Clique no cartão do registro para destacar o nó na tela e corrigir a lógica, os prompts ou as variáveis.
+  </Step>
+  <Step title="Reinicie e teste de novo">
+    Use **Reiniciar** para apagar a conversa e os registros. Repita o teste para confirmar que a mudança resolveu o problema.
+  </Step>
+  <Step title="Publique com confiança">
+    Quando tudo funcionar como você espera, passe o agente para staging ou produção como sempre.
+  </Step>
+</Steps>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="A linha do tempo funciona com agentes de IA de voz?">
+    Sim. Ao abrir a aba **Testar** de um agente de voz, você verá o mesmo registro quando a ligação de teste terminar.
+  </Accordion>
+  <Accordion title="A linha do tempo consome mais tokens?">
+    Não. Ela só mostra dados que o modelo e as ferramentas já retornam.
+  </Accordion>
+  <Accordion title="Posso exportar os registros?">
+    Sim. Clique no ícone de download, no canto superior direito da linha do tempo, para salvar um arquivo JSON com toda a execução.
+  </Accordion>
+  <Accordion title="Por que não vejo o botão para ir ao nó?">
+    Ele só aparece quando o agente foi salvo pelo menos uma vez. Salve as alterações e teste de novo.
+  </Accordion>
+  <Accordion title="Reiniciar o emulador apaga a linha do tempo?">
+    Sim. A conversa e os registros são apagados para começar uma sessão limpa.
+  </Accordion>
+  <Accordion title="Preciso de algum plano específico?">
+    O emulador e a linha do tempo estão incluídos no mesmo plano que dá acesso ao Agent Studio.
+  </Accordion>
+  <Accordion title="Por que aparece o aviso de campos obrigatórios faltantes?">
+    Um ou mais nós têm campos obrigatórios vazios. Abra o nó indicado, preencha os campos e salve para o aviso desaparecer.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Agentes de fluxo no Agent Studio" icon="diagram-project" href="/pt/ia/agentes-de-flujo-agent-studio">
+    Conheça o construtor e seus nós.
+  </Card>
+  <Card title="Registros de agentes" icon="list" href="/ia/registros-de-agentes">
+    Revise o que seus agentes fizeram em conversas reais.
+  </Card>
+  <Card title="Nó roteador" icon="route" href="/pt/ia/nodo-enrutador-agent-studio">
+    Divida a conversa por intenção ou por regras.
+  </Card>
+  <Card title="Métricas dos registros" icon="chart-line" href="/pt/ia/metricas-registros-de-agentes">
+    Analise o desempenho dos seus agentes.
+  </Card>
+</CardGroup>

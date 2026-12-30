@@ -1,0 +1,195 @@
+---
+title: "Migrar do HubSpot para a Chateea"
+description: "Importe contatos, negócios, empresas e pipelines do HubSpot e reconstrua fluxos, campanhas, páginas e canais na Chateea."
+icon: "right-left"
+---
+
+Se você vem do HubSpot, pode trazer seus dados e processos para a Chateea sem começar do zero. O importador do HubSpot move diretamente contatos, negócios, empresas, campos, pipelines, notas e tarefas, e o restante (automações, campanhas, páginas, formulários, telefonia e caixa de entrada) é reconstruído com as ferramentas da Chateea. Este guia acompanha toda a migração, da preparação ao encerramento do HubSpot.
+
+<Note>
+  O importador do HubSpot pode não estar disponível em todas as contas. Se você não vir a opção **Importar dados** com o cartão do HubSpot, escreva para o suporte da Chateea em **soporte@mail.chateea.com**. Enquanto isso, você pode migrar com arquivos CSV.
+</Note>
+
+## O que é importado e o que é reconstruído
+
+| No HubSpot | Na Chateea | Como é migrado |
+| --- | --- | --- |
+| Contatos | Contatos | Importador do HubSpot ou CSV |
+| Negócios e pipelines | Oportunidades e pipelines, com suas etapas | Importador do HubSpot |
+| Empresas | Empresas | Importador do HubSpot ou CSV |
+| Propriedades | Campos personalizados | Importador do HubSpot |
+| Notas e tarefas | Notas e tarefas | Importador do HubSpot |
+| Workflows | Fluxos de trabalho | São reconstruídos |
+| E-mails e campanhas | Modelos e campanhas de e-mail | São reconstruídos |
+| Páginas de destino e formulários | Funis, sites e formulários | São reconstruídos |
+| Produtos e faturas | Produtos e faturas | São recriados |
+| Chamadas, SMS e caixa de entrada | Sistema telefônico e Conversas | São configurados |
+
+## 1. Prepare a migração
+
+<Steps>
+  <Step title="Revise sua conta do HubSpot">
+    Faça uma lista de tudo o que você usa: CRM, workflows, campanhas, chamadas, SMS e ferramentas de comércio. Documente seus workflows, pipelines e campanhas, e calcule quantos contatos, negócios e e-mails vai migrar.
+  </Step>
+  <Step title="Defina objetivos e prioridades">
+    Decida quais dados e funções são críticos e migre isso primeiro.
+  </Step>
+  <Step title="Limpe e faça backup">
+    Exclua duplicados no HubSpot e exporte um backup de contatos, empresas, negócios, tickets e outros registros importantes.
+  </Step>
+  <Step title="Prepare sua conta da Chateea">
+    - **Use uma conta limpa, se puder:** sem dados criados manualmente, os erros e duplicados são muito mais fáceis de revisar.
+    - **Ative Permitir duplicados** em contatos e oportunidades antes de importar. O bloqueio de duplicados causa muitos erros evitáveis; reative-o ao terminar.
+    - **Idioma:** recomenda-se deixar a conta em inglês enquanto durar a importação.
+  </Step>
+</Steps>
+
+## 2. Importe os dados do CRM
+
+<Steps>
+  <Step title="Abra a importação">
+    Em **Contatos** (ou **Empresas** ou **Oportunidades**), abra o menu **Importar** no canto superior direito e escolha **Importar dados**.
+  </Step>
+  <Step title="Conecte o HubSpot">
+    Clique em **Conectar HubSpot**, faça login e autorize o acesso.
+  </Step>
+  <Step title="Escolha o que trazer">
+    Marque **Contatos**, **Tarefas**, **Negócios** e **Empresas**. Se você escolher Negócios, Contatos é marcado automaticamente porque é obrigatório. O assistente adiciona apenas os dados relacionados necessários (propriedades, pipelines com suas etapas, notas e associações).
+  </Step>
+  <Step title="Confirme e inicie">
+    Revise a tabela com os registros encontrados, ajuste com o ícone de lápis quais propriedades incluir e clique em **Confirmar e iniciar a importação**.
+  </Step>
+  <Step title="Revise os resultados">
+    A importação roda em segundo plano e você pode fechar a janela. No **Histórico de importações**, abra os detalhes para ver totais, sucessos, erros e avisos. Filtre por **Erro** e baixe o CSV para corrigir no HubSpot e executar de novo.
+  </Step>
+</Steps>
+
+Você encontra o passo a passo completo, os limites e a solução de erros em [Importar dados do HubSpot](/pt/crm/importar-datos-desde-hubspot).
+
+<Warning>
+  **Duas causas comuns de erro em campos personalizados:**
+
+  1. **Conflito de chaves.** Os campos são relacionados pela chave interna. Se já existir na sua conta um campo com a mesma chave, esse campo falha. Renomeie-o ou exclua-o antes de importar.
+  2. **Nome e rótulo diferentes.** Se no HubSpot o nome interno e o rótulo visível de um campo não coincidirem, alinhe-os antes de importar.
+</Warning>
+
+### Limites que vale conhecer
+
+| Área | O que você precisa saber |
+| --- | --- |
+| Oportunidades | São associadas a até 10 contatos adicionais. Uma oportunidade sem contato não é importada |
+| Campos calculados | Chegam como texto de uma linha |
+| Arquivos em campos | Um arquivo salvo dentro de um campo pode fazer o registro falhar. Remova-o, importe e anexe-o novamente depois |
+| Contatos excluídos | Se você apagar um contato importado e executar o importador de novo, ele é importado outra vez |
+| Tarefas | As recorrentes não são aceitas |
+| Associações | Algumas podem não ser importadas. Valide as críticas ao terminar |
+
+### Se migrar com CSV
+
+Se preferir arquivos, exporte do HubSpot contatos e empresas (**Contacts → Contacts** e **CRM → Companies**) e negócios (**Sales → Deals**) em CSV. Depois, importe-os com [Importar contatos de CSV](/pt/contactos/importar-contactos-desde-csv), [Importar empresas com CSV](/pt/crm/importar-empresas-csv) e [Importar oportunidades de CSV](/pt/oportunidades/importar-oportunidades-desde-csv), após criar seus pipelines em **Oportunidades → Pipelines**.
+
+### Produtos e faturas
+
+Exporte seu catálogo do HubSpot e recrie os produtos em **Pagamentos → Produtos**. Para cobrar, use as faturas e os links de pagamento da Chateea. Veja [Importar produtos de CSV](/pagos/importar-productos-csv).
+
+## 3. Reconstrua seus workflows
+
+<Steps>
+  <Step title="Documente seus workflows do HubSpot">
+    Anote cada workflow ativo com seus gatilhos, ações e esperas, e avalie a complexidade.
+  </Step>
+  <Step title="Crie os gatilhos">
+    Vá para **Automação → Fluxos de trabalho** e configure gatilhos equivalentes, como envio de formulário ou alteração em um contato.
+  </Step>
+  <Step title="Recrie ações e esperas">
+    Adicione ações como enviar e-mail ou SMS, aplicar tags ou mover a etapa de uma oportunidade, com suas esperas e condições.
+  </Step>
+  <Step title="Teste antes de ativar">
+    Execute cada fluxo com um contato de teste e ajuste conforme o resultado.
+  </Step>
+</Steps>
+
+## 4. Reconstrua suas campanhas de marketing
+
+<Steps>
+  <Step title="E-mails">
+    Salve cópias em HTML dos seus modelos do HubSpot e recrie-os em **Marketing → E-mails → Modelos**. Teste a formatação antes de enviar à sua lista. Veja [Lance sua primeira campanha de e-mail](/pt/primeros-pasos/lanza-tu-primera-campana-de-correo).
+  </Step>
+  <Step title="Páginas de destino e formulários">
+    Baixe o HTML das suas páginas e reconstrua-as em **Sites → Funis** ou **Sites → Sites**. Recrie seus formulários em **Sites → Formulários** e conecte cada formulário e botão aos seus fluxos de trabalho.
+  </Step>
+  <Step title="Campanhas">
+    Vincule e-mails, páginas e formulários de cada campanha e configure o acompanhamento de que você precisa.
+  </Step>
+</Steps>
+
+## 5. Configure chamadas, SMS e caixa de entrada
+
+- **Chamadas e SMS:** configure seus números em **Configurações → Sistema telefônico** e crie em **Automação → Fluxos de trabalho** as automações de SMS e chamadas, para que toda a comunicação fique registrada no contato.
+- **Caixa de entrada:** em **Conversas**, conecte seus canais (e-mail, SMS, WhatsApp, Facebook Messenger) e verifique se as mensagens chegam à caixa de entrada certa.
+
+## 6. Verificação final e treinamento
+
+- **Valide os dados:** compare os registros entre o HubSpot e a Chateea, incluindo as associações críticas.
+- **Marque a origem:** aplique tags aos contatos importados para que seus relatórios de atribuição os diferenciem. Veja [Importe seus contatos](/pt/primeros-pasos/importa-tus-contactos).
+- **Reative o bloqueio de duplicados** em contatos e oportunidades.
+- **Valide fluxos e campanhas** e teste cada canal de comunicação.
+- **Treine sua equipe** no que muda em relação ao HubSpot.
+
+## 7. Encerre o HubSpot
+
+<Steps>
+  <Step title="Opere em paralelo">
+    Mantenha o HubSpot ativo durante a transição e reduza o uso aos poucos.
+  </Step>
+  <Step title="Faça um backup final">
+    Garanta que tudo esteja salvo antes de cancelar.
+  </Step>
+  <Step title="Cancele sua assinatura">
+    Siga o processo de cancelamento do HubSpot.
+  </Step>
+  <Step title="Revise o resultado">
+    Documente o que aprendeu e continue monitorando sua conta da Chateea.
+  </Step>
+</Steps>
+
+<Tip>
+  Se você precisar que o HubSpot e a Chateea compartilhem contatos durante a transição, pode usar a integração do HubSpot nos seus fluxos. Veja [HubSpot em fluxos de trabalho](/pt/automatizaciones/hubspot-en-flujos-de-trabajo).
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="A importação sobrescreve meus registros existentes?">
+    Não. Os registros importados são adicionados aos que você já tem. Por isso, recomenda-se uma conta limpa e **Permitir duplicados** ativado durante a importação.
+  </Accordion>
+  <Accordion title="Posso importar de novo ou continuar de onde parei?">
+    Sim. Inicie uma nova importação em **Importar dados**. Cada execução fica registrada separadamente, então você pode comparar tentativas e revisar o CSV de erros anterior.
+  </Accordion>
+  <Accordion title="Por que há menos registros encontrados do que no HubSpot?">
+    A contagem inclui apenas o que o importador consegue relacionar e trazer. Uma pequena diferença, principalmente em campos personalizados, é normal.
+  </Accordion>
+  <Accordion title="Meus workflows do HubSpot são migrados?">
+    Não. Os workflows são documentados e reconstruídos em **Automação → Fluxos de trabalho**.
+  </Accordion>
+  <Accordion title="Devo cancelar o HubSpot assim que a importação terminar?">
+    Não. Opere em paralelo por um tempo, confirme que tudo funciona, faça um backup final e só então cancele.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Importar dados do HubSpot" icon="cloud-arrow-down" href="/pt/crm/importar-datos-desde-hubspot">
+    O passo a passo do importador.
+  </Card>
+  <Card title="Importar contatos de CSV" icon="file-csv" href="/pt/contactos/importar-contactos-desde-csv">
+    Traga contatos de qualquer ferramenta.
+  </Card>
+  <Card title="Primeiros passos com fluxos de trabalho" icon="bolt" href="/pt/automatizaciones/primeros-pasos-con-flujos-de-trabajo">
+    Reconstrua suas automações.
+  </Card>
+  <Card title="Migrar do Salesforce" icon="right-left" href="/pt/guias/migrar-desde-salesforce">
+    Outro guia de migração de CRM.
+  </Card>
+</CardGroup>

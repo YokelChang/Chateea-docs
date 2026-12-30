@@ -1,0 +1,215 @@
+---
+title: "Canais e roteamento dos bots de IA conversacional"
+description: "Decida qual bot responde, em quais canais e para quais contatos, sem criar fluxos só para ativá-lo."
+icon: "route"
+---
+
+O gerenciamento de canais da IA conversacional permite decidir **qual bot responde, onde responde e quais contatos atende**. Cada bot é atribuído diretamente aos canais na aba **Implantar** (Deploy), sem precisar criar um fluxo de trabalho só para ativá-lo. Além disso, você pode rotear as mensagens por página, número, widget e tags do contato para montar configurações com vários bots.
+
+<Info>
+  A principal mudança: **o “bot principal” não existe mais**. Cada bot responde de forma independente, conforme os canais e as condições que você atribuir a ele.
+</Info>
+
+## Para que serve
+
+- **Implantação mais simples:** você atribui o bot aos canais na aba Implantar.
+- **Roteamento preciso:** combine canal, destino conectado e tags do contato.
+- **Melhor segmentação:** envie clientes premium, leads novos ou solicitações de suporte para bots diferentes.
+- **Vários bots sem confusão:** um bot para vendas, outro para suporte, outro por filial, página ou widget.
+- **Menos conflitos:** a Chateea impede que dois bots tenham exatamente a mesma configuração.
+- **Migração automática:** os canais do antigo bot principal passam para a nova experiência.
+
+## Canais compatíveis
+
+- SMS
+- E-mail
+- Facebook
+- Instagram
+- WhatsApp
+- Chat ao vivo
+- Widget de chat
+
+As opções de cada canal dependem do tipo de conexão: em um, você escolhe um número de telefone; em outro, uma página ou um widget.
+
+## Antes e agora
+
+|  | Experiência anterior | Nova experiência |
+| --- | --- | --- |
+| **Quem respondia sozinho** | Só o bot principal, nos canais dele | Qualquer bot, conforme os canais atribuídos |
+| **Bots não principais** | Precisavam de um fluxo para responder | Respondem direto pela atribuição de canal |
+| **Onde os canais são atribuídos** | Na lista de agentes | Na aba **Implantar** de cada bot |
+| **Bot no widget de chat** | Era escolhido no construtor do widget | É atribuído pelo bot, em Implantar |
+
+A **Lista de agentes** agora mostra o nome do bot, o status, a última atualização e as ações disponíveis. Os canais não são mais gerenciados nessa lista.
+
+## Como se decide qual bot responde
+
+Quando chega uma mensagem, a Chateea verifica primeiro se o contato tem um bot **atribuído diretamente**. Se não tiver, ela procura o bot cuja regra de implantação corresponde à mensagem. Uma regra pode combinar:
+
+- O canal de mensagens.
+- O destino conectado (página, número, conta ou widget).
+- Tags que o contato **tem**.
+- Tags que o contato **não tem**.
+
+### A atribuição direta tem prioridade
+
+Um bot atribuído diretamente a um contato o atende mesmo que outro bot corresponda por canal e tags. A atribuição direta acontece quando:
+
+- Você atribui um bot ao contato manualmente.
+- Um fluxo usa a ação **Atualizar bot de IA conversacional e status**.
+- Outro bot faz uma **transferência de bot**.
+
+O contato continua com esse bot em todos os canais compatíveis até que a atribuição ou o status do bot mude.
+
+<Warning>
+  Se você quer que um bot seja ativado **somente** por fluxo de trabalho, não atribua nenhum canal a ele em Implantar. Se atribuir canais, ele também vai responder pelo roteamento de canal.
+</Warning>
+
+### Roteamento por tags
+
+Na janela de edição do canal, você tem dois controles:
+
+- **Tem tags:** o contato precisa atender à condição.
+- **Não tem tags:** o contato não pode atendê-la.
+
+E duas formas de combiná-las:
+
+- **E (AND):** o contato precisa atender a todas as condições.
+- **OU (OR):** basta atender a uma.
+
+### Sem configurações duplicadas
+
+Dois bots não podem compartilhar exatamente a mesma combinação de canal, destino, condições de “tem tags” e de “não tem tags”. Se a Chateea não deixar você salvar, mude o destino ou as tags para que a regra seja diferente.
+
+<Tip>
+  Evite regras que possam corresponder ao mesmo contato em dois bots. Se isso acontecer, vence a regra mais específica, mas é melhor que cada grupo de contatos tenha apenas um bot possível.
+</Tip>
+
+## Ativar o gerenciamento de canais
+
+Se a sua conta ainda mostra o esquema de bot principal, ative-o pelo Labs:
+
+<Steps>
+  <Step title="Abra o Labs">
+    Vá em **Configurações → Labs** e encontre **Gerenciamento de canais da IA conversacional**.
+  </Step>
+  <Step title="Ative">
+    Ligue o recurso e aguarde cerca de cinco minutos enquanto a configuração atual é migrada.
+  </Step>
+  <Step title="Revise seus bots">
+    Vá em **IA → IA conversacional → Lista de agentes** e revise a aba **Implantar** de cada bot.
+  </Step>
+</Steps>
+
+Se você não vir mais a opção no Labs, o recurso já está ativo por padrão na sua conta.
+
+### O que acontece na migração
+
+| Situação | Resultado |
+| --- | --- |
+| **Antigo bot principal** | Recebe os canais que já atendia, para continuar respondendo do mesmo jeito. |
+| **Outros bots** | Ficam sem canais atribuídos. Configure-os em Implantar se quiser que respondam por canal. |
+| **Conta com um único bot** | O modo de funcionamento e os canais são mantidos. |
+
+Depois da migração, abra o antigo bot principal, confirme que ele tem os canais esperados e distribua canais ou grupos de clientes entre os outros bots.
+
+## Configurar a implantação de um bot
+
+<Steps>
+  <Step title="Abra o bot">
+    Vá em **IA → IA conversacional → Lista de agentes** e selecione o bot.
+  </Step>
+  <Step title="Entre em Implantar">
+    Clique na aba **Implantar**.
+  </Step>
+  <Step title="Ative o canal">
+    Ligue o canal de que você precisa. O cartão mostra um resumo como “Todos os números”, “Todas as páginas” ou “Todos os widgets”.
+  </Step>
+  <Step title="Ajuste o destino">
+    Clique no ícone de edição do canal, ative **Atribuir canal** e escolha a página, o número, a conta ou o widget.
+  </Step>
+  <Step title="Adicione condições de tag">
+    Defina **Tem tags** e **Não tem tags** e escolha **E** ou **OU**, conforme o caso.
+  </Step>
+  <Step title="Salve">
+    Clique em **Atualizar** e depois em **Salvar**. Repita com os outros canais.
+  </Step>
+</Steps>
+
+## Conectar um bot ao widget de chat do seu site
+
+O widget controla a aparência do chat no seu site; o bot é atribuído pelo próprio bot.
+
+<Steps>
+  <Step title="Prepare o widget">
+    Vá em **Sites → Widgets de chat**, crie ou abra um widget, configure e salve.
+  </Step>
+  <Step title="Atribua o bot">
+    Em **IA → IA conversacional**, abra o bot, entre em **Implantar** e ative **Widget de chat**.
+  </Step>
+  <Step title="Escolha o widget">
+    Clique no ícone de edição, ative **Atribuir canal**, selecione o widget e adicione condições de tag se necessário.
+  </Step>
+  <Step title="Salve e teste">
+    Clique em **Atualizar**, salve o bot e teste o widget no seu site.
+  </Step>
+</Steps>
+
+## Exemplo: clientes regulares e premium no mesmo widget
+
+Dois bots podem compartilhar um widget se as condições de tag forem diferentes.
+
+| Bot | Canal | Destino | Tem tags |
+| --- | --- | --- | --- |
+| Bot de clientes regulares | Widget de chat | Widget 1 | `cliente-regular` |
+| Bot de clientes premium | Widget de chat | Widget 1 | `cliente-premium` |
+
+Para cada bot: abra **Implantar**, ative **Widget de chat**, entre na edição, ative **Atribuir canal**, escolha **Widget 1**, selecione a tag em **Tem tags**, clique em **Atualizar** e salve.
+
+### Verifique qual bot respondeu
+
+1. Abra um contato com a tag `cliente-regular` e envie uma mensagem pelo widget.
+2. No painel **Bot de IA conversacional** do contato, confirme que o bot de clientes regulares está atribuído.
+3. Abra as informações da resposta de IA e confirme o nome do bot e o modo de resposta.
+4. Repita com um contato que tenha `cliente-premium`.
+
+## Transferências entre bots
+
+Quando um bot transfere a conversa para outro:
+
+- A transferência vale **apenas para aquele contato**.
+- O bot de destino fica atribuído diretamente, então tem prioridade sobre as regras de implantação.
+- O bot de destino **não precisa** ter esse canal atribuído.
+
+<Card title="Transferência de ação do bot" icon="arrow-right-arrow-left" href="/ia/transferir-accion-bot">
+  Como passar uma conversa de um bot para outro.
+</Card>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Não vejo mais a aba Agente no meu widget de chat. Como escolho o bot?">
+    Os bots não são mais escolhidos no construtor do widget. Crie o widget em **Sites → Widgets de chat** e depois atribua o bot em **IA → IA conversacional → Implantar**.
+  </Accordion>
+  <Accordion title="Ainda preciso de um fluxo para um segundo bot responder?">
+    Não. Atribua o bot aos canais em Implantar. Os fluxos continuam úteis para atribuir um bot a um contato específico.
+  </Accordion>
+  <Accordion title="Dois bots podem usar o mesmo canal ou o mesmo widget?">
+    Sim, desde que usem destinos ou condições de tag diferentes.
+  </Accordion>
+  <Accordion title="O que acontece se eu atribuir um bot diretamente a um contato?">
+    Esse bot tem prioridade sobre o roteamento normal por canal e tags.
+  </Accordion>
+  <Accordion title="Por que não consigo salvar a configuração de um canal?">
+    Provavelmente outro bot já usa a mesma combinação de canal, destino e tags. Mude algum ajuste para que a regra seja diferente.
+  </Accordion>
+  <Accordion title="O que acontece se nenhum bot corresponder às tags do contato?">
+    Nenhum bot responde por essa regra. Revise suas atribuições gerais e defina qual bot ou pessoa atende esses contatos.
+  </Accordion>
+  <Accordion title="Se eu desativar um canal, o bot para de responder ali?">
+    Ele para de responder pelo roteamento de canal. Se o contato tiver esse bot atribuído diretamente, a atribuição direta pode continuar valendo.
+  </Accordion>
+  <Accordion title="Como confirmo qual bot gerou uma resposta?">
+    Abra as informações da resposta de IA na conversa e confira o nome do bot.
+  </Accordion>
+</AccordionGroup>

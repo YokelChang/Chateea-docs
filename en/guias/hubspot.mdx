@@ -1,0 +1,195 @@
+---
+title: "Migrate from HubSpot to Chateea"
+description: "Import contacts, deals, companies, and pipelines from HubSpot and rebuild workflows, campaigns, pages, and channels in Chateea."
+icon: "right-left"
+---
+
+If you’re coming from HubSpot, you can bring your data and processes to Chateea without starting from scratch. The HubSpot importer moves contacts, deals, companies, fields, pipelines, notes, and tasks directly, and the rest (automations, campaigns, pages, forms, telephony, and inbox) is rebuilt with Chateea’s tools. This guide takes you through the whole migration, from preparation to shutting down HubSpot.
+
+<Note>
+  The HubSpot importer may not be available on all accounts. If you don’t see the **Import data** option with the HubSpot card, contact Chateea support at **soporte@mail.chateea.com**. In the meantime, you can migrate with CSV files.
+</Note>
+
+## What gets imported and what gets rebuilt
+
+| In HubSpot | In Chateea | How it’s migrated |
+| --- | --- | --- |
+| Contacts | Contacts | HubSpot importer or CSV |
+| Deals and pipelines | Opportunities and pipelines, with their stages | HubSpot importer |
+| Companies | Companies | HubSpot importer or CSV |
+| Properties | Custom fields | HubSpot importer |
+| Notes and tasks | Notes and tasks | HubSpot importer |
+| Workflows | Workflows | Rebuilt |
+| Emails and campaigns | Email templates and campaigns | Rebuilt |
+| Landing pages and forms | Funnels, websites, and forms | Rebuilt |
+| Products and invoices | Products and invoices | Re-created |
+| Calls, SMS, and inbox | Phone system and Conversations | Set up |
+
+## 1. Prepare the migration
+
+<Steps>
+  <Step title="Review your HubSpot account">
+    List everything you use: CRM, workflows, campaigns, calls, SMS, and commerce tools. Document your workflows, pipelines, and campaigns, and estimate how many contacts, deals, and emails you’ll migrate.
+  </Step>
+  <Step title="Set goals and priorities">
+    Decide which data and features are critical and migrate those first.
+  </Step>
+  <Step title="Clean up and back up">
+    Remove duplicates in HubSpot and export a backup of contacts, companies, deals, tickets, and other important records.
+  </Step>
+  <Step title="Prepare your Chateea account">
+    - **Use a clean account if you can:** without manually created data, errors and duplicates are much easier to review.
+    - **Turn on Allow duplicates** for contacts and opportunities before importing. Duplicate blocking causes many avoidable errors; turn it back on when you’re done.
+    - **Language:** we recommend keeping the account in English while the import runs.
+  </Step>
+</Steps>
+
+## 2. Import your CRM data
+
+<Steps>
+  <Step title="Open the import">
+    From **Contacts** (or **Companies** or **Opportunities**), open the **Import** menu at the top right and choose **Import data**.
+  </Step>
+  <Step title="Connect HubSpot">
+    Click **Connect HubSpot**, sign in, and authorize access.
+  </Step>
+  <Step title="Choose what to bring over">
+    Check **Contacts**, **Tasks**, **Deals**, and **Companies**. If you choose Deals, Contacts is checked automatically because it’s required. The assistant adds only the related data needed (properties, pipelines with their stages, notes, and associations).
+  </Step>
+  <Step title="Confirm and start">
+    Review the table of records found, use the pencil icon to adjust which properties to include, and click **Confirm and start import**.
+  </Step>
+  <Step title="Review the results">
+    The import runs in the background and you can close the window. In **Import history**, open the details to see totals, successes, errors, and warnings. Filter by **Error** and download the CSV to fix things in HubSpot and run it again.
+  </Step>
+</Steps>
+
+You’ll find the full walkthrough, limits, and error troubleshooting in [Import data from HubSpot](/en/crm/importar-datos-desde-hubspot).
+
+<Warning>
+  **Two common causes of errors in custom fields:**
+
+  1. **Key conflicts.** Fields are matched by their internal key. If your account already has a field with the same key, that field fails. Rename or delete it before importing.
+  2. **Different name and label.** If a field’s internal name and visible label don’t match in HubSpot, align them before importing.
+</Warning>
+
+### Limits worth knowing
+
+| Area | What you should know |
+| --- | --- |
+| Opportunities | Associated with up to 10 additional contacts. An opportunity without a contact isn’t imported |
+| Calculated fields | Arrive as single-line text |
+| Files in fields | A file stored inside a field can make the record fail. Remove it, import, and attach it again afterward |
+| Deleted contacts | If you delete an imported contact and run the importer again, it’s imported again |
+| Tasks | Recurring tasks aren’t supported |
+| Associations | Some may not import. Check the critical ones when you’re done |
+
+### If you migrate with CSV
+
+If you prefer files, export contacts and companies (**Contacts → Contacts** and **CRM → Companies**) and deals (**Sales → Deals**) from HubSpot as CSV. Then import them with [Import contacts from CSV](/en/contactos/importar-contactos-desde-csv), [Import companies with CSV](/en/crm/importar-empresas-csv), and [Import opportunities from CSV](/en/oportunidades/importar-oportunidades-desde-csv), after creating your pipelines under **Opportunities → Pipelines**.
+
+### Products and invoices
+
+Export your catalog from HubSpot and re-create the products under **Payments → Products**. To collect payments, use Chateea invoices and payment links. See [Import products from CSV](/pagos/importar-productos-csv).
+
+## 3. Rebuild your workflows
+
+<Steps>
+  <Step title="Document your HubSpot workflows">
+    Note each active workflow with its triggers, actions, and delays, and assess its complexity.
+  </Step>
+  <Step title="Create the triggers">
+    Go to **Automation → Workflows** and set up equivalent triggers, such as form submission or contact change.
+  </Step>
+  <Step title="Re-create actions and waits">
+    Add actions such as sending email or SMS, applying tags, or moving an opportunity’s stage, with their waits and conditions.
+  </Step>
+  <Step title="Test before turning on">
+    Run each workflow with a test contact and adjust based on the result.
+  </Step>
+</Steps>
+
+## 4. Rebuild your marketing campaigns
+
+<Steps>
+  <Step title="Emails">
+    Save HTML copies of your HubSpot templates and re-create them under **Marketing → Emails → Templates**. Test the formatting before you send to your list. See [Launch your first email campaign](/en/primeros-pasos/lanza-tu-primera-campana-de-correo).
+  </Step>
+  <Step title="Landing pages and forms">
+    Download your pages’ HTML and rebuild them under **Sites → Funnels** or **Sites → Websites**. Re-create your forms under **Sites → Forms** and connect each form and button to your workflows.
+  </Step>
+  <Step title="Campaigns">
+    Link each campaign’s emails, pages, and forms and set up the tracking you need.
+  </Step>
+</Steps>
+
+## 5. Set up calls, SMS, and inbox
+
+- **Calls and SMS:** set up your numbers under **Settings → Phone System** and create SMS and call automations under **Automation → Workflows**, so all communication is logged on the contact.
+- **Inbox:** in **Conversations**, connect your channels (email, SMS, WhatsApp, Facebook Messenger) and check that messages arrive in the right inbox.
+
+## 6. Final check and training
+
+- **Validate the data:** compare records between HubSpot and Chateea, including critical associations.
+- **Mark the source:** tag imported contacts so your attribution reports can tell them apart. See [Import your contacts](/en/primeros-pasos/importa-tus-contactos).
+- **Turn duplicate blocking back on** for contacts and opportunities.
+- **Validate workflows and campaigns** and test every communication channel.
+- **Train your team** on what’s different from HubSpot.
+
+## 7. Shut down HubSpot
+
+<Steps>
+  <Step title="Run in parallel">
+    Keep HubSpot active during the transition and phase out its use gradually.
+  </Step>
+  <Step title="Make a final backup">
+    Make sure you have everything saved before canceling.
+  </Step>
+  <Step title="Cancel your subscription">
+    Follow HubSpot’s cancellation process.
+  </Step>
+  <Step title="Review the outcome">
+    Document what you learned and keep monitoring your Chateea account.
+  </Step>
+</Steps>
+
+<Tip>
+  If you need HubSpot and Chateea to share contacts during the transition, you can use the HubSpot integration in your workflows. See [HubSpot in workflows](/en/automatizaciones/hubspot-en-flujos-de-trabajo).
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does the import overwrite my existing records?">
+    No. Imported records are added alongside the ones you have. That’s why we recommend a clean account and having **Allow duplicates** turned on during the import.
+  </Accordion>
+  <Accordion title="Can I import again or continue where I left off?">
+    Yes. Start a new import from **Import data**. Each run is logged separately, so you can compare attempts and review the previous error CSV.
+  </Accordion>
+  <Accordion title="Why are there fewer records found than in HubSpot?">
+    The count only includes what the importer can match and bring over. A small difference, especially in custom fields, is normal.
+  </Accordion>
+  <Accordion title="Are my HubSpot workflows migrated?">
+    No. Workflows are documented and rebuilt under **Automation → Workflows**.
+  </Accordion>
+  <Accordion title="Should I cancel HubSpot as soon as the import finishes?">
+    No. Run both in parallel for a while, confirm everything works, make a final backup, and then cancel.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Import data from HubSpot" icon="cloud-arrow-down" href="/en/crm/importar-datos-desde-hubspot">
+    The importer, step by step.
+  </Card>
+  <Card title="Import contacts from CSV" icon="file-csv" href="/en/contactos/importar-contactos-desde-csv">
+    Bring contacts from any tool.
+  </Card>
+  <Card title="Getting started with workflows" icon="bolt" href="/en/automatizaciones/primeros-pasos-con-flujos-de-trabajo">
+    Rebuild your automations.
+  </Card>
+  <Card title="Migrate from Salesforce" icon="right-left" href="/en/guias/migrar-desde-salesforce">
+    Another CRM migration guide.
+  </Card>
+</CardGroup>

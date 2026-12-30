@@ -1,0 +1,183 @@
+---
+title: "Migrate from Wix to Chateea"
+description: "Move contacts, products, forms, site, domain, automations, and social posts from Wix to Chateea."
+icon: "right-left"
+---
+
+If your site and business are on Wix, you can move them to Chateea and bring your website, store, contacts, forms, automations, and social media together in one place. Wix doesn’t let you export the full site or its automations, so part of the migration is exporting data and part is rebuilding. This guide tells you what to do in each case.
+
+<Info>
+  Review these seven components in your migration: contacts, pipelines, products, forms, sites and pages, social media posts, and AI tools or custom integrations.
+</Info>
+
+## What gets exported and what gets rebuilt
+
+| Component | Can Wix export it? | In Chateea |
+| --- | --- | --- |
+| Contacts | Yes, as CSV | Contact import |
+| Workflows (boards) | No | Pipelines and opportunities |
+| Wix Stores products | Yes, as CSV (up to 5,000 physical products) | **Payments → Products** |
+| Form submissions | Yes, as CSV | Rebuilt forms |
+| Website and pages | No | Funnels and websites |
+| Automations | No | Workflows |
+| Social posts | No | Social planner |
+
+## 1. Migrate your contacts
+
+Wix automatically adds to its contact list anyone who submits a form, subscribes, buys, or interacts with your site.
+
+<Steps>
+  <Step title="Export your Wix contacts">
+    In the Wix **Contacts** panel, click the **More actions** icon and choose **Export contacts**. Choose **By label** to export a group or **All contacts**, and save the CSV.
+  </Step>
+  <Step title="Prepare the file">
+    - Put all dates in `YYYY-MM-DD` format.
+    - Save the file with UTF-8 encoding to keep accents and special characters.
+    - Remove line breaks, emojis, and unnecessary characters.
+    - In **Settings → Custom fields**, create the fields you need to store data that doesn’t have a standard field.
+  </Step>
+  <Step title="Import into Chateea">
+    Go to **Contacts → Import contacts**, upload the file, and map each column to its field (for example, "First Name" to **First name**). Apply a source tag, such as `imported-wix`, and click **Import**.
+  </Step>
+</Steps>
+
+<Tip>
+  All required fields must be mapped. If a CSV column has no equivalent field, create the custom field first. See [Import contacts from a CSV file](/en/contactos/importar-contactos-desde-csv).
+</Tip>
+
+## 2. Recreate your pipelines (Wix Workflows)
+
+A Wix Workflow is a board with columns that you move contact cards through. It can’t be exported, so you recreate it as a pipeline.
+
+| In Wix | In Chateea |
+| --- | --- |
+| Workflow | Pipeline |
+| Column | Pipeline stage |
+| Card | Opportunity |
+
+<Steps>
+  <Step title="Review your Workflows in Wix">
+    In your Wix site dashboard, open **Workflows** and write down each board with its columns.
+  </Step>
+  <Step title="Create the pipelines in Chateea">
+    Go to **Opportunities → Pipelines**, click **Add pipeline**, and create the same stages. See [Create a pipeline](/en/oportunidades/crear-un-pipeline).
+  </Step>
+</Steps>
+
+## 3. Migrate your products (Wix Stores)
+
+<Steps>
+  <Step title="Export the products">
+    In Wix Stores, go to **Products**, open **More actions**, and choose **Export**. You can export everything (top checkbox), a filtered category or selection, or only the products you check. Save the CSV.
+  </Step>
+  <Step title="Download the images">
+    In the Wix media manager, hold down the **Command** or **Control** key, select the files, and click **Download**.
+  </Step>
+  <Step title="Adapt the CSV">
+    Adjust the headers and column order to Chateea’s product import format. See [Import products from CSV](/pagos/importar-productos-csv).
+  </Step>
+  <Step title="Connect your payment gateway">
+    In **Payments → Integrations**, connect your gateway (for example, Stripe) and set up prices, taxes, and shipping as you had them in Wix.
+  </Step>
+  <Step title="Import the products">
+    In **Payments → Products**, use CSV import (or create the products manually) and upload each one’s images again.
+  </Step>
+</Steps>
+
+## 4. Migrate forms and submissions
+
+<Steps>
+  <Step title="Export the submissions">
+    In Wix, go to **Forms & Submissions**, open **More actions**, and choose **Export** to save the submissions as CSV.
+  </Step>
+  <Step title="Recreate the forms">
+    In Chateea, go to **Sites → Forms**, create a new form, and add the same fields. See [Create a contact form](/sitios/crear-formulario-de-contacto).
+  </Step>
+  <Step title="Set up the actions">
+    Set up notifications, conditional logic, and workflows to replicate what Wix did when it received a submission (for example, notifying you by email).
+  </Step>
+</Steps>
+
+## 5. Rebuild your site and connect your domain
+
+Wix sites only run on Wix servers and can’t be exported. You’ll need to copy the text, images, and files to rebuild the pages.
+
+<Steps>
+  <Step title="Gather the content">
+    Download images, videos, and documents from the Wix media manager. If you used custom code, copy the HTML, CSS, and scripts.
+  </Step>
+  <Step title="Rebuild the pages">
+    Go to **Sites → Websites** or **Sites → Funnels**, recreate each page with the drag-and-drop editor, paste the content, upload the media, and add your forms. If you had custom code, add it in the corresponding section.
+  </Step>
+  <Step title="Unlink the domain in Wix">
+    In Wix, open the **Domains** page, click the **Show more** icon next to the domain, and choose **Unassign from this site**.
+  </Step>
+  <Step title="Connect the domain to Chateea">
+    Go to **Settings → Domains → Add domain** and enter your domain. Chateea will show you the DNS records you need.
+  </Step>
+  <Step title="Add the DNS records in Wix">
+    If your domain is still managed in Wix, go to **Domains**, click **Domain Actions → Manage DNS Records**, find the record type (for example, CNAME or TXT), and click **+ Add Record**. See [Connect a root domain or subdomain](/sitios/conectar-dominio-raiz-o-subdominio).
+  </Step>
+</Steps>
+
+## 6. Recreate your automations
+
+Wix doesn’t let you export automations, so you document and rebuild them.
+
+<Steps>
+  <Step title="Review your automations in Wix">
+    In your site dashboard, go to **Automations** and, under **Your automations**, filter the active ones in both tabs: **Created by you** (the ones you created yourself or from an app) and **Installed for you** (the ones created when you installed Wix apps).
+  </Step>
+  <Step title="Rebuild them in Chateea">
+    Go to **Automation → Workflows** and set up equivalent triggers and actions: email sequences, reminders, task assignment. See [Getting started with workflows](/en/automatizaciones/primeros-pasos-con-flujos-de-trabajo).
+  </Step>
+</Steps>
+
+## 7. Recreate your social media posts
+
+Wix doesn’t export social posts. Connect your accounts to the Social planner and recreate the posts.
+
+<Steps>
+  <Step title="Save your Wix posts">
+    In the Wix social media marketing panel, open **Your Posts** and save each one’s text, images, links, and scheduled date and time.
+  </Step>
+  <Step title="Recreate them in Chateea">
+    Go to **Marketing → Social planner**, connect your accounts, and create the posts. Schedule them or publish them right away according to your calendar. See [Set up the Social planner](/en/primeros-pasos/configura-el-planificador-social).
+  </Step>
+</Steps>
+
+## 8. AI content and other data
+
+- **AI-generated content:** identify the text, images, and SEO tags you created with Wix AI. Copy them or generate them again with Chateea’s AI tools.
+- **Other data:** export or manually copy anything the sections above don’t cover, such as blog posts or analytics data, and load it into the matching section of Chateea.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I import my Wix site automatically?">
+    No. Wix doesn’t let you export the site structure. You have to rebuild the pages in Chateea with the content and media you downloaded.
+  </Accordion>
+  <Accordion title="Will my site be offline during the domain switch?">
+    To reduce downtime, finish and test your Chateea site before unlinking the domain in Wix, and make the DNS change at a low-traffic time.
+  </Accordion>
+  <Accordion title="How many products can I export from Wix Stores?">
+    Wix lets you export up to 5,000 physical products in one CSV. Images are downloaded separately from the media manager.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Import products from CSV" icon="box" href="/pagos/importar-productos-csv">
+    Upload your catalog in bulk.
+  </Card>
+  <Card title="Connect a domain" icon="globe" href="/sitios/conectar-dominio-raiz-o-subdominio">
+    Point your domain to Chateea.
+  </Card>
+  <Card title="Create an online store" icon="store" href="/tienda/crear-tienda-en-linea">
+    Set up your store in Chateea.
+  </Card>
+  <Card title="Migrate from Squarespace" icon="right-left" href="/en/guias/migrar-desde-squarespace">
+    Another guide to migrating a website.
+  </Card>
+</CardGroup>

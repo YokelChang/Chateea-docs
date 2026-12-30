@@ -1,0 +1,135 @@
+---
+title: "Router node in Agent Studio"
+description: "Direct your agent's conversation by intent with AI, by rules, or with no condition."
+icon: "route"
+---
+
+The router node decides where the conversation goes within an Agent Studio agent. Based on what the user says, the data you've already captured, or a fixed rule, the router sends the flow to the right next node. It's what lets you build agents that don't follow a single path but adapt to each person.
+
+## Routing types
+
+| Type | How it decides | Use it when |
+| --- | --- | --- |
+| **AI router** | Analyzes the user's latest message and compares it with the intents you defined. | People can say the same thing in different words, or you want to split by interest, sentiment, or intent. |
+| **Conditional router** | Evaluates a saved variable with a rule (variable, operator, and value). | You already have captured data, such as “Yes” or “No”, and need an explicit rule. |
+| **No condition** | Evaluates nothing: it always moves to the next connected node. | The next step must always run, like a bridge between stages. |
+
+You can also use the router inside a **sequential node**, so a mostly linear process can make a decision before continuing.
+
+## What it's for
+
+- **Smarter branches:** route each person by what they mean, not by exact keywords.
+- **More control:** use variables and rules to take the contact to the right step.
+- **Tidier canvases:** connect nodes with intention instead of forcing everything down one path.
+- **Flexibility:** combine AI routing, rule-based routing, and no condition in the same agent.
+- **Better experience:** your contacts reach the result they want sooner, with fewer unnecessary steps.
+
+## AI router
+
+You define intents with clear names and AI classifies the user's message on the spot, using those names and the conversation context. You don't need to train it.
+
+For example, for an agent that advises on silver investments:
+
+- **The user wants to invest in silver**
+- **The user doesn't want to invest in silver**
+
+Each intent is a branch connected to a different node.
+
+## Conditional router
+
+Each condition has three parts: **variable**, **operator**, and **value**. For example:
+
+```text
+Variable: {{runtime.userChoice_eyro}}
+Operator: equals (EQ)
+Value: Yes
+```
+
+If the condition is met, the flow goes down that branch; another condition can send the user to a different outcome. In each branch you can combine several rules and decide whether **all** (AND) or **any** (OR) must be met.
+
+## How to configure the router
+
+<Steps>
+  <Step title="Open the agent">
+    Go to **AI → Agent Studio** and open the agent where you want to add the decision.
+  </Step>
+  <Step title="Make sure you have a trigger and an AI agent">
+    The agent needs a trigger (for example, **Chat message** or **Form submitted**) and a configured **AI Agent** node.
+  </Step>
+  <Step title="Add the router">
+    From the **Flow control** panel on the left, drag the **Router** node onto the canvas. The **Edit router** panel opens on the right.
+  </Step>
+  <Step title="Choose the type">
+    Under **Router type**, choose **AI router** or **Conditional router**.
+  </Step>
+  <Step title="Configure the branches">
+    - **AI router:** add the intents that define each path.
+    - **Conditional router:** write a clear **Label** for the branch (it will show over the connection), choose the **Condition type** (AND or OR), and set the **Variable**, **Operator**, and **Value**.
+    - **No condition:** turn on the toggle so the route always continues to the next node.
+  </Step>
+  <Step title="Connect each output">
+    Link each branch to its destination node on the canvas and save the router settings.
+  </Step>
+  <Step title="Test and publish">
+    Test the conversation to confirm each route leads to the right step. Then save, publish, and deploy the agent.
+  </Step>
+</Steps>
+
+## Full flow example
+
+1. The agent asks whether the user wants to know the price of silver and uses **Web search** to give the current figure.
+2. Then it asks whether they want to invest.
+3. An **AI router** evaluates the reply: if they want to invest, it continues to the next node; if not, it goes to a thank-you node.
+4. The next node captures the user's email.
+5. A **no condition** route always leads to a confirmation step.
+6. A **single choice** node asks whether they want to continue.
+7. A **conditional router** checks the saved reply: if it's **Yes**, it follows the advance path; if it's **No**, it goes to another outcome.
+
+## Best practices
+
+- Use the AI router when replies vary in wording but share the same intent.
+- Use the conditional router when the decision depends on saved data.
+- Use no condition when the flow must always continue.
+- Give intents and labels clear names; they make it easy to understand why someone reached a branch.
+- Connect a default branch for cases that don't fit any intent or condition.
+- Test every path before publishing.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What's the difference between the AI router and the conditional router?">
+    The AI router interprets the intent of the message in natural language. The conditional router checks a saved value with a variable, operator, and value rule.
+  </Accordion>
+  <Accordion title="Do I need a variable for the AI router?">
+    No. It uses the user's reply and the intents you defined. The conditional router, however, does need a value that's already been captured.
+  </Accordion>
+  <Accordion title="What happens if no intent or condition matches?">
+    The flow follows the **Default** branch. If none is connected, the conversation ends and an error is logged. That's why it's best to always connect a default branch.
+  </Accordion>
+  <Accordion title="Does the router use AI credits?">
+    Only the AI router counts as model usage. The conditional and no condition modes are free.
+  </Accordion>
+  <Accordion title="Can I mix AI and conditions in the same node?">
+    Each router works in a single mode, but you can chain several routers one after another.
+  </Accordion>
+  <Accordion title="A route isn't going to the expected node. How do I check it?">
+    Open the execution log and go to the routing tab. There you'll see the detected intent, the reasoning, and the confidence level, or the evaluated condition. Also check that the connections go to the right node.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Flow agents in Agent Studio" icon="diagram-project" href="/en/ia/agentes-de-flujo-agent-studio">
+    Get to know the builder and its nodes.
+  </Card>
+  <Card title="Variables and custom values" icon="code" href="/ia/variables-y-valores-personalizados-agent-studio">
+    Save and reuse data in your agent.
+  </Card>
+  <Card title="Triggers for flow agents" icon="bolt" href="/en/ia/disparadores-agentes-de-flujo">
+    Start your agent with forms, tags, or chats.
+  </Card>
+  <Card title="Test and debug agents" icon="bug" href="/en/ia/probar-y-depurar-agentes-agent-studio">
+    Review every step before going live.
+  </Card>
+</CardGroup>

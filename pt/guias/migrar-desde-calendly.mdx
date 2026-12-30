@@ -1,0 +1,199 @@
+---
+title: "Migrar do Calendly para a Chateea"
+description: "Transfira usuários, disponibilidade, Zoom, cobranças, tipos de evento, automações e contatos do Calendly para a Chateea."
+icon: "right-left"
+---
+
+Se você agenda seus compromissos com o Calendly, pode passar toda a sua agenda para a Chateea e conectá-la ao seu CRM, aos seus pagamentos e às suas automações. Este guia explica como migrar usuários, sincronização de calendários, disponibilidade, videochamadas, cobranças, tipos de evento, automações e contatos, com uma verificação depois de cada passo.
+
+<Info>
+  Migre estes sete componentes: usuários, configuração de calendários, disponibilidade, videoconferências, cobranças, calendários (tipos de evento) e automações. No final, traga também seus contatos.
+</Info>
+
+## Equivalências
+
+| No Calendly | Na Chateea |
+| --- | --- |
+| Usuário da organização | Usuário da sua equipe |
+| Event Type (tipo de evento) | Calendário |
+| Calendar Sync | Conexões de calendário |
+| Workflows | Fluxos de trabalho |
+| Integração com Stripe | Gateway de pagamento em **Pagamentos → Integrações** |
+
+## 1. Migre os usuários
+
+No Calendly, uma organização pode ter vários usuários, cada um com sua página e seus tipos de evento. Você precisa que essas mesmas pessoas estejam na sua conta da Chateea.
+
+<Steps>
+  <Step title="Exporte a lista de usuários do Calendly">
+    Se você for proprietário ou administrador no Calendly, abra **Account → Users** (no canto superior direito) e clique em **Export**. Um CSV com os membros da organização é baixado.
+  </Step>
+  <Step title="Adicione os usuários na Chateea">
+    Vá para **Configurações → Minha equipe**, veja quem já está lá e adicione quem faltar. Use o CSV do Calendly para decidir a função de cada um. Veja [Convide sua equipe](/pt/primeros-pasos/invita-a-tu-equipo).
+  </Step>
+</Steps>
+
+## 2. Migre a sincronização de calendários
+
+O Calendly consulta seu Google Calendar, Outlook ou iCloud para não oferecer horários ocupados. A Chateea faz o mesmo para evitar reservas em duplicidade.
+
+<Note>
+  Repita estes passos com cada usuário que migrar.
+</Note>
+
+<Steps>
+  <Step title="Desconecte o calendário do Calendly">
+    No Calendly, vá para **Account → Calendar Sync** e desconecte seu Google Calendar ou Outlook.
+  </Step>
+  <Step title="Conecte-o à Chateea">
+    Na Chateea, vá para **Calendários → Configurações de calendários → Conexões** e conecte sua conta do Google ou Outlook. A Chateea verificará os conflitos de acordo com sua disponibilidade nesse calendário. Veja [Conectar o Google Calendar](/pt/calendarios/conectar-google-calendar) e [Conectar o Outlook Calendar](/pt/calendarios/conectar-outlook-calendar).
+  </Step>
+  <Step title="Ajuste as preferências de sincronização">
+    Na mesma aba **Conexões**, defina qual calendário verifica conflitos e se você quer sincronizar cancelamentos, como tinha no Calendly.
+  </Step>
+  <Step title="Verifique">
+    Crie um evento de teste no Google Calendar e confirme que esse horário aparece bloqueado na Chateea e que os outros eventos ocupados são respeitados.
+  </Step>
+</Steps>
+
+## 3. Migre a disponibilidade
+
+<Steps>
+  <Step title="Documente sua configuração do Calendly">
+    Anote seus horários disponíveis, intervalos de folga, antecedência mínima, limites diários, incrementos de horário e como você exibe o fuso horário.
+  </Step>
+  <Step title="Configure na Chateea">
+    Na configuração de disponibilidade de cada calendário, defina horários, intervalos de folga e limites diários. Veja [Horário semanal e horários por data](/pt/calendarios/horario-semanal-y-horas-por-fecha) e [Intervalo antes e depois](/pt/calendarios/tiempo-de-margen-antes-y-despues).
+  </Step>
+  <Step title="Revise o fuso horário">
+    Confirme que o fuso horário da conta e do perfil de cada usuário coincide com o que você usava no Calendly.
+  </Step>
+  <Step title="Verifique">
+    Abra o calendário e confira se os horários oferecidos, os intervalos e as restrições coincidem com o Calendly.
+  </Step>
+</Steps>
+
+## 4. Configure as videochamadas
+
+<Steps>
+  <Step title="Desconecte o Zoom do Calendly">
+    No Calendly, vá para **Integrations → Zoom** e desconecte sua conta.
+  </Step>
+  <Step title="Conecte o Zoom na Chateea">
+    Conecte sua conta do Zoom e autorize o acesso. Veja [Integrar o Zoom aos calendários](/pt/calendarios/integrar-zoom-con-calendarios).
+  </Step>
+  <Step title="Escolha o Zoom como local">
+    Na configuração de cada calendário, selecione o Zoom como local padrão dos agendamentos, se for o caso.
+  </Step>
+</Steps>
+
+## 5. Configure as cobranças
+
+No Calendly, qualquer tipo de evento pode cobrar. Os eventos pessoais (um a um e em grupo) usam sua conta do Stripe, e os de equipe (round robin e coletivos) usam a do proprietário da organização.
+
+<Steps>
+  <Step title="Desconecte o Stripe do Calendly">
+    No Calendly, abra **Integrations**, escolha **Stripe** e clique em **Disconnect**.
+    <Warning>
+      Ao desconectar o Stripe, todos os tipos de evento que cobravam no Calendly passam a ser gratuitos. Faça isso quando seus calendários na Chateea já estiverem prontos.
+    </Warning>
+  </Step>
+  <Step title="Conecte seu gateway na Chateea">
+    Vá para **Pagamentos → Integrações** e conecte o Stripe ou outro gateway. Veja [Conectar o Stripe](/integraciones/conectar-stripe).
+  </Step>
+  <Step title="Ative a cobrança nos calendários">
+    Configure o pagamento em cada calendário que precise cobrar. Veja [Cobrar pagamentos nos calendários](/pt/calendarios/cobrar-pagos-en-calendarios).
+  </Step>
+</Steps>
+
+## 6. Migre seus tipos de evento
+
+No Calendly, os calendários se chamam tipos de evento. Na Chateea, cada tipo de evento será um calendário.
+
+<Steps>
+  <Step title="Documente cada tipo de evento">
+    Anote nome, duração, local, intervalos de folga, antecedência mínima, limites diários e as perguntas que você faz a quem reserva.
+  </Step>
+  <Step title="Crie os calendários">
+    Vá para **Calendários → Configurações de calendários** e crie um calendário novo para cada tipo de evento. Configure nome, duração, local, horários por data, intervalos, antecedência mínima e limites diários, e adicione os membros da equipe que atendem.
+  </Step>
+  <Step title="Recrie as perguntas">
+    Se você fazia perguntas na reserva, crie-as como campos de um formulário e atribua-o ao calendário. Veja [Ver respostas de formulários nos agendamentos](/pt/calendarios/ver-respuestas-de-formularios-en-citas).
+  </Step>
+  <Step title="Substitua seus links">
+    Copie o link de agendamento de cada calendário e substitua os links do Calendly no seu site, nos seus e-mails e nas suas assinaturas. Você também pode incorporá-lo ao site: veja [Inserir um calendário em outro site](/pt/calendarios/insertar-calendario-en-otro-sitio-web).
+  </Step>
+  <Step title="Verifique">
+    Faça uma reserva de teste e confirme intervalos, perguntas, notificações e o link do Zoom.
+  </Step>
+</Steps>
+
+## 7. Migre suas automações
+
+<Steps>
+  <Step title="Documente seus Workflows do Calendly">
+    Na sua página inicial do Calendly, abra **Workflows** no menu à esquerda. Anote os gatilhos (evento criado, cancelado) e as ações (enviar e-mail, enviar SMS).
+  </Step>
+  <Step title="Recrie-os na Chateea">
+    Vá para **Automação → Fluxos de trabalho** e crie fluxos com gatilhos equivalentes, como agendamento reservado, cancelado ou não comparecimento. Personalize as mensagens com as variáveis da Chateea, por exemplo `{{contact.first_name}}`.
+  </Step>
+  <Step title="Verifique">
+    Crie um agendamento de teste e confirme que cada fluxo é ativado e envia as mensagens na hora certa e com o conteúdo correto.
+  </Step>
+</Steps>
+
+## 8. Migre seus contatos
+
+Os agendamentos do Calendly guardam os dados de quem reservou. Exporte-os antes de encerrar a conta.
+
+<Steps>
+  <Step title="Exporte os eventos">
+    Na sua página inicial do Calendly, abra **Meetings**, filtre os eventos de que precisa (por exemplo, por data ou tipo) e clique em **Export**. O CSV inclui dados de contato dos convidados, tipos de evento, datas e locais.
+  </Step>
+  <Step title="Prepare e importe o CSV">
+    Limpe o arquivo e envie-o em **Contatos → Importar contatos**. Veja [Formato CSV para importar](/pt/contactos/formato-csv-para-importar) e [Solucionar erros de importação](/pt/contactos/solucionar-errores-importacion-csv).
+  </Step>
+</Steps>
+
+## Antes de encerrar o Calendly
+
+- **Treine sua equipe**, principalmente no que funciona diferente do Calendly.
+- **Revise suas outras ferramentas:** se além do Calendly você usa outras plataformas, consulte os demais guias de migração desta seção.
+- **Enquanto migra**, você pode conectar sua conta do Calendly à Chateea para que as novas reservas entrem como agendamentos. Veja [Conectar o Calendly](/pt/calendarios/conectar-calendly).
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Como exporto a lista de usuários do Calendly?">
+    Faça login como proprietário ou administrador, vá para **Account → Users** e clique em **Export**. Um CSV com todos os usuários é baixado.
+  </Accordion>
+  <Accordion title="Como passo meu calendário do Calendly para a Chateea?">
+    Desconecte-o em **Account → Calendar Sync** no Calendly e conecte-o em **Calendários → Configurações de calendários → Conexões** na Chateea. Depois ajuste suas preferências de sincronização.
+  </Accordion>
+  <Accordion title="O que acontece com meus eventos pagos ao desconectar o Stripe do Calendly?">
+    Passam a ser gratuitos no Calendly. Por isso, convém deixar prontos seus calendários com cobrança na Chateea antes de desconectar o Stripe.
+  </Accordion>
+  <Accordion title="Que testes faço ao terminar?">
+    Crie um evento no calendário conectado e confirme que ele bloqueia o horário na Chateea, revise a disponibilidade, faça uma reserva de teste para validar fluxos, notificações, Zoom e cobrança, e confira se os contatos foram importados corretamente.
+  </Accordion>
+  <Accordion title="Posso usar a mesma conta do Calendly em várias contas da Chateea enquanto migro?">
+    Sim. Você pode conectar a mesma conta do Calendly em cada conta da Chateea à qual pertence. Cada usuário pode conectar apenas uma conta do Calendly por conta da Chateea.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Conectar o Calendly" icon="calendar" href="/pt/calendarios/conectar-calendly">
+    Sincronize suas reservas durante a transição.
+  </Card>
+  <Card title="Cobrar pagamentos nos calendários" icon="credit-card" href="/pt/calendarios/cobrar-pagos-en-calendarios">
+    Cobre ao reservar um agendamento.
+  </Card>
+  <Card title="Integrar o Zoom aos calendários" icon="video" href="/pt/calendarios/integrar-zoom-con-calendarios">
+    Links de reunião automáticos.
+  </Card>
+  <Card title="Introdução aos calendários" icon="calendar-days" href="/pt/calendarios/introduccion">
+    Tudo sobre os calendários da Chateea.
+  </Card>
+</CardGroup>

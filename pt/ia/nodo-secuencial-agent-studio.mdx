@@ -1,0 +1,113 @@
+---
+title: "Nó sequencial no Agent Studio"
+description: "Execute passos em ordem fixa para capturar dados, chamar APIs e gerar conteúdo."
+icon: "list-ol"
+---
+
+O nó **Sequencial** executa vários passos em uma ordem fixa, de cima para baixo, dentro de um único nó do Agent Studio. Ele não toma decisões com IA: segue sempre o mesmo caminho. Por isso, é ideal para processos previsíveis, como pedir o e-mail e o telefone, enviar esses dados para outro sistema e confirmar ao cliente.
+
+<Note>
+Antes de usar o nó sequencial, verifique se o agente tem um gatilho configurado.
+</Note>
+
+## Para que serve
+
+- Executa os passos em uma ordem clara e definida.
+- Entrega resultados previsíveis e repetíveis.
+- Agrupa vários passos em um único nó e simplifica a tela.
+- Permite capturar dados de forma limpa e organizada.
+- Reduz a complexidade em comparação com muitos nós soltos.
+
+## Como funciona
+
+Cada passo do nó sequencial é um **nó de processamento**. O nó começa quando recebe a entrada do gatilho ou do nó anterior e executa os passos na ordem em que você os adicionou. Cada passo termina antes que o próximo comece. No final, ele passa o resultado para o próximo nó do fluxo.
+
+Cada passo cria automaticamente uma **variável de execução** com o resultado, que você pode usar nos passos seguintes.
+
+## Tipos de passo
+
+| Grupo | Passo | O que faz | O que você configura |
+| --- | --- | --- | --- |
+| Capturar informações | **E-mail** | Pede um e-mail e valida o formato antes de continuar. | Mensagem de solicitação e mensagem de erro. |
+| Capturar informações | **Número de telefone** | Pede um telefone e valida o formato, normalmente com código do país. | Mensagem de solicitação e mensagem de erro. |
+| Capturar informações | **Texto livre** | Recolhe uma resposta aberta. | Mensagem e tamanho mínimo e máximo. |
+| Capturar informações | **Opção única** | Mostra botões para escolher uma opção. | Mensagem e lista de opções. |
+| Ações e API | **Chamada de API** | Envia uma solicitação para outro sistema e recebe a resposta, sem interpretação de IA. | Endpoint, cabeçalhos e corpo. |
+| Ações e API | **Ações** | Faz mudanças na Chateea, como atualizar registros ou iniciar fluxos de trabalho. | A operação a realizar. |
+| IA generativa | **Geração de texto** | Cria respostas ou resumos. | Prompt e variáveis. |
+| IA generativa | **Geração de imagem** | Cria uma imagem e a devolve como link ou recurso. | Prompt e variáveis. |
+| IA generativa | **Geração de vídeo** | Cria um vídeo. | Prompt, resolução e proporção. |
+| IA generativa | **Geração de áudio** | Converte texto em voz. | Texto e ajustes de voz. |
+
+## Como configurar o nó sequencial
+
+<Steps>
+  <Step title="Adicione o nó">
+    No painel de nós, adicione **Sequencial** à tela e conecte-o ao gatilho ou ao nó anterior.
+  </Step>
+  <Step title="Adicione os passos">
+    Clique em **Adicionar um nó de processamento** ou arraste os passos para o nó. Clique em cada passo para configurá-lo; para remover um, passe o cursor sobre ele e exclua.
+  </Step>
+  <Step title="Configure cada passo">
+    Defina as mensagens, as regras de validação e o comportamento de cada passo.
+  </Step>
+  <Step title="Revise a ordem">
+    Confirme que os passos estão na sequência correta, porque são executados nessa ordem. Planeje a sequência antes de montá-la: reordenar os passos depois pode não ser simples.
+  </Step>
+  <Step title="Use variáveis entre passos">
+    Em um passo posterior, clique em um campo (mensagem, corpo da API etc.), abra o seletor de variáveis e escolha a variável do passo anterior.
+  </Step>
+  <Step title="Adicione ações ou chamadas de API">
+    Use os dados coletados para fazer algo com eles: salvar no CRM, enviar para outra plataforma ou iniciar uma automação.
+  </Step>
+  <Step title="Conecte o próximo nó">
+    Ligue o nó sequencial ao próximo passo do fluxo.
+  </Step>
+</Steps>
+
+## Exemplo: capturar um e-mail e usá-lo depois
+
+1. **Passo 1, e-mail:** o usuário digita `rahul@email.com`. O valor é salvo em uma variável.
+2. **Passo 2, mensagem:** “Obrigado! Em breve vamos escrever para `{{email}}`.”
+3. **Passo 3, chamada de API:** envia o e-mail ao seu sistema externo usando a mesma variável no corpo da solicitação.
+
+<Info>
+As chamadas de API dentro do nó sequencial são executadas como estão, sem interpretação de IA. A resposta é salva como variável de execução e você precisa usá-la explicitamente nos passos seguintes. Se precisar que alguém raciocine sobre essa resposta, use um [nó Agente de IA](/pt/ia/nodo-agente-ia-agent-studio).
+</Info>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Quando uso o nó sequencial e quando o Agente de IA?">
+    Use o sequencial quando precisar de um processo estruturado e previsível. Use o Agente de IA quando a interação exigir conversa ou decisões conforme o contexto.
+  </Accordion>
+  <Accordion title="Por que minha chamada de API não se adapta como uma resposta de IA?">
+    Porque, no nó sequencial, a API só envia a solicitação e devolve a resposta, sem interpretá-la. Se precisar de raciocínio, processe-a em um nó Agente de IA.
+  </Accordion>
+  <Accordion title="O que acontece se eu não usar variáveis?">
+    O fluxo fica estático e dá sempre o mesmo resultado. As variáveis permitem que as respostas do usuário e os resultados de cada passo influenciem o que vem depois.
+  </Accordion>
+  <Accordion title="Posso reordenar os passos depois de adicioná-los?">
+    Nem sempre é simples. O ideal é planejar a sequência antes e adicionar os passos na ordem correta.
+  </Accordion>
+  <Accordion title="Posso tomar decisões dentro do nó sequencial?">
+    Sim. Você pode usar um roteador dentro do nó sequencial para o processo se dividir antes de continuar. Consulte [Nó roteador](/pt/ia/nodo-enrutador-agent-studio).
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Nó Agente de IA" icon="robot" href="/pt/ia/nodo-agente-ia-agent-studio">
+    A inteligência do seu agente.
+  </Card>
+  <Card title="Variáveis e valores personalizados" icon="code" href="/ia/variables-y-valores-personalizados-agent-studio">
+    Passe dados de um passo para outro.
+  </Card>
+  <Card title="Agentes de fluxo no Agent Studio" icon="diagram-project" href="/pt/ia/agentes-de-flujo-agent-studio">
+    Conheça o construtor e seus nós.
+  </Card>
+  <Card title="Nó roteador" icon="route" href="/pt/ia/nodo-enrutador-agent-studio">
+    Divida a conversa por intenção ou por regras.
+  </Card>
+</CardGroup>

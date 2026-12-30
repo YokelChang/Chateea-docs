@@ -1,0 +1,219 @@
+---
+title: "Email best practices and warm-up"
+description: "Set up your domain, warm up your sending, and use free tools so your emails reach the inbox."
+icon: "envelope"
+---
+
+Reaching the inbox doesn’t depend on a single setting: it’s the sum of a good technical setup, a healthy list, and a steady sending pace. This guide brings together the best practices to apply before you send your first campaigns, how to warm up a new domain, free tools to measure your sending health, and what to check if your emails land in spam.
+
+<Warning>
+Ignoring these practices is the most common reason emails end up in spam. Read and apply them before you start sending.
+</Warning>
+
+## Who this guide is for
+
+It’s useful for anyone who sends email from Chateea, but it’s mainly for those using **Chateea email** with a **dedicated domain**. If you send with your own SMTP provider, setup, compliance, and deliverability depend on that provider, and Chateea support can help you only in a more limited way.
+
+## Sending best practices
+
+### 1. Set up a dedicated sending domain
+
+**What it is:** instead of sharing a domain with other senders, you use your own (ideally a subdomain, such as `mail.tunegocio.com`) just for your sending.
+
+**Why it matters:** without a dedicated domain, emails often end up in spam even if you do everything right. With your own, you control your reputation from start to finish.
+
+**How to do it:** follow the guide [Add and verify your sending domain](/en/correo/agregar-y-verificar-dominio-de-envio).
+
+<Tip>
+If you already have a dedicated domain and your emails still go to spam after warm-up, it’s usually better to create a new subdomain than to try to repair a damaged one’s reputation.
+</Tip>
+
+### 2. Consider a dedicated sending IP
+
+**What it is:** an IP address exclusively for your emails, which you don’t share with anyone else. Email providers also evaluate IP reputation.
+
+**Why it matters:** even with a dedicated domain, the sending IP is shared by default. A dedicated IP fully isolates your reputation, which is especially useful if you send more than 200,000 emails per week.
+
+**How to get it:** it’s an add-on with a monthly cost. Email Chateea support at **soporte@mail.chateea.com** to request it. Then set up [reverse DNS for your dedicated IP](/en/correo/dns-inverso-ip-dedicada).
+
+### 3. Turn on email verification
+
+**What it is:** it checks whether an address is valid before you send it the first email.
+
+**Why it matters:** sending to nonexistent addresses causes bounces, damages your domain’s reputation, and can get your emails rejected or sent to spam.
+
+**How to do it:** in **Settings → Business profile**, check the box to verify the address when the first email is sent to a new contact. The cost is deducted from your wallet. See [Email verification](/correo/verificacion-de-correos).
+
+### 4. Add your DMARC record
+
+**What it is:** a DNS record that tells servers what to do with emails that don’t pass aligned SPF and DKIM.
+
+**Why it matters:** a missing or misconfigured DMARC lowers your reputation and pushes your emails to spam.
+
+**How to do it:** in your DNS provider, add this record:
+
+| Field | Value |
+| --- | --- |
+| Type | TXT |
+| Name | `_dmarc` |
+| Content | `v=DMARC1; p=reject` |
+
+If you’ve never set up DMARC, you can start with `p=none` and tighten it later. Check your record with the [dmarcian domain checker](https://dmarcian.com/domain-checker/) and see [DMARC: what it is and how to set it up](/en/correo/dmarc-autenticacion-de-correo). Google also has useful guides on [how to add your DMARC record](https://support.google.com/a/answer/2466563) and [DMARC reports](https://support.google.com/a/answer/10032472).
+
+### 5. Use the right sender address
+
+**What it is:** the address your contacts see in the "From" field. Your sending domain can be `mail.tunegocio.com` and your sender `tu@tunegocio.com` or `tu@mail.tunegocio.com`.
+
+**Why it matters:** if the sender is from a different domain than the sending one, DMARC doesn’t align and deliverability drops.
+
+**Rule:** use a sender from the same organizational domain as your sending domain. With SPF, DKIM, and DMARC set up correctly, deliverability is the same with the root domain or the subdomain.
+
+| Sending domain | Sender | Valid? |
+| --- | --- | --- |
+| `respuestas.tunegocio.com` | `ventas@tunegocio.com` | Yes |
+| `respuestas.tunegocio.com` | `ventas@respuestas.tunegocio.com` | Yes |
+| `mail.tunegocio.com` | `hola@otramarca.com` | No |
+
+### 6. Include an unsubscribe link
+
+**What it is:** a link that lets the recipient stop receiving your emails.
+
+**Why it matters:** leaving it out seriously hurts your deliverability and can get you marked as spam.
+
+**How to do it:** use the **Footer** element in the email editor, which includes the default unsubscribe link. If you want an unsubscribe page with your branding, follow [Create a custom unsubscribe link](/en/correo/enlace-de-baja-personalizado).
+
+### 7. Use double opt-in
+
+**What it is:** the subscriber confirms their interest twice, for example by filling out a form and then clicking a confirmation link by email.
+
+**Why it matters:** people who confirm twice open, click, and engage more, and those are positive signals to providers.
+
+### 8. Stop sending to contacts who don’t engage
+
+**What it is:** stop sending to people who don’t open or click over several campaigns.
+
+**Why it matters:** low engagement pushes your emails to spam. If someone doesn’t react after several weeks, reduce the frequency or remove them from your list.
+
+**It’s better to stop sending to someone who doesn’t engage than to wait for them to unsubscribe or mark you as spam.**
+
+### 9. Send regularly, but don’t overdo it
+
+Sending too little (once a month) or too much (several times a day) hurts your reputation, especially if you change pace suddenly. A recommended cadence:
+
+- Newly subscribed contacts: daily sends for a short period to drive conversion.
+- No engagement after 1 or 2 weeks: drop to weekly sends.
+- No engagement after 2 months of weekly sends: stop sending to them.
+- Mass promotions: spaced out and brief. It’s always better to fall short than to go overboard.
+
+## Email warm-up
+
+Providers often send emails from new domains to spam, because anyone, even a spammer, can register a domain. Warming up a domain means increasing volume little by little to earn their trust.
+
+New dedicated domains start at **stage 1** (up to 1,000 emails per day) and move up as you send in a healthy way: stage 2 allows 2,500 per day, and so on. The stage doesn’t depend only on how long you’ve had the domain, but on your sending phase and the domain’s health at that moment. See the full table in [Staged domain warm-up](/en/correo/calentamiento-de-dominio-por-etapas).
+
+Recommendations for your first sends:
+
+- Apply all the best practices above.
+- Stay within your stage’s volume, and if you can, send less than the maximum.
+- Spread sends throughout the day instead of sending them all at once (in the first stage, ideally no more than 100 per hour). Use drip sending in bulk actions or your automations.
+- Send only to contacts who subscribed and are highly likely to engage. Cold email during warm-up usually hurts deliverability.
+- Keep content short and direct, with a suitable image if applicable.
+- Don’t use public link shorteners (bit.ly, tinyurl, etc.): they’re a classic spam signal.
+
+## Free tools
+
+### Measure how "spammy" your email is
+
+The content itself affects deliverability: too much text, trigger words, or link shorteners can set off filters. Use [mail-tester.com](https://www.mail-tester.com/):
+
+<Steps>
+<Step title="Copy the test address">
+Go to Mail-Tester and copy the email address it shows you.
+</Step>
+<Step title="Create a test contact">
+In **Contacts**, create a contact with that address.
+</Step>
+<Step title="Send your email">
+Send the email you want to evaluate to that contact.
+</Step>
+<Step title="Check your score">
+Go back to Mail-Tester, click the button to see your score, and apply the improvements it suggests.
+</Step>
+</Steps>
+
+### Check your domain’s health
+
+Enter your sending domain in the [MXToolbox email health report](https://mxtoolbox.com/emailhealth) to detect blacklists, missing DMARC, MX errors, and other common problems. It’s a good starting point for any diagnosis.
+
+### Monitor your reputation in Gmail
+
+[Google Postmaster Tools](https://postmaster.google.com/) uses data from all the Gmail users you send to and reports on spam rate, IP and domain reputation, authentication, encryption, and delivery errors. You can connect it to Chateea to see that data inside your account: see [Google Postmaster Tools](/correo/google-postmaster-tools).
+
+<Note>
+Google can take up to two days to show data. If you don’t see anything, refresh the page, clear your cache, or try an incognito window.
+</Note>
+
+## If your emails land in spam
+
+<Steps>
+<Step title="Check how long you’ve been sending">
+A domain can take up to 4 weeks to warm up. If you’re within that period, stay consistent, follow best practices, and monitor your progress with the tools above.
+</Step>
+<Step title="Check your MX records">
+Confirm with the [MXToolbox health report](https://mxtoolbox.com/emailhealth) that your MX records are installed and resolve correctly.
+</Step>
+<Step title="Make sure you have DMARC">
+Confirm that your DMARC record is published and valid.
+</Step>
+<Step title="Contact support">
+If you’ve checked all of the above and the problem continues, email Chateea support at **soporte@mail.chateea.com**.
+</Step>
+</Steps>
+
+For a more detailed diagnosis, see [Why are my emails going to spam?](/correo/por-que-mis-correos-llegan-a-spam).
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Can I send cold email?">
+It’s generally not recommended, especially with a new domain. If you do: verify the addresses, send in small, slow batches, warm up the domain first, and never use your main sending domain for cold outreach. There are external tools specialized in cold email that help you qualify leads before moving them to Chateea.
+</Accordion>
+<Accordion title="My IP is on a blacklist. What do I do?">
+Email Chateea support at **soporte@mail.chateea.com** so we can review your case.
+</Accordion>
+<Accordion title="Can I use the same sending domain for several businesses?">
+It’s not recommended. Each business should have its own dedicated domain so one’s reputation doesn’t affect the others.
+</Accordion>
+<Accordion title="How long does it take to fully warm up a domain?">
+Generally about 4 weeks of consistent sending. Follow best practices throughout and use the free tools to monitor your reputation.
+</Accordion>
+<Accordion title="What happens if I send more than the recommended volume?">
+Sending too much too soon can damage your domain’s reputation and get your domain or IP onto a blacklist. Stick to your stage’s volume.
+</Accordion>
+<Accordion title="What’s the difference between Chateea email and your own SMTP provider?">
+Chateea email is the built-in solution: it includes deliverability tools, email verification, dedicated domain setup, and support assistance. With your own SMTP provider, you’re responsible for all setup and troubleshooting, and Chateea support can help you only in a more limited way.
+</Accordion>
+<Accordion title="What is a bounce?">
+It’s an email that couldn’t be delivered. A **hard bounce** means the address doesn’t exist or is invalid: remove that contact immediately. A **soft bounce** is a temporary problem, such as a full mailbox or a server delay, and the send can be retried.
+</Accordion>
+<Accordion title="What is domain reputation?">
+It’s the trust score email providers give your domain as a sender. A good reputation gets you into the inbox and a bad one into spam. It’s built with consistent sending to contacts who engage.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Add and verify your sending domain" icon="globe" href="/en/correo/agregar-y-verificar-dominio-de-envio">
+Set up your dedicated domain step by step.
+</Card>
+<Card title="Staged domain warm-up" icon="fire" href="/en/correo/calentamiento-de-dominio-por-etapas">
+Daily limits for each stage and how to move up.
+</Card>
+<Card title="DMARC: what it is and how to set it up" icon="shield-check" href="/en/correo/dmarc-autenticacion-de-correo">
+Protect your domain and improve your deliverability.
+</Card>
+<Card title="Email verification" icon="envelope-circle-check" href="/correo/verificacion-de-correos">
+Avoid sending to invalid addresses.
+</Card>
+</CardGroup>
