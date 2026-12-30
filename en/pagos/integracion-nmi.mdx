@@ -1,0 +1,167 @@
+---
+title: "Connect NMI to accept card payments"
+description: "Set up NMI with your Gateway ID and keys, turn on 3D Secure, and learn how subscriptions and retries work."
+icon: "credit-card"
+---
+
+NMI (Network Merchants Inc.) is a payment gateway that lets you accept credit and debit cards from your Chateea account. If your acquiring bank or processor works with NMI, you can connect it with three keys and use it on order forms, invoices, and text-to-pay links, without having to recreate your products.
+
+## What NMI offers
+
+NMI is a gateway designed for businesses that already have a merchant account with a compatible bank or processor. Its main features include:
+
+| Feature | What it does for you |
+| --- | --- |
+| **Multiple currencies** | Charge customers in different countries, based on what your account is approved for |
+| **Tokenization and encryption** | Card data is transmitted and stored securely |
+| **Anti-fraud tools** | Address (AVS) and security code (CVV) verification |
+| **Customer vault** | Store cards securely for recurring charges |
+| **Reports** | View and analyze your transactions from the NMI portal |
+
+## Before you start
+
+You need an active NMI merchant account and these three pieces of information:
+
+| Item | Where to find it |
+| --- | --- |
+| **Gateway ID** | In your NMI merchant portal, under **Settings → Account Information** |
+| **Security key** | In the security keys section of the NMI portal |
+| **Public key** | In the same security keys section |
+
+If you don’t have the keys yet, follow the [official NMI guide on security keys](https://support.nmi.com/hc/en-gb/articles/360002575497-Security-Keys-).
+
+<Note>
+  To charge with NMI on order forms, your funnel must use funnels version 2.
+</Note>
+
+## How to connect NMI
+
+<Steps>
+  <Step title="Get your Gateway ID">
+    Sign in to your NMI merchant portal and go to **Settings → Account Information**. Copy the Gateway ID.
+  </Step>
+  <Step title="Generate or copy your keys">
+    In the NMI portal, copy your **Security key** and **Public key**. If they don’t exist, create them by following the NMI guide.
+  </Step>
+  <Step title="Open payment integrations in Chateea">
+    In your Chateea account, go to **Payments → Integrations** and find NMI.
+  </Step>
+  <Step title="Paste the details and save">
+    Fill in the Gateway ID, Security key, and Public key fields, and click **Save**.
+  </Step>
+  <Step title="Choose the default provider">
+    If you have another card gateway connected (for example Stripe or Authorize.net), choose which one will be the default for card payments.
+  </Step>
+</Steps>
+
+## Where NMI works
+
+| Channel | Supported |
+| --- | --- |
+| One-step and two-step order forms (funnels version 2) | Yes |
+| One-click upsells | Yes |
+| Invoices | Yes |
+| Text-to-pay links | Yes |
+| Calendars and memberships | No, they still charge with Stripe |
+
+<Warning>
+  Even if NMI is your default gateway, only invoices, text-to-pay links, and order forms are processed with NMI. Everything else still uses Stripe.
+</Warning>
+
+### Supported payment methods
+
+With NMI you can only accept **credit and debit cards**. Apple Pay, Google Pay, and checks aren’t available with this integration. If you need to charge a bank account, see [ACH bank transfers with NMI](/en/pagos/transferencias-bancarias-ach-con-nmi), available for invoices and subscriptions.
+
+## Turn on 3D Secure (3DS) in NMI
+
+NMI supports 3D Secure, the extra verification some banks require from the cardholder. It requires a one-time setup:
+
+<Steps>
+  <Step title="Enroll in Payer Authentication 2.0">
+    Request it from your NMI account.
+  </Step>
+  <Step title="Confirm the service is active">
+    The service status must show as **Active** in NMI.
+  </Step>
+  <Step title="Generate the Checkout Public Key">
+    In the NMI merchant portal, create a checkout public key for 3DS.
+  </Step>
+  <Step title="Add it in Chateea">
+    Paste that key into the matching field of the NMI integration, under **Payments → Integrations**.
+  </Step>
+</Steps>
+
+From then on, when a card requires 3DS, your customer will see a window to verify their identity and complete the payment. More details in [3D Secure with Square and NMI](/en/pagos/3d-secure-en-square-y-nmi).
+
+## Subscriptions with NMI
+
+You can sell recurring products with NMI. Subscriptions appear in **Payments → Subscriptions**, and order and charge details are in **Orders** and **Transactions**.
+
+<Note>
+  You can only buy one recurring product at a time on a single order form.
+</Note>
+
+Chateea manages the subscription’s billing schedule: it doesn’t use NMI’s automatic recurring billing. That’s why you’ll only see individual charges in the NMI portal, and you cancel the subscription from Chateea with the **Cancel subscription** action.
+
+### Subscription statuses
+
+| Status | Meaning | Can it be canceled? |
+| --- | --- | --- |
+| **Pending** | The first charge didn’t complete or is under review | No |
+| **Trial** | The subscription is in its trial period | Yes |
+| **Active** | The last payment went through and there are future payments | Yes |
+| **Expired** | All payments were completed and the subscription ended | No |
+| **Canceled** | Your business canceled it and there won’t be any more charges | No |
+| **Unpaid** | The last charge failed, but the subscription is still running | Yes |
+
+### What happens if a charge fails
+
+- If the first payment is approved, the subscription moves to **Active** (or **Trial** if the product has a trial period).
+- If a later charge fails, the system retries it **two more times, every 24 hours**, and the subscription stays **Unpaid**.
+- Upcoming scheduled charges are still attempted, each with its two retries. If one is approved, the subscription goes back to **Active**.
+- After the retries for the last charge, the subscription moves to **Expired**.
+- If you disconnect NMI while subscriptions are running, charges can’t be processed and the subscription moves to **Unpaid**, following the same retry logic.
+
+## Best practices
+
+- **Don’t disconnect Stripe or PayPal** when you connect NMI. Subscriptions and pending transactions already running on those providers keep working as long as the connection exists. Choosing NMI as the default only changes new charges.
+- **Test before you sell.** Use the [NMI test cards](https://support.nmi.com/hc/en-gb/articles/115002375583-Test-Cards) and check the [available currencies](https://support.nmi.com/hc/en-gb/articles/360005072012-Available-Currencies-Currency-Selection) for your account.
+- **Refunds are done in the NMI portal.** For now you can’t refund NMI payments from Chateea.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I have to create new products or sync them with NMI?">
+    No. Just create the product (one-time or recurring) in **Payments → Products**; it will be charged at the price you set. If you already use products with Stripe or PayPal, they’ll work with NMI when you change the default provider in **Payments → Integrations**, with nothing to sync.
+  </Accordion>
+  <Accordion title="Can I use Stripe for Apple Pay and Google Pay and NMI for cards?">
+    No. Apple Pay and Google Pay are only available with Stripe, and order forms can only have one default card gateway among Stripe, Authorize.net, and NMI. You can’t combine them on the same form.
+  </Accordion>
+  <Accordion title="I already use Stripe. Do I need to disconnect it to connect NMI?">
+    No. You can have both gateways connected. You only need to choose which one is the default for card payments.
+  </Accordion>
+  <Accordion title="What does the default gateway in Integrations mean?">
+    When you have more than one card gateway connected, the system needs to know which one to use for new charges. That’s the default, and one must always be selected.
+  </Accordion>
+  <Accordion title="Why doesn’t PayPal appear as a default option?">
+    Because PayPal works as an additional payment method alongside cards. The default is chosen among Stripe, Authorize.net, and NMI, and PayPal stays available on your order forms independently.
+  </Accordion>
+  <Accordion title="I can’t delete a customer’s last saved card">
+    NMI doesn’t allow deleting the only card left on a billing profile and rejects the request. Add another payment method to the profile first, then you can delete the old card.
+  </Accordion>
+  <Accordion title="Do my reports, triggers, or attribution change when using NMI?">
+    No. NMI payments appear in **Payments → Transactions** like any other, and order form triggers and attribution work exactly the same.
+  </Accordion>
+  <Accordion title="Can I issue refunds from Chateea?">
+    Not for now. Refund NMI payments from the NMI merchant portal.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="NMI countries and acquiring banks" icon="building-columns" href="/en/pagos/nmi-paises-y-bancos-adquirentes">
+    Check whether your country and bank work with NMI.
+  </Card>
+  <Card title="Set up payment providers" icon="credit-card" href="/en/pagos/configurar-proveedores-pago">
+    Connect and organize your account’s gateways.
+  </Card>
+</CardGroup>

@@ -1,0 +1,154 @@
+---
+title: "O que a página de assinaturas mostra"
+description: "Confira suas assinaturas em um só lugar, entenda cada status por provedor e quais registros não aparecem na lista."
+icon: "arrows-rotate"
+---
+
+A página **Assinaturas** reúne em um só lugar todas as cobranças recorrentes criadas pelos fluxos de pagamento compatíveis da Chateea. Nela você vê quem assinou, com qual provedor, quanto paga, de onde veio a assinatura e em que status ela está, sem precisar entrar no painel de cada provedor de pagamento. Este guia explica o que aparece na página, como interpretar cada status e o que fica de fora.
+
+## Para que serve
+
+- **Visibilidade centralizada:** você confere todas as assinaturas sem abrir Stripe, PayPal ou outro provedor separadamente.
+- **Contexto do cliente:** você vê cliente, origem, provedor, valor, data de criação e status na mesma linha.
+- **Acompanhamento de cobranças:** consulte as transações posteriores das assinaturas compatíveis.
+- **Status claros:** os status de cada provedor são agrupados em uma mesma linguagem, mesmo que cada um use nomes diferentes.
+- **Gestão em um só lugar:** conforme o provedor, o status e suas permissões, você pode atualizar, pausar, retomar ou cancelar assinaturas.
+
+<Note>
+  As ações disponíveis para cada assinatura dependem do provedor de pagamento, do status atual e das suas permissões em **Pagamentos**. Os reembolsos não são feitos por aqui, e sim em **Pagamentos → Transações**.
+</Note>
+
+## Quais assinaturas aparecem
+
+A página inclui assinaturas criadas a partir de fontes compatíveis, como:
+
+- A criação manual de uma assinatura, por exemplo pela seção de pagamentos de um contato, quando o provedor permite.
+- As compras de assinaturas em formulários de pedido de 1 e 2 etapas.
+
+Na lista você verá estas colunas:
+
+| Coluna | O que mostra |
+| --- | --- |
+| **Provedor e ID** | O provedor de pagamento que a processa e o identificador da assinatura |
+| **Cliente** | Os dados da pessoa que assinou |
+| **Origem** | De onde a assinatura foi criada |
+| **Data de criação** | Quando foi criada |
+| **Valor** | Quanto é cobrado em cada ciclo |
+| **Status** | Em que ponto do ciclo de vida ela está |
+
+## O que os detalhes de cada assinatura incluem
+
+Ao abrir uma assinatura, você vê mais contexto do que na lista:
+
+- Informações do provedor de pagamento.
+- Origem da assinatura.
+- Dados disponíveis do cliente e de faturamento.
+- Informações atuais da assinatura (produtos, quantidades, datas).
+- As transações posteriores, em assinaturas criadas com a Stripe.
+- Metadados adicionais coletados no checkout, como o nome da empresa, quando existem.
+
+## Os status de assinatura
+
+Cada provedor usa os próprios nomes para status parecidos. A Chateea os agrupa assim:
+
+| Status na Chateea | Status na Stripe | Status no PayPal | O que significa |
+| --- | --- | --- | --- |
+| **Teste** | trialing | Não se aplica | Está no período de teste |
+| **Ativa** | active | active | Está ativa e cobrando normalmente |
+| **Cancelada** | canceled | canceled | Foi cancelada |
+| **Suspensa** | Não se aplica | suspended | Está temporariamente parada no provedor |
+| **Com falha** | incomplete_expired | Não se aplica | A primeira cobrança não foi concluída a tempo e a assinatura expirou |
+| **Incompleta** | incomplete, past_due | approval pending, approved | Falta concluir um pagamento ou uma aprovação |
+| **Inadimplente** | unpaid | Não se aplica | Há cobranças pendentes que não puderam ser feitas |
+| **Vencida** | Não se aplica | expired | A assinatura terminou |
+
+<Tip>
+  Os status que pedem uma ação sua são **Incompleta**, **Inadimplente** e **Suspensa**: cada um é uma receita recorrente em risco. Filtrar a lista por eles uma vez por semana é a forma mais rápida de saber quais clientes contatar.
+</Tip>
+
+## Como os dados são sincronizados
+
+A sincronização depende do provedor de pagamento:
+
+| Provedor | Comportamento |
+| --- | --- |
+| **Stripe** | O status da assinatura e os pagamentos recebidos ficam sincronizados. Se você cancelar uma assinatura na Stripe, ela aparece como **Cancelada** na lista. |
+| **PayPal** | As assinaturas aparecem na lista, mas o status não é sincronizado de forma contínua nem as cobranças posteriores são registradas como na Stripe. |
+
+<Note>
+  Se você trabalha com o PayPal, confira as mudanças de status e as cobranças recorrentes também na sua conta do PayPal.
+</Note>
+
+## O que NÃO aparece nesta página
+
+Nem todas as cobranças recorrentes criam um registro aqui. Conhecer as exceções evita confundir um registro faltando com um erro de sincronização.
+
+| Não aparece aqui | Por quê |
+| --- | --- |
+| **Assinaturas cujo primeiro pagamento falhou** | Se a primeira cobrança falhar ao enviar o formulário de pedido, a assinatura nunca é criada |
+| **Modelos de faturas recorrentes** | São gerenciados na seção de faturas |
+| **Assinaturas criadas na área de membros (Memberships)** | São gerenciadas dentro da área de membros |
+
+<Warning>
+  Mesmo que o primeiro pagamento falhe, o contato pode ser criado pelo formulário de pedido. Se você esperava ver uma assinatura e ela não está lá, procure o contato e confira a atividade de pagamentos dele.
+</Warning>
+
+## Como usar a página
+
+<Steps>
+  <Step title="Abra a página">
+    Vá em **Pagamentos → Assinaturas**.
+  </Step>
+  <Step title="Encontre a assinatura">
+    Procure por cliente, status, provedor ou outra informação da lista, e abra para ver os detalhes.
+  </Step>
+  <Step title="Confira as ações disponíveis">
+    Antes de fazer alterações, confirme quais ações essa assinatura oferece conforme o provedor, o status e suas permissões.
+  </Step>
+  <Step title="Use a ação adequada">
+    - **Atualizar:** modifica produtos, quantidades ou datas elegíveis.
+    - **Pausar, retomar ou cancelar:** disponível quando o provedor, o status e suas permissões permitem.
+    - **Reembolsar uma cobrança:** vá em **Pagamentos → Transações** e use a ação de reembolso na transação correspondente.
+    - **Exportar:** use a opção de download da página, se suas permissões permitirem.
+  </Step>
+</Steps>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso mudar produtos ou quantidades sem cancelar e recriar a assinatura?">
+    Sim, em assinaturas elegíveis. A ação **Atualizar** modifica produtos, quantidades e datas sem recriar a assinatura. A disponibilidade depende do provedor e do status.
+  </Accordion>
+  <Accordion title="Atualizar uma assinatura muda as transações anteriores?">
+    Não. As alterações afetam o faturamento futuro e não reescrevem as transações já concluídas.
+  </Accordion>
+  <Accordion title="A exportação inclui os valores atualizados?">
+    Sim. A exportação usa os dados mais recentes de cada assinatura, incluindo mudanças de produtos ou quantidades.
+  </Accordion>
+  <Accordion title="Por que um colega vê uma assinatura, mas não pode atualizá-la nem cancelá-la?">
+    As permissões de **Pagamentos** controlam separadamente ver, atualizar, pausar ou retomar e cancelar assinaturas. O provedor e o status da assinatura também limitam as ações disponíveis.
+  </Accordion>
+  <Accordion title="Por que não vejo uma assinatura depois de um pagamento com falha?">
+    As assinaturas só são criadas quando a primeira cobrança é concluída. Se ela falhou, a assinatura não aparece na lista, mas o contato pode ter sido criado.
+  </Accordion>
+  <Accordion title="Os status se atualizam sozinhos?">
+    Na Stripe, sim, são sincronizados. No PayPal a sincronização é limitada, então vale conferir também sua conta do PayPal.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Modificar assinaturas existentes" icon="pen-to-square" href="/pt/pagos/modificar-suscripciones-existentes">
+    Adicione ou remova produtos, mude quantidades e datas.
+  </Card>
+  <Card title="Pausar e retomar assinaturas" icon="pause" href="/pt/pagos/pausar-y-reanudar-suscripciones">
+    Pare a cobrança temporariamente sem cancelar.
+  </Card>
+  <Card title="Exportar assinaturas para CSV" icon="file-csv" href="/pt/pagos/exportar-suscripciones-csv">
+    Baixe suas assinaturas para relatórios e conciliação.
+  </Card>
+  <Card title="Gerenciar reembolsos" icon="rotate-left" href="/pt/pagos/gestionar-reembolsos">
+    Devolva cobranças a partir de Transações.
+  </Card>
+</CardGroup>

@@ -1,0 +1,131 @@
+---
+title: "Generate invoices automatically when a document is signed"
+description: "Create an invoice at the moment of signing so your client signs and pays in the same step."
+icon: "file-invoice-dollar"
+---
+
+With Chateea’s “2-in-1” documents, your client signs the contract and pays in the same step. If the document includes a product list, an invoice (one-time or recurring) is generated automatically when it’s signed, and the primary signer can be redirected to pay it right then. Fewer steps for your client and faster payments for you.
+
+## Send a document that generates an invoice
+
+<Steps>
+  <Step title="Create the document">
+    Go to **Payments → Documents & Contracts → New document**.
+  </Step>
+  <Step title="Add the primary signer">
+    Add the **primary signer**: the person who receives the invoice and pays.
+  </Step>
+  <Step title="Add the product list">
+    Insert a **Product list**. With **Show image in list** you decide whether the product photo appears, and if you create a product from the editor you can upload its image. From the properties on the right you can mark a product as optional and allow its quantity to be edited.
+  </Step>
+  <Step title="Set up billing">
+    In the **Payments** section of the left panel, adjust **Direct payment**, **Send invoice**, and **Auto payment** (see the settings table). If there are recurring products, also choose the invoice frequency.
+  </Step>
+  <Step title="Send the document">
+    Click **Send**.
+  </Step>
+</Steps>
+
+## Which type of invoice is generated
+
+| Products in the list | Invoice generated |
+| --- | --- |
+| One-time products only | One-time invoice |
+| At least one recurring product | Recurring invoice |
+| One-time and recurring products marked as optional | Depends on what the client selects. If they choose only one-time products, the invoice is one-time. |
+
+<Note>
+A document can have only **one recurring billing frequency**. Set it in the invoice frequency settings.
+</Note>
+
+## Settings
+
+| Option | On | Off |
+| --- | --- | --- |
+| **Direct payment** | If an invoice exists at the moment of signing, the primary signer goes straight to the payment page after signing. The invoice email is also sent. | No redirect. The client pays from the invoice they receive by email, or you send it later from drafts. |
+| **Send invoice** | The invoice is emailed automatically when it’s generated (on signing or per the schedule). | The invoice stays as a **draft** so you can review it and send it manually. |
+| **Auto payment** | Saves the card (with supported providers) and automatically charges the following invoices of the subscription or payment schedule. | The client pays each invoice manually. |
+
+Auto payment affects recurring charges. One-time products are charged in the immediate payment.
+
+<Warning>
+Documents & Contracts templates don’t have a test mode toggle. If you want to run tests, use a payment experience that supports test mode (such as invoices or payment links) or your payment provider’s test settings.
+</Warning>
+
+## What happens on signing
+
+| Situation | Result |
+| --- | --- |
+| One-time invoice | The primary signer goes to the invoice to pay right away. |
+| Recurring, starting on signing | The primary signer goes to pay the first invoice right away. |
+| Recurring, starting later | No redirect. The first invoice is created and sent per the schedule. |
+
+Only the **primary signer** is redirected to pay. The other signers just sign. If **Send invoice** is on, the invoice email also goes out.
+
+## Automate it with a template and a workflow
+
+<Steps>
+  <Step title="Create the template">
+    Go to **Payments → Documents & Contracts → Templates → New template**.
+  </Step>
+  <Step title="Add signature and products">
+    Insert the **Signature** fields and a **Product list**. The type labels (one-time or recurring) appear automatically.
+  </Step>
+  <Step title="Define when recurring billing starts">
+    If there are recurring products, choose whether the schedule starts **on signing** or on a **future date or day**.
+  </Step>
+  <Step title="Set up billing">
+    Adjust **Direct payment**, **Send invoice**, and **Auto payment**, then save the template.
+  </Step>
+  <Step title="Send it with a workflow">
+    In **Automation → Workflows**, add the **Send documents and contracts** action and select the template. When the workflow runs, the signer receives the document and, on signing, the same redirect logic applies.
+  </Step>
+</Steps>
+
+## Tracking
+
+- **Payments → Documents & Contracts**: document, signature, and payment status in one place.
+- **Payments → Invoices**: each invoice with its payment status, the progress of the recurring schedule, and auto payment results.
+
+## Special cases
+
+- **Weekly example**: if the schedule is “every Thursday” and signing is completed on a Thursday, the first invoice is generated right away and the redirect applies. If it’s signed on another day, the first invoice goes out the following Thursday.
+- **Multiple recipients**: only the primary signer is redirected to pay.
+- **Mixed products**: one-time products are charged on the first invoice and recurring ones follow their schedule.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why wasn’t my client redirected to payment after signing?">
+    Either **Direct payment** is off, or there was no invoice at the moment of signing (for example, a recurring charge that starts later). Turn on **Direct payment** and, if it’s recurring, set it to start **on signing**.
+  </Accordion>
+  <Accordion title="Where can I see the progress?">
+    In **Documents & Contracts** you see the document status, and in **Invoices** the status of each invoice, the schedules, and auto payment results.
+  </Accordion>
+  <Accordion title="Can I combine one-time and recurring products?">
+    Yes. The product list labels show each one’s type. One-time products are charged first and recurring ones continue per the schedule.
+  </Accordion>
+  <Accordion title="I had a payment schedule in the document, but the invoice wasn’t generated">
+    This usually happens when one of the schedule dates falls after the invoice due date, which is common if the first payment was set to a custom date. Set the first payment to **When the primary signer signs** so the schedule lines up and the invoice is generated.
+  </Accordion>
+  <Accordion title="Can I send test mode invoices from a template?">
+    No. Documents & Contracts templates don’t have a live or test mode toggle. To test charges, use payment links or invoices with test mode, or your provider’s test settings.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Estimates with optional items" icon="list-check" href="/en/documentos/presupuestos-con-articulos-opcionales">
+    Let your client choose extras.
+  </Card>
+  <Card title="How to create recurring invoices" icon="rotate" href="/en/pagos/facturas-recurrentes">
+    Periodic charges from Payments.
+  </Card>
+  <Card title="Set up payment providers" icon="credit-card" href="/en/pagos/configurar-proveedores-pago">
+    Connect Stripe, PayPal, and more.
+  </Card>
+  <Card title="Send templates with workflows" icon="diagram-project" href="/en/documentos/enviar-plantillas-con-flujos">
+    Automate sending contracts.
+  </Card>
+</CardGroup>

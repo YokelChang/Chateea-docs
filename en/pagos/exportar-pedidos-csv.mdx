@@ -1,0 +1,145 @@
+---
+title: "Export orders to CSV"
+description: "Download your orders as a CSV with product and tax detail for reports, logistics, and sales analysis."
+icon: "file-csv"
+---
+
+Order export lets you download your order details as a CSV file for reports, reconciliation, financial analysis, logistics, or to measure which products sell the most. You can export all orders or only the ones that match your filters.
+
+## How to export orders
+
+<Steps>
+  <Step title="Open Orders">
+    Go to **Payments → Orders**.
+  </Step>
+  <Step title="Filter if you need to">
+    You can filter by order status, date range, source type (funnel, payment link, store checkout, etc.), or product type (one-time or recurring).
+  </Step>
+  <Step title="Download">
+    Click **Download**.
+  </Step>
+  <Step title="Check your email">
+    You'll receive a secure link to download the file.
+  </Step>
+</Steps>
+
+<Note>
+  The download link expires after **7 days**. If it expired, just generate a new export.
+</Note>
+
+## How the CSV is organized
+
+An order can have several products and several taxes, so **a single order can take up several rows**. This lets you see prices and taxes per product, which is needed for accounting and analysis.
+
+### Zeros and empty cells
+
+| Value | When it appears |
+| --- | --- |
+| **0** | The field applies and its value really is zero |
+| **Empty** | The field doesn't apply, for example the payment method of an unpaid order |
+
+The column order is always the same, so you can use the file in pivot tables, imports, or business intelligence tools.
+
+<Warning>
+  To add up totals, group by `Internal order id` first. If you sum the column directly, you'll count orders that take up more than one row several times.
+</Warning>
+
+## Column reference
+
+| Column | What it contains | Example |
+| --- | --- | --- |
+| `Internal order id` | Internal order identifier in Chateea | `69369a9968f735180bfeb6ed` |
+| `Location id` | Your Chateea account identifier | `NyGCsdhgRZ8Ffa8Ssagfhd` |
+| `Customer id` | Identifier of the customer who placed the order | `jbtyjkzMjvd8cLi9HUC` |
+| `Customer name` | Customer name | `Jordan Lane` |
+| `Customer email` | Email collected at checkout | `jordan@example.com` |
+| `Customer phone` | Phone collected at checkout | `+44 7700 900111` |
+| `Payment method` | Payment method; empty if the order wasn't paid | `Credit Card`, `Cash`, `Instant Transfer` |
+| `Currency` | Price currency | `USD` |
+| `Sub total` | Value of items before discounts and excluded taxes | `120.00` |
+| `Discount` | Discounts applied | `-20.00` |
+| `Total tax amount (excluded in prices)` | Tax added to the subtotal | `8.40` |
+| `Total tax amount (included in prices)` | Tax already included in prices | `0.00` |
+| `Total amount` | Total due after discounts, taxes, and additional charges | `108.40` |
+| `Coupon code` | Coupon used at checkout | `SPRING20` |
+| `Status` | Order payment status | `Completed`, `Pending` |
+| `Live mode` | Whether it was in live or test mode | `Yes`, `No` |
+| `Total products` | Total number of products in the order | `3` |
+| `One-time products` | Number of one-time products | `2` |
+| `Recurring products` | Number of subscription products | `1` |
+| `Source type` | Where the order was created | `Store Checkout`, `Form`, `Funnel` |
+| `Source id` | Internal source identifier | `afalfgn4ag12neogho` |
+| `Source name` | Source name | `Gift Card Store` |
+| `Order date` | Date the order was closed | `Dec 10, 2025` |
+| `Order time` | Time the order was closed | `10:45 AM` |
+| `Timezone` | Time zone of the record | `America/Chicago` |
+| `Line item name` | Product name | `Premium Coaching Plan` |
+| `Line item quantity` | Quantity purchased | `1` |
+| `Line item price` | Unit price | `100.00` |
+| `Line item discount` | Discount allocated to this line | `20.00` |
+| `Line item subtotal` | Line subtotal | `80.00` |
+| `Line item product id` | Product identifier | `prod_52ZS` |
+| `Line item price id` | Price or variant identifier | `price_00382` |
+| `Tax name` | Type of tax applied | `Sales Tax` |
+| `Tax amount` | Tax on this line | `5.60` |
+| `Address line 1` | Shipping or billing street, if collected | `123 Main St` |
+| `City` | City | `Austin` |
+| `State` | State or region | `TX` |
+| `Country` | Country | `US` |
+| `Postal code` | Postal code | `73301` |
+| `Processing charge name` | Name of the additional charge | `Handling Fee` |
+| `Processing charge amount` | Amount of the additional charge | `2.80` |
+
+## Examples of multi-row orders
+
+**Example 1.** An order with 3 products and 2 taxes not included in the price, applied to all three products: each product takes one row per tax, so the order takes **6 rows**, all with the same `Internal order id`.
+
+**Example 2.** An order with 3 products where product 1 has 2 excluded taxes, product 2 has 2 taxes included in the price, and product 3 has no taxes:
+
+| Rows | Content |
+| --- | --- |
+| 2 rows | Product 1 with `Tax Name 1` and `Tax Name 2` |
+| 2 rows | Product 2 with `Tax Name 1 (Included in prices)` and `Tax Name 2 (Included in prices)` |
+| 1 row | Product 3, with no values in the tax columns |
+
+In total, **5 rows** with the same `Internal order id`.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why do I see several rows for the same order?">
+    Because each product and each product tax needs its own accounting line for the report to be accurate.
+  </Accordion>
+  <Accordion title="Why is the payment method empty on some orders?">
+    It only shows when there was a transaction. Unpaid orders have no payment method.
+  </Accordion>
+  <Accordion title="Are unpaid or abandoned orders included?">
+    Yes, unless you exclude them with filters.
+  </Accordion>
+  <Accordion title="Can I see the billing history of subscriptions?">
+    Not in this export: it only shows how many recurring products each order has. For subscription details use the subscription export, and for billing history use the transaction export.
+  </Accordion>
+  <Accordion title="Can I export old orders again?">
+    Yes. Each export is generated on the spot with current data.
+  </Accordion>
+  <Accordion title="Who can download order exports?">
+    Users with permission to view orders and export orders.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Export transactions to CSV" icon="file-csv" href="/en/pagos/exportar-transacciones-csv">
+    The detailed billing history.
+  </Card>
+  <Card title="Export subscriptions to CSV" icon="file-csv" href="/en/pagos/exportar-suscripciones-csv">
+    Your subscriptions with trial, pause, and cancellation dates.
+  </Card>
+  <Card title="Order CSV format for importing" icon="file-import" href="/en/pagos/importar-pedidos-csv">
+    How to upload orders from another platform.
+  </Card>
+  <Card title="User permissions for payments" icon="user-lock" href="/en/pagos/permisos-de-usuario-para-pagos">
+    Control who can export.
+  </Card>
+</CardGroup>

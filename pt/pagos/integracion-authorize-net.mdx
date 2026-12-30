@@ -1,0 +1,142 @@
+---
+title: "Integração com a Authorize.net"
+description: "Conecte a Authorize.net para cobrar com cartão, gerenciar assinaturas e usar seus filtros antifraude."
+icon: "credit-card"
+---
+
+A Authorize.net é um gateway de pagamento com longa trajetória, conhecido pela segurança e pelas ferramentas antifraude. Ao conectá-la à sua conta da Chateea, você pode cobrar com cartão em formulários de pedido, faturas, assinaturas, cursos e outras áreas, e ver todos esses pagamentos em **Pagamentos** junto com o restante das suas cobranças.
+
+## Para que serve
+
+- **Pagamentos seguros:** as transações são processadas com os protocolos de segurança da Authorize.net.
+- **Cobranças com cartão em quase toda a plataforma:** formulários de pedido, formulários, faturas, links de pagamento, loja, cursos, comunidades, calendários e POS.
+- **Assinaturas:** cobre pagamentos recorrentes e cancele-os pela Chateea.
+- **Tudo em um só lugar:** pedidos, transações e assinaturas aparecem em **Pagamentos** como com qualquer outro provedor.
+- **Compatível com seus filtros antifraude:** respeita os filtros FDS configurados na Authorize.net.
+
+## Requisitos
+
+- Sua empresa precisa estar nos **Estados Unidos, Canadá ou Austrália**. A Authorize.net só aceita lojistas desses países. Consulte as moedas aceitas na [documentação da Authorize.net](https://support.authorize.net/knowledgebase/Knowledgearticle/?code=000001207).
+- Um navegador compatível para trabalhar no painel da Authorize.net:
+
+| Navegador | Versão recomendada |
+| --- | --- |
+| Chrome | 80 ou superior |
+| Edge (Chromium) | 85 ou superior |
+| Firefox | 78 ou superior |
+| Safari | 12 ou superior |
+
+O Internet Explorer 11, o Edge legado e o Opera podem dar problemas no painel da Authorize.net. Se aparecer um aviso de navegador desatualizado, atualize-o ou use outro da lista.
+
+## Conecte a Authorize.net
+
+<Steps>
+  <Step title="Obtenha suas chaves de API">
+    Faça login no painel da Authorize.net (Merchant Interface) e vá em **Account → Settings → API Credentials & Keys**. Gere suas chaves de API, entre elas o **API Login ID** e a **Transaction Key**. Obtenha as chaves **ao vivo** na sua conta real e as de **teste** no [painel sandbox da Authorize.net](https://sandbox.authorize.net).
+  </Step>
+  <Step title="Abra as integrações de pagamento">
+    Na Chateea, vá em **Pagamentos → Integrações** e procure a Authorize.net.
+  </Step>
+  <Step title="Cole suas chaves">
+    Informe as três chaves de API que o formulário pede: as chaves ao vivo nos campos do modo ao vivo e as de sandbox nos campos de teste. Clique em **Salvar**.
+  </Step>
+  <Step title="Decida se ela será seu provedor padrão">
+    Você verá um aviso para tornar a Authorize.net seu gateway padrão. Com **Confirmar**, ela é conectada e fica como padrão. Com **Cancelar**, ela é conectada da mesma forma, mas não vira padrão.
+  </Step>
+  <Step title="Faça uma transação de teste">
+    No modo de teste, conclua uma compra com um dos cartões de teste da tabela abaixo para confirmar que tudo funciona.
+  </Step>
+</Steps>
+
+<Note>
+Você não precisa desconectar a Stripe para usar a Authorize.net. Pode ter as duas conectadas e escolher qual é a padrão. O PayPal continua funcionando junto com a que você escolher.
+</Note>
+
+<Warning>
+Não desconecte um provedor que tenha assinaturas ativas ou cobranças pendentes. As assinaturas criadas com Stripe ou PayPal continuam sendo cobradas por esses provedores enquanto a conexão existir. Ao mudar o padrão, só as transações novas passam pela Authorize.net.
+</Warning>
+
+## Cartões de teste
+
+Use qualquer data de validade futura e qualquer código de segurança de 3 ou 4 dígitos.
+
+| Número | Bandeira |
+| --- | --- |
+| `4007000000027` | Visa |
+| `4012888818888` | Visa |
+| `4111111111111111` | Visa |
+| `370000000000002` | American Express |
+| `5424000000000015` | Mastercard |
+| `2223000010309703` | Mastercard |
+| `2223000010309711` | Mastercard |
+| `6011000000000012` | Discover |
+| `3088000000000017` | JCB |
+| `38000000000006` | Diners Club / Carte Blanche |
+
+## Assinaturas com a Authorize.net
+
+As assinaturas criadas com a Authorize.net aparecem em **Pagamentos → Assinaturas** com estes status:
+
+| Status | O que significa | Pode ser cancelada? |
+| --- | --- | --- |
+| **Pendente** | Retida para análise do lojista pelos filtros antifraude (FDS) | Não |
+| **Teste** | A assinatura está no período de teste | Sim |
+| **Ativa** | O último pagamento foi cobrado e há um próximo pagamento | Sim |
+| **Vencida** | Todos os pagamentos foram concluídos e a assinatura terminou | Não |
+| **Cancelada** | Você a cancelou e não haverá mais pagamentos | Não |
+| **Inadimplente** | O último pagamento falhou, mas a assinatura continua em andamento | Sim |
+
+Para cancelar uma assinatura, abra-a em **Pagamentos → Assinaturas** e use a ação **Cancelar assinatura**.
+
+### O que acontece se um pagamento falhar
+
+- Se o primeiro pagamento for cobrado com sucesso, a assinatura passa para **Ativa** (ou **Teste**, se o produto tiver período de teste).
+- Se o cartão vencer, o pagamento exigir autenticação do cliente ou simplesmente falhar, a assinatura passa para **Inadimplente**.
+- O pagamento é tentado **mais duas vezes, a cada 24 horas**. Enquanto isso, continua como **Inadimplente**.
+- Os pagamentos seguintes do cronograma também são tentados, cada um com duas novas tentativas. Se algum for cobrado, a assinatura volta para **Ativa**.
+- Depois de esgotar as tentativas do último pagamento, a assinatura passa para **Vencida**.
+- Se você desconectar o gateway com assinaturas em andamento, as cobranças não podem ser processadas e a assinatura passa para **Inadimplente**, seguindo a mesma lógica de tentativas.
+
+## Filtros antifraude (FDS)
+
+Se você usa os filtros FDS da Authorize.net para reter transações para análise (por exemplo, quando falta o endereço ou o código de segurança):
+
+- Em **formulários de pedido**, a transação fica retida (ou é recusada, conforme sua configuração) e você a vê no painel da Authorize.net. Quando você a aprova ou recusa, o status é atualizado em **Pagamentos → Transações**.
+- Em **pagamentos automáticos de faturas recorrentes** e **reservas de calendário com pagamento**, uma transação retida é tratada como recusada: o agendamento não é marcado nem o pagamento automático é programado.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que o PayPal não aparece como opção de gateway padrão?">
+    Porque o padrão é escolhido entre os processadores de cartão, como Stripe ou Authorize.net. O PayPal funciona ao lado deles como opção adicional no checkout.
+  </Accordion>
+  <Accordion title="Onde vejo os pagamentos processados com a Authorize.net?">
+    Em **Pagamentos → Transações**, como os demais. Os pedidos, as assinaturas, os gatilhos dos seus fluxos e a atribuição funcionam como com outros provedores.
+  </Accordion>
+  <Accordion title="Posso fazer reembolsos pela Chateea?">
+    Sim. Abra a transação em **Pagamentos → Transações** e emita o reembolso.
+  </Accordion>
+  <Accordion title="A Authorize.net funciona em cursos e assinaturas de cursos?">
+    Sim. Você pode usá-la nos checkouts de cursos e comunidades.
+  </Accordion>
+  <Accordion title="Como escolho entre Stripe, PayPal e Authorize.net?">
+    Depende do seu negócio: os tipos de pagamento de que você precisa, onde seus clientes estão e as taxas. A Stripe é muito flexível e oferece muitas formas de pagamento, o PayPal traz uma marca que seus clientes já conhecem e a Authorize.net se destaca pela trajetória e pelas ferramentas antifraude. Compare as tarifas vigentes nas páginas de preços da [Stripe](https://stripe.com/pricing), do [PayPal](https://www.paypal.com/us/webapps/mpp/merchant-fees) e da [Authorize.net](https://www.authorize.net/en-us/sign-up/pricing.html).
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Configurar os provedores de pagamento" icon="plug" href="/pt/pagos/configurar-proveedores-pago">
+    Conecte seus processadores para começar a cobrar.
+  </Card>
+  <Card title="Configurar provedores de pagamento por canal" icon="shuffle" href="/pagos/proveedores-pago-por-canal">
+    Atribua um provedor diferente a cada canal.
+  </Card>
+  <Card title="Provedores e formas de pagamento por área" icon="table" href="/pagos/proveedores-y-metodos-de-pago-por-area">
+    Onde a Authorize.net funciona.
+  </Card>
+  <Card title="Status de assinatura" icon="repeat" href="/pt/pagos/gestionar-suscripciones">
+    Entenda o ciclo de vida das suas assinaturas.
+  </Card>
+</CardGroup>

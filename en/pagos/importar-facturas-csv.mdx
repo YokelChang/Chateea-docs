@@ -1,0 +1,135 @@
+---
+title: "Import invoices with a CSV file"
+description: "Migrate your invoices from another system with a CSV: map columns and taxes and review the import summary."
+icon: "file-csv"
+---
+
+If you're coming from another invoicing system or keep your invoices in a spreadsheet, you can import them into Chateea with a CSV file instead of creating them one by one. During the import you map each column to its field (dates, taxes, and more), and when it's done you get an email summarizing what was imported and what failed.
+
+## Why use it
+
+- Migrate your invoice history from another platform or from spreadsheets.
+- Map issue dates, due dates, and taxes correctly.
+- Get an email summary with the result of each row.
+- Avoid manual entry errors.
+- Have all your invoicing in one place for your reports.
+
+## Before you start
+
+- **Create your taxes first.** All tax rates that appear in your file must exist in **Settings → Taxes**. If one is missing, the import can't continue.
+- **Use the sample file.** Download it from the importer itself to copy the column structure.
+- **Check the dates.** Use a consistent date format throughout the file.
+
+### Required fields
+
+| Field | What it contains |
+| --- | --- |
+| **Invoice number** | Invoice identifier |
+| **Invoice name** | Invoice title |
+| **Customer name** | Who is being billed |
+| **Customer email** | Customer's email |
+| **Issue date** | When it was issued |
+| **Due date** | When it's due |
+| **Currency** | Invoice currency |
+| **Item name** | Item billed |
+| **Item price** | Unit price |
+
+There are also optional fields, useful for your reports, that you can leave blank.
+
+### Format example
+
+```text
+*InvoiceNo,*InvoiceName,*CustomerName,*CustomerEmail,*IssueDate,*DueDate,*Currency,*ItemName,*ItemRate
+INV001,Web design,Juan Pérez,juan@correo.com,03/06/2025,10/06/2025,USD,Landing page,500
+```
+
+The asterisk marks required columns. Keep the headers exactly as they appear in the sample file. For several lines on the same invoice, repeat the same invoice number on multiple rows.
+
+## How to import invoices
+
+<Steps>
+  <Step title="Open the importer">
+    Go to **Payments → Invoices & Estimates**, click **+ New** (top right), and choose **Import invoices from CSV**.
+  </Step>
+  <Step title="Download the sample file">
+    Use it as a template and prepare your CSV with the same structure.
+  </Step>
+  <Step title="Upload your file">
+    Select it or drag it into the upload area.
+  </Step>
+  <Step title="Map the columns">
+    Match each column in your CSV to its invoice field, including issue and due dates in the correct format.
+  </Step>
+  <Step title="Map the taxes">
+    The system detects the tax columns and asks you to link each one to a rate already created in **Settings → Taxes**.
+  </Step>
+  <Step title="Start the import">
+    Click **Start import**. You'll see a notice that the process has started.
+  </Step>
+  <Step title="Check the summary email">
+    When it finishes you'll get an email with the result.
+  </Step>
+</Steps>
+
+## How tax mapping works
+
+- Each tax column must correspond to a rate created in **Settings → Taxes**.
+- If the rate doesn't exist, create it before finishing the mapping.
+- The import stays paused while any tax is unmapped, so incorrect data isn't loaded.
+
+## The summary email
+
+It arrives at your registered email and includes:
+
+- The number of invoices imported successfully.
+- The list of rows that failed, with the reason for each.
+- An attached CSV with the import status of every row.
+
+## Things to keep in mind with imported invoices
+
+<Warning>
+  Imported invoices **don't send** automatic reminders by email or text message. Reminders only apply to invoices created inside Chateea.
+</Warning>
+
+- **Late fees and tips:** imported invoices follow your default settings. If you don't want them applied to one, edit it after importing.
+- **No customer notifications:** they're treated as historical records and aren't sent to your customers.
+
+## Common errors
+
+- Column names that differ from the sample file.
+- Empty required fields.
+- Invalid date formats.
+- Duplicate invoice numbers.
+- Taxes that don't exist in **Settings → Taxes**.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I import invoices with several tax types?">
+    Yes, as long as each tax is clearly identified in the CSV and already exists in **Settings → Taxes** so it can be mapped.
+  </Accordion>
+  <Accordion title="Do imported invoices send emails or notices to my customers?">
+    No. They're considered historical records and don't trigger reminders or notifications.
+  </Accordion>
+  <Accordion title="Can I update or overwrite existing invoices with a CSV?">
+    No. The importer only creates new invoices.
+  </Accordion>
+  <Accordion title="What happens if some rows fail?">
+    They appear in the summary email with the exact reason, for example an invalid date format or an unmapped tax. Fix those rows and import them again.
+  </Accordion>
+  <Accordion title="Is there a limit on invoices per import?">
+    There's no strict limit, but we recommend importing in batches of 500 invoices or fewer for better performance and easier error review.
+  </Accordion>
+  <Accordion title="Can I put several items on the same invoice?">
+    Yes. Repeat the same invoice number on multiple rows, one per item.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Import transactions via CSV" icon="file-csv" href="/en/pagos/importar-transacciones-csv">
+    The equivalent guide for your charges.
+  </Card>
+  <Card title="Import orders via CSV" icon="file-csv" href="/en/pagos/importar-pedidos-csv">
+    Bring over your order history.
+  </Card>
+</CardGroup>

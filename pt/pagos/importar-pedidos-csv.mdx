@@ -1,0 +1,84 @@
+---
+title: "Importar arquivo CSV de pedidos: formatos de campo"
+description: "Envie pedidos em lote no formato correto, inclusive os de vários itens."
+icon: "file-csv"
+---
+
+Com a importação por CSV você pode carregar muitos pedidos de uma só vez, por exemplo vendas feitas em outra plataforma. Este guia explica como preparar o arquivo, com o formato e as regras necessárias para a importação dar certo.
+
+## Requisitos do arquivo
+
+| Requisito | Detalhe |
+| --- | --- |
+| **Extensão** | O arquivo precisa estar no formato `.csv` |
+| **Cabeçalhos** | Precisam ser **exatamente** iguais aos do arquivo de exemplo |
+| **Uma linha por item** | Cada linha representa um único item do pedido |
+| **Campos obrigatórios** | Precisam estar todos preenchidos para evitar erros |
+
+<Warning>
+  **Pedidos com vários itens (a regra que mais confunde):** se um pedido tem vários itens, cada item vai na **própria linha**, e **todos os campos do pedido se repetem** em cada uma (mesmo cliente, mesma data, mesmo total).
+
+  É isso que agrupa as linhas em um só pedido. Se você não repetir os dados do pedido, o sistema os trata como pedidos diferentes.
+</Warning>
+
+## Descrições e exemplos de colunas
+
+Cada coluna representa um dado do pedido. Esta é a estrutura completa, com a descrição e um exemplo:
+
+| Coluna | Descrição | Exemplo |
+| --- | --- | --- |
+| **Nome do cliente** | Nome do cliente | Jane |
+| **Sobrenome do cliente** | Sobrenome do cliente | Smith |
+| **E-mail do cliente** | Endereço de e-mail do cliente | [jane.smith@example.com](mailto:jane.smith@example.com) |
+| **Telefone do cliente** | Telefone (inclua o código do país, se tiver) | \+14155552671 |
+| **Moeda** | Moeda do pedido (código ISO) | USD |
+| **Subtotal** | Custo do pedido antes de impostos, descontos e frete | 120.00 |
+| **Desconto** | Desconto aplicado ao pedido | 10.00 |
+| **Valor total do imposto** | Total de imposto cobrado | 8.40 |
+| **Valor pago** | Valor final pago (Subtotal − Desconto \+ Impostos) | 118.40 |
+| **Data do pedido** | Data no formato `DD/MM/AAAA` | 25/01/2025 |
+| **Hora do pedido** | Hora no formato de 24 h `HH:MM` | 00:45 |
+| **Forma de pagamento** | Cartão de crédito, PayPal, dinheiro, ACH | Cartão de crédito |
+| **Provedor de pagamento** | Gateway ou provedor que processou a transação | Stripe |
+| **Nome do item** | Nome do item individual do pedido | Camiseta azul |
+| **Quantidade do item** | Quantidade de cada item | 2 |
+| **Preço do item** | Preço por unidade, antes de impostos e descontos | 25.00 |
+| **Endereço linha 1** | Linha 1 do endereço do comprador | Rua Principal 123 |
+| **Cidade** | Cidade do endereço | San Francisco |
+| **Estado** | Estado ou província | California |
+| **País** | País do comprador (nome completo ou ISO de 2 letras) | US |
+| **CEP** | Código postal do endereço | 94105 |
+
+<Note>
+  Os nomes desta tabela descrevem cada dado. Ao montar seu arquivo, use os cabeçalhos **exatamente** como aparecem no arquivo de exemplo da tela de importação.
+</Note>
+
+## Erros comuns que você deve evitar
+
+| Erro | Como evitar |
+| --- | --- |
+| **Data ou hora incorreta ou vazia** | Siga `DD/MM/AAAA` e `HH:MM` em 24 horas |
+| **Moeda escrita errado** | Use o ISO de 3 letras: `USD`, não `$` |
+| **E-mail ou telefone inválido** | Revise o formato dos dois |
+| **Itens não agrupados** | Repita os dados do pedido em cada linha de item |
+| **Valores que não batem** | Verifique se `Valor pago = Subtotal − Desconto + Imposto` |
+
+<Tip>
+  Antes de enviar, abra seu CSV e pegue um pedido com vários itens como teste: confirme que todas as linhas têm o mesmo cliente, a mesma data e os mesmos totais, e que só mudam o nome, a quantidade e o preço do item. Se isso estiver certo, o resto costuma estar.
+</Tip>
+
+## Se você não conseguir carregar o arquivo
+
+Revise o formato com a tabela acima. Se o problema continuar, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+
+## Continue
+
+<CardGroup cols={2}>
+  <Card title="Importar CSV de transações" icon="file-csv" href="/pt/pagos/importar-transacciones-csv">
+    O guia equivalente para registros de pagamento.
+  </Card>
+
+  <Card title="Importar faturas por CSV" icon="file-invoice" href="/pt/pagos/importar-facturas-csv">
+    O guia equivalente para faturas.
+  </Card>
+</CardGroup>

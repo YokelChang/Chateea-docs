@@ -1,0 +1,133 @@
+---
+title: "CSV columns for bulk posting"
+description: "Reference for the columns, headers, and values in the basic and advanced CSV used to schedule posts in bulk."
+icon: "table"
+---
+
+Scheduling posts in bulk with a CSV file lets you get weeks or months of content ready in a few minutes. Social Planner accepts **.csv** and **.xlsx** files and offers two upload formats. This page explains each column, what it must be called, and which values it accepts.
+
+## Basic and advanced formats
+
+| Format | What it includes |
+| --- | --- |
+| **Basic** | Date and time, content, preview link, images, GIF, videos, and thumbnail |
+| **Advanced** | Everything in basic plus post types per network (post, story, reel, short), watermark, tags, categories, first comment, and options for Google Business Profile, YouTube, TikTok, LinkedIn PDF, Communities, and Pinterest |
+
+Each column below indicates whether it applies to **both** formats or only to **advanced**.
+
+<Warning>
+Column names must be written exactly as shown. If a header doesn't match, the system won't recognize that column.
+</Warning>
+
+## Common columns (both formats)
+
+### Date and time
+
+Header: `postAtSpecificTime (YYYY-MM-DD HH:mm)`
+
+- Use **24-hour** format. Example: `2025-08-25 21:30`.
+- If you leave the date empty, the post is saved as a **draft**.
+- Accepted formats: `YYYY-MM-DD HH:mm`, `YYYY-MM-DD HH:mm:ss`, `YYYY/MM/DD HH:mm:ss`, `YYYY/MM/DD HH:mm`, `M/D/YYYY H:mm:ss`, and `M/D/YYYY H:mm`.
+- Schedule each post at least **10 minutes** after the moment you upload the file. For example, for a post at 15:00, upload the CSV no later than 14:50.
+
+### Content
+
+Header: `content`
+
+The text of the post. You can include hashtags. It must respect the character limit of each network you publish to.
+
+### Preview link
+
+Header: `link (OGmetaUrl)`
+
+The URL you want to show as a preview card. If you also fill in the image, GIF, or video columns, those take priority and the link is added to the text as a regular link.
+
+### Images
+
+Header: `imageUrls`
+
+Image URLs, separated by commas. They must be PNG or JPEG/JPG and meet each network's requirements. Maximum 10 images per post.
+
+### GIF
+
+Header: `gifUrl`
+
+The GIF URL. If you use this column, don't fill in any other media column (`link`, `imageUrls`, `videoUrls`).
+
+### Videos
+
+Header: `videoUrls`
+
+Video URLs, separated by commas. Maximum 10 videos per post. If you use this column, don't fill in other media columns.
+
+### Thumbnail
+
+Header: `thumbnailUrl`
+
+Custom thumbnail for video posts. It's applied automatically to the first video in the post. Thumbnails for multiple videos aren't supported, and the result may vary by network.
+
+<Tip>
+Upload your images and videos to the Chateea Media library and use those links in the file. Google Drive links can no longer be processed in imports.
+</Tip>
+
+## Advanced format columns
+
+| Column | Header | Values and use |
+| --- | --- | --- |
+| Media optimization | `mediaOptimization (true/false)` | `true` automatically fixes format or size errors. For example, it converts an MP4 to the format an Instagram story requires |
+| Watermark | `applyWatermark (true/false)` | `true` applies your watermark to images and videos |
+| Tags | `tags (comma-separated)` | Multiple tags separated by commas. If they don't exist, they're created |
+| Category | `Category` | One category. If it doesn't exist, it's created |
+| First comment | `followUpComment` | Comment published right after the post. Available for Facebook pages, Instagram business accounts, LinkedIn profiles and pages, YouTube videos and shorts, and Communities |
+| Facebook type | `type (post/story/reel)` | Post, story, or reel |
+| Instagram type | `type (post/story/reel)` | Post, story, or reel |
+| LinkedIn PDF | `pdfTitle` and `postAsPdf (true/false)` | Document title and whether it's published as a PDF instead of images |
+
+### Google Business Profile
+
+Headers: `eventType (call_to_action/event/offer)`, `actionType (none/order/book/shop/learn_more/call/sign_up)`, `title`, `offerTitle`, `startDate (YYYY-MM-DD HH:mm:ss)`, `endDate (YYYY-MM-DD HH:mm:ss)`, `termsConditions`, `couponCode`, `redeemOnlineUrl`, `actionUrl`.
+
+Depending on the post type, you need to fill in different columns:
+
+| Field | Call to action | Event | Offer |
+| --- | --- | --- | --- |
+| `actionType` (button) | Yes | Yes | No |
+| `actionUrl` | Yes | Yes | No |
+| `title` | No | Yes | No |
+| `offerTitle` | No | No | Yes |
+| `startDate` | No | Yes | Yes |
+| `endDate` | No | Yes | Yes |
+| `termsConditions` | No | No | Yes |
+| `couponCode` | No | No | Yes |
+| `redeemOnlineUrl` | No | No | Yes |
+
+### YouTube
+
+Headers: `title`, `privacyLevel (private/public/unlisted)`, and `type (video/short)`.
+
+### TikTok
+
+Headers: `privacyLevel(everyone/friends/only_me)`, `promoteOtherBrand(true/false)`, `enableComment(true/false)`, `enableDuet(true/false)`, `enableStitch(true/false)`, `videoDisclosure(true/false)`, and `promoteYourBrand (true/false)`.
+
+### Communities
+
+Headers: `title` and `notifyAllGroupMembers (true/false)` to notify all group members.
+
+### Pinterest
+
+Headers: `title` and `link`.
+
+<Note>
+The Pinterest board isn't specified in the file. Set a default board in the Social Planner settings.
+</Note>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Bulk scheduling with advanced CSV" icon="file-csv" href="/marketing/programacion-masiva-con-csv-avanzado">
+Step by step to upload the file and schedule.
+</Card>
+<Card title="Image, video, and text requirements" icon="photo-film" href="/marketing/limitaciones-de-imagen-video-contenido-y-api">
+File limits by social network.
+</Card>
+</CardGroup>

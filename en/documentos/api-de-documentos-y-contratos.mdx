@@ -1,0 +1,103 @@
+---
+title: "Documents and contracts API"
+description: "List, send, and generate documents from templates through the API when the process starts outside the platform."
+icon: "code"
+---
+
+The Chateea API includes endpoints for Documents & Contracts that let your technical team list documents and templates, send existing documents, and generate and send documents from templates, all without going into the platform manually. It's useful when the process starts outside Chateea (your website, your own portal, an ERP, or an internal app) but you want to keep using your Chateea templates and signature system.
+
+<Info>
+This article is meant for developers or your business's technical lead. If you only need to send documents automatically without coding, use the **Send documents and contracts** action in a workflow.
+</Info>
+
+## What it's for
+
+- **Automate sending:** send documents from external tools or your own apps without opening Chateea.
+- **Make the most of your templates:** create a new document from a template and send it in a single call.
+- **Keep data in sync:** query the list of documents and templates for reports or to sync with other systems.
+- **Scale your processes:** combine API sending with workflow triggers for reminders and follow-ups.
+- **Reduce errors:** standardize which template is used and how it's sent across all your systems.
+
+## Available endpoints
+
+All endpoints work with your Chateea account's data: the documents and templates they return are that account's.
+
+| Endpoint | What it does | Use cases |
+| --- | --- | --- |
+| **List documents** | Returns your account's documents. | Sync your document inventory with another system, show documents in an internal tool, check what exists before creating something new. |
+| **Send document** | Sends an existing document to one or more contacts. | Trigger sending from an external form, a portal, or an app. Remove manual steps for your sales or onboarding team. |
+| **List templates** | Returns your account's templates. | Fill a template picker in an external app, verify that a template exists before using it. |
+| **Send template** | Creates a new document from a template and sends it in the same call. | Automate repetitive proposals, agreements, and contracts, generating a new document for each contact. |
+
+### Send document or send template
+
+- **Send document** sends a document that **already exists** in Chateea. The document must be created before the call.
+- **Send template** **creates** a new document from a template and sends it right away. It's the best option when you need a fresh document for each contact and already work with standardized templates.
+
+## How to get started
+
+<Steps>
+  <Step title="Prepare your documents and templates">
+    Confirm that the documents or templates you're going to use already exist in your Chateea account and have the correct merge fields.
+  </Step>
+  <Step title="Get your credentials">
+    Create a private integration token from **Settings → Private integrations**. It's the recommended method over API keys because it offers more security and permission control.
+  </Step>
+  <Step title="Check the API documentation">
+    To learn the base URL, the format of each request, and the parameters of each endpoint, contact Chateea support at **soporte@mail.chateea.com**.
+  </Step>
+  <Step title="Test the calls">
+    Use a tool such as Postman to make test requests. Send the token in the authentication header and fill in the requested parameters (document ID, template ID, contact IDs).
+  </Step>
+  <Step title="Validate the responses">
+    Review the JSON each call returns and confirm that documents or templates are listed and sent correctly.
+  </Step>
+  <Step title="Integrate and automate">
+    Build the calls into your CRM, scripts, or backend. If you want follow-up actions, create workflows with the documents and contracts trigger (sent, viewed, signed, or completed).
+  </Step>
+  <Step title="Deploy securely">
+    Store your tokens in a safe place, rotate them periodically, and monitor API usage so you don't exceed request limits.
+  </Step>
+</Steps>
+
+```text
+Authorization: Bearer YOUR_PRIVATE_INTEGRATION_TOKEN
+```
+
+<Warning>
+Permissions (scopes) define what the token can read or do in your account. Grant only the permissions strictly needed for the endpoints you're going to use.
+</Warning>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Which endpoints are included?">
+    List documents, send document, list templates, and send template.
+  </Accordion>
+  <Accordion title="Do I need special permissions?">
+    Yes. You need valid credentials, preferably a private integration token with the permissions for documents and contracts.
+  </Accordion>
+  <Accordion title="Can I use the API instead of workflows?">
+    Yes, when your process starts outside Chateea or needs custom logic. For no-code automations inside Chateea, workflows are usually the best option.
+  </Accordion>
+  <Accordion title="Can I automate follow-ups after sending through the API?">
+    Yes. Combine API sending with the documents and contracts trigger in a workflow to send reminders, notify your team, or move opportunities based on the document status.
+  </Accordion>
+  <Accordion title="How do I test the API without risk?">
+    Use Postman or another API client with test data (for example, an internal contact) before going to production.
+  </Accordion>
+  <Accordion title="Can I manage any document action with the API?">
+    The documented endpoints cover listing and sending documents and templates. To confirm the latest coverage, contact Chateea support at **soporte@mail.chateea.com**.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Private integrations" icon="key" href="/en/integraciones/integraciones-privadas">
+    Create tokens to connect your own tools.
+  </Card>
+  <Card title="How workflows work" icon="bolt" href="/en/automatizaciones/introduccion">
+    Automate actions after sending or signing.
+  </Card>
+</CardGroup>

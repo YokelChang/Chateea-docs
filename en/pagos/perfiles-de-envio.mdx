@@ -1,0 +1,158 @@
+---
+title: "Shipping profiles with per-product rates"
+description: "Charge different shipping rates by product with custom profiles, a general fallback profile, and integrations."
+icon: "truck"
+---
+
+**Shipping profiles** let you charge different shipping rates depending on the product. A bulky piece of furniture shouldn’t cost the same to ship as a T-shirt, and with profiles you can give certain products their own rules while a **general profile** automatically covers everything else. They also work with shipping integrations that calculate live rates.
+
+## What they do for you
+
+- **Per-product control:** different rates for heavy, light, or special products.
+- **Several pricing models:** flat rate, by order price, by weight, or free shipping.
+- **Integrations:** supported shipping apps sync their rates automatically.
+- **Correct totals:** if the cart mixes products from several profiles, checkout combines the rates into one total.
+- **There’s always a rate:** products without a custom profile use the general profile, so no checkout is left without shipping.
+
+## General profile
+
+The **general shipping profile** is created automatically for your store. It applies to all products that aren’t assigned to a custom profile or one created by an app.
+
+Use it as your standard rates and as a fallback when a shipping app returns no rates.
+
+## Custom profiles
+
+A custom profile applies specific rates to certain products. Each profile can:
+
+- Apply to one or more stores.
+- Include the products you choose.
+- Define zones by country, region, or province.
+- Combine any rate type: flat, by price, by weight, or free.
+
+<Note>
+  A product can only belong to one custom profile at a time. If you assign it to another profile, it leaves the previous one.
+</Note>
+
+## How shipping is calculated at checkout
+
+When the customer buys products from several profiles, Chateea adds up the rates of all applicable profiles:
+
+| Situation | How it’s shown |
+| --- | --- |
+| **Profiles with different names** | A single line called **Shipping** with the combined total |
+| **Profiles with the same rate name** | The rates are combined and shown under that shared name |
+
+If there are several shipping options, checkout sorts them from lowest to highest price and preselects the cheapest. If there’s **free shipping**, it appears first and is selected. When the customer changes the address or cart, rates are recalculated and the same order is applied again.
+
+## How to create a shipping profile
+
+<Steps>
+  <Step title="Open profiles">
+    Go to **Payments → Settings → Shipping and delivery → Custom profiles** and click **Add custom**.
+  </Step>
+  <Step title="Name the profile">
+    Enter a unique name. It’s for internal use.
+  </Step>
+  <Step title="Choose stores and products">
+    Select the stores where the profile applies and the products or product groups it includes.
+  </Step>
+  <Step title="Add zones">
+    Click **Add zone** and select the countries or regions you ship to.
+  </Step>
+  <Step title="Set each zone’s rates">
+    Add one or more rate types:
+
+    | Type | Example |
+    | --- | --- |
+    | **Flat** | 5 USD per order |
+    | **By price** | Free on orders over 50 USD |
+    | **By weight** | 10 USD from 0 to 10 lb |
+    | **Free** | No shipping cost |
+  </Step>
+  <Step title="Save and test">
+    Click **Save** and place a test order to confirm checkout shows the correct rates.
+  </Step>
+</Steps>
+
+<Tip>
+  Set up the general profile well first, and create custom profiles only for the products or regions that really need different rates. Fewer profiles means fewer surprises at checkout.
+</Tip>
+
+## Limit a zone to postal codes
+
+When creating or editing a zone, you can restrict it to certain postal codes. This is useful for local delivery or to keep a zone from applying where you don’t deliver.
+
+<Steps>
+  <Step title="Turn on the restriction">
+    In the shipping zone, turn on **Limit shipping to specific postal codes**.
+  </Step>
+  <Step title="Enter the codes">
+    You can use any of these formats:
+
+    | Format | Example |
+    | --- | --- |
+    | A single code | `100210` |
+    | Several separated by commas | `100210,122021` |
+    | Prefix with wildcard | `46*` (all codes starting with 46) |
+  </Step>
+</Steps>
+
+Validation rules:
+
+- The wildcard is only allowed as a trailing asterisk, for example `56*`.
+- You can’t save the zone if you turned on the restriction without any valid code.
+- Invalid or duplicate entries are blocked as you type them.
+
+## Profiles created by integrations
+
+Some integrations create their own shipping profile to calculate live rates:
+
+| Integration | How it works |
+| --- | --- |
+| **Printful** | When you connect it and sync products, a Printful profile is created. Don’t edit it by hand. Products must stay assigned to that profile to receive live rates; if you remove them, their shipping rates are turned off. If you delete the profile, it isn’t recreated on its own: reinstall the integration to get it back |
+| **Printify** | When you connect it and sync products, a Printify profile is created. Products must stay assigned to it to receive live rates |
+
+If an app returns no rates, Chateea applies the general profile rate. If you want to ignore an app’s rates for certain products, create a custom profile with those products.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can two custom profiles have the same name?">
+    No. Each profile needs a unique name to avoid confusion at checkout.
+  </Accordion>
+  <Accordion title="What happens if I delete a custom profile?">
+    Its products automatically go back to the general profile.
+  </Accordion>
+  <Accordion title="How is shipping calculated on a mixed cart?">
+    The rates of all applicable profiles are added up and shown as a single combined shipping line.
+  </Accordion>
+  <Accordion title="Can I replace the rates an app sends?">
+    Yes. Create a custom profile with those same products to override the app’s rates.
+  </Accordion>
+  <Accordion title="What happens if an app returns no rates?">
+    Chateea applies the general profile’s fallback rate.
+  </Accordion>
+  <Accordion title="What happens if the customer’s postal code doesn’t match my restricted zone?">
+    That zone doesn’t apply at checkout if the postal code doesn’t match any entry or wildcard pattern.
+  </Accordion>
+  <Accordion title="How do I enter a range of postal codes?">
+    Use a trailing wildcard. For example, `56*` includes all codes starting with 56.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Shipping zones and rates" icon="truck" href="/en/tienda/zonas-y-tarifas-de-envio">
+    Set up zones and conditional rates.
+  </Card>
+  <Card title="Shippo integration" icon="box" href="/en/tienda/integracion-shippo">
+    Carrier rates and labels.
+  </Card>
+  <Card title="Printful integration" icon="shirt" href="/en/tienda/integracion-printful">
+    Print on demand with live rates.
+  </Card>
+  <Card title="ShipStation integration" icon="truck-fast" href="/en/tienda/integracion-shipstation">
+    Manage your shipments from ShipStation.
+  </Card>
+</CardGroup>

@@ -1,0 +1,154 @@
+---
+title: "What the subscriptions page shows"
+description: "Review your subscriptions in one place, understand each status by provider, and learn which records don't appear in the list."
+icon: "arrows-rotate"
+---
+
+The **Subscriptions** page brings together all recurring charges created from Chateea's supported payment flows. There you can see who's subscribed, with which provider, how much they pay, where the subscription came from, and its status, without signing in to each payment provider's dashboard. This guide explains what appears on the page, how to read each status, and what's left out.
+
+## Why use it
+
+- **Centralized visibility:** review all subscriptions without opening Stripe, PayPal, or another provider separately.
+- **Customer context:** see customer, source, provider, amount, creation date, and status in the same row.
+- **Charge tracking:** view the later transactions of supported subscriptions.
+- **Clear statuses:** each provider's statuses are grouped into one common language, even though each provider uses different names.
+- **Manage from one place:** depending on the provider, status, and your permissions, you can update, pause, resume, or cancel subscriptions.
+
+<Note>
+  The actions available for each subscription depend on its payment provider, its current status, and your **Payments** permissions. Refunds aren't issued from here, but from **Payments → Transactions**.
+</Note>
+
+## Which subscriptions appear
+
+The page includes subscriptions created from supported sources such as:
+
+- Manually creating a subscription, for example from a contact's payments section, when the provider allows it.
+- Subscription purchases on 1-step and 2-step order forms.
+
+In the list you'll see these columns:
+
+| Column | What it shows |
+| --- | --- |
+| **Provider and ID** | The payment provider processing it and the subscription identifier |
+| **Customer** | Details of the subscribed person |
+| **Source** | Where the subscription was created |
+| **Creation date** | When it was created |
+| **Amount** | How much is charged each cycle |
+| **Status** | Where it is in its life cycle |
+
+## What each subscription's details include
+
+When you open a subscription you see more context than in the list:
+
+- Payment provider information.
+- Subscription source.
+- Available customer and billing details.
+- Current subscription information (products, quantities, dates).
+- Later transactions, for subscriptions created with Stripe.
+- Additional metadata captured at checkout, such as the company name, when it exists.
+
+## Subscription statuses
+
+Each provider uses its own names for similar statuses. Chateea groups them like this:
+
+| Status in Chateea | Status in Stripe | Status in PayPal | What it means |
+| --- | --- | --- | --- |
+| **Trial** | trialing | Not applicable | It's in its trial period |
+| **Active** | active | active | It's active and charging normally |
+| **Canceled** | canceled | canceled | It was canceled |
+| **Suspended** | Not applicable | suspended | It's temporarily stopped at the provider |
+| **Failed** | incomplete_expired | Not applicable | The first charge wasn't completed in time and the subscription expired |
+| **Incomplete** | incomplete, past_due | approval pending, approved | A payment or approval still needs to be completed |
+| **Unpaid** | unpaid | Not applicable | There are pending charges that couldn't be made |
+| **Expired** | Not applicable | expired | The subscription ended |
+
+<Tip>
+  The statuses that call for action are **Incomplete**, **Unpaid**, and **Suspended**: each one is recurring revenue at risk. Filtering the list by them once a week is the fastest way to know which customers to contact.
+</Tip>
+
+## How data syncs
+
+Syncing depends on the payment provider:
+
+| Provider | Behavior |
+| --- | --- |
+| **Stripe** | The subscription status and payments received stay in sync. If you cancel a subscription in Stripe, it shows as **Canceled** in the list. |
+| **PayPal** | Subscriptions appear in the list, but their status isn't continuously synced and later charges aren't recorded the way they are with Stripe. |
+
+<Note>
+  If you work with PayPal, check status changes and recurring charges in your PayPal account too.
+</Note>
+
+## What does NOT appear on this page
+
+Not every recurring charge creates a record here. Knowing the exceptions keeps you from mistaking a missing record for a sync error.
+
+| Doesn't appear here | Why |
+| --- | --- |
+| **Subscriptions whose first payment failed** | If the first charge fails when the order form is submitted, the subscription is never created |
+| **Recurring invoice templates** | They're managed in the invoices section |
+| **Subscriptions created in Memberships** | They're managed inside Memberships |
+
+<Warning>
+  Even if the first payment fails, the contact can still be created from the order form. If you expected to see a subscription and it isn't there, find the contact and check their payment activity.
+</Warning>
+
+## How to use the page
+
+<Steps>
+  <Step title="Open the page">
+    Go to **Payments → Subscriptions**.
+  </Step>
+  <Step title="Find the subscription">
+    Find it by customer, status, provider, or other information in the list, and open it to see its details.
+  </Step>
+  <Step title="Check the available actions">
+    Before making changes, confirm which actions that subscription offers based on its provider, status, and your permissions.
+  </Step>
+  <Step title="Use the right action">
+    - **Update:** change eligible products, quantities, or dates.
+    - **Pause, resume, or cancel:** available when the provider, status, and your permissions allow it.
+    - **Refund a charge:** go to **Payments → Transactions** and use the refund action on the matching transaction.
+    - **Export:** use the page's download option if your permissions allow it.
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I change products or quantities without canceling and recreating the subscription?">
+    Yes, on eligible subscriptions. The **Update** action changes products, quantities, and dates without recreating the subscription. Availability depends on the provider and status.
+  </Accordion>
+  <Accordion title="Does updating a subscription change previous transactions?">
+    No. Changes affect future billing and don't rewrite completed transactions.
+  </Accordion>
+  <Accordion title="Does the export include the updated values?">
+    Yes. The export uses each subscription's latest data, including product or quantity changes.
+  </Accordion>
+  <Accordion title="Why can a teammate see a subscription but not update or cancel it?">
+    **Payments** permissions separately control viewing, updating, pausing or resuming, and canceling subscriptions. The provider and subscription status also limit the available actions.
+  </Accordion>
+  <Accordion title="Why don't I see a subscription after a failed payment?">
+    Subscriptions are only created when the first charge is completed. If it failed, it doesn't appear in the list, although the contact may have been created.
+  </Accordion>
+  <Accordion title="Do statuses update on their own?">
+    With Stripe they sync. With PayPal syncing is limited, so it's a good idea to check your PayPal account too.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Modify existing subscriptions" icon="pen-to-square" href="/en/pagos/modificar-suscripciones-existentes">
+    Add or remove products, change quantities and dates.
+  </Card>
+  <Card title="Pause and resume subscriptions" icon="pause" href="/en/pagos/pausar-y-reanudar-suscripciones">
+    Temporarily stop billing without canceling.
+  </Card>
+  <Card title="Export subscriptions to CSV" icon="file-csv" href="/en/pagos/exportar-suscripciones-csv">
+    Download your subscriptions for reports and reconciliation.
+  </Card>
+  <Card title="Manage refunds" icon="rotate-left" href="/en/pagos/gestionar-reembolsos">
+    Refund charges from Transactions.
+  </Card>
+</CardGroup>

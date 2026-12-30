@@ -1,0 +1,117 @@
+---
+title: "Manually retry failed subscription payments"
+description: "Charge an unpaid subscription payment again with a saved or new card and combine it with automatic retries."
+icon: "rotate-right"
+---
+
+When a subscription charge fails, Chateea can retry it automatically based on your settings. But if the automatic retries are used up, aren't available, or the customer tells you they have a new card, you can **retry the payment manually** from the subscription details, with a saved card or a new one, and decide whether that card is used for future charges.
+
+## What it's good for
+
+- **You recover failed charges** without leaving Chateea or chasing the customer elsewhere.
+- **You use another payment method:** you pick a saved card or add a new one.
+- **You update future charges:** you can keep that card as the subscription's card.
+- **You reduce involuntary churn:** many customers aren't leaving, they just have an expired card or insufficient funds that day.
+
+## Supported providers
+
+Manual retry is available for subscriptions with:
+
+- **NMI**
+- **Authorize.net**
+- **Square**
+- **Mercado Pago**
+
+It's used when the subscription has a payment in **Unpaid** or **Overdue** status.
+
+## Retry limits
+
+| Rule | Detail |
+| --- | --- |
+| **Failed attempts with the same card** | Up to 3 |
+| **Wait after the third failure** | 24 hours before trying that card again |
+| **Notice** | Chateea shows you a message when you can't retry with that card yet |
+
+<Tip>
+  If a card failed three times, don't just wait 24 hours: contact the customer and ask for another card. You can add it yourself during the retry or send them a payment update link.
+</Tip>
+
+## How to retry a payment manually
+
+<Steps>
+  <Step title="Open the subscription">
+    Go to **Payments → Subscriptions** and open the subscription with the failed payment.
+  </Step>
+  <Step title="Choose the failed payment">
+    Find the failed payment and open its **Actions** menu.
+  </Step>
+  <Step title="Start the retry">
+    Click **Retry payment** and review the information in the **Retry failed payment** window.
+  </Step>
+  <Step title="Choose the card">
+    Select a saved card or click **+ Add new** to use another one.
+  </Step>
+  <Step title="Decide about future charges">
+    Turn on **Use this card for future payments** if you want that card to also be used for the subscription's next recurring charges.
+  </Step>
+  <Step title="Charge">
+    Click **Charge card**. Chateea tries to charge the subscription's **oldest** unpaid payment.
+  </Step>
+</Steps>
+
+## Automatic retries: how they work together
+
+Before getting to manual retry, it's worth having automatic retries set up well under **Payments → Settings → Subscriptions**:
+
+| Setting | Options |
+| --- | --- |
+| **Number of retries** | Up to 3 (by default, 3 retries with 1 day between each) |
+| **Wait between retries** | 1, 3, 5, or 7 days |
+| **If all fail** | Leave the subscription as **Unpaid** or move it automatically to **Canceled** |
+| **Providers** | NMI, Authorize.net, and Square |
+
+Changes to these settings apply to new subscriptions and to those already in the retry process. For example, if you had 3 retries every 3 days, the first has already run, and you change to 2 retries of 3 and 5 days, the second retry will happen after 5 days and there won't be a third one.
+
+<Note>
+  If you choose to leave the subscription as **Unpaid** once automatic retries are used up, you can recover it later with a manual retry. If you choose **Canceled**, there will be no pending payment left to retry.
+</Note>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Which providers let you retry payments manually?">
+    NMI, Authorize.net, Square, and Mercado Pago.
+  </Accordion>
+  <Accordion title="Which payment is retried?">
+    The subscription's oldest unpaid payment.
+  </Accordion>
+  <Accordion title="Can I use a different card for the retry?">
+    Yes. You can choose a saved card or add a new one.
+  </Accordion>
+  <Accordion title="Will the card from the retry be used for future charges?">
+    Only if you turn on **Use this card for future payments**. Otherwise, the subscription keeps charging its usual card.
+  </Accordion>
+  <Accordion title="What happens if the same card fails three times?">
+    You have to wait 24 hours to retry with that card. Meanwhile, you can use another one.
+  </Accordion>
+  <Accordion title="Why wasn't my customer charged the monthly fee if there was no failure?">
+    This usually happens when the product linked to the subscription is renamed or modified in **Payments → Products**, which can break the sync with Stripe. Open the subscription, use **Update**, add the updated product, remove the old one, and save to restore future charges. Charges that weren't made aren't recovered on their own: send an invoice or a one-time payment link.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Automatic payment retries" icon="rotate-right" href="/en/pagos/reintentos-pago-suscripcion">
+    Set how many times and how often to retry.
+  </Card>
+  <Card title="Subscription statuses" icon="arrows-rotate" href="/en/pagos/gestionar-suscripciones">
+    What each subscription status means.
+  </Card>
+  <Card title="Modify existing subscriptions" icon="pen-to-square" href="/en/pagos/modificar-suscripciones-existentes">
+    Includes how to send a link to update the card.
+  </Card>
+  <Card title="Payment providers and methods by area" icon="credit-card" href="/en/pagos/proveedores-y-metodos-de-pago-por-area">
+    What works with each provider.
+  </Card>
+</CardGroup>

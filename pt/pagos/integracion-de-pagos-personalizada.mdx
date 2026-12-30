@@ -1,0 +1,312 @@
+---
+title: "Crie uma integração de pagamentos personalizada"
+description: "Guia técnico para um desenvolvedor conectar um gateway próprio à Chateea: app, iframe de pagamento, verificação, assinaturas e webhooks."
+icon: "code"
+---
+
+Se o seu negócio trabalha com um gateway de pagamento que a Chateea não traz integrado, um desenvolvedor pode criar um **provedor de pagamentos personalizado** e conectá-lo à sua conta. Depois de pronto, esse provedor aparece em **Pagamentos → Integrações** e pode cobrar pagamentos únicos, assinaturas, cartões salvos e reembolsos, assim como os gateways nativos.
+
+<Note>
+  Este guia é técnico e foi pensado para o desenvolvedor que vai construir a integração. Para obter acesso ao painel de desenvolvedores do Marketplace de aplicativos, à documentação da API da Chateea e às URLs dos serviços, escreva ao suporte da Chateea em **soporte@mail.chateea.com**.
+</Note>
+
+## O que um provedor personalizado pode fazer
+
+- Aparecer no Marketplace de aplicativos e em **Pagamentos → Integrações**.
+- Cobrar pagamentos únicos e recorrentes.
+- Fazer cobranças fora de sessão com formas de pagamento salvas.
+- Gerenciar assinaturas manuais e calendários de assinatura.
+- Manter a Chateea atualizada por meio de webhooks.
+
+## Conceitos principais
+
+| Conceito | O que é |
+| --- | --- |
+| **App do Marketplace** | O contêiner da sua integração. Define OAuth, permissões (scopes), categoria e páginas personalizadas |
+| **Provedor de pagamentos personalizado** | A configuração que indica que seu app é um gateway e quais tipos de pagamento ele aceita |
+| **queryUrl** | Endpoint do seu servidor que a Chateea chama para operações de backend: `verify`, `list_payment_methods`, `charge_payment`, `create_subscription`, `cancel_subscription` e `refund` |
+| **paymentsUrl** | Página pública que a Chateea carrega em um iframe para o cliente pagar |
+| **Página personalizada** | Página pública carregada em um iframe para configurar a integração (chaves, ID de comércio, modo de teste ou ao vivo) |
+| **Modo de teste e ao vivo** | Cada conta pode ter uma configuração de teste (sem dinheiro real) e outra ao vivo |
+
+## Requisitos
+
+- Acesso ao painel de desenvolvedores do Marketplace de aplicativos.
+- Um serviço de backend (Node.js, Python, Ruby, PHP, Java ou outro) hospedado na nuvem.
+- Um domínio público para a URL de redirecionamento do OAuth, a página personalizada, o `queryUrl`, os webhooks e o `paymentsUrl`.
+- Conhecimentos de OAuth 2.0, APIs HTTP com JSON e tratamento de webhooks.
+
+## Fluxo geral
+
+1. Crie um app do Marketplace na categoria de provedor de pagamentos personalizado.
+2. Crie um backend que gerencie OAuth, webhooks e as solicitações ao `queryUrl`.
+3. Publique as páginas de configuração (página personalizada) e de cobrança (`paymentsUrl`).
+4. Configure os modos de teste e ao vivo e teste todo o fluxo de ponta a ponta.
+
+## Passo 1: crie o app no Marketplace
+
+### Configurações (Settings)
+
+**Permissões necessárias (scopes):**
+
+```text
+payments/orders.readonly
+payments/orders.write
+payments/subscriptions.readonly
+payments/transactions.readonly
+payments/custom-provider.readonly
+payments/custom-provider.write
+products.readonly
+products/prices.readonly
+```
+
+| Elemento | Uso |
+| --- | --- |
+| **URL de redirecionamento** | Para onde o usuário é enviado ao instalar o app, com um parâmetro `code`. Troque-o por um token de acesso com a API de OAuth e guarde-o com segurança |
+| **Client keys** | Chaves de OAuth. Guarde-as somente no seu backend |
+| **Webhook de instalação e desinstalação** | Recebe um aviso quando o app é instalado ou desinstalado em uma conta, para preparar ou limpar dados |
+| **SSO key** | Serve para descriptografar o token enviado à sua página personalizada e, assim, identificar o usuário e a conta |
+
+### Provedor de pagamentos (Payment Provider)
+
+| Campo | Detalhe |
+| --- | --- |
+| **Name** | Nome de exibição do seu gateway |
+| **App description** | Descrição curta exibida em **Pagamentos → Integrações** |
+| **Payment provider type** | `OneTime` (pagamento único), `Recurring` (assinaturas que você gerencia e informa por webhook) ou `Off Session` (cobranças sem o cliente presente, com forma de pagamento salva) |
+| **Logo** | URL pública do logo |
+
+### Perfil e páginas personalizadas
+
+- Em **Profile**, escolha a categoria **Third Party Provider** para que o app apareça no Marketplace e em **Pagamentos → Integrações**.
+- Em **Custom Pages**, informe a URL da sua página de configuração. Ela abre depois de instalar o app e ao clicar em **Gerenciar integração**. Use-a para conectar e desconectar o gateway, pedir as credenciais de teste e ao vivo e chamar a API de integração.
+
+## Passo 2: instalação e registro do provedor
+
+Quando alguém instala seu app:
+
+1. A Chateea abre sua URL de redirecionamento com o código do OAuth.
+2. Seu backend troca o código por um token de acesso.
+3. Sua página personalizada é carregada.
+4. Seu backend chama a API **Create Public Provider Config** para registrar o provedor e fazê-lo aparecer como opção de pagamento.
+
+```json
+{
+  "name": "Meu gateway",
+  "description": "Descrição curta",
+  "imageUrl": "https://tu-dominio.com/logo.png",
+  "locationId": "ID_DA_CONTA",
+  "queryUrl": "https://tu-backend.com/payments/query",
+  "paymentsUrl": "https://tu-frontend.com/payments/checkout"
+}
+```
+
+`locationId` é o identificador da conta da Chateea em que o app foi instalado.
+
+## Passo 3: credenciais de teste e ao vivo
+
+Com a API **Connect Config**, você envia, para cada modo, duas chaves:
+
+- `apiKey`: chave secreta que a Chateea inclui nas chamadas ao seu `queryUrl`.
+- `publishableKey`: chave pública que seu iframe usa para iniciar o pagamento.
+
+O usual é o usuário colar as chaves de teste na sua página personalizada, seu backend chamar o Connect Config no modo de teste e depois repetir com as chaves ao vivo. Em seguida, o usuário marca seu gateway como padrão em **Pagamentos → Integrações**. Cada modo fica utilizável assim que tem suas chaves.
+
+## Passo 4: o iframe de pagamento
+
+Todas as cobranças acontecem dentro de um iframe que carrega seu `paymentsUrl`, e a comunicação é feita por eventos.
+
+**1. Seu iframe avisa que está pronto:**
+
+```json
+{ "type": "custom_provider_ready", "loaded": true }
+```
+
+**2. A Chateea envia os dados do pagamento** (`payment_initiate_props`), entre eles:
+
+| Campo | Conteúdo |
+| --- | --- |
+| `publishableKey` | Chave pública para iniciar o SDK do seu gateway |
+| `amount` e `currency` | Valor em formato decimal e moeda ISO de três letras |
+| `mode` | `payment` (pagamento único) ou `subscription` |
+| `productDetails` | Itens de produto: nome, quantidade, IDs de produto e preço, impostos, preços (valores na menor unidade da moeda), taxa de configuração e dados de entrega |
+| `contact` | ID, nome, e-mail, telefone e endereço de entrega do cliente |
+| `orderId`, `transactionId`, `subscriptionId` | Identificadores internos do pedido, da transação e da assinatura |
+| `locationId` | Conta em que o pedido foi criado |
+
+**3. Seu iframe responde com o resultado:**
+
+```json
+{ "type": "custom_element_success_response", "chargeId": "ID_DA_COBRANCA_NO_SEU_GATEWAY" }
+```
+
+```json
+{ "type": "custom_element_error_response", "error": { "description": "Cartão recusado" } }
+```
+
+```json
+{ "type": "custom_element_close_response" }
+```
+
+**4. A Chateea verifica a cobrança** chamando seu `queryUrl`:
+
+```json
+{
+  "type": "verify",
+  "transactionId": "ID_TRANSACAO",
+  "apiKey": "SUA_API_KEY",
+  "chargeId": "ID_DA_COBRANCA",
+  "subscriptionId": "ID_ASSINATURA"
+}
+```
+
+| Resposta | Efeito |
+| --- | --- |
+| `{ "success": true }` | O pedido e a transação ficam como pagos |
+| `{ "failed": true }` | A transação fica como falha |
+| `{ "success": false }` | A transação fica pendente; você pode confirmá-la depois por webhook (pagamentos diferidos) |
+
+## Passo 5: formas de pagamento salvas e assinaturas manuais
+
+### Salvar uma forma de pagamento
+
+Adicione `"addCardOnFileSupported": true` ao evento `custom_provider_ready` somente se seu gateway salva formas de pagamento e você já implementou salvar, listar e cobrar. A Chateea enviará um evento `setup_initiate_props` (com `mode: "setup"`, sem cobrança) e seu iframe responderá com `custom_element_success_response` ou `custom_element_error_response`. A forma de pagamento salva deve aparecer depois ao listar as formas de pagamento desse contato.
+
+### Listar formas de pagamento: `list_payment_methods`
+
+A Chateea envia `locationId`, `contactId`, `apiKey` e `type`. Responda com uma lista:
+
+```json
+[
+  {
+    "id": "payment_method_id",
+    "type": "card",
+    "title": "Visa",
+    "subTitle": "**** **** **** 1111",
+    "expiry": "02/29",
+    "customerId": "id_cliente_no_seu_gateway",
+    "imageUrl": "https://tu-dominio.com/assets/visa.png"
+  }
+]
+```
+
+Você deve manter a relação entre contato, conta, `apiKey` e o cliente do seu gateway.
+
+### Cobrar uma forma de pagamento salva: `charge_payment`
+
+É usada em cobranças fora de sessão ou faturas. A Chateea envia `paymentMethodId`, `contactId`, `transactionId`, `chargeDescription`, `amount`, `currency` e `apiKey`. Sua resposta inclui `success`, `failed`, `chargeId`, `message` e um objeto com o **status da cobrança**, neste formato:
+
+```json
+{
+  "id": "payment-id",
+  "status": "succeeded",
+  "amount": 100.00,
+  "chargeId": "pay_r8167s62b",
+  "chargedAt": 1724217600
+}
+```
+
+`status` pode ser `succeeded`, `failed`, `pending` ou `processing`, e `chargedAt` é um carimbo de data e hora Unix em segundos. O nome exato de cada objeto de status está na documentação da API da Chateea.
+
+### Assinaturas manuais
+
+Se seu gateway aceita formas de pagamento salvas, ele pode aceitar assinaturas criadas na Chateea sem passar por um pagamento (por exemplo, "comece no dia X e cobre todo mês"). Primeiro, declare a capacidade com a API **Update Capabilities**. Depois:
+
+- **`create_subscription`:** a Chateea envia `apiKey`, `locationId`, `contactId`, `paymentMethodId`, `subscriptionId`, `transactionId`, `startDate` (AAAA-MM-DD), `currency`, `amount`, `recurringAmount` e `productDetails` (com intervalo, período de teste e número total de ciclos). Responda com `success`, `failed`, `message`, um objeto `transaction` opcional (se houve cobrança inicial) e um objeto `subscription` obrigatório com o ID da assinatura e seu **status da assinatura**. Se a assinatura começar no futuro sem cobrança inicial, você pode omitir `transaction`.
+- **`cancel_subscription`:** a Chateea envia `subscriptionId` e `apiKey`. Responda `{ "status": "canceled" }`.
+
+Status válidos da assinatura: `scheduled`, `trialing`, `active`, `expired`, `canceled`, `unpaid`, `incomplete`.
+
+## Passo 6: reembolsos
+
+A Chateea chama seu `queryUrl` com `type: "refund"`, `amount`, `transactionId`, `chargeId` e `apiKey`. Os reembolsos podem ser parciais, e uma transação pode ter vários, desde que o total não ultrapasse o valor original. Responda:
+
+```json
+{ "success": true, "message": "Reembolso realizado", "id": "REFUND_ID", "amount": 50.0, "currency": "USD" }
+```
+
+## Passo 7: webhooks para a Chateea
+
+Seu sistema envia webhooks (POST com JSON) ao endpoint de pagamentos personalizados da Chateea para informar mudanças. O suporte informa a URL exata.
+
+| Evento | Quando enviar |
+| --- | --- |
+| `payment.captured` | Quando um pagamento é confirmado, por exemplo um que ficou pendente |
+| `subscription.trialing` | Ao criar uma assinatura de teste sem cobrança inicial |
+| `subscription.active` | Após a primeira cobrança bem-sucedida que ativa a assinatura |
+| `subscription.charged` | Depois de cada cobrança recorrente |
+| `subscription.updated` | Quando o status da assinatura muda |
+
+Cada webhook inclui o evento, o ID da cobrança no seu gateway, os identificadores da transação e da assinatura na Chateea, o status da assinatura ou o status da cobrança conforme o evento, o ID do seu app, o `locationId` e o `apiKey`. Consulte os nomes exatos dos campos obrigatórios por evento na documentação da API da Chateea.
+
+Formato do status da assinatura e do status da cobrança:
+
+```json
+{ "id": "SUBSCRIPTION_ID", "status": "trialing", "trialEnd": 1724217600, "createdAt": 1724217600, "nextCharge": 1726896000 }
+```
+
+```json
+{ "status": "succeeded", "amount": 10000, "chargeId": "CHARGE_ID", "chargedAt": 1724217600 }
+```
+
+Nos webhooks, `amount` costuma ir na menor unidade da moeda (valor × 100).
+
+## Lista de verificação antes de entrar ao vivo
+
+1. App criado com as permissões corretas e com Settings, Payment Provider, Profile e Custom Pages configurados.
+2. A URL de redirecionamento recebe o código e o backend obtém o token; os webhooks de instalação e desinstalação funcionam.
+3. O Create Public Provider Config é chamado na instalação, com `queryUrl` e `paymentsUrl` corretos.
+4. O Connect Config é chamado para teste e ao vivo, e o provedor está marcado como padrão.
+5. O iframe emite `custom_provider_ready`, processa `payment_initiate_props` e responde sucesso, erro ou fechamento; `verify` responde corretamente nos três casos.
+6. Formas de pagamento salvas: `addCardOnFileSupported`, `setup_initiate_props`, `list_payment_methods` e `charge_payment`.
+7. Assinaturas manuais: capacidade declarada e `create_subscription` com os status de cobrança e assinatura corretos.
+8. Reembolsos com `type: "refund"`.
+9. Webhooks enviados com os eventos e dados corretos.
+10. Fluxos completos testados no modo de teste e os críticos repetidos ao vivo.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Que linguagem ou framework posso usar?">
+    Qualquer um que faça solicitações HTTP e trate JSON: Node.js, Python, Ruby, PHP, Java etc.
+  </Accordion>
+  <Accordion title="Posso testar antes de entrar ao vivo?">
+    Sim. Use a configuração do modo de teste com os dados de sandbox do seu gateway para simular pagamentos sem cobrar dinheiro real.
+  </Accordion>
+  <Accordion title="Como registro os erros?">
+    Implemente seu próprio registro das solicitações que recebe no `queryUrl`, dos webhooks que envia e das respostas da API. Isso vai poupar muito tempo na hora de depurar em produção.
+  </Accordion>
+  <Accordion title="Posso integrar vários gateways em um único app?">
+    Sim. Crie configurações separadas no seu backend e direcione cada solicitação conforme a conta, a moeda ou suas regras de negócio.
+  </Accordion>
+  <Accordion title="A assinatura continua como Incompleta mesmo eu enviando subscription.active">
+    O que define o status inicial da assinatura é a resposta ao `verify`, não o webhook. Inclua nessa resposta `success`, um status de cobrança válido, `subscriptionStatus` e o status da assinatura. Se faltarem ou estiverem errados, a assinatura pode ficar como Incompleta.
+  </Accordion>
+  <Accordion title="Envio os webhooks antes ou depois do verify?">
+    A ordem não é crítica. Em um pagamento com assinatura: o cliente paga no seu iframe, o iframe envia o sucesso, a Chateea chama o `verify`, você responde com os status da cobrança e da assinatura e, em paralelo, seu sistema pode enviar o webhook correspondente. O `verify` é a fonte de verdade do status inicial; os webhooks mantêm tudo sincronizado depois e servem de reserva.
+  </Accordion>
+  <Accordion title="Como trato uma assinatura que começa em teste sem cobrança?">
+    Crie a assinatura no seu sistema com status `trialing` e uma data `nextCharge` futura. Mesmo sem cobrança, envie o evento de sucesso pelo iframe para que a Chateea chame o `verify`, e responda com `success: true`, `subscriptionStatus: "trialing"` e o status da assinatura (com `trialEnd` e `nextCharge`). O webhook `subscription.trialing` é opcional.
+  </Accordion>
+  <Accordion title="Quem executa as cobranças recorrentes?">
+    A sua integração. A Chateea não cobra os ciclos de um provedor personalizado: você guarda o calendário, cobra em cada data, para de cobrar ao cancelar ou encerrar os ciclos e envia `subscription.charged` depois de cada cobrança bem-sucedida.
+  </Accordion>
+  <Accordion title="Qual é a diferença entre uma assinatura criada no pagamento e uma criada manualmente?">
+    No fluxo de pagamento, o cliente compra com `mode: "subscription"`, a Chateea cria uma assinatura Incompleta e uma transação Pendente, carrega seu iframe e depois chama o `verify`. No fluxo manual, alguém da sua equipe cria a assinatura na Chateea, o `create_subscription` é chamado e sua resposta define o status diretamente, sem iframe nem `verify`. Depois, você executa o calendário e envia `subscription.charged`.
+  </Accordion>
+  <Accordion title="O transactionId do verify não coincide com o que vejo no meu sistema">
+    Em casos com várias tentativas, cancelamentos ou novas tentativas, isso pode acontecer. Busque usando todos os identificadores (`transactionId`, `chargeId`, `subscriptionId` e o contexto de contato e conta), priorize o `chargeId` ao consultar seu gateway e, se não conseguir conciliar, registre o payload completo e devolva status coerentes com o pagamento que foi de fato cobrado.
+  </Accordion>
+  <Accordion title="Os cartões salvos aparecem ao criar assinaturas, mas não na ficha do contato">
+    É o comportamento atual: os cartões salvos com um provedor personalizado podem ser escolhidos ao criar assinaturas, mas ainda não aparecem na seção de cartões salvos do contato.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Integrações privadas" icon="key" href="/pt/integraciones/integraciones-privadas">
+    Conecte a Chateea aos seus próprios sistemas usando tokens.
+  </Card>
+  <Card title="Configurar provedores de pagamento" icon="credit-card" href="/pt/pagos/configurar-proveedores-pago">
+    Conecte e ordene os gateways da sua conta.
+  </Card>
+</CardGroup>

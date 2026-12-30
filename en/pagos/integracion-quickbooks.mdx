@@ -1,0 +1,150 @@
+---
+title: "QuickBooks integration"
+description: "Sync customers, invoices, and sales receipts between Chateea and QuickBooks, and fix invoices that don’t sync."
+icon: "book"
+---
+
+The QuickBooks integration connects your Chateea account to your accounting so customers, invoices, and payments stay in sync without manual work. It’s **two-way**: some information travels from Chateea to QuickBooks and some goes the other way.
+
+| Direction | What travels |
+| --- | --- |
+| **Chateea → QuickBooks** | Customers, sales receipts, and invoices |
+| **QuickBooks → Chateea** | Contacts, historical invoices (optional), and the trigger for review requests |
+
+## From Chateea to QuickBooks
+
+### Customers
+
+A customer is created in QuickBooks when a contact has payment activity in Chateea. If QuickBooks already has a customer with the **same email address**, that record is updated instead of being duplicated.
+
+<Tip>
+  The email address is the matching key. If your contacts have empty or inconsistent emails, that’s where duplicates will show up. It’s worth cleaning that data before you connect.
+</Tip>
+
+### Sales receipts
+
+Every payment collected in Chateea creates a **sales receipt** in QuickBooks, linked to the customer by email. This applies to payments from:
+
+- Order forms
+- Subscriptions
+- Membership payments
+- Calendar payments
+
+### Invoices
+
+When an invoice is **sent** in Chateea, it’s created in QuickBooks, and its changes keep syncing from there:
+
+| Synced field | Detail |
+| --- | --- |
+| **Invoice number** | Numbering is preserved |
+| **Status** | Paid, voided, etc. |
+| **Dates** | Issue and due dates |
+| **Contact** | Created in QuickBooks if it doesn’t exist yet |
+| **Billing email** | The address it’s issued to |
+| **Invoice total** | Full amount |
+| **Amount paid** | Useful for partial payments |
+| **Name of each line** | The billed items |
+| **Discounts and taxes** | In United States accounts they’re built into the item price; in other regions they sync as their own fields |
+
+<Warning>
+  Only invoices created **after** you connect the integration are synced. **Draft** invoices aren’t sent either: only those that are Sent, Pending, or Paid.
+</Warning>
+
+## From QuickBooks to Chateea
+
+### Contacts
+
+When you connect, the contacts you already have in QuickBooks are imported into Chateea, and new ones keep syncing. A new contact can take **up to 5 minutes** to appear.
+
+### Automatic review request (optional)
+
+When QuickBooks records a customer’s **first fully paid invoice** (zero balance), Chateea can automatically send them a review request. You turn it on or off on the integration card.
+
+<Tip>
+  It’s one of the best moments to ask for a review: the customer just paid and everything went well. If you sell services, turning it on usually performs better than any later review campaign.
+</Tip>
+
+### Historical invoices (optional)
+
+If you turn on the option when connecting, Chateea imports the invoices that already existed in QuickBooks.
+
+| Behavior | Detail |
+| --- | --- |
+| **Changes to imported invoices** | What you edit in Chateea doesn’t go back to QuickBooks, and vice versa |
+| **No loops** | Invoices that Chateea sent to QuickBooks aren’t imported again |
+
+## How to connect QuickBooks
+
+<Steps>
+  <Step title="Open integrations">
+    Go to **Settings → Integrations** and find QuickBooks.
+  </Step>
+  <Step title="Click connect">
+    Click the QuickBooks connect button.
+  </Step>
+  <Step title="Choose whether to import invoices">
+    Turn on **Import invoices** if you want to bring in the invoices you already have in QuickBooks. This choice is only made during the first connection.
+  </Step>
+  <Step title="Turn on review requests (optional)">
+    Check the option if you want to send a review request when a customer’s first invoice is paid.
+  </Step>
+  <Step title="Sign in to QuickBooks">
+    Click connect, sign in with your QuickBooks credentials, and accept all the permissions.
+  </Step>
+</Steps>
+
+<Warning>
+  Think carefully about whether you want to import historical invoices before you continue. It’s the difference between having your whole history in Chateea or starting from scratch.
+</Warning>
+
+## Example of a sale from start to finish
+
+| Moment | In Chateea | In QuickBooks |
+| --- | --- | --- |
+| 1. A new contact buys on an order form | The payment is recorded | The customer and their **sales receipt** are created |
+| 2. You create an invoice and send it | The invoice is marked Sent | The **invoice** is created with its lines, taxes, and discounts |
+| 3. The customer pays the invoice in full | The invoice moves to Paid | The status is updated and the balance goes to zero |
+| 4. It’s their first paid invoice | The **review request** is sent (if turned on) | No changes |
+
+## If an invoice doesn’t appear in QuickBooks
+
+<Steps>
+  <Step title="Check that it isn’t a draft">
+    Open the invoice in Chateea. If it’s a draft, click **Send**. Only sent, pending, or paid invoices sync.
+  </Step>
+  <Step title="Confirm the customer exists in QuickBooks">
+    If they don’t, you may need to create them in QuickBooks first. Accepting an estimate in Chateea doesn’t create the customer in QuickBooks.
+  </Step>
+  <Step title="Wait for the sync">
+    Once sent, the invoice should appear automatically.
+  </Step>
+  <Step title="Check the connection">
+    If it still doesn’t appear, make sure the integration is still connected under **Settings → Integrations**.
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What exactly does the integration do?">
+    It syncs QuickBooks contacts with Chateea, optionally sends a review request when a customer’s first invoice is paid, records sales receipts in QuickBooks for payments collected in Chateea, and creates and updates in QuickBooks the invoices you send or change in Chateea.
+  </Accordion>
+  <Accordion title="Are the invoices I already had in QuickBooks imported?">
+    Only if you turn on **Import invoices** when connecting. Changes you make to those invoices in Chateea don’t sync back, and vice versa. If you don’t turn it on, only new invoices created in Chateea sync.
+  </Accordion>
+  <Accordion title="What happens to customers that already exist in QuickBooks?">
+    If there’s a customer with the same email, that record is updated and the transactions are linked to it. If there’s no match, a new one is created.
+  </Accordion>
+  <Accordion title="Do synced invoices include taxes and discounts?">
+    Yes, with totals, taxes, and discounts. In United States accounts they’re built into the item price; in other regions they go as separate fields.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Xero integration" icon="file-invoice-dollar" href="/en/pagos/integracion-xero">
+    The accounting alternative with Xero.
+  </Card>
+  <Card title="Wave integration" icon="wave-square" href="/en/pagos/integracion-wave">
+    A lighter option for syncing invoices.
+  </Card>
+</CardGroup>

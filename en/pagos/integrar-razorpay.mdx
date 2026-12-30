@@ -1,0 +1,113 @@
+---
+title: "Integrate Razorpay to accept payments in your account"
+description: "Install Razorpay, connect your API keys, set up webhooks, and register your domain so payments aren’t rejected."
+icon: "credit-card"
+---
+
+Razorpay is one of the most widely used payment gateways in India. You can connect it to your Chateea account to charge one-time payments, custom amounts, and recurring payments across all your payment channels, with the same automations as any other gateway.
+
+The integration is available as an app in the **app Marketplace** and also from **Payments → Integrations**, with the **Find more** option.
+
+## What the integration allows
+
+| Capability | Detail |
+| --- | --- |
+| **One-time payments** | Single charges on any channel |
+| **Custom amounts** | Charges for amounts that aren’t in your catalog |
+| **Recurring payments** | Fixed-duration subscriptions |
+| **Subscription management** | Cancel and update the card on file |
+| **Refunds** | Refunds from Chateea |
+
+It works on order forms, invoices, payment links, forms, the contact record, and other channels.
+
+Razorpay behaves like Stripe, NMI, or Authorize.net: you get automatic sales receipts, refunds, **payment received** and **order submitted** triggers, and coupon discounts.
+
+## How to connect Razorpay
+
+All four steps are required. Skipping the fourth is the most common mistake, and it makes payments fail even when everything else is right.
+
+<Steps>
+  <Step title="Install the Razorpay app">
+    Go to the **app Marketplace**, find Razorpay, and install it. Review the permissions it requests over your account’s payments (orders, subscriptions, transactions, and custom provider) and click **Allow and install**.
+  </Step>
+  <Step title="Authenticate with your API keys">
+    When installation finishes, the authentication page opens. Copy your keys from the Razorpay dashboard, under **Accounts & Settings → API Keys**, and paste them.
+
+    | Block | What goes there |
+    | --- | --- |
+    | **Test credentials** | Test Key Id and secret key, to validate without real charges |
+    | **Live credentials** | Production Key Id and secret key |
+
+    <Warning>
+      Each block has its own connect button. Connecting the test one doesn’t enable real charges.
+    </Warning>
+  </Step>
+  <Step title="Set up the webhooks">
+    In your Razorpay dashboard, go to **Accounts & Settings → Webhooks** and add the webhook URL shown on the app’s settings screen inside Chateea. Copy it exactly; if you don’t see it, ask Chateea support at **soporte@mail.chateea.com**.
+
+    Turn on **all payment-related events**. Without webhooks, Chateea doesn’t receive transaction statuses and you’ll see collected payments that don’t show up.
+
+    | Family | Events |
+    | --- | --- |
+    | **Payments** | `payment.authorized`, `payment.failed`, `payment.captured` |
+    | **Orders** | `order.paid` |
+    | **Subscriptions** | `subscription.authenticated`, `subscription.paused`, `subscription.resumed`, `subscription.activated`, `subscription.pending`, `subscription.halted`, `subscription.charged`, `subscription.cancelled`, `subscription.completed`, `subscription.updated` |
+    | **Refunds** | `refund.processed`, `refund.created` |
+
+    <Tip>
+      Razorpay recommends adding a secret to the webhook and an alert email so you know if the webhook fails. Both fields are on the same screen.
+    </Tip>
+  </Step>
+  <Step title="Register your domain and add it to the Razorpay allowlist">
+    **In Chateea:** go to **Settings → Business Profile → Branded domain**, register the domain you use, verify it, and click update information.
+
+    **In Razorpay:** go to **Accounts & Settings → Business Website Details → Add Additional Website/App Details** and add the same domain. Razorpay will verify and enable it.
+
+    <Warning>
+      Razorpay only accepts payments from domains on your allowlist. If you skip this step, payments will fail and Razorpay will send you a notice email.
+    </Warning>
+  </Step>
+</Steps>
+
+## Why step 4 isn’t optional
+
+| Item | Status | Result |
+| --- | --- | --- |
+| App installed | Correct | The integration shows as active |
+| Live keys | Correct | The connection is established |
+| Webhooks | Correct | Statuses would arrive fine |
+| **Your own branded domain** | **Not registered** | The default payment link domain is used, which isn’t authorized for your merchant ID |
+| **Result** | **Payment rejected** | Razorpay sends an email about a failed attempt due to an unregistered domain |
+
+The fix is exactly step 4: register your own branded domain and add it in Razorpay.
+
+## Limitations
+
+- Only **fixed-duration** subscriptions are supported.
+- Through this integration, Razorpay doesn’t allow **off-session charges** with saved cards (charges without the customer present). So it can’t be used to top up your account wallet or for charges that depend on a saved card.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="I get an email from Razorpay saying the payment failed because the domain isn’t registered">
+    Razorpay restricts payments from unregistered or unverified domains: each merchant ID must be linked to domains on its allowlist, as part of its [website policy](https://razorpay.com/docs/payments/dashboard/account-settings/business-website-details/). The default domain used by payment links isn’t authorized for your keys. Register your own branded domain as described in step 4 and add it in Razorpay; after that, payments will process correctly.
+  </Accordion>
+  <Accordion title="Where do I find my API keys?">
+    In the Razorpay dashboard, under **Accounts & Settings → API Keys**. You need the Key Id and the secret key, with a different pair for test and production.
+  </Accordion>
+  <Accordion title="Payments are collected but the order doesn’t update">
+    It’s almost always the webhooks. Check that the URL is pasted correctly in Razorpay and that all the events from step 3 are turned on, especially the `payment` ones and `order.paid`.
+  </Accordion>
+  <Accordion title="Can I use Razorpay to top up my account wallet?">
+    No. Those top-ups need off-session charges with a saved card, which Razorpay doesn’t support in this integration.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Set up payment providers by channel" icon="shuffle" href="/en/pagos/proveedores-pago-por-canal">
+    Decide which channels you charge with Razorpay.
+  </Card>
+  <Card title="How to manage refunds" icon="rotate-left" href="/en/pagos/gestionar-reembolsos">
+    Refund payments from Chateea.
+  </Card>
+</CardGroup>

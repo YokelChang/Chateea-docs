@@ -1,0 +1,150 @@
+---
+title: "Integração com o QuickBooks"
+description: "Sincronize clientes, faturas e recibos de venda entre a Chateea e o QuickBooks e resolva faturas que não sincronizam."
+icon: "book"
+---
+
+A integração com o QuickBooks conecta sua conta da Chateea à sua contabilidade para que clientes, faturas e pagamentos fiquem sincronizados sem trabalho manual. Ela é **bidirecional**: parte das informações vai da Chateea para o QuickBooks e outra parte no sentido contrário.
+
+| Direção | O que é transferido |
+| --- | --- |
+| **Chateea → QuickBooks** | Clientes, recibos de venda e faturas |
+| **QuickBooks → Chateea** | Contatos, faturas históricas (opcional) e o disparo de pedidos de avaliação |
+
+## Da Chateea para o QuickBooks
+
+### Clientes
+
+Um cliente é criado no QuickBooks quando um contato tem atividade de cobrança na Chateea. Se já existir no QuickBooks um cliente com o **mesmo e-mail**, esse registro é atualizado em vez de duplicado.
+
+<Tip>
+  O e-mail é a chave de cruzamento. Se seus contatos têm e-mails vazios ou inconsistentes, é aí que aparecerão as duplicatas. Vale a pena limpar esses dados antes de conectar.
+</Tip>
+
+### Recibos de venda
+
+Cada pagamento cobrado na Chateea gera um **recibo de venda** no QuickBooks, associado ao cliente pelo e-mail. Vale para pagamentos de:
+
+- Formulários de pedido
+- Assinaturas
+- Pagamentos de áreas de membros
+- Pagamentos de calendários
+
+### Faturas
+
+Quando uma fatura passa a **enviada** na Chateea, ela é criada no QuickBooks e, a partir daí, as alterações continuam sendo sincronizadas:
+
+| Campo sincronizado | Detalhe |
+| --- | --- |
+| **Número da fatura** | A numeração é mantida |
+| **Status** | Paga, anulada etc. |
+| **Datas** | Emissão e vencimento |
+| **Contato** | É criado no QuickBooks se ainda não existir |
+| **E-mail de faturamento** | O endereço para o qual é emitida |
+| **Total da fatura** | Valor completo |
+| **Valor pago** | Útil para pagamentos parciais |
+| **Nome de cada linha** | Os itens faturados |
+| **Descontos e impostos** | Em contas dos Estados Unidos, são ajustados no preço do item; em outras regiões, são sincronizados como campos próprios |
+
+<Warning>
+  Só são sincronizadas as faturas criadas **depois** de conectar a integração. As faturas em **rascunho** também não são enviadas: apenas as que estão Enviadas, Pendentes ou Pagas.
+</Warning>
+
+## Do QuickBooks para a Chateea
+
+### Contatos
+
+Ao conectar, os contatos que você já tem no QuickBooks são importados para a Chateea, e os novos continuam sendo sincronizados. Um contato novo pode levar **até 5 minutos** para aparecer.
+
+### Pedido de avaliação automático (opcional)
+
+Quando o QuickBooks registra a **primeira fatura paga integralmente** de um cliente (saldo zero), a Chateea pode enviar automaticamente um pedido de avaliação. Você ativa ou desativa essa opção no cartão da integração.
+
+<Tip>
+  É um dos melhores momentos para pedir uma avaliação: o cliente acabou de pagar e tudo correu bem. Se você vende serviços, ativar essa opção costuma render mais do que qualquer campanha de avaliações posterior.
+</Tip>
+
+### Faturas históricas (opcional)
+
+Se você ativar a opção ao conectar, a Chateea importa as faturas que já existiam no QuickBooks.
+
+| Comportamento | Detalhe |
+| --- | --- |
+| **Alterações em faturas importadas** | O que você editar na Chateea não volta para o QuickBooks, e vice-versa |
+| **Sem loops** | As faturas que a Chateea enviou ao QuickBooks não são importadas de volta |
+
+## Como conectar o QuickBooks
+
+<Steps>
+  <Step title="Abra as integrações">
+    Acesse **Configurações → Integrações** e procure o QuickBooks.
+  </Step>
+  <Step title="Clique em conectar">
+    Clique no botão de conexão do QuickBooks.
+  </Step>
+  <Step title="Escolha se vai importar faturas">
+    Ative **Importar faturas** se quiser trazer as faturas que você já tem no QuickBooks. Essa decisão é tomada somente na conexão inicial.
+  </Step>
+  <Step title="Ative o pedido de avaliações (opcional)">
+    Marque a opção se quiser enviar um pedido de avaliação quando a primeira fatura de um cliente for paga.
+  </Step>
+  <Step title="Faça login no QuickBooks">
+    Clique em conectar, entre com suas credenciais do QuickBooks e aceite todas as permissões.
+  </Step>
+</Steps>
+
+<Warning>
+  Pense bem se quer importar as faturas históricas antes de continuar. É a diferença entre ter todo o seu histórico na Chateea ou começar do zero.
+</Warning>
+
+## Exemplo de uma venda do começo ao fim
+
+| Momento | Na Chateea | No QuickBooks |
+| --- | --- | --- |
+| 1. Um contato novo compra em um formulário de pedido | O pagamento é registrado | O cliente e seu **recibo de venda** são criados |
+| 2. Você emite uma fatura e a envia | A fatura fica como Enviada | A **fatura** é criada com suas linhas, impostos e descontos |
+| 3. O cliente paga a fatura completa | A fatura passa a Paga | O status é atualizado e o saldo fica zerado |
+| 4. É a primeira fatura paga dele | O **pedido de avaliação** é enviado (se estiver ativado) | Sem alterações |
+
+## Se uma fatura não aparecer no QuickBooks
+
+<Steps>
+  <Step title="Confira se ela não está em rascunho">
+    Abra a fatura na Chateea. Se estiver em rascunho, clique em **Enviar**. Só são sincronizadas as enviadas, pendentes ou pagas.
+  </Step>
+  <Step title="Confirme que o cliente existe no QuickBooks">
+    Se não existir, talvez você precise criá-lo primeiro no QuickBooks. Aceitar um orçamento na Chateea não cria o cliente no QuickBooks.
+  </Step>
+  <Step title="Aguarde a sincronização">
+    Depois de enviada, a fatura deve aparecer automaticamente.
+  </Step>
+  <Step title="Verifique a conexão">
+    Se ainda não aparecer, confirme que a integração continua conectada em **Configurações → Integrações**.
+  </Step>
+</Steps>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O que a integração faz exatamente?">
+    Sincroniza os contatos do QuickBooks com a Chateea, envia opcionalmente um pedido de avaliação quando a primeira fatura de um cliente é paga, registra recibos de venda no QuickBooks pelos pagamentos cobrados na Chateea e cria e atualiza no QuickBooks as faturas que você envia ou modifica na Chateea.
+  </Accordion>
+  <Accordion title="As faturas que eu já tinha no QuickBooks são importadas?">
+    Somente se você ativar **Importar faturas** ao conectar. As alterações que você fizer nessas faturas na Chateea não são sincronizadas de volta, e vice-versa. Se não ativar, só as faturas novas criadas na Chateea são sincronizadas.
+  </Accordion>
+  <Accordion title="O que acontece com os clientes que já existem no QuickBooks?">
+    Se houver um cliente com o mesmo e-mail, esse registro é atualizado e as transações são associadas a ele. Se não houver correspondência, um novo é criado.
+  </Accordion>
+  <Accordion title="As faturas sincronizadas incluem impostos e descontos?">
+    Sim, com os totais, impostos e descontos. Em contas dos Estados Unidos, são ajustados no preço do item; em outras regiões, vão como campos separados.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Integração com o Xero" icon="file-invoice-dollar" href="/pt/pagos/integracion-xero">
+    A alternativa contábil com o Xero.
+  </Card>
+  <Card title="Integração com o Wave" icon="wave-square" href="/pt/pagos/integracion-wave">
+    Uma opção mais leve para sincronizar faturas.
+  </Card>
+</CardGroup>

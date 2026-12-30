@@ -1,0 +1,138 @@
+---
+title: "Integração com o Xero"
+description: "Envie suas faturas da Chateea para o Xero com contato, impostos, moeda e status, e importe seus contatos."
+icon: "file-invoice-dollar"
+---
+
+Se você faz sua contabilidade no Xero, conectar a Chateea poupa você de digitar cada fatura de novo. As faturas que você cria na Chateea são publicadas automaticamente no Xero, com contato, linhas, impostos, moeda e status, e seu contador trabalha sempre com dados atualizados.
+
+## Como funciona a sincronização
+
+A integração é **unidirecional** para as faturas:
+
+- **Contatos (Xero → Chateea):** ao conectar, a Chateea importa os contatos ativos do Xero para poder associar cada fatura ao contato correto.
+- **Faturas (Chateea → Xero):** cada fatura que você cria na Chateea é criada automaticamente no Xero. Se o cliente não corresponder a nenhum contato importado, um contato novo é criado no Xero durante a sincronização.
+
+### O que é sincronizado
+
+| Elemento | O que acontece no Xero |
+| --- | --- |
+| **Contato** | O contato correspondente é usado ou um novo é criado |
+| **Linhas da fatura** | São enviados nome, quantidade, valor e descontos. Os produtos não são criados no catálogo do Xero |
+| **Impostos** | Se a alíquota já existe no Xero, ela é aplicada. Se não existe, é criada e usada na fatura |
+| **Moeda** | A moeda da fatura é enviada. Se não estiver habilitada na sua organização, é adicionada |
+| **Status** | As mudanças de status são refletidas no Xero, por exemplo Enviada, Parcialmente paga ou Anulada |
+
+### O que não é sincronizado
+
+| Elemento | Detalhe |
+| --- | --- |
+| **Recibos** | Não são enviados recibos nem seus PDFs |
+| **Catálogo de produtos** | Não são criados nem atualizados produtos ou itens no Xero. As linhas existem somente dentro da fatura |
+| **Faturas anteriores à conexão** | Em geral, só são sincronizadas as faturas criadas depois de conectar o Xero |
+
+<Warning>
+  Para faturar em várias moedas, seu plano do Xero precisa aceitar **multimoeda**. Se não aceitar, a fatura vai falhar com um erro de moeda não assinada.
+</Warning>
+
+## Vantagens
+
+- **Sem digitação dupla:** as faturas aparecem no Xero assim que você as cria na Chateea.
+- **Contatos consistentes:** são associados aos existentes ou criados na hora.
+- **Impostos corretos:** as alíquotas são atribuídas com precisão, inclusive em estruturas com vários componentes.
+- **Status em dia:** pagamentos parciais ou anulações são refletidos no Xero e facilitam a conciliação.
+- **Contas filtradas:** ao escolher a conta padrão, você vê apenas as que têm pagamentos habilitados.
+
+## Como conectar o Xero
+
+<Steps>
+  <Step title="Abra a integração">
+    Na Chateea, acesse **Configurações → Integrações** e procure o **Xero**.
+  </Step>
+  <Step title="Conecte">
+    Clique no bloco do Xero e depois em **Conectar**. Uma janela segura do Xero será aberta.
+  </Step>
+  <Step title="Faça login e autorize">
+    Faça login no Xero se for solicitado, escolha a organização que quer conectar e clique em **Permitir acesso**. A Chateea solicita somente as permissões necessárias para ler contatos e configurações e criar transações de faturamento.
+  </Step>
+  <Step title="Confirme a conexão">
+    De volta à Chateea, você verá o nome da organização conectada e o status da conexão em **Configurações → Integrações → Xero**.
+  </Step>
+  <Step title="Escolha a conta padrão">
+    Nos ajustes do Xero dentro da Chateea, selecione a organização e a conta em que as faturas serão publicadas.
+  </Step>
+</Steps>
+
+<Note>
+  Na lista de contas, só aparecem as que têm **pagamentos habilitados** no Xero. Se não vir a que precisa, siga os passos de [Ver todo o plano de contas do Xero na Chateea](/pt/pagos/plan-de-cuentas-xero).
+</Note>
+
+## Exemplo prático
+
+Você emite uma fatura de 1.200 EUR para um cliente que ainda não existe no Xero, com um imposto de 18% que também não está configurado lá.
+
+| Situação | O que a integração faz |
+| --- | --- |
+| O contato não existe no Xero | Cria-o automaticamente |
+| A alíquota de 18% não existe | Cria a alíquota durante a sincronização |
+| A moeda EUR não está habilitada | Adiciona-a à sua organização, se seu plano aceitar multimoeda |
+| As linhas do serviço | Aparecem dentro da fatura, sem criar produtos |
+| Você marca a fatura como enviada | O status é refletido no Xero |
+
+## Boas práticas
+
+- Se você usa categorias de rastreamento ou contas de receita específicas no Xero, escolha com cuidado a **conta padrão** para publicar faturas.
+- Não atribua **contas bancárias** às linhas da fatura: o Xero recusa essas faturas com erros de validação.
+- Faça uma fatura de teste depois de conectar e confira no Xero se o contato, o imposto e a moeda ficaram como você esperava.
+
+## Desconectar e reconectar
+
+Em **Configurações → Integrações → Xero**, você pode ver o status, desconectar a integração e reconectá-la com **Conectar**. Ao reconectar, você se autentica novamente e escolhe sua organização.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="A sincronização é em um sentido ou nos dois?">
+    Em um sentido. Os contatos são importados do Xero para a Chateea para serem associados, e as faturas vão da Chateea para o Xero.
+  </Accordion>
+  <Accordion title="A Chateea cria contatos novos no Xero?">
+    Sim. Se o cliente da fatura não corresponder a nenhum contato importado, ele é criado no Xero ao sincronizar.
+  </Accordion>
+  <Accordion title="São criados produtos ou itens no Xero?">
+    Não. As linhas são publicadas somente dentro da fatura.
+  </Accordion>
+  <Accordion title="Como os impostos são tratados?">
+    Se a alíquota atribuída já existe no Xero, ela é usada. Se não existe, é criada e aplicada à fatura.
+  </Accordion>
+  <Accordion title="Os recibos são sincronizados?">
+    Não, a integração não inclui recibos.
+  </Accordion>
+  <Accordion title="Posso conectar várias organizações do Xero à minha conta?">
+    Não. Cada conta da Chateea se conecta a uma única organização do Xero por vez.
+  </Accordion>
+  <Accordion title='Aparece "Organisation is not subscribed to currency XXX". O que eu faço?'>
+    A moeda da fatura não está habilitada na sua organização do Xero. Ative a multimoeda no Xero (ou essa moeda específica) e tente de novo.
+  </Accordion>
+  <Accordion title="As faturas criadas antes de conectar o Xero são sincronizadas?">
+    Em geral, não. A sincronização automática vale para as faturas criadas depois de conectar a integração.
+  </Accordion>
+</AccordionGroup>
+
+Se uma fatura não chegar ao Xero ou você vir um erro de validação, escreva ao suporte da Chateea em **soporte@mail.chateea.com** com o número da fatura e a mensagem de erro exata.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Ver todo o plano de contas do Xero" icon="list-check" href="/pt/pagos/plan-de-cuentas-xero">
+    Habilite as contas que você quer usar na Chateea.
+  </Card>
+  <Card title="Integração com o QuickBooks" icon="book" href="/pt/pagos/integracion-quickbooks">
+    A alternativa se você faz sua contabilidade no QuickBooks.
+  </Card>
+  <Card title="Integração com o Wave" icon="wave-square" href="/pt/pagos/integracion-wave">
+    Envie suas faturas para o Wave.
+  </Card>
+  <Card title="Crie e envie faturas" icon="file-invoice" href="/pt/pagos/crear-y-enviar-facturas">
+    Configure e emita suas faturas na Chateea.
+  </Card>
+</CardGroup>

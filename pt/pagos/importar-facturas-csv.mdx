@@ -1,0 +1,135 @@
+---
+title: "Importe faturas com um arquivo CSV"
+description: "Migre suas faturas de outro sistema com um CSV: mapeie colunas e impostos e confira o resumo da importação."
+icon: "file-csv"
+---
+
+Se você vem de outro sistema de faturamento ou controla suas faturas em uma planilha, pode importá-las para a Chateea com um arquivo CSV em vez de criá-las uma a uma. Durante a importação, você associa cada coluna ao seu campo (datas, impostos e outros) e, ao terminar, recebe um e-mail com o resumo do que foi importado e do que falhou.
+
+## Para que serve
+
+- Migrar seu histórico de faturas de outra plataforma ou de planilhas.
+- Associar corretamente datas de emissão, vencimento e impostos.
+- Receber por e-mail um resumo com o resultado de cada linha.
+- Evitar erros de digitação manual.
+- Ter todo o seu faturamento em um só lugar para os relatórios.
+
+## Antes de começar
+
+- **Crie seus impostos primeiro.** Todas as alíquotas de imposto que aparecem no arquivo precisam existir em **Configurações → Impostos**. Se faltar alguma, a importação não pode continuar.
+- **Use o arquivo de exemplo.** Baixe-o no próprio importador para copiar a estrutura de colunas.
+- **Revise as datas.** Use um formato de data consistente em todo o arquivo.
+
+### Campos obrigatórios
+
+| Campo | O que contém |
+| --- | --- |
+| **Número da fatura** | Identificador da fatura |
+| **Nome da fatura** | Título da fatura |
+| **Nome do cliente** | Para quem se fatura |
+| **E-mail do cliente** | E-mail do cliente |
+| **Data de emissão** | Quando foi emitida |
+| **Data de vencimento** | Quando vence |
+| **Moeda** | Moeda da fatura |
+| **Nome do item** | Item faturado |
+| **Preço do item** | Preço unitário |
+
+Há também campos opcionais, úteis para seus relatórios, que você pode deixar em branco.
+
+### Exemplo de formato
+
+```text
+*InvoiceNo,*InvoiceName,*CustomerName,*CustomerEmail,*IssueDate,*DueDate,*Currency,*ItemName,*ItemRate
+INV001,Design de site,Juan Pérez,juan@correo.com,03/06/2025,10/06/2025,USD,Página de destino,500
+```
+
+O asterisco marca as colunas obrigatórias. Mantenha os cabeçalhos como vêm no arquivo de exemplo. Para várias linhas em uma mesma fatura, repita o mesmo número de fatura em várias linhas.
+
+## Como importar faturas
+
+<Steps>
+  <Step title="Abra o importador">
+    Vá em **Pagamentos → Faturas e orçamentos**, clique em **+ Novo** (no canto superior direito) e escolha **Importar faturas de CSV**.
+  </Step>
+  <Step title="Baixe o arquivo de exemplo">
+    Use-o como modelo e prepare seu CSV com a mesma estrutura.
+  </Step>
+  <Step title="Envie seu arquivo">
+    Selecione-o ou arraste para a área de upload.
+  </Step>
+  <Step title="Associe as colunas">
+    Relacione cada coluna do CSV com o campo da fatura, incluindo as datas de emissão e vencimento no formato correto.
+  </Step>
+  <Step title="Associe os impostos">
+    O sistema detecta as colunas de impostos e pede para relacionar cada uma a uma alíquota já criada em **Configurações → Impostos**.
+  </Step>
+  <Step title="Inicie a importação">
+    Clique em **Iniciar importação**. Você verá um aviso de que o processo começou.
+  </Step>
+  <Step title="Confira o e-mail de resumo">
+    Ao terminar, você receberá um e-mail com o resultado.
+  </Step>
+</Steps>
+
+## Como funciona a associação de impostos
+
+- Cada coluna de imposto precisa corresponder a uma alíquota criada em **Configurações → Impostos**.
+- Se a alíquota não existir, crie-a antes de terminar a associação.
+- A importação para enquanto houver um imposto sem associação, para não carregar dados incorretos.
+
+## O e-mail de resumo
+
+Chega ao seu e-mail cadastrado e inclui:
+
+- A quantidade de faturas importadas com sucesso.
+- A lista das linhas que falharam, com o motivo de cada uma.
+- Um CSV anexo com o status de importação de cada linha.
+
+## O que considerar nas faturas importadas
+
+<Warning>
+  As faturas importadas **não enviam lembretes** automáticos por e-mail nem por mensagem de texto. Os lembretes só valem para faturas criadas dentro da Chateea.
+</Warning>
+
+- **Multas por atraso e gorjetas:** as faturas importadas seguem sua configuração padrão. Se não quiser que sejam aplicadas em alguma, edite-a depois de importar.
+- **Sem notificações ao cliente:** são tratadas como registros históricos e não são enviadas aos clientes.
+
+## Erros comuns
+
+- Nomes de colunas diferentes dos do arquivo de exemplo.
+- Campos obrigatórios vazios.
+- Formatos de data inválidos.
+- Números de fatura duplicados.
+- Impostos que não existem em **Configurações → Impostos**.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso importar faturas com vários tipos de imposto?">
+    Sim, desde que cada imposto esteja bem identificado no CSV e já exista em **Configurações → Impostos** para poder associá-lo.
+  </Accordion>
+  <Accordion title="As faturas importadas enviam e-mails ou avisos aos meus clientes?">
+    Não. São consideradas registros históricos e não disparam lembretes nem notificações.
+  </Accordion>
+  <Accordion title="Posso atualizar ou sobrescrever faturas existentes com um CSV?">
+    Não. O importador só cria faturas novas.
+  </Accordion>
+  <Accordion title="O que acontece se algumas linhas falharem?">
+    Elas aparecem no e-mail de resumo com o motivo exato, por exemplo um formato de data inválido ou um imposto sem associação. Corrija essas linhas e importe-as de novo.
+  </Accordion>
+  <Accordion title="Há um limite de faturas por importação?">
+    Não há um limite rígido, mas recomenda-se importar em lotes de 500 faturas ou menos, para melhor desempenho e para revisar os erros com mais facilidade.
+  </Accordion>
+  <Accordion title="Posso colocar vários itens em uma mesma fatura?">
+    Sim. Repita o mesmo número de fatura em várias linhas, uma por item.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Importar transações por CSV" icon="file-csv" href="/pt/pagos/importar-transacciones-csv">
+    O guia equivalente para suas cobranças.
+  </Card>
+  <Card title="Importar pedidos por CSV" icon="file-csv" href="/pt/pagos/importar-pedidos-csv">
+    Traga seu histórico de pedidos.
+  </Card>
+</CardGroup>

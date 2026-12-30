@@ -1,0 +1,177 @@
+---
+title: "Send email action in company and custom object workflows"
+description: "Send automatic emails to associated contacts without building separate workflows."
+icon: "envelope"
+---
+
+<Note>
+  **Feature available in Labs.** You need to turn it on before the action appears in your workflows.
+</Note>
+
+Company and custom object workflows work on records that have related contacts. Until now, sending them an email meant building additional contact-based workflows or chaining extra steps.
+
+The **Send email** action removes that detour: the email goes straight from the company or custom object workflow to the associated contacts, and you choose exactly which ones.
+
+## What it saves you
+
+| Before | With this action |
+| --- | --- |
+| One company workflow plus a chained contact workflow | A single workflow |
+| Intermediate steps to get from the record to the contact | Direct recipient selection |
+| Risk of duplicate emails when associations overlap | Duplicates avoided automatically |
+
+Where it fits well:
+
+- Welcome email when a new company is created
+- Renewal reminder before a contract or membership expires
+- Notice to stakeholders when a project hits a milestone
+- Update when an order or service is completed
+- Approval request to someone on your internal team
+- Follow-up when a record reaches a certain stage
+
+## Set it up
+
+<Steps>
+  <Step title="Turn on the feature in Labs">
+    Go to **Settings → Labs**, find the email action for company and custom object workflows, and turn it on.
+
+    <Warning>
+      Without this step, the action simply doesn’t appear in the workflow builder. It’s the number one cause of "I can’t find that option".
+    </Warning>
+  </Step>
+  <Step title="Open or create your workflow">
+    Under **Automation → Workflows**, create a company or custom object workflow, or open an existing one.
+  </Step>
+  <Step title="Add the action">
+    Click **\+ Add** and select **Send email** under the communication actions. You can also search for it by name.
+  </Step>
+  <Step title="Choose the recipients">
+    From the recipients drop-down. The available options:
+
+    | Option | Available in |
+    | --- | --- |
+    | All associated contacts | Company and custom object workflows |
+    | Most recent associated contact | Custom objects only |
+    | Oldest associated contact | Custom objects only |
+  </Step>
+  <Step title="Filter with association labels (optional)">
+    Association labels let you reach only certain types of related contacts instead of all of them.
+
+    For example, instead of writing to every contact at the company, you limit the send to those with the relationship type you care about.
+
+    <Note>
+      If you don’t select any label, the email is sent according to the recipient option from the previous step, with no extra filter.
+    </Note>
+  </Step>
+  <Step title="Set up the email details">
+    Sender name, sender email, subject, and CC or BCC if needed.
+
+    <Tip>
+      If you leave the sender name or email blank, the system uses your account’s default values. It’s a handy safety net, but check them: the default may not be what you want that particular recipient to see.
+    </Tip>
+  </Step>
+  <Step title="Write the email">
+    With the built-in editor, which offers the same things as the other email actions: rich text, personalization tokens, custom fields, and attachments when available.
+  </Step>
+  <Step title="Save and publish">
+    Click **Save action** and then **publish the workflow**.
+
+    <Warning>
+      A draft workflow never runs.
+    </Warning>
+  </Step>
+</Steps>
+
+## How it behaves when it runs
+
+Understanding this avoids surprises:
+
+| Behavior | Detail |
+| --- | --- |
+| **Sending domain** | The bulk email domain set up in your account is used |
+| **Timing** | Delivery respects your account’s time zone |
+| **Empty sender** | The account’s default values apply |
+| **Contact under several labels** | Gets **only one email**; duplicates are avoided automatically |
+| **No contact matches** | Nothing is sent and the workflow moves on to the next action, with no error |
+
+<Warning>
+  That last point deserves attention. If no associated contact meets your criteria, **the workflow carries on silently**. It doesn’t fail, it doesn’t warn you, it just doesn’t send.
+
+  If you expected an email to go out and it never arrived, first check whether there were any matching contacts.
+</Warning>
+
+## Before asking for help
+
+Go through this list, which solves most cases:
+
+<AccordionGroup>
+  <Accordion title="1. Is the feature turned on in Labs?">
+    Without it, the action doesn’t even appear.
+  </Accordion>
+
+  <Accordion title="2. Is the workflow published and active?">
+    Not in draft.
+  </Accordion>
+
+  <Accordion title="3. Are there contacts associated with the record?">
+    If the record has no related contacts, there’s no one to write to.
+  </Accordion>
+
+  <Accordion title="4. Is the recipient option correct?">
+    Check whether you chose all contacts or a specific one.
+  </Accordion>
+
+  <Accordion title="5. Do the association labels match real contacts?">
+    A filter that’s too narrow leaves the send at zero.
+  </Accordion>
+
+  <Accordion title="6. Is your bulk sending domain set up?">
+    See [Domains and email](/en/configuracion/introduccion).
+  </Accordion>
+
+  <Accordion title="7. Are the sender name and email valid?">
+    Or the account’s default values are set up correctly.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  If the problem persists after checking all this, gather screenshots of the workflow setup, the recipient settings, the association labels, and the email action. That makes diagnosis much faster.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I need to turn anything on before using it?">
+    Yes. It’s available through Labs and you must enable it for it to appear in your workflows.
+  </Accordion>
+
+  <Accordion title="Where do I find the action?">
+    Inside the workflow, click **\+ Add** and look for **Send email** in the communication category.
+  </Accordion>
+
+  <Accordion title="How are “all associated contacts” and labels different?">
+    The first option sends to all contacts related to the record. Labels act as an extra filter on that selection.
+  </Accordion>
+
+  <Accordion title="What happens if a contact matches several labels?">
+    They get a single email. Duplicates are avoided automatically.
+  </Accordion>
+
+  <Accordion title="Can I choose which associated contact gets the email?">
+    In custom object workflows you can send to all of them, to the oldest associated contact, or to the most recent one. Company workflows send according to the selected recipient setting.
+  </Accordion>
+
+  <Accordion title="Can I personalize these emails?">
+    Yes. The editor supports personalization tokens, custom fields, and the same formatting features as the other email actions.
+  </Accordion>
+
+  <Accordion title="Which sending domain is used?">
+    The bulk email domain set up in your account. Check that it’s configured properly to ensure delivery.
+  </Accordion>
+</AccordionGroup>
+
+## Next step
+
+<Card title="How workflows work" icon="diagram-project" href="/en/automatizaciones/introduccion">
+  Triggers, actions, and conditions.
+</Card>

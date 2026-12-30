@@ -1,0 +1,84 @@
+---
+title: "Import an orders CSV file: field formats"
+description: "Upload orders in bulk with the right format, including multi-item orders."
+icon: "file-csv"
+---
+
+With CSV import you can load many orders at once, for example sales you made on another platform. This guide explains how to prepare the file, with the format and rules needed for the import to go well.
+
+## File requirements
+
+| Requirement | Detail |
+| --- | --- |
+| **Extension** | The file must be in `.csv` format |
+| **Headers** | They must match the sample file's headers **exactly** |
+| **One row per item** | Each row represents a single item of the order |
+| **Required fields** | They must all be filled in to avoid errors |
+
+<Warning>
+  **Multi-item orders (the most confusing rule):** if an order has several items, each item goes on its **own row**, and **all the order fields are repeated** on each one (same customer, same date, same total).
+
+  That's what groups the rows into a single order. If you don't repeat the order data, the system treats them as separate orders.
+</Warning>
+
+## Column descriptions and examples
+
+Each column represents one piece of order data. This is the full structure, with its description and an example:
+
+| Column | Description | Example |
+| --- | --- | --- |
+| **Customer first name** | Customer's first name | Jane |
+| **Customer last name** | Customer's last name | Smith |
+| **Customer email** | Customer's email address | [jane.smith@example.com](mailto:jane.smith@example.com) |
+| **Customer phone** | Phone (include the country code if you have it) | \+14155552671 |
+| **Currency** | Order currency (ISO code) | USD |
+| **Subtotal** | Order cost before taxes, discounts, and shipping | 120.00 |
+| **Discount** | Discount applied to the order | 10.00 |
+| **Total tax amount** | Total tax charged | 8.40 |
+| **Amount paid** | Final amount paid (Subtotal − Discount \+ Taxes) | 118.40 |
+| **Order date** | Date in `DD/MM/YYYY` format | 25/01/2025 |
+| **Order time** | Time in 24-hour `HH:MM` format | 00:45 |
+| **Payment method** | Credit card, PayPal, cash, ACH | Credit card |
+| **Payment provider** | Gateway or provider that processed the transaction | Stripe |
+| **Item name** | Name of the individual order item | Blue T-shirt |
+| **Item quantity** | Quantity of each item | 2 |
+| **Item price** | Price per unit, before taxes and discounts | 25.00 |
+| **Address Line 1** | Line 1 of the buyer's address | 123 Main Street |
+| **City** | Address city | San Francisco |
+| **State** | State or province | California |
+| **Country** | Buyer's country (full name or 2-letter ISO) | US |
+| **Postal Code** | Postal code of the address | 94105 |
+
+<Note>
+  The names in this table describe each piece of data. When building your file, use the headers **exactly** as they appear in the sample file on the import screen.
+</Note>
+
+## Common errors to avoid
+
+| Error | How to avoid it |
+| --- | --- |
+| **Wrong or empty date or time** | Stick to `DD/MM/YYYY` and `HH:MM` in 24-hour time |
+| **Misspelled currency** | Use the 3-letter ISO code: `USD`, not `$` |
+| **Invalid email or phone** | Check the format of both |
+| **Items not grouped** | Repeat the order data on every item row |
+| **Amounts that don't add up** | Verify that `Amount paid = Subtotal − Discount + Tax` |
+
+<Tip>
+  Before uploading, open your CSV and take a multi-item order as a test: confirm that all its rows have the same customer, date, and totals, and that only the item name, quantity, and price change. If that's right, the rest usually is too.
+</Tip>
+
+## If you can't upload the file
+
+Check the format against the table above. If the problem persists, write to Chateea support at **soporte@mail.chateea.com**.
+
+## Keep going
+
+<CardGroup cols={2}>
+  <Card title="Import a transactions CSV" icon="file-csv" href="/en/pagos/importar-transacciones-csv">
+    The equivalent guide for payment records.
+  </Card>
+
+  <Card title="Import invoices via CSV" icon="file-invoice" href="/en/pagos/importar-facturas-csv">
+    The equivalent guide for invoices.
+  </Card>
+</CardGroup>

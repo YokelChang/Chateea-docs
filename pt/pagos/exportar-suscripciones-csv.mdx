@@ -1,0 +1,152 @@
+---
+title: "Exportar assinaturas para CSV"
+description: "Baixe suas assinaturas em CSV com datas de teste, pausa e cancelamento para analisar receita recorrente e retenção."
+icon: "file-csv"
+---
+
+A exportação de assinaturas permite baixar suas assinaturas em um arquivo CSV para analisar a receita recorrente, medir a retenção, preparar relatórios de conformidade ou revisar o faturamento. Você pode exportar todas as assinaturas da sua conta ou só as que atendem aos seus filtros.
+
+## Como exportar assinaturas
+
+<Steps>
+  <Step title="Abra Assinaturas">
+    Vá em **Pagamentos → Assinaturas**.
+  </Step>
+  <Step title="Filtre, se precisar">
+    Você pode filtrar por status (Ativa, Cancelada, Vencida etc.), tipo de produto, dados do cliente, provedor, moeda ou intervalo de datas.
+  </Step>
+  <Step title="Baixe">
+    Clique em **Baixar**.
+  </Step>
+  <Step title="Abra o link do e-mail">
+    Você receberá um link seguro no seu e-mail. Ao abri-lo, o CSV é baixado na hora.
+  </Step>
+</Steps>
+
+<Note>
+  O link vence em **7 dias**. Se vencer, gere outra exportação.
+</Note>
+
+## Como o CSV é organizado
+
+Uma assinatura pode incluir vários produtos e vários impostos, então **ela pode ocupar várias linhas**: uma por produto e por cada imposto aplicado. É isso que permite relatórios precisos por produto e por imposto.
+
+### Zeros e células vazias
+
+| Valor | Quando aparece |
+| --- | --- |
+| **0** | O campo se aplica e o valor é realmente zero |
+| **Vazio** | O campo não se aplica, por exemplo as colunas de teste quando não há período de teste |
+
+A ordem das colunas é sempre a mesma, então você pode usá-lo em tabelas dinâmicas, importações ou ferramentas de business intelligence.
+
+<Tip>
+  Para somar totais no Excel ou no Google Sheets, agrupe primeiro por `Subscription id`. Assim você evita contar duas vezes as assinaturas que ocupam várias linhas.
+</Tip>
+
+## Referência das colunas
+
+| Coluna | O que contém | Exemplo |
+| --- | --- | --- |
+| `Subscription id` | Identificador interno da assinatura | `jfhbiabfoanfle13kj` |
+| `Location id` | Identificador da sua conta da Chateea | `NyGCsdhgRZ8Ffa8Ssagfhd` |
+| `Customer id` | Identificador do cliente | `jbtyjkzMjvd8cLi9HUC` |
+| `Customer name` | Nome do cliente | `Maria Russell` |
+| `Customer email` | E-mail do assinante | `maria@domain.com` |
+| `Customer phone` | Telefone do assinante | `+1 480-555-7002` |
+| `Subscription start` | Data de criação da assinatura | `Jan 05, 2026` |
+| `Subscription end` | Data de fim se foi cancelada ou venceu; vazia se continua vigente | `May 30, 2026` |
+| `Number of trial days` | Dias de teste; vazio se não houver teste | `14` |
+| `Trial start` | Primeiro dia do teste; vazio se não houver teste | `Jan 05, 2026` |
+| `Trial end` | Último dia do teste; vazio se não houver teste | `Jan 19, 2026` |
+| `Cancelled at` | Momento do cancelamento; vazio se não foi cancelada | `Mar 15, 2026` |
+| `Payment method` | Forma de pagamento da última cobrança bem-sucedida | `Visa •1234` |
+| `Currency` | Moeda da assinatura | `USD` |
+| `Sub total` | Total antes de descontos e impostos não incluídos (sem taxas de configuração) | `200.00` |
+| `Discount` | Desconto aplicado (cupom ou outro) | `-20.00` |
+| `Total tax amount (excluded in prices)` | Impostos somados ao preço (sem incluir taxas de configuração) | `14.40` |
+| `Total tax amount (included in prices)` | Impostos incluídos no preço (sem incluir taxas de configuração) | `0.00` |
+| `Total amount` | Cobrança final depois de descontos e impostos; não inclui taxas de processamento | `194.40` |
+| `Coupon code` | Cupom aplicado | `WELCOME10` |
+| `Status` | Status da assinatura | `Active`, `Past Due`, `Cancelled` |
+| `Live mode` | Se é real ou de teste | `Yes`, `No` |
+| `Source type` | Origem do checkout | `Funnel` |
+| `Source sub type` | Classificação mais específica da origem | `One-Step Checkout` |
+| `Source id` | Identificador interno do checkout | `fnl_0188` |
+| `Source name` | Nome da origem | `Health Coaching Funnel` |
+| `Payment provider` | Provedor de pagamento | `Stripe`, `NMI`, `Authorize.net`, `PayPal`, `Square` |
+| `Connected account` | Conta do provedor usada para cobrar | `acct_5520XX` |
+| `Transaction date` | Data da última renovação cobrada | `Mar 05, 2026` |
+| `Transaction time` | Hora da última cobrança | `2:10 PM` |
+| `Timezone` | Fuso horário | `America/New_York` |
+| `Total products` | Quantidade de produtos da assinatura | `1` |
+| `Line item name` | Nome do produto | `Monthly Yoga Plan` |
+| `Line item quantity` | Quantidade | `1` |
+| `Line item price` | Preço unitário | `200.00` |
+| `Line item discount` | Desconto aplicado ao produto | `20.00` |
+| `Line item subtotal` | Subtotal do produto antes de impostos e taxas | `180.00` |
+| `Line item product id` | Identificador do produto | `prod_X7E12` |
+| `Tax name` | Nome do imposto da linha | `NY Sales Tax` |
+| `Tax amount` | Parte do imposto atribuída à linha | `14.40` |
+| `Last paused on date` | Data da pausa mais recente | `April 01, 2026` |
+| `Resumed on date` | Data real em que a assinatura foi retomada | `April 10, 2026` |
+| `Pause end date` | Data prevista para o fim da pausa mais recente | `April 10, 2026` |
+| `Processing charge name` | Nome da taxa adicional | `Platform Fee` |
+| `Processing charge amount` | Valor da taxa adicional | `2.50` |
+
+## Exemplos de assinaturas em várias linhas
+
+**Exemplo 1.** Uma assinatura com 3 produtos e 2 impostos não incluídos no preço, aplicados aos três: cada produto ocupa uma linha por imposto, no total **6 linhas** com o mesmo `Subscription id`.
+
+**Exemplo 2.** Uma assinatura com 3 produtos em que o produto 1 tem 2 impostos não incluídos, o produto 2 tem 2 impostos incluídos no preço e o produto 3 não tem impostos:
+
+| Linhas | Conteúdo |
+| --- | --- |
+| 2 linhas | Produto 1 com `Tax Name 1` e `Tax Name 2` |
+| 2 linhas | Produto 2 com `Tax Name 1 (Included in prices)` e `Tax Name 2 (Included in prices)` |
+| 1 linha | Produto 3, sem valores nas colunas de impostos |
+
+No total, **5 linhas** com o mesmo `Subscription id`.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que vejo várias linhas por assinatura?">
+    Porque cada produto e cada imposto são detalhados separadamente para o relatório ser preciso.
+  </Accordion>
+  <Accordion title="As assinaturas canceladas são incluídas?">
+    Sim, a menos que você filtre por status antes de exportar.
+  </Accordion>
+  <Accordion title="A exportação mostra as alterações que fiz com Atualizar?">
+    Sim. Ela sempre mostra os dados mais recentes da assinatura. Se você mudou produtos ou quantidades, verá os valores atuais.
+  </Accordion>
+  <Accordion title="Posso exportar o histórico de cobranças de uma assinatura?">
+    Para o histórico completo de cobranças, use a exportação de transações.
+  </Accordion>
+  <Accordion title="Quem pode baixar exportações de assinaturas?">
+    Somente os usuários com permissão para ver assinaturas e exportar assinaturas.
+  </Accordion>
+  <Accordion title="O endereço do cliente é incluído?">
+    Somente se foi coletado no checkout. Se não, essas colunas ficam vazias.
+  </Accordion>
+  <Accordion title="Por que a data de fim está vazia?">
+    Porque a assinatura ainda não terminou: ela pode estar ativa, inadimplente, em teste ou programada.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Exportar transações para CSV" icon="file-csv" href="/pt/pagos/exportar-transacciones-csv">
+    O histórico detalhado de cobranças.
+  </Card>
+  <Card title="Exportar pedidos para CSV" icon="file-csv" href="/pt/pagos/exportar-pedidos-csv">
+    Seus pedidos com detalhes por produto.
+  </Card>
+  <Card title="Pausar e retomar assinaturas" icon="pause" href="/pt/pagos/pausar-y-reanudar-suscripciones">
+    De onde vêm as colunas de pausa.
+  </Card>
+  <Card title="Status de assinatura" icon="arrows-rotate" href="/pt/pagos/gestionar-suscripciones">
+    O que significa cada status.
+  </Card>
+</CardGroup>

@@ -1,0 +1,106 @@
+---
+title: "Conecte a Adyen para cobrar com cartão"
+description: "Configure sua conta da Adyen em modo de teste e ao vivo, conheça os canais compatíveis e como gerenciar reembolsos e disputas."
+icon: "credit-card"
+---
+
+Se sua empresa já processa pagamentos com a Adyen, você pode conectar sua conta de lojista à Chateea e cobrar com cartão de crédito e débito em faturas, links de pagamento, loja e formulários de pedido. É uma boa opção se você atua na Europa ou na América do Norte, ou se sua empresa tem os pagamentos padronizados na Adyen.
+
+## O que a integração oferece
+
+- **Pagamentos com cartão** de crédito e débito sobre a infraestrutura da Adyen, que está em conformidade com o PCI.
+- **3D Secure (3DS):** a Adyen solicita a verificação adicional quando necessário, sem configuração extra na Chateea.
+- **Cobertura:** União Europeia e Reino Unido, Estados Unidos e Canadá.
+- **Implantação rápida:** se você já é lojista da Adyen, é só colar suas credenciais.
+
+## Requisitos
+
+- Uma conta de lojista da Adyen aprovada para processar (teste e ao vivo).
+- A **Company API Key** de cada ambiente: teste (Test) e ao vivo (Live).
+- O **Live URL Prefix** da sua conta da Adyen, necessário apenas para o modo ao vivo.
+- Acesso de administrador a **Pagamentos** na sua conta da Chateea.
+
+## Resumo rápido
+
+| Categoria | Item | Detalhe |
+| --- | --- | --- |
+| **Credenciais** | Modo ao vivo | Company API Key **e** Live URL Prefix |
+| | Modo de teste | Company API Key |
+| | Live URL Prefix | Sequência que antecede os endpoints ao vivo, por exemplo `1797a841fbb37ca7-MyStore`. Fica nas configurações de desenvolvedor da Adyen |
+| **Recursos** | Formas de pagamento | Cartões de crédito e débito |
+| | Autenticação | 3D Secure |
+| | Canais na Chateea | Faturas, links de pagamento, loja e formulários de pedido de funis e formulários (onde se aceita cartão) |
+| **Regiões** | Países | UE e Reino Unido, Estados Unidos, Canadá |
+| | Moedas e liquidação | As que sua conta da Adyen tiver aprovadas e configuradas |
+
+## Como conectar a Adyen
+
+<Steps>
+  <Step title="Abra as integrações de pagamento">
+    Na sua conta da Chateea, vá em **Pagamentos → Integrações** e clique em **Conectar Adyen**.
+  </Step>
+  <Step title="Escolha o modo">
+    Use o seletor para indicar se está conectando o modo **Live** (ao vivo) ou **Test** (teste).
+  </Step>
+  <Step title="Cole sua Company API Key">
+    Se não souber onde ela está, consulte o [guia da Adyen sobre credenciais de API](https://docs.adyen.com/development-resources/api-credentials).
+  </Step>
+  <Step title="Cole o Live URL Prefix (somente ao vivo)">
+    Sem esse dado, as cobranças ao vivo falham, porque a Adyen não consegue rotear a solicitação.
+  </Step>
+  <Step title="Salve">
+    Clique em **Salvar**. Uma mensagem confirma a conexão.
+  </Step>
+</Steps>
+
+## Teste antes de cobrar
+
+<Steps>
+  <Step title="Conecte o modo de teste">
+    Simule pagamentos com cartão sem cobranças reais.
+  </Step>
+  <Step title="Use os cartões de teste da Adyen">
+    Siga as janelas de 3DS que aparecerem para confirmar que a autenticação funciona.
+  </Step>
+  <Step title="Passe para o modo ao vivo">
+    Mude a integração para **Live**, adicione o Live URL Prefix e faça um pagamento real de valor baixo para verificar.
+  </Step>
+</Steps>
+
+## Reembolsos e disputas
+
+- **Reembolsos:** se sua conta tiver os reembolsos habilitados na Chateea, você pode fazer reembolsos totais ou parciais em **Pagamentos → Transações** ou pela fatura. Se não, faça-os pelo painel da Adyen.
+- **Disputas e chargebacks:** são gerenciados na Adyen. Fique atento às notificações e envie as evidências dentro dos prazos indicados.
+- Os prazos, as taxas e os ajustes de liquidação são definidos pela Adyen.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso aceitar Apple Pay ou Google Pay com a Adyen?">
+    Por enquanto não. A integração só aceita cartões de crédito e débito. Carteiras digitais, compre agora e pague depois e maquininhas físicas ainda não estão disponíveis.
+  </Accordion>
+  <Accordion title="A Chateea cobra algo a mais sobre as tarifas da Adyen?">
+    Não. As transações são processadas com suas tarifas vigentes da Adyen.
+  </Accordion>
+  <Accordion title="O que acontece se eu deixar o Live URL Prefix vazio no modo ao vivo?">
+    As cobranças ao vivo vão falhar, porque a Adyen não consegue rotear a solicitação sem esse prefixo.
+  </Accordion>
+  <Accordion title="Posso ter Stripe e Adyen conectados ao mesmo tempo?">
+    Sim. Mantenha vários gateways conectados e escolha o provedor padrão em cada canal.
+  </Accordion>
+  <Accordion title="Preciso ativar o 3DS na Chateea?">
+    Não. A Adyen cuida da verificação 3DS durante o pagamento quando necessário.
+  </Accordion>
+  <Accordion title="Onde vejo os depósitos e as taxas da Adyen?">
+    No seu painel da Adyen. Os prazos de liquidação e as taxas são determinados pela Adyen.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Configurar provedores de pagamento por canal" icon="shuffle" href="/pagos/proveedores-pago-por-canal">
+    Atribua a Adyen aos canais em que você quer cobrar com ela.
+  </Card>
+  <Card title="Como gerenciar reembolsos" icon="rotate-left" href="/pt/pagos/gestionar-reembolsos">
+    Devolva pagamentos totais ou parciais pela Chateea.
+  </Card>
+</CardGroup>

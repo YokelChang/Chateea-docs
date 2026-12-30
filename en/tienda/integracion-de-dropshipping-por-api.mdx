@@ -1,0 +1,123 @@
+---
+title: "Build a dropshipping integration with the API"
+description: "A developer guide: sync products, receive orders by webhook, and record fulfillments with tracking in Chateea."
+icon: "code"
+---
+
+This guide is for developers who want to connect a dropshipping, logistics, or fulfillment provider with Chateea online stores. It summarizes the whole journey: create the app, authorize it, sync the catalog, receive orders, and send back the fulfillment information with the tracking number.
+
+<Info>
+The whole flow uses the Chateea API. To get developer credentials, the base URL, and the reference documentation for each endpoint, contact Chateea support at **soporte@mail.chateea.com**.
+</Info>
+
+## How the flow works
+
+| Step | Direction | What happens |
+| --- | --- | --- |
+| 1. App | Your integration | You create the app, define permissions, and get credentials. |
+| 2. Authorization | Chateea to your integration | The business installs the app and you receive the access tokens. |
+| 3. Catalog | Provider to Chateea | You create products and prices in the store. |
+| 4. Orders | Chateea to the provider | You receive orders by webhook and create them at the provider. |
+| 5. Fulfillment | Provider to Chateea | You record the fulfillment and tracking on the order. |
+| 6. Custom pages (optional) | Inside Chateea | You show your integration’s settings screens. |
+
+## 1. Create the app
+
+Create your app in the developer App marketplace: complete the profile, add the OAuth permissions (scopes) you need, and generate the client credentials (Client ID and Client Secret). This defines your app’s identity and what it can do.
+
+Add the permissions according to the APIs you’ll use: products, prices, orders, fulfillments, and webhooks.
+
+## 2. Handle authorization
+
+1. Set the OAuth redirect URL in the app settings.
+2. Create a callback GET endpoint that receives the authorization code.
+3. Exchange that code for the access and refresh tokens, and store them securely.
+4. Create a POST endpoint for webhooks and register its URL in the app settings.
+5. Install the app in the business account and verify the connection.
+
+## 3. Sync products from the provider to Chateea
+
+First you create the **product**, then one or more **prices** for that product. A simple product has a single price. A product with variants takes one price per combination.
+
+**Create the product.** Include the main fields:
+
+- `name`, `locationId` (the account identifier), `description`
+- `productType` (`PHYSICAL` or `DIGITAL`)
+- `availableInStore`, `image`, and `medias`
+- For products with variants: `variants` with their options (for example, color and size). Save the option IDs, because you need them when creating prices.
+
+**Create the prices.** Each price references the product’s `_id` and includes:
+
+- `locationId`, `type` (`one_time` or `recurring`), `currency`, `amount`, and `sku`
+- Inventory options, if applicable
+- For variants: `variantOptionIds` with the exact combination (for example, color red and size small)
+- For physical products: `shippingOptions` with the weight (`value`, `unit`) and dimensions (`length`, `width`, `height`, `unit`)
+
+**Optional:** after creating the prices, update the product’s `medias` with the `priceIds` so the store shows the correct image for each variant.
+
+## 4. Receive orders from Chateea
+
+Subscribe to two webhooks:
+
+| Webhook | What it contains | How to use it |
+| --- | --- | --- |
+| `OrderCreate` | Order header (ID, dates), customer data, shipping and billing addresses, items with price and SKU, currency, amounts, and optional metadata. | Create or update the order at the provider. Match each item with the provider’s SKU or variant before sending it. |
+| `OrderStatusUpdate` | Order status changes (for example, from pending to completed or canceled) with their dates. | Create the order at the provider only when the status is valid (for example, completed), or cancel or hold it if needed. |
+
+With this data, build the order in the provider’s format: items matched to their SKUs, addresses, and totals.
+
+## 5. Send the fulfillment back to Chateea
+
+Subscribe to your provider’s shipment or fulfillment webhooks. When a shipment is created or updated, record the fulfillment of the corresponding order with Chateea’s order fulfillments API:
+
+- **Order:** the internal order ID in Chateea.
+- **Items:** the price or variant identifiers and the quantities shipped.
+- **Tracking:** `trackingNumber`, `shippingCarrier`, and `trackingUrl`.
+- **Customer notice:** optional, with `notifyCustomer`.
+
+Example request body:
+
+```json
+{
+  "items": [{ "priceId": "66b6021be68f7a98102ba272", "qty": 2 }],
+  "trackings": [
+    {
+      "trackingNumber": "1Z999AA10123456784",
+      "shippingCarrier": "UPS",
+      "trackingUrl": "https://wwwapps.ups.com/WebTracking/track?trackNums=1Z999AA10123456784"
+    }
+  ],
+  "notifyCustomer": true
+}
+```
+
+## 6. Add custom pages (optional)
+
+If your integration needs screens inside Chateea, use the app’s custom pages. They work for connection wizards, verification steps, shipping preferences, linking carrier services, or help pages.
+
+To securely identify the user and the account that installed the app, receive and validate the user context Chateea sends when it loads your page.
+
+## Summary
+
+1. Create the app with its permissions and complete OAuth authorization.
+2. Sync the catalog with the product and price APIs.
+3. Listen for order webhooks to send orders to the provider.
+4. Listen for the provider’s shipments and record fulfillments in Chateea.
+5. If you need to, add custom pages with the user context.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Create a product with a price through the API" icon="code" href="/en/tienda/crear-producto-con-precio-por-api">
+    Examples for creating products and prices.
+  </Card>
+  <Card title="Custom carrier through the API" icon="truck" href="/en/tienda/transportista-personalizado-por-api">
+    Offer shipping rates from your own system.
+  </Card>
+  <Card title="Private integrations" icon="plug" href="/en/integraciones/integraciones-privadas">
+    Connect your systems with your account.
+  </Card>
+  <Card title="Printify integration" icon="shirt" href="/en/tienda/integracion-printify">
+    An example of an already integrated provider.
+  </Card>
+</CardGroup>

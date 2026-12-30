@@ -1,0 +1,126 @@
+---
+title: "Integração com o Wave"
+description: "Sincronize as faturas que você cria na Chateea diretamente com sua conta contábil do Wave."
+icon: "wave-square"
+---
+
+A integração com o **Wave**, a plataforma de contabilidade, permite sincronizar as faturas criadas na Chateea diretamente com sua conta do Wave. Assim você **não precisa recriar as faturas manualmente**, agiliza o faturamento e reduz tarefas repetitivas.
+
+## O que a integração faz
+
+Quando está habilitada, a integração sincroniza automaticamente no sentido **Chateea → Wave**:
+
+| Elemento | O que é enviado |
+| --- | --- |
+| **Faturas novas** | Qualquer fatura criada na Chateea |
+| **Atualizações nessas faturas** | Itens, totais, informações do cliente e demais alterações |
+
+<Info>
+  A sincronização é **unidirecional**: vai da Chateea para o Wave e nunca no sentido contrário.
+</Info>
+
+## Limitações importantes
+
+Atualmente, o Wave **não** é compatível com:
+
+| Não compatível | Motivo |
+| --- | --- |
+| **Sincronização de recibos de pagamento** a partir da Chateea | Restrição do Wave |
+| **Sincronização de mudanças de status das faturas** (paga, parcialmente paga etc.) | Limitação da API do Wave |
+
+Na prática, isso significa:
+
+- Só são sincronizadas **as faturas**
+- As atualizações de status, por exemplo marcar uma fatura como paga, **precisam ser feitas manualmente no Wave**
+- A Chateea **não pode** atualizar os status de pagamento de faturas no Wave
+
+<Warning>
+  Essa é a diferença prática mais importante em relação a outras integrações contábeis. Se sua equipe concilia pagamentos pelo status da fatura, com o Wave essa etapa continua manual. Planeje uma revisão periódica em vez de supor que o status está atualizado.
+</Warning>
+
+### Comparação rápida com as outras integrações contábeis
+
+| Capacidade | Wave | Xero | QuickBooks |
+| --- | --- | --- | --- |
+| Faturas Chateea → contabilidade | Sim | Sim | Sim |
+| Contatos contabilidade → Chateea | Não | Sim | Sim |
+| Status de fatura sincronizados | Não | Sim | Sim |
+| Recibos de venda / pagamento | Não | Não | Sim |
+| Direção da sincronização | Unidirecional | Unidirecional | Bidirecional |
+
+## Como configurar a integração do Wave
+
+<Steps>
+  <Step title="Acesse Configurações → Integrações">
+    No menu lateral, entre em **Configurações** e abra **Integrações**. Procure o cartão do Wave.
+  </Step>
+  <Step title="Clique em Administrar">
+    A tela da integração é aberta, com o resumo do que é sincronizado.
+  </Step>
+  <Step title="Faça login com suas credenciais do Wave">
+    Use a conta do Wave que cuida da contabilidade deste negócio.
+  </Step>
+  <Step title="Aprove o acesso">
+    Autorize a permissão para a **sincronização unidirecional de faturas**.
+  </Step>
+  <Step title="Selecione a conta de destino">
+    Escolha a **conta de receitas do Wave** onde as faturas e transações devem ser sincronizadas.
+  </Step>
+  <Step title="Clique em Salvar">
+    Com isso, a integração fica ativa.
+  </Step>
+</Steps>
+
+**Depois de salvar:** qualquer fatura criada na Chateea a partir desse momento será sincronizada automaticamente com o Wave.
+
+<Note>
+  A sincronização vale **daqui para frente**. As faturas emitidas antes de conectar a integração não são enviadas retroativamente.
+</Note>
+
+### Exemplo prático
+
+Você emite uma fatura de **\$450** para um cliente, envia e, dias depois, o cliente paga.
+
+| Momento | Na Chateea | No Wave |
+| --- | --- | --- |
+| Você cria a fatura | Fatura criada | A fatura é criada com seus itens |
+| Você corrige um item | Fatura atualizada | A atualização é refletida |
+| O cliente paga | O status muda para **Paga** | **Sem mudança.** É preciso marcá-la manualmente |
+
+Essa última linha é a que convém ter em mente ao desenhar seu processo de fechamento mensal.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="A sincronização é nos dois sentidos?">
+    Não. É unidirecional: vai somente da Chateea para o Wave.
+  </Accordion>
+
+  <Accordion title="Os recibos de pagamento são sincronizados?">
+    Não. Atualmente, o Wave não aceita a sincronização de recibos de pagamento a partir da Chateea.
+  </Accordion>
+
+  <Accordion title="Marquei uma fatura como paga na Chateea e no Wave ela continua pendente. É um erro?">
+    Não é um erro. A sincronização de mudanças de status não está disponível por limitações da API do Wave, então você precisa fazer essa alteração manualmente no Wave.
+  </Accordion>
+
+  <Accordion title="Onde troco a conta de receitas que escolhi?">
+    Em **Configurações → Integrações → Wave → Administrar**. Ali mesmo estão o seletor de conta e o botão para desconectar a integração.
+  </Accordion>
+</AccordionGroup>
+
+## Precisa de ajuda?
+
+Se uma fatura não chegou ao Wave ou você quer trocar a conta de destino, escreva ao suporte da Chateea em **soporte@mail.chateea.com** e informe o número da fatura.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Integração com o Xero" icon="file-invoice-dollar" href="/pt/pagos/integracion-xero">
+    Sincronize também contatos, impostos, moedas e status de fatura.
+  </Card>
+
+  <Card title="Integração com o QuickBooks" icon="book" href="/pt/pagos/integracion-quickbooks">
+    A opção mais completa, com recibos de venda e sincronização bidirecional.
+  </Card>
+</CardGroup>

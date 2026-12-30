@@ -1,0 +1,159 @@
+---
+title: "Integrate Mercado Pago to accept payments"
+description: "Connect Mercado Pago with your production credentials, set up the webhook, and assign it to your payment channels."
+icon: "wallet"
+---
+
+Mercado Pago is the payment method millions of people in Latin America use every day. When you connect it to your Chateea account, your customers pay with a brand they already know and in their local currency, which reduces friction at checkout and improves conversion. To connect it you need your production credentials and a webhook set up in your Mercado Pago developer dashboard.
+
+## Why use Mercado Pago
+
+| Benefit | What it gives you |
+| --- | --- |
+| **Local experience** | Payment methods your customers already trust |
+| **More conversions** | Less checkout abandonment with a familiar provider |
+| **Regional expansion** | Access to the fastest-growing payment ecosystem in the region |
+| **Control** | You decide which payment channels it appears on |
+
+Once connected, you manage it under **Payments → Integrations** and choose which channels to use it on.
+
+## Supported countries
+
+Colombia, Argentina, Chile, Mexico, Uruguay, Peru, and Brazil.
+
+## Before you start
+
+- A Mercado Pago account with **CVV/CVC less** payments enabled. If you don’t know whether you have it, ask Mercado Pago support.
+- Access to your Mercado Pago developer dashboard.
+- Your business website URL, in case Mercado Pago asks for it when you activate production credentials.
+
+You’ll need these four items:
+
+| Item | Where to get it |
+| --- | --- |
+| **Public Key** | Production credentials of your application in Mercado Pago |
+| **Access Token** | Production credentials of your application in Mercado Pago |
+| **Account country** | The country where your Mercado Pago account is registered |
+| **Webhook secret** | You generate it; it must be identical in Chateea and Mercado Pago |
+
+<Warning>
+  Real charges require **production credentials**. Test credentials are only for testing and don’t process transactions. Keep your Access Token in a safe place and don’t share it.
+</Warning>
+
+## How to connect Mercado Pago
+
+### Step 1: Open Mercado Pago in Chateea
+
+<Steps>
+  <Step title="Go to Payments → Integrations">
+    From your account’s sidebar.
+  </Step>
+  <Step title="Find Mercado Pago and click Connect">
+    The screen with the credential fields opens.
+  </Step>
+</Steps>
+
+### Step 2: Get your production credentials
+
+<Steps>
+  <Step title="Go to the Mercado Pago developer area">
+    Sign in with the account that will receive the payments and open **Your integrations**.
+  </Step>
+  <Step title="Open or create an application">
+    If you don’t have one, create it: give it a name, choose online payments as the integration type, confirm the details, and activate the production credentials.
+  </Step>
+  <Step title="Copy the credentials">
+    Under **Production credentials**, copy the **Public Key** and the **Access Token**. If they aren’t active yet, fill in the details Mercado Pago asks for (industry, website).
+  </Step>
+</Steps>
+
+### Step 3: Enter the credentials in Chateea
+
+<Steps>
+  <Step title="Paste the Public Key and Access Token">
+    Each in its own field.
+  </Step>
+  <Step title="Choose the account country">
+    It must match the country where your Mercado Pago account is registered.
+  </Step>
+  <Step title="Generate or type the webhook secret">
+    Save it: you’ll need the identical value in the next step.
+  </Step>
+  <Step title="Save">
+    Click **Save** or **Connect**. Your account is now linked.
+  </Step>
+</Steps>
+
+### Step 4: Set up the webhook in Mercado Pago
+
+The webhook lets payment events come back to Chateea so your transactions update.
+
+<Steps>
+  <Step title="Open Webhooks in your application">
+    In the [Mercado Pago developer dashboard](https://www.mercadopago.com.br/developers/en), open the application you used and go to **Webhooks**.
+  </Step>
+  <Step title="Click Configure notifications">
+    The URL form opens.
+  </Step>
+  <Step title="Paste the webhook URL in production mode">
+    Copy the URL exactly as it appears on the Mercado Pago settings screen inside Chateea. If you don’t see it, ask support at **soporte@mail.chateea.com**. A single different character stops events from arriving.
+  </Step>
+  <Step title="Add the same webhook secret">
+    It must be identical to the one you saved in Chateea.
+  </Step>
+  <Step title="Select the Payments event and save">
+    It’s the event the integration needs.
+  </Step>
+</Steps>
+
+### Step 5: Assign Mercado Pago to your channels
+
+In Chateea, open **Manage provider settings** for Mercado Pago:
+
+- Switch between **live** and **test** mode as needed.
+- Turn on Mercado Pago in the channels where you want to charge with it.
+
+## Important limitations
+
+- **Only one payment element per page.** Mercado Pago doesn’t allow two payment screens to open in the same session. For example, two one-step order forms with card capture on the same funnel page won’t load.
+- **No currency conversion.** It charges in the local currency of your Mercado Pago account. If your account is from Argentina, set your prices in Argentine pesos.
+- **Minimum and maximum amounts.** Each country and payment method has its limits; if a product doesn’t meet them, the payment may fail.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Are there minimum or maximum amounts in my country?">
+    Yes. Mercado Pago sets limits by payment method. For reference, in Argentina:
+
+    | Method | Minimum | Maximum |
+    | --- | --- | --- |
+    | **Credit and debit cards** (Visa, Mastercard, American Express, Naranja, Cabal, Sucrédito) | 100 pesos per one-time payment or per installment | 15,000,000 pesos |
+    | **Pago Fácil and Rapipago** | 100 pesos | 1,000,000 pesos |
+
+    These amounts may change. Always confirm them in the [official Mercado Pago help](https://www.mercadopago.com.ar/ayuda/monto-minimo-maximo-medios-de-pago_620) for your country.
+  </Accordion>
+  <Accordion title="What happens if I create a product in dollars?">
+    Mercado Pago doesn’t convert currency in this integration. Use the same currency as your local Mercado Pago account.
+  </Accordion>
+  <Accordion title="I put two payment elements in my funnel and they don’t work">
+    For security, Mercado Pago only allows one active payment screen per session. Keep a single Mercado Pago payment element per page.
+  </Accordion>
+  <Accordion title="What happens if my account doesn’t have CVV-less payments?">
+    It’s highly recommended to turn it on. Without it, subscriptions and off-session charges (with a saved card, without the customer present) may not work well.
+  </Accordion>
+  <Accordion title="What is CVV/CVC-less payment?">
+    The CVV or CVC is the card’s 3- or 4-digit security code. On saved-card charges, asking for it every time creates friction and abandonment. With CVV-less payment, the card is stored securely and repeat charges are smoother. Your account may already have it; confirm with Mercado Pago support and, if not, request activation.
+  </Accordion>
+  <Accordion title="How do I generate the webhook secret?">
+    It’s a random string used to sign notifications. It can be a password you remember, but it’s safer to use an HMAC-SHA256 secret generator. What matters is that it’s exactly the same in Chateea and Mercado Pago.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Set up payment providers by channel" icon="shuffle" href="/en/pagos/proveedores-pago-por-canal">
+    Decide which channels Mercado Pago appears on.
+  </Card>
+  <Card title="Simplified charging with payment links" icon="link" href="/en/pagos/enlaces-de-pago">
+    Share a link and charge with Mercado Pago.
+  </Card>
+</CardGroup>

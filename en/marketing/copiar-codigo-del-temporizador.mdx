@@ -1,0 +1,108 @@
+---
+title: "Copy a timer's code"
+description: "Embed your timer in external sites or emails with Copy code and adjust startDate and uniqueID as needed."
+icon: "code"
+---
+
+The **Copy code** feature gives you a code snippet to embed your countdown timer outside Chateea's editors: on a website built with another platform, in the HTML of an email sent from another tool, or in a code block of any builder. That way you can show the same countdown across all your channels.
+
+## When to use Copy code
+
+- **On external websites:** paste the snippet into your page's HTML to show limited-time offers, countdowns to events, or launches.
+- **In emails sent from another platform:** insert the code into the email HTML so your recipients see the countdown.
+- **In a code block:** inside Chateea's editors you don't need it, because you can insert the timer directly, but you can use it in a code element.
+
+## What data each timer type needs
+
+| Type | How it works | Data the code uses |
+| --- | --- | --- |
+| **Fixed** | Always ends at the same time | End date |
+| **Recurring** | Counts, restarts, and counts again | Start date, duration, and number of repetitions |
+| **Dynamic** | Each person has their own deadline | Unique identifier (`uniqueID`) and duration; the start date depends on when each person activates it |
+
+## Do I have to edit the code?
+
+| Where you'll use it | Edit `startDate`? | Edit `uniqueID`? | Reason |
+| --- | --- | --- | --- |
+| Website or landing page (any builder) | No, paste it as is | Optional; keep the default value unless you want per-page analytics | All visitors see the same deadline |
+| Static email (same deadline for everyone) | Yes, with the send time, for example `2025-01-01T15:30:00Z` | You can delete or ignore it | Everyone shares the same deadline |
+| Dynamic email sent from Chateea | Yes, with `{{right_now.date_time_iso}}` | Keep `{{contact.id}}` or use another contact field | Chateea fills in these variables when sending, so each contact has their own clock |
+| Dynamic email from another platform | Yes, with that platform's “current date and time” variable (for example `*NOW*`) | Use that platform's contact ID variable | Each recipient needs their own start and their own identifier |
+
+<Info>
+**Key concepts**
+
+- **Static timer:** a single deadline shared by everyone.
+- **Dynamic timer:** a deadline calculated for each recipient; that's why it needs a `startDate` and a `uniqueID` specific to each person.
+- **`startDate`** is the stopwatch's start button. If the builder can't calculate “now” automatically, you have to provide it.
+- **`uniqueID`** is the stopwatch's serial number. It keeps caching from making every recipient see the same image.
+</Info>
+
+## How to use Copy code
+
+<Steps>
+<Step title="Create the timer">
+Set up your timer with the end date and time, appearance, and format (days, hours, minutes, and seconds).
+</Step>
+<Step title="Copy the code">
+Open the timer in **Marketing → Countdown timers** and click **Copy code**, in the top right.
+</Step>
+<Step title="Choose the destination and alignment">
+Select whether the code will be used in an **email** or on a **website** and choose the alignment that best fits your design.
+</Step>
+<Step title="Adjust the unique identifier (dynamic timers)">
+For dynamic timers, replace `contact.id` inside the braces with the unique identifier you want to use to personalize each person's countdown. For example, if your identifier is `contact.no`, the snippet would look like this:
+
+```text
+...uniqueID={{contact.no}}&...
+```
+</Step>
+<Step title="Set the correct start date">
+The `startDate` field is required when the timer is used in a code block.
+
+- **Emails sent outside Chateea:** enter the date the email was sent, even if the trigger is the open or the click. If you sent the email on January 1, 2025 at 15:30 (UTC), replace `startDate=YYYY-MM-DDTHH:mm:ss.sssZ` with `startDate=2025-01-01T15:30:00Z`.
+- **Dynamic timer in the Chateea email editor:** replace `startDate=YYYY-MM-DDTHH:mm:ss.sssZ` with `startDate={{right_now.date_time_iso}}`.
+</Step>
+</Steps>
+
+## Checklist
+
+| Problem | What to check |
+| --- | --- |
+| The timer never starts | That `startDate` has a real ISO date or a valid variable in double braces |
+| Everyone sees the same time | That `uniqueID` is different for each recipient (a variable, not a fixed value) |
+| The time zone is wrong | That the date ends in `Z` (UTC) or includes the time offset, for example `-05:00` |
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Do I have to modify the code to use it on a Chateea website?">
+No. The default snippet already works because all visitors share the same deadline.
+</Accordion>
+<Accordion title="Is the unique identifier really optional?">
+Only for static timers. Dynamic ones require it; otherwise, all recipients will share the same cached image.
+</Accordion>
+<Accordion title="Can I test a dynamic timer in an email before sending it?">
+Yes. Send yourself a test: the variables are filled with your own contact's data and you'll see exactly what your recipients see.
+</Accordion>
+<Accordion title="Do I need Copy code inside Chateea's editors?">
+No, because you can insert the timer directly with its element. Still, you can use the code in a code element if you prefer.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Timer in funnels and sites" icon="globe" href="/marketing/temporizador-en-embudos-y-sitios">
+Insert the timer in your pages.
+</Card>
+<Card title="Timer in emails" icon="envelope" href="/marketing/temporizador-en-correos">
+Add urgency to your email campaigns.
+</Card>
+<Card title="Introduction to timers" icon="hourglass-half" href="/marketing/introduccion-temporizador-de-cuenta-regresiva">
+Types, uses, and best practices.
+</Card>
+<Card title="Time zone in timers" icon="clock" href="/marketing/zona-horaria-en-temporizadores">
+Deadlines in each person's local time.
+</Card>
+</CardGroup>

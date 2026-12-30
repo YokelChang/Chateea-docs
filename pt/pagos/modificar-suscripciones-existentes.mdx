@@ -1,0 +1,122 @@
+---
+title: "Modificar assinaturas existentes"
+description: "Adicione ou remova produtos, altere quantidades e datas ou atualize o cartão sem cancelar nem recriar a assinatura."
+icon: "pen-to-square"
+---
+
+Quando um cliente quer adicionar um serviço, tirar outro ou mudar quantidades, não é preciso cancelar a assinatura e criar uma nova. Com a opção **Atualizar**, você pode modificar produtos, quantidades e datas de uma assinatura existente mantendo o calendário de cobrança.
+
+<Info>
+  Cancelar e recriar uma assinatura reinicia o calendário de cobrança, quebra o histórico e costuma terminar com o cliente pagando duas vezes no mesmo mês ou com uma lacuna no faturamento. Atualizar evita tudo isso.
+</Info>
+
+## O que você pode alterar
+
+| Ação | Detalhe |
+| --- | --- |
+| **Adicionar produtos** | Desde que tenham a **mesma frequência de faturamento e moeda** da assinatura |
+| **Remover produtos** | Deixam de aparecer nos ciclos de faturamento futuros |
+| **Ajustar quantidades** | De qualquer produto da assinatura, **entre 1 e 1000** |
+| **Alterar a data de início** | Somente se a assinatura estiver programada e ainda não estiver ativa |
+| **Alterar a data de término** | Em assinaturas ativas |
+| **Pré-visualizar** | Você vê as alterações e os novos totais antes de salvar |
+
+<Warning>
+  Por enquanto, **não há cálculo proporcional (pro rata)**. O novo total é aplicado por completo na próxima data de cobrança: se você adicionar um produto no meio do ciclo, o cliente não paga a parte proporcional dos dias restantes, e sim o novo total na cobrança seguinte.
+</Warning>
+
+## Requisitos
+
+- Acesso a **Pagamentos → Assinaturas**.
+- Uma assinatura com status **Programada**, **Teste** ou **Ativa**.
+- Um provedor de pagamento compatível: **Stripe**, **Square**, **NMI** ou **Authorize.net**.
+
+## Como modificar uma assinatura
+
+<Steps>
+  <Step title="Abra a assinatura">
+    Acesse **Pagamentos → Assinaturas** e localize a assinatura. Abra o menu de três pontos e clique em **Atualizar**. Você também pode abrir a página **Detalhes da assinatura** e escolher **Atualizar** no menu **Ações**.
+  </Step>
+  <Step title="Faça as alterações">
+    | O que você quer fazer | Como |
+    | --- | --- |
+    | **Adicionar um produto** | Clique no botão **+**. Só aparecem produtos com a mesma frequência de faturamento |
+    | **Remover um produto** | Use o **ícone de excluir** ao lado do nome do produto |
+    | **Alterar quantidades** | Ajuste o número no campo **Quantidade** |
+    | **Alterar datas** | Escolha a **data de início** (assinaturas programadas) ou a **data de término** (assinaturas ativas) |
+  </Step>
+  <Step title="Revise e salve">
+    A pré-visualização mostra os produtos, quantidades, datas e novos totais. Confirme para atualizar a assinatura. A nova configuração vale a partir do próximo ciclo de faturamento.
+  </Step>
+</Steps>
+
+## Como as alterações afetam testes, taxas de configuração e cupons
+
+| Situação | O que acontece |
+| --- | --- |
+| **Produto com período de teste adicionado a uma assinatura ativa** | O teste é ignorado. O mesmo vale se você alterar quantidades em uma assinatura ativa |
+| **Produto adicionado a uma assinatura em teste** | O novo produto também fica em teste até o fim do teste original, e todas as cobranças são aplicadas na primeira cobrança após o teste |
+| **Produto com taxa de configuração** | A taxa é somada uma única vez ao total do próximo ciclo. Se você aumentar a quantidade de um produto com taxa de configuração, são cobradas as unidades adicionais |
+| **Taxa de configuração em uma assinatura em teste** | É cobrada no próximo ciclo, ou seja, quando o teste termina |
+| **Assinatura com cupom vigente** | Se o cupom se aplicar ao novo produto, o desconto é aplicado a partir do próximo ciclo |
+
+## Atualizar o cartão do cliente
+
+Se o problema não são os produtos, mas o cartão (vencido, recusado ou que o cliente quer trocar), envie a ele um link seguro para que ele mesmo o atualize:
+
+<Steps>
+  <Step title="Abra a assinatura">
+    Acesse **Pagamentos → Assinaturas** e localize a assinatura do cliente.
+  </Step>
+  <Step title="Gere o link">
+    Clique nos três pontos à direita e selecione **Compartilhar link de atualização de pagamento**.
+  </Step>
+  <Step title="Envie ao cliente">
+    Copie o link para mandar por chat ou mensagem, ou use a opção de e-mail para enviá-lo direto pela Chateea.
+  </Step>
+</Steps>
+
+O cliente usa esse link para atualizar os dados do cartão sem que você precise lidar com eles.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Alterar um produto ou uma quantidade afeta as cobranças anteriores?">
+    Não. As transações anteriores não mudam. As atualizações valem apenas para os ciclos futuros.
+  </Accordion>
+  <Accordion title="A data de cobrança muda ao modificar a assinatura?">
+    Não. Todas as alterações são aplicadas seguindo o mesmo calendário de faturamento.
+  </Accordion>
+  <Accordion title="Posso adicionar vários produtos de uma vez?">
+    Sim, desde que tenham a mesma frequência de faturamento.
+  </Accordion>
+  <Accordion title="Onde vejo o histórico de alterações?">
+    Todas as alterações ficam registradas na página **Detalhes da assinatura**.
+  </Accordion>
+  <Accordion title="Posso modificar uma assinatura cancelada, expirada ou inadimplente?">
+    Não. Só é possível modificar assinaturas com status **Programada**, **Ativa** ou **Teste**.
+  </Accordion>
+  <Accordion title="Posso trocar o cupom de uma assinatura ativa?">
+    Ainda não. Se o cupom vigente se aplicar ao produto que você adicionar, ele será aplicado automaticamente a partir do próximo ciclo.
+  </Accordion>
+  <Accordion title="Por que meu cliente não foi cobrado pela mensalidade depois que troquei um produto?">
+    Se você renomear ou modificar em **Pagamentos → Produtos** o produto vinculado a uma assinatura da Stripe, a sincronização pode quebrar. Abra a assinatura, use **Atualizar**, adicione o produto atualizado, remova o anterior e salve. As cobranças que não foram feitas não se recuperam sozinhas: envie uma fatura ou um link de pagamento único para cobrá-las.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Status de assinatura" icon="arrows-rotate" href="/pt/pagos/gestionar-suscripciones">
+    O que cada status significa antes de modificar.
+  </Card>
+  <Card title="Pausar e retomar assinaturas" icon="pause" href="/pt/pagos/pausar-y-reanudar-suscripciones">
+    Interrompa a cobrança temporariamente sem cancelar.
+  </Card>
+  <Card title="Cupons em produtos de assinatura" icon="ticket" href="/pt/pagos/cupones-productos-suscripcion">
+    Como os descontos são aplicados a cobranças recorrentes.
+  </Card>
+  <Card title="Cartões salvos de clientes" icon="credit-card" href="/pagos/tarjetas-guardadas-de-clientes">
+    Gerencie as formas de pagamento dos seus clientes.
+  </Card>
+</CardGroup>

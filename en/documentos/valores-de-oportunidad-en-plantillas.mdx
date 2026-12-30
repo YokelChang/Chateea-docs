@@ -1,0 +1,134 @@
+---
+title: "Use opportunity fields in document templates"
+description: "Fill your document templates with data from each opportunity, such as budget or close date."
+icon: "filter-circle-dollar"
+---
+
+Opportunity custom fields let you fill your document and contract templates with data specific to each deal in progress: the project budget, the service type, the close date, or the name of the package purchased. When a workflow generates the document, Chateea replaces each merge field with the value saved on the corresponding opportunity. That way you avoid editing every proposal by hand and keep the information accurate and consistent.
+
+## Why use opportunity data instead of contact data
+
+Contact fields store information that doesn’t change between deals (name, email, address). Opportunity fields, on the other hand, store information about **one specific deal**. The same contact can have several open opportunities, each with its own budget or date, and the document will take the values from the opportunity that triggered the workflow.
+
+Main benefits:
+
+- **Faster documents:** send proposals and contracts without retouching figures or dates.
+- **Accurate data:** the information comes straight from the opportunity record.
+- **Reusable automation:** a single template works for all your opportunities and pipelines.
+- **Consistency:** your whole team sends documents with the same format and structure.
+
+<Note>
+These instructions apply to reusable **templates**, not individual documents. Go to **Payments → Documents & Contracts → Templates** and confirm you’re on the **Templates** tab. While you’re editing a template, the browser address includes `/templates/`.
+</Note>
+
+## Before you start
+
+For opportunity values to appear in the document, check that all of the following are true:
+
+- The field was created as an **opportunity** custom field (not a contact field).
+- The opportunity has a value saved in that field.
+- The opportunity is associated with the correct contact.
+- The template is saved before you select it in the workflow.
+- The workflow uses an opportunity-related trigger.
+- The contact has a valid email address.
+
+<Tip>
+If your template has several signers (roles), assign at least one fillable element to the **Contact** role before using it in a workflow. Role details you type in the workflow override the template’s default values.
+</Tip>
+
+## Add opportunity fields to the template
+
+Using the merge fields menu inserts the exact field code and avoids typing errors.
+
+<Steps>
+  <Step title="Open the template">
+    Go to **Payments → Documents & Contracts → Templates**. Click **+ New** or open an existing template.
+  </Step>
+  <Step title="Add a text block or a table">
+    Click the **+** icon and add a **Text** block or a **Table** where you want to show the deal information.
+  </Step>
+  <Step title="Insert the merge field">
+    Place the cursor in the exact spot and click the **Merge fields** (Merge Fields) icon. Then choose **Contact → Custom fields → Opportunity details → field name**.
+  </Step>
+  <Step title="Check and save">
+    Confirm the field code appears where you need it and click **Save**.
+  </Step>
+</Steps>
+
+<Tip>
+Select fields from the menu instead of typing a generic code like `{{opportunity.xyz}}` by hand. The menu inserts the exact key of the field you chose.
+</Tip>
+
+## Use the template in a workflow
+
+The opportunity trigger is what gives Chateea the deal context to fill in the fields.
+
+<Steps>
+  <Step title="Create or open a workflow">
+    Go to **Automation → Workflows** and create a new workflow or open an existing one.
+  </Step>
+  <Step title="Choose the trigger">
+    Add the trigger that matches your process:
+    - **Pipeline stage changed:** starts the workflow when the opportunity enters a specific stage.
+    - **Opportunity status changed:** starts the workflow when the opportunity moves to a status such as Won or Lost.
+
+    You only need both triggers if either of those events should start the workflow. Set the pipeline, stage, or status filters.
+  </Step>
+  <Step title="Add the send action">
+    Click **+ Add action** and choose **Send documents and contracts**.
+  </Step>
+  <Step title="Set up the action">
+    - Select the sending user (**From user**).
+    - Choose the saved template.
+    - Decide between **Create as draft** or **Send directly**.
+    - Select the sending channel.
+    - Fill in the recipient or signer details requested.
+  </Step>
+  <Step title="Save and publish">
+    Click **Save action** and publish the workflow.
+  </Step>
+</Steps>
+
+<Tip>
+While testing, use **Create as draft**. Open the generated draft, verify that each opportunity field shows the expected value, and once everything is right, change the action to **Send directly**.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why does an opportunity value come out blank in the document?">
+    Check that the field has a value on the opportunity that triggered the workflow. Also verify that you chose the field inside **Opportunity details** and that you saved the template before the workflow ran.
+  </Accordion>
+  <Accordion title="Why is the field code still visible?">
+    It’s normal to see it while you edit the template. It should be replaced when the workflow generates the document. If it appears in the generated document, reinsert the field from the **Merge fields** menu and test again.
+  </Accordion>
+  <Accordion title="Can I type an opportunity field by hand?">
+    Yes, but the code must exactly match the field key. Using the menu reduces typing and formatting errors.
+  </Accordion>
+  <Accordion title="Which trigger should I use?">
+    Use **Pipeline stage changed** when the document should be created on reaching a specific stage. Use **Opportunity status changed** when it should be created after a status change, for example when you mark the deal as Won.
+  </Accordion>
+  <Accordion title="Why doesn’t my template appear in the workflow action?">
+    Confirm that you created a template (not an individual document) and that you clicked **Save**. Only saved templates appear in the **Send documents and contracts** action.
+  </Accordion>
+  <Accordion title="Why did the document stay in drafts?">
+    Check whether the action is set to **Create as draft**. Also confirm that the contact has a valid email: it’s required even if you choose to send by SMS.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Pipelines and opportunities" icon="filter" href="/en/oportunidades/pipelines">
+    Organize your deals by stages and statuses.
+  </Card>
+  <Card title="Signer roles in templates" icon="users" href="/en/documentos/roles-de-firmantes-en-plantillas">
+    Define several signers and send to them from a workflow.
+  </Card>
+  <Card title="Appointment date in contracts" icon="calendar" href="/en/documentos/fecha-de-cita-en-contratos">
+    Automatically include the booked date in the contract.
+  </Card>
+  <Card title="How workflows work" icon="bolt" href="/en/automatizaciones/introduccion">
+    Trigger and action basics.
+  </Card>
+</CardGroup>

@@ -1,0 +1,154 @@
+---
+title: "Exportar transações para CSV"
+description: "Baixe suas transações em CSV para contabilidade e conciliação, e entenda cada coluna e por que há várias linhas."
+icon: "file-csv"
+---
+
+A exportação de transações permite baixar os detalhes das suas cobranças em um arquivo CSV para relatórios, conciliação bancária, contabilidade ou conformidade. Você pode exportar todas as transações ou só as que atendem aos seus filtros, e abrir o arquivo no Excel, no Google Sheets ou em qualquer ferramenta de planilhas.
+
+## Como exportar transações
+
+<Steps>
+  <Step title="Abra Transações">
+    Vá em **Pagamentos → Transações**.
+  </Step>
+  <Step title="Filtre, se precisar">
+    Aplique filtros ou buscas, por exemplo intervalo de datas, status do pagamento ou tipo de origem. Se não filtrar, todas são exportadas.
+  </Step>
+  <Step title="Baixe">
+    Clique no ícone de **Baixar**.
+  </Step>
+  <Step title="Confira seu e-mail">
+    Você receberá um link seguro de download no e-mail do usuário que pediu a exportação.
+  </Step>
+</Steps>
+
+## Como o arquivo é entregue
+
+- O link costuma chegar em poucos minutos.
+- O arquivo é baixado **pelo link do e-mail**, não direto na Chateea.
+- O link é válido por **7 dias** e é exclusivo do usuário que o solicitou.
+- Se o link vencer, gere uma nova exportação.
+
+## Como o CSV é organizado
+
+Uma linha **nem sempre equivale a uma transação**. Uma mesma transação pode ocupar várias linhas quando inclui:
+
+- **Vários produtos:** uma linha por produto.
+- **Vários impostos:** uma linha para cada imposto diferente em cada produto.
+- **Taxas adicionais:** taxas de processamento, multas por atraso ou gorjetas.
+
+Assim, cada componente financeiro é identificado separadamente. Quando uma transação ocupa várias linhas, nem todas as colunas são preenchidas em cada uma: as linhas adicionais mostram principalmente os dados do produto ou do imposto, e os dados completos da transação aparecem em uma única linha.
+
+### Zeros e células vazias
+
+| Valor | Quando aparece |
+| --- | --- |
+| **0** | O campo se aplica e o valor é realmente zero |
+| **Vazio** | O campo não se aplica a essa linha ou registro |
+
+A ordem das colunas é sempre a mesma, então você pode usar o arquivo em tabelas dinâmicas, importações ou ferramentas de business intelligence sem reajustá-lo a cada vez.
+
+<Warning>
+  Nunca some uma coluna de totais direto: você contaria várias vezes a mesma transação. Agrupe primeiro por `Internal transaction id` e depois some.
+</Warning>
+
+## Referência das colunas
+
+| Coluna | O que contém | Exemplo |
+| --- | --- | --- |
+| `Internal transaction id` | Identificador único da transação na Chateea | `69369a9968f735180bfeb6ed` |
+| `Location id` | Identificador da sua conta da Chateea | `NyGCsdhgRZ8Ffa8Ssagfhd` |
+| `Customer id` | Identificador do cliente na Chateea | `jbtyjkzMjvd8cLi9HUC` |
+| `Customer name` | Nome do cliente na transação | `Alex Ray` |
+| `Customer email` | E-mail usado para enviar o recibo | `alex@example.com` |
+| `Customer phone` | Telefone usado no checkout | `+1 555-012-2345` |
+| `Payment method` | Forma de pagamento | `Credit Card`, `Cash`, `Instant Transfer` |
+| `Currency` | Moeda | `USD` |
+| `Sub total` | Total de produtos antes de descontos e impostos não incluídos | `100.00` |
+| `Discount` | Descontos aplicados ao subtotal | `-15.00` |
+| `Total tax amount (excluded in prices)` | Imposto somado ao subtotal depois dos descontos | `8.40` |
+| `Total tax amount (included in prices)` | Imposto já incluído no preço dos produtos | `0.00` |
+| `Tip amount` | Gorjeta voluntária do cliente; não faz parte do valor a pagar | `5.00` |
+| `Late fees` | Multa por atraso sobre o preço | `10.00` |
+| `Total amount due` | Valor original do pedido ou fatura (subtotal, desconto, impostos e multas). Não considera pagamentos parciais | `103.40` |
+| `Total amount paid` | Valor realmente pago nesta transação, incluindo gorjetas e taxas de processamento | `110.40` |
+| `Coupon code` | Cupom aplicado | `WELCOME15` |
+| `Status` | Status da transação | `Success`, `Refunded` |
+| `Live mode` | Se foi em modo real (`Yes`) ou de teste (`No`) | `Yes` |
+| `Source type` | Onde a compra foi feita | `Invoice`, `Funnel Page`, `Form` |
+| `Source id` | Identificador interno da origem | `inv_8281` |
+| `Source name` | Nome da origem definido pela sua empresa | `Q4 Billing Invoice` |
+| `Internal order id` | Pedido relacionado na Chateea, se houver | `jfnkwbgfwbegiu234` |
+| `Payment provider` | Provedor que processou a cobrança | `Stripe`, `NMI`, `Authorize.net` |
+| `Subscription id` | Assinatura relacionada, se houver | `sub_7A91F` |
+| `Charge id` | Identificador da cobrança no provedor | `ch_1NHXYZ` |
+| `Connected account` | Conta conectada do provedor de pagamento | `acct_1sagewg732Hko` |
+| `Transaction date` | Data da cobrança | `Dec 8, 2025` |
+| `Transaction time` | Hora da cobrança | `03:00 PM` |
+| `Timezone` | Fuso horário do registro | `America/New_York` |
+| `Is refunded` | Se foi reembolsada | `Yes`, `No` |
+| `Amount refunded` | Total reembolsado (soma de todos os reembolsos) | `25.00` |
+| `Refund date` | Data do reembolso (a do último, se houve vários) | `Dec 9, 2025` |
+| `Line item name` | Nome do produto | `Annual Pro Plan` |
+| `Line item quantity` | Quantidade comprada desse produto | `1` |
+| `Line item price` | Preço unitário desse produto | `100.00` |
+| `Line item coupon discount` | Parte do cupom aplicada a esse produto | `15.00` |
+| `Line item subtotal` | Subtotal desse produto | `85.00` |
+| `Line item product id` | Identificador do produto na Chateea | `prod_5449` |
+| `Tax name` | Nome do imposto; aparece uma vez por transação mesmo que vários produtos o compartilhem | `Sales Tax` |
+| `Tax amount` | Soma desse imposto para todos os produtos que o têm | `8.40` |
+| `Processing charge name` | Nome da taxa adicional (no máximo uma por transação); vazio se não houver | `Platform Fee` |
+| `Processing charge amount` | Valor da taxa adicional; vazio se não houver | `2.00` |
+| `Gift card order number` | Número do vale-presente usado; vazio se não foi usado | `GC-ORD-19202` |
+| `Gift card amount used` | Valor pago com vale-presente; vazio se não foi usado | `20.00` |
+
+## Detalhes de formato
+
+- **Vários produtos:** geram várias linhas com o mesmo identificador de transação.
+- **Vários impostos:** cada imposto vai na própria linha por produto. Por exemplo, se dois produtos têm os mesmos dois impostos, a transação ocupa 4 linhas: produto 1 com imposto 1 e 2, e produto 2 com imposto 1 e 2.
+- **Pagamentos combinados** (por exemplo, cartão mais vale-presente): cada parte aparece na própria coluna de valor.
+- **Alíquotas de imposto:** são exportadas com 4 casas decimais (por exemplo, `7.1250%`) para admitir alíquotas fracionadas. Os valores de imposto são arredondados para 2 casas decimais.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que uma transação aparece em várias linhas?">
+    Porque os produtos são registrados por linha e os impostos por nome de imposto. É o formato comum em relatórios contábeis.
+  </Accordion>
+  <Accordion title="Por que o valor a pagar é diferente do valor pago?">
+    As taxas de processamento, as gorjetas e os pagamentos parciais afetam o pagamento final, não o valor original a pagar.
+  </Accordion>
+  <Accordion title="Por que faltam transações na minha exportação?">
+    Confira se não há filtros ativos e se o intervalo de datas está certo.
+  </Accordion>
+  <Accordion title="As transações com falha são incluídas?">
+    Sim, a menos que você filtre só as bem-sucedidas ou reembolsadas.
+  </Accordion>
+  <Accordion title="Os reembolsos parciais são incluídos?">
+    Sim. `Amount refunded` mostra o total reembolsado acumulado.
+  </Accordion>
+  <Accordion title="Posso gerar uma exportação de novo?">
+    Sim, quantas vezes quiser.
+  </Accordion>
+  <Accordion title="Quem pode exportar transações?">
+    Somente os usuários com permissão para ver transações e exportar registros.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Exportar pedidos para CSV" icon="file-csv" href="/pt/pagos/exportar-pedidos-csv">
+    Baixe seus pedidos com detalhes por produto.
+  </Card>
+  <Card title="Exportar assinaturas para CSV" icon="file-csv" href="/pt/pagos/exportar-suscripciones-csv">
+    Baixe suas assinaturas para análise de retenção.
+  </Card>
+  <Card title="Importar transações e pedidos" icon="file-import" href="/pt/pagos/importar-transacciones-y-pedidos">
+    Traga seu histórico de vendas de outra plataforma.
+  </Card>
+  <Card title="Permissões de usuário para pagamentos" icon="user-lock" href="/pt/pagos/permisos-de-usuario-para-pagos">
+    Controle quem pode exportar.
+  </Card>
+</CardGroup>

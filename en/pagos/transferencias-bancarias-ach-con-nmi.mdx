@@ -1,0 +1,115 @@
+---
+title: "Get paid by ACH bank transfer with NMI"
+description: "Accept payments from US and Canadian bank accounts on invoices and subscriptions with NMI."
+icon: "building-columns"
+---
+
+With NMI you can collect payments by bank transfer (ACH) from US and Canadian accounts. Your customer pays the invoice directly from their bank account instead of using a card, which is handy for large amounts and in many cases cheaper to process.
+
+## What it allows
+
+| Aspect | Detail |
+| --- | --- |
+| **Account countries** | United States and Canada |
+| **Where it's used** | One-time invoices, recurring invoices, and subscriptions |
+| **Data required** | ABA routing number (United States) or transit and institution numbers (Canada) |
+| **Confirmation time** | Up to 5 business days, depending on the customer's bank |
+| **Tracking** | The transaction shows provider, payment mode, source, masked account, and status |
+
+<Note>
+  For now, NMI bank account payment is confirmed for invoices, recurring invoices, and subscriptions. It isn't confirmed for payment links, order forms, text message links, or documents.
+</Note>
+
+## Requirements
+
+Before you offer this payment method:
+
+1. Connect your NMI merchant account in **Payments → Integrations** (see [how to set up NMI](/en/pagos/integracion-nmi)).
+2. Confirm that your NMI account has bank account processing enabled. If it doesn't, ask NMI to activate it.
+3. Set up the settlement and payment status webhooks in your NMI dashboard (see [NMI's webhook documentation](https://docs.nmi.com/reference/overview#where-to-setup)). Chateea support gives you the destination URL to use at **soporte@mail.chateea.com**.
+4. Verify that the invoice uses NMI as the payment provider.
+
+## What your customer sees when paying
+
+When they open the invoice, the customer chooses **US / CA Bank account** and fills in their details. The fields change depending on the country.
+
+### US account
+
+- Account holder name
+- Routing number (ABA), nine digits
+- Account number
+- Holder type
+- Account type
+- Acceptance of the authorization
+- ZIP code
+
+### Canadian account
+
+- Account holder name
+- Transit number, five digits
+- Institution number, three digits
+- Account number
+- Holder type
+- Account type
+- Acceptance of the authorization
+- Postal code requested by the form
+- Country: they must select **Canada**
+
+## How the payment is processed
+
+Bank transfers aren't confirmed instantly like many cards. When the customer submits the payment:
+
+- The invoice shows a **payment in progress** message, with the start date and time.
+- The transaction appears as **Processing**.
+- In the transaction details you'll see NMI as the provider, **Bank Account** as the payment mode, the masked account number, and the source invoice.
+
+The final result can take **up to 5 business days**, depending on the customer's bank.
+
+<Warning>
+  Don't deliver the product or provide the service until the transaction changes to **Success**. A payment in process can still be rejected by the bank.
+</Warning>
+
+## Saved accounts for recurring charges
+
+Recurring invoices and subscriptions can only use a bank account that's **already saved**. You can't enter a new account directly in those flows. The order is:
+
+<Steps>
+  <Step title="First charge a regular invoice">
+    The customer pays an invoice by choosing the bank account option.
+  </Step>
+  <Step title="The customer authorizes the charge">
+    They accept the authorization on the payment form.
+  </Step>
+  <Step title="The account is saved">
+    With that payment, the bank account is saved on the customer's profile.
+  </Step>
+  <Step title="Use it for the recurring charge">
+    When you create the recurring invoice or subscription, select the saved account.
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="My customer already paid, but the transaction is still Processing">
+    That's normal. ACH transfers can take up to 5 business days to reach a final result. Provide the service only when the status changes to Success.
+  </Accordion>
+  <Accordion title="I don't see the bank account option on the invoice">
+    Check that bank account processing is enabled on your NMI account and that the invoice uses NMI as the provider. If it still doesn't appear, contact Chateea support at **soporte@mail.chateea.com**.
+  </Accordion>
+  <Accordion title="I don't see the option to add a bank account in recurring invoices or subscriptions">
+    That's the current behavior. You first have to charge an invoice with a bank account so it gets saved; after that you'll be able to use it in recurring invoices and subscriptions.
+  </Accordion>
+  <Accordion title="Do I need to turn on anything else in NMI?">
+    Yes. Besides enabling bank processing, turn on the settlement and payment status update webhooks in your NMI dashboard. Ask Chateea support for the destination URL.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="NMI integration" icon="credit-card" href="/en/pagos/integracion-nmi">
+    Connect your NMI account and turn on 3D Secure.
+  </Card>
+  <Card title="How to create recurring invoices" icon="repeat" href="/en/pagos/facturas-recurrentes">
+    Schedule invoices that issue themselves.
+  </Card>
+</CardGroup>

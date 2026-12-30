@@ -1,0 +1,226 @@
+---
+title: "Create products with prices through the API"
+description: "A developer guide: create simple products or products with variants, and their prices, using the Chateea API."
+icon: "code"
+---
+
+If you have a developer or your own system, you can create products and their prices through the Chateea API instead of doing it by hand. It’s useful for loading large catalogs or keeping your products in sync with another system. Products created this way can be sold in your online store, on invoices, on estimates, and in other sales channels.
+
+This guide is for developers and explains the order of calls and the main fields.
+
+## Product types
+
+| Type | When to use it | Example |
+| --- | --- | --- |
+| Product with a price | Simple products, with no variants or a single classification. | A poster, a course, a service. |
+| Product with variants | Products with several combinations of options. | A T-shirt with several colors and sizes. |
+
+## Before you start
+
+- You need an access token for the Chateea API. You can generate it from a [private integration](/en/integraciones/integraciones-privadas) with product permissions.
+- For the API base URL and reference documentation, contact Chateea support at **soporte@mail.chateea.com**.
+- Follow the order in this guide: first create the product, then its prices.
+
+## Step 1: Create the product
+
+Use the API’s **Create product** endpoint. These are the main fields:
+
+| Field | Description |
+| --- | --- |
+| `name` | Product name. |
+| `locationId` | Your Chateea account ID. |
+| `description` | Short description shown in sales channels. |
+| `productType` | Product type, for example `PHYSICAL` or `DIGITAL`. |
+| `image` | Featured image the customer sees by default. |
+| `availableInStore` | Indicates whether the product is available in your online stores. |
+| `medias` | List of media: `id` (unique identifier), `title`, `url`, `type` (for now only `image`), and `isFeatured` (`true` to show it to the customer). |
+| `variants` | Only for products with variants: the variant’s `id` and `name`, and `options` with each option’s `id` and `name`. The option `id`s are needed to create prices. |
+
+### Example: product with a price
+
+```json
+{
+  "name": "High-speed memory",
+  "description": "High-speed memory with the latest security features",
+  "locationId": "<your_account_id>",
+  "availableInStore": true,
+  "productType": "PHYSICAL",
+  "image": "https://ejemplo.com/memoria.png",
+  "medias": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "title": "High-speed memory",
+      "url": "https://ejemplo.com/memoria.png",
+      "type": "image",
+      "isFeatured": true
+    }
+  ]
+}
+```
+
+### Example: product with variants
+
+```json
+{
+  "name": "T-shirt",
+  "description": "T-shirt with the latest design and quality",
+  "locationId": "<your_account_id>",
+  "availableInStore": true,
+  "productType": "PHYSICAL",
+  "image": "https://ejemplo.com/camiseta.png",
+  "medias": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "title": "T-shirt",
+      "url": "https://ejemplo.com/camiseta.png",
+      "type": "image",
+      "isFeatured": true
+    }
+  ],
+  "variants": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "name": "Color",
+      "options": [
+        { "id": "550e8400-e29b-41d4-a716-446655440002", "name": "Red" },
+        { "id": "550e8400-e29b-41d4-a716-446655440001", "name": "Blue" },
+        { "id": "550e8400-e29b-41d4-a716-446655440003", "name": "Green" }
+      ]
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440111",
+      "name": "Size",
+      "options": [
+        { "id": "550e8400-e29b-41d4-a716-446655440112", "name": "Small" },
+        { "id": "550e8400-e29b-41d4-a716-446655440113", "name": "Medium" },
+        { "id": "550e8400-e29b-41d4-a716-446655440114", "name": "Large" }
+      ]
+    }
+  ]
+}
+```
+
+<Note>
+  For products with variants, save each option’s `id`. You’ll need them to create the prices.
+</Note>
+
+The response includes the `_id` property, which is the ID of the product created. You’ll use it in the next step.
+
+## Step 2: Create the product price
+
+Use the **Create price for a product** endpoint. Main fields:
+
+| Field | Description |
+| --- | --- |
+| `product` | Product ID (the `_id` from the previous step). |
+| `locationId` | Your Chateea account ID. |
+| `name` | Price name. |
+| `type` | `one_time` (one-time payment) or `recurring` (recurring). |
+| `currency` | Price currency. |
+| `amount` | Amount in that currency. |
+| `description` | Price description. |
+| `variantOptionIds` | Required for products with variants. List of the `id`s of the options that make up the combination. |
+| `trackInventory` | `true` if you want to track inventory. |
+| `availableQuantity` | Available quantity. Applies if `trackInventory` is `true`. |
+| `allowOutOfStockPurchases` | Allows selling when out of stock. Applies if `trackInventory` is `true`. |
+| `sku` | SKU of the price or variant. |
+| `isDigitalProduct` | `true` if it’s a digital product. |
+| `shippingOptions` | Shipping data for physical products, useful for shipping integrations. `weight` with `value` and `unit` (`kg`, `g`, `lb`, `oz`) and `dimensions` with `height`, `width`, `length`, and `unit` (`cm`, `in`, `m`). |
+
+For example, for the Red / Small combination, `variantOptionIds` takes the ID of the Red option and the ID of the Small option:
+
+```json
+["550e8400-e29b-41d4-a716-446655440002", "550e8400-e29b-41d4-a716-446655440112"]
+```
+
+<Warning>
+  For products with variants, if you don’t send `variantOptionIds`, the combinations display incorrectly. Create a price for each combination you want to sell.
+</Warning>
+
+### Example: simple price (no variants)
+
+```json
+{
+  "product": "66b6021be68f7a98102ba272",
+  "locationId": "<your_account_id>",
+  "name": "256 GB",
+  "type": "one_time",
+  "currency": "USD",
+  "amount": 100,
+  "description": "256 GB of storage",
+  "sku": "PS-256GB",
+  "isDigitalProduct": false,
+  "shippingOptions": {
+    "weight": { "value": 100, "unit": "g" },
+    "dimensions": { "length": 10, "width": 10, "height": 10, "unit": "cm" }
+  }
+}
+```
+
+### Example: variant price
+
+```json
+{
+  "product": "66b6021be68f7a98102ba272",
+  "locationId": "<your_account_id>",
+  "name": "Red / Small",
+  "type": "one_time",
+  "currency": "USD",
+  "amount": 100,
+  "description": "Red / Small",
+  "sku": "PS-RED-SMALL",
+  "isDigitalProduct": false,
+  "variantOptionIds": ["550e8400-e29b-41d4-a716-446655440002", "550e8400-e29b-41d4-a716-446655440112"],
+  "shippingOptions": {
+    "weight": { "value": 100, "unit": "g" },
+    "dimensions": { "length": 10, "width": 10, "height": 10, "unit": "cm" }
+  }
+}
+```
+
+## Step 3 (optional): Assign images to each variant
+
+This option is only available for products with variants. When you create each price, the response includes its internal ID. With those IDs, update the product and add the `priceIds` property to each item in the `medias` list. That way each image is assigned to its variant automatically.
+
+```text
+{
+  "name": "T-shirt",
+  "description": "T-shirt with the latest design and quality",
+  "locationId": "<your_account_id>",
+  "availableInStore": true,
+  "productType": "PHYSICAL",
+  "image": "https://ejemplo.com/camiseta.png",
+  "medias": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "title": "Red T-shirt",
+      "url": "https://ejemplo.com/camiseta-roja.png",
+      "type": "image",
+      "priceIds": ["<created_price_id>"],
+      "isFeatured": true
+    }
+  ],
+  "variants": [ ...the variants the product already has... ]
+}
+```
+
+In `variants`, send again the variant data the product already had.
+
+<Warning>
+  For now, each image supports only one price ID. Assigning several price IDs to the same image causes problems when displaying the product.
+</Warning>
+
+## Recurring products
+
+With these same calls you can create one-time physical products, simple or with variants. The API also supports recurring products: use `type` with the value `recurring` and the recurring price fields described in the API documentation.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Private integrations" icon="key" href="/en/integraciones/integraciones-privadas">
+    Generate tokens with controlled permissions for the API.
+  </Card>
+  <Card title="Inventory management" icon="boxes-stacked" href="/en/tienda/gestion-de-inventario">
+    Check and adjust stock from your account.
+  </Card>
+</CardGroup>

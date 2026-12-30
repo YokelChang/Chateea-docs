@@ -1,0 +1,312 @@
+---
+title: "Build a custom payment integration"
+description: "A technical guide for developers to connect their own gateway to Chateea: app, payment iframe, verification, subscriptions, and webhooks."
+icon: "code"
+---
+
+If your business works with a payment gateway that Chateea doesn’t include, a developer can build a **custom payment provider** and connect it to your account. Once it’s ready, the provider appears in **Payments → Integrations** and can handle one-time payments, subscriptions, saved cards, and refunds, just like the native gateways.
+
+<Note>
+  This is a technical guide written for the developer who will build the integration. To get access to the app Marketplace developer dashboard, the Chateea API documentation, and the service URLs, email Chateea support at **soporte@mail.chateea.com**.
+</Note>
+
+## What a custom provider can do
+
+- Appear in the app Marketplace and in **Payments → Integrations**.
+- Charge one-time and recurring payments.
+- Make off-session charges with saved payment methods.
+- Manage manual subscriptions and subscription schedules.
+- Keep Chateea up to date through webhooks.
+
+## Key concepts
+
+| Concept | What it is |
+| --- | --- |
+| **Marketplace app** | The container for your integration. It defines OAuth, permissions (scopes), category, and custom pages |
+| **Custom payment provider** | The setup that says your app is a gateway and which payment types it supports |
+| **queryUrl** | An endpoint on your server that Chateea calls for backend operations: `verify`, `list_payment_methods`, `charge_payment`, `create_subscription`, `cancel_subscription`, and `refund` |
+| **paymentsUrl** | A public page that Chateea loads in an iframe so the customer can pay |
+| **Custom page** | A public page loaded in an iframe to configure the integration (keys, merchant ID, test or live mode) |
+| **Test and live mode** | Each account can have a test setup (no real money) and a live one |
+
+## Requirements
+
+- Access to the app Marketplace developer dashboard.
+- A backend service (Node.js, Python, Ruby, PHP, Java, or other) hosted in the cloud.
+- A public domain for the OAuth redirect URL, the custom page, the `queryUrl`, the webhooks, and the `paymentsUrl`.
+- Knowledge of OAuth 2.0, HTTP APIs with JSON, and webhook handling.
+
+## Overall flow
+
+1. Create a Marketplace app in the custom payment provider category.
+2. Build a backend that handles OAuth, webhooks, and requests to the `queryUrl`.
+3. Publish the settings page (custom page) and the checkout page (`paymentsUrl`).
+4. Set up test and live modes, and test the whole flow end to end.
+
+## Step 1: Create the app in the Marketplace
+
+### Settings
+
+**Required permissions (scopes):**
+
+```text
+payments/orders.readonly
+payments/orders.write
+payments/subscriptions.readonly
+payments/transactions.readonly
+payments/custom-provider.readonly
+payments/custom-provider.write
+products.readonly
+products/prices.readonly
+```
+
+| Item | Purpose |
+| --- | --- |
+| **Redirect URL** | Where the user is sent when they install the app, with a `code` parameter. Exchange it for an access token with the OAuth API and store it securely |
+| **Client keys** | OAuth keys. Store them only in your backend |
+| **Install and uninstall webhook** | Receives a notice when the app is installed or uninstalled in an account, so you can set up or clean up data |
+| **SSO key** | Used to decrypt the token sent to your custom page so you can identify the user and account |
+
+### Payment Provider
+
+| Field | Detail |
+| --- | --- |
+| **Name** | Your gateway’s display name |
+| **App description** | A short description shown in **Payments → Integrations** |
+| **Payment provider type** | `OneTime` (one-time payment), `Recurring` (subscriptions that you manage and report by webhook), or `Off Session` (charges without the customer present, using a saved method) |
+| **Logo** | Public URL of the logo |
+
+### Profile and custom pages
+
+- In **Profile**, choose the **Third Party Provider** category so the app appears in the Marketplace and in **Payments → Integrations**.
+- In **Custom Pages**, enter the URL of your settings page. It opens after the app is installed and when the user clicks **Manage integration**. Use it to connect and disconnect the gateway, ask for test and live credentials, and call the integration API.
+
+## Step 2: Installation and provider registration
+
+When someone installs your app:
+
+1. Chateea opens your redirect URL with the OAuth code.
+2. Your backend exchanges the code for an access token.
+3. Your custom page loads.
+4. Your backend calls the **Create Public Provider Config** API to register the provider so it appears as a payment option.
+
+```json
+{
+  "name": "My gateway",
+  "description": "Short description",
+  "imageUrl": "https://tu-dominio.com/logo.png",
+  "locationId": "ACCOUNT_ID",
+  "queryUrl": "https://tu-backend.com/payments/query",
+  "paymentsUrl": "https://tu-frontend.com/payments/checkout"
+}
+```
+
+`locationId` is the ID of the Chateea account where the app was installed.
+
+## Step 3: Test and live credentials
+
+With the **Connect Config** API you send two keys for each mode:
+
+- `apiKey`: a secret key that Chateea includes in its calls to your `queryUrl`.
+- `publishableKey`: a public key that your iframe uses to start the payment.
+
+Usually the user pastes their test keys into your custom page, your backend calls Connect Config in test mode, and then repeats the call with the live keys. After that, the user sets your gateway as the default in **Payments → Integrations**. Each mode is usable as soon as it has its keys.
+
+## Step 4: The payment iframe
+
+All charges happen inside an iframe that loads your `paymentsUrl`, and communication happens through events.
+
+**1. Your iframe says it’s ready:**
+
+```json
+{ "type": "custom_provider_ready", "loaded": true }
+```
+
+**2. Chateea sends the payment data** (`payment_initiate_props`), including:
+
+| Field | Content |
+| --- | --- |
+| `publishableKey` | Public key to start your gateway’s SDK |
+| `amount` and `currency` | Amount in decimal format and three-letter ISO currency |
+| `mode` | `payment` (one-time payment) or `subscription` |
+| `productDetails` | Product lines: name, quantity, product and price IDs, taxes, prices (amounts in the smallest currency unit), setup fee, and shipping data |
+| `contact` | Customer’s ID, name, email, phone, and shipping address |
+| `orderId`, `transactionId`, `subscriptionId` | Internal IDs for the order, transaction, and subscription |
+| `locationId` | Account where the order was created |
+
+**3. Your iframe replies with the result:**
+
+```json
+{ "type": "custom_element_success_response", "chargeId": "CHARGE_ID_IN_YOUR_GATEWAY" }
+```
+
+```json
+{ "type": "custom_element_error_response", "error": { "description": "Card declined" } }
+```
+
+```json
+{ "type": "custom_element_close_response" }
+```
+
+**4. Chateea verifies the charge** by calling your `queryUrl`:
+
+```json
+{
+  "type": "verify",
+  "transactionId": "TRANSACTION_ID",
+  "apiKey": "YOUR_API_KEY",
+  "chargeId": "CHARGE_ID",
+  "subscriptionId": "SUBSCRIPTION_ID"
+}
+```
+
+| Response | Effect |
+| --- | --- |
+| `{ "success": true }` | The order and transaction are marked as paid |
+| `{ "failed": true }` | The transaction is marked as failed |
+| `{ "success": false }` | The transaction stays pending; you can confirm it later by webhook (deferred payments) |
+
+## Step 5: Saved methods and manual subscriptions
+
+### Save a payment method
+
+Add `"addCardOnFileSupported": true` to the `custom_provider_ready` event only if your gateway saves payment methods and you’ve already implemented saving, listing, and charging. Chateea will send a `setup_initiate_props` event (with `mode: "setup"`, no charge) and your iframe will reply with `custom_element_success_response` or `custom_element_error_response`. The saved method must then appear when listing that contact’s methods.
+
+### List methods: `list_payment_methods`
+
+Chateea sends `locationId`, `contactId`, `apiKey`, and `type`. Reply with a list:
+
+```json
+[
+  {
+    "id": "payment_method_id",
+    "type": "card",
+    "title": "Visa",
+    "subTitle": "**** **** **** 1111",
+    "expiry": "02/29",
+    "customerId": "customer_id_in_your_gateway",
+    "imageUrl": "https://tu-dominio.com/assets/visa.png"
+  }
+]
+```
+
+You must keep the link between the contact, the account, the `apiKey`, and the customer in your gateway.
+
+### Charge a saved method: `charge_payment`
+
+Used for off-session charges or invoices. Chateea sends `paymentMethodId`, `contactId`, `transactionId`, `chargeDescription`, `amount`, `currency`, and `apiKey`. Your response includes `success`, `failed`, `chargeId`, `message`, and an object with the **charge status**, in this shape:
+
+```json
+{
+  "id": "payment-id",
+  "status": "succeeded",
+  "amount": 100.00,
+  "chargeId": "pay_r8167s62b",
+  "chargedAt": 1724217600
+}
+```
+
+`status` can be `succeeded`, `failed`, `pending`, or `processing`, and `chargedAt` is a Unix timestamp in seconds. The exact name of each status object is in the Chateea API documentation.
+
+### Manual subscriptions
+
+If your gateway supports saved methods, it can accept subscriptions created from Chateea without a checkout (for example, “start on day X and charge every month”). First declare the capability with the **Update Capabilities** API. Then:
+
+- **`create_subscription`:** Chateea sends `apiKey`, `locationId`, `contactId`, `paymentMethodId`, `subscriptionId`, `transactionId`, `startDate` (YYYY-MM-DD), `currency`, `amount`, `recurringAmount`, and `productDetails` (with interval, trial period, and total number of cycles). Reply with `success`, `failed`, `message`, an optional `transaction` object (if there was an initial charge), and a required `subscription` object with the subscription ID and its **subscription status**. If the subscription starts in the future with no initial charge, you can omit `transaction`.
+- **`cancel_subscription`:** Chateea sends `subscriptionId` and `apiKey`. Reply `{ "status": "canceled" }`.
+
+Valid subscription statuses: `scheduled`, `trialing`, `active`, `expired`, `canceled`, `unpaid`, `incomplete`.
+
+## Step 6: Refunds
+
+Chateea calls your `queryUrl` with `type: "refund"`, `amount`, `transactionId`, `chargeId`, and `apiKey`. Refunds can be partial and a transaction can have several, as long as the total doesn’t exceed the original amount. Reply:
+
+```json
+{ "success": true, "message": "Refund successful", "id": "REFUND_ID", "amount": 50.0, "currency": "USD" }
+```
+
+## Step 7: Webhooks to Chateea
+
+Your system sends webhooks (POST with JSON) to Chateea’s custom payments endpoint to report changes. Support will give you the exact URL.
+
+| Event | When to send it |
+| --- | --- |
+| `payment.captured` | When a payment is confirmed, for example one that was pending |
+| `subscription.trialing` | When a trial subscription is created with no initial charge |
+| `subscription.active` | After the first successful charge that activates the subscription |
+| `subscription.charged` | After each recurring charge |
+| `subscription.updated` | When the subscription status changes |
+
+Each webhook includes the event, the charge ID in your gateway, the transaction and subscription IDs in Chateea, the subscription status or charge status depending on the event, your app ID, the `locationId`, and the `apiKey`. Check the exact names of the required fields per event in the Chateea API documentation.
+
+Shape of the subscription status and charge status:
+
+```json
+{ "id": "SUBSCRIPTION_ID", "status": "trialing", "trialEnd": 1724217600, "createdAt": 1724217600, "nextCharge": 1726896000 }
+```
+
+```json
+{ "status": "succeeded", "amount": 10000, "chargeId": "CHARGE_ID", "chargedAt": 1724217600 }
+```
+
+In webhooks, `amount` usually goes in the smallest currency unit (amount × 100).
+
+## Checklist before going live
+
+1. App created with the correct permissions and with Settings, Payment Provider, Profile, and Custom Pages configured.
+2. The redirect URL receives the code and the backend gets the token; the install and uninstall webhooks work.
+3. Create Public Provider Config is called on install, with the correct `queryUrl` and `paymentsUrl`.
+4. Connect Config is called for test and live, and the provider is set as the default.
+5. The iframe emits `custom_provider_ready`, processes `payment_initiate_props`, and replies with success, error, or close; `verify` responds correctly in all three cases.
+6. Saved methods: `addCardOnFileSupported`, `setup_initiate_props`, `list_payment_methods`, and `charge_payment`.
+7. Manual subscriptions: capability declared and `create_subscription` with the correct charge and subscription statuses.
+8. Refunds with `type: "refund"`.
+9. Webhooks sent with the correct events and data.
+10. Full flows tested in test mode and the critical ones repeated in live mode.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Which language or framework can I use?">
+    Any that makes HTTP requests and handles JSON: Node.js, Python, Ruby, PHP, Java, etc.
+  </Accordion>
+  <Accordion title="Can I test before going live?">
+    Yes. Use the test mode setup with your gateway’s sandbox data to simulate payments without charging real money.
+  </Accordion>
+  <Accordion title="How do I log errors?">
+    Set up your own logging for the requests you receive at the `queryUrl`, the webhooks you send, and the API responses. It will save you a lot of time when debugging in production.
+  </Accordion>
+  <Accordion title="Can I integrate several gateways in one app?">
+    Yes. Create separate setups in your backend and route each request by account, currency, or your business rules.
+  </Accordion>
+  <Accordion title="The subscription stays Incomplete even though I sent subscription.active">
+    The response to `verify`, not the webhook, sets the subscription’s initial status. Include `success`, a valid charge status, `subscriptionStatus`, and the subscription status in that response. If they’re missing or wrong, the subscription may stay Incomplete.
+  </Accordion>
+  <Accordion title="Do I send webhooks before or after verify?">
+    The order isn’t critical. For a subscription payment: the customer pays in your iframe, the iframe sends success, Chateea calls `verify`, you reply with the charge and subscription statuses, and in parallel your system can send the matching webhook. `verify` is the source of truth for the initial status; webhooks keep everything in sync afterward and act as a backup.
+  </Accordion>
+  <Accordion title="How do I handle a subscription that starts on a trial with no charge?">
+    Create the subscription in your system with status `trialing` and a future `nextCharge` date. Even with no charge, send the success event from the iframe so Chateea calls `verify`, and reply with `success: true`, `subscriptionStatus: "trialing"`, and the subscription status (with `trialEnd` and `nextCharge`). The `subscription.trialing` webhook is optional.
+  </Accordion>
+  <Accordion title="Who runs the recurring charges?">
+    Your integration. Chateea doesn’t charge the cycles for a custom provider: you store the schedule, charge on each date, stop charging when the subscription is canceled or the cycles end, and send `subscription.charged` after each successful charge.
+  </Accordion>
+  <Accordion title="What’s the difference between a subscription from checkout and one created manually?">
+    In the checkout flow, the customer buys with `mode: "subscription"`, Chateea creates an Incomplete subscription and a Pending transaction, loads your iframe, and then calls `verify`. In the manual flow, someone on your team creates the subscription in Chateea, `create_subscription` is called, and your response sets the status directly, with no iframe or `verify`. After that, you run the schedule and send `subscription.charged`.
+  </Accordion>
+  <Accordion title="The transactionId from verify doesn’t match what I see in my system">
+    This can happen with multiple attempts, cancellations, or retries. Search using all the IDs (`transactionId`, `chargeId`, `subscriptionId`, and the contact and account context), prioritize `chargeId` when querying your gateway, and if you can’t reconcile it, log the full payload and return statuses consistent with the payment that was actually charged.
+  </Accordion>
+  <Accordion title="Saved cards appear when creating subscriptions but not on the contact record">
+    This is the current behavior: cards saved with a custom provider can be selected when creating subscriptions, but they don’t appear yet in the contact’s saved cards section.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Private integrations" icon="key" href="/en/integraciones/integraciones-privadas">
+    Connect Chateea to your own systems with tokens.
+  </Card>
+  <Card title="Set up payment providers" icon="credit-card" href="/en/pagos/configurar-proveedores-pago">
+    Connect and organize your account’s gateways.
+  </Card>
+</CardGroup>

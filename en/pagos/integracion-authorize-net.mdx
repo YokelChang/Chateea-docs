@@ -1,0 +1,142 @@
+---
+title: "Authorize.net integration"
+description: "Connect Authorize.net to take card payments, manage subscriptions, and use your fraud filters."
+icon: "credit-card"
+---
+
+Authorize.net is a long-standing payment gateway, known for its security and anti-fraud tools. By connecting it to your Chateea account you can take card payments on order forms, invoices, subscriptions, courses, and other areas, and see all those payments in **Payments** alongside the rest of your charges.
+
+## Why use it
+
+- **Secure payments:** transactions are processed with Authorize.net's security protocols.
+- **Card charges almost everywhere on the platform:** order forms, forms, invoices, payment links, store, courses, communities, calendars, and POS.
+- **Subscriptions:** collect recurring payments and cancel them from Chateea.
+- **Everything in one place:** orders, transactions, and subscriptions appear in **Payments** just like with any other provider.
+- **Works with your fraud filters:** it respects the FDS filters you have set up in Authorize.net.
+
+## Requirements
+
+- Your business must be in the **United States, Canada, or Australia**. Authorize.net only accepts merchants from those countries. See the supported currencies in the [Authorize.net documentation](https://support.authorize.net/knowledgebase/Knowledgearticle/?code=000001207).
+- A compatible browser to work with the Authorize.net dashboard:
+
+| Browser | Recommended version |
+| --- | --- |
+| Chrome | 80 or higher |
+| Edge (Chromium) | 85 or higher |
+| Firefox | 78 or higher |
+| Safari | 12 or higher |
+
+Internet Explorer 11, legacy Edge, and Opera may cause problems in the Authorize.net dashboard. If you see an outdated browser warning, update it or use another one from the list.
+
+## Connect Authorize.net
+
+<Steps>
+  <Step title="Get your API keys">
+    Sign in to your Authorize.net dashboard (Merchant Interface) and go to **Account → Settings → API Credentials & Keys**. Generate your API keys, including the **API Login ID** and the **Transaction Key**. Get the **live** keys from your real account and the **test** keys from the [Authorize.net sandbox dashboard](https://sandbox.authorize.net).
+  </Step>
+  <Step title="Open payment integrations">
+    In Chateea, go to **Payments → Integrations** and find Authorize.net.
+  </Step>
+  <Step title="Paste your keys">
+    Enter the three API keys the form asks for: live keys in the live mode fields and sandbox keys in the test fields. Click **Save**.
+  </Step>
+  <Step title="Decide whether it will be your default provider">
+    You'll see a prompt to make Authorize.net your default gateway. With **Confirm** it connects and becomes the default. With **Cancel** it still connects, but doesn't become the default.
+  </Step>
+  <Step title="Make a test transaction">
+    In test mode, complete a purchase with one of the test cards in the table below to confirm everything works.
+  </Step>
+</Steps>
+
+<Note>
+You don't need to disconnect Stripe to use Authorize.net. You can have both connected and choose which is the default. PayPal keeps working alongside whichever you choose.
+</Note>
+
+<Warning>
+Don't disconnect a provider that has active subscriptions or pending charges. Subscriptions created with Stripe or PayPal keep being billed by those providers while the connection exists. When you change the default, only new transactions go through Authorize.net.
+</Warning>
+
+## Test cards
+
+Use any future expiration date and any 3- or 4-digit security code.
+
+| Number | Brand |
+| --- | --- |
+| `4007000000027` | Visa |
+| `4012888818888` | Visa |
+| `4111111111111111` | Visa |
+| `370000000000002` | American Express |
+| `5424000000000015` | Mastercard |
+| `2223000010309703` | Mastercard |
+| `2223000010309711` | Mastercard |
+| `6011000000000012` | Discover |
+| `3088000000000017` | JCB |
+| `38000000000006` | Diners Club / Carte Blanche |
+
+## Subscriptions with Authorize.net
+
+Subscriptions created with Authorize.net show in **Payments → Subscriptions** with these statuses:
+
+| Status | What it means | Can it be canceled? |
+| --- | --- | --- |
+| **Pending** | Held for merchant review by the fraud filters (FDS) | No |
+| **Trial** | The subscription is in its trial period | Yes |
+| **Active** | The last payment was collected and there's an upcoming one | Yes |
+| **Expired** | All payments were completed and the subscription ended | No |
+| **Canceled** | You canceled it and no more payments will be processed | No |
+| **Unpaid** | The last payment failed, but the subscription is still running | Yes |
+
+To cancel a subscription, open it in **Payments → Subscriptions** and use the **Cancel subscription** action.
+
+### What happens if a payment fails
+
+- If the first payment goes through, the subscription becomes **Active** (or **Trial** if the product has a trial period).
+- If the card expires, the payment requires customer authentication, or it simply fails, the subscription becomes **Unpaid**.
+- The payment is retried **two more times, every 24 hours**. In the meantime, it stays **Unpaid**.
+- The following scheduled payments are also attempted, each with two retries. If any is collected, the subscription goes back to **Active**.
+- After the retries for the last payment are exhausted, the subscription becomes **Expired**.
+- If you disconnect the gateway with subscriptions in progress, charges can't be processed and the subscription becomes **Unpaid**, following the same retry logic.
+
+## Fraud filters (FDS)
+
+If you use Authorize.net's FDS filters to hold transactions for review (for example, when the address or security code is missing):
+
+- On **order forms**, the transaction is held (or declined, depending on your settings) and you see it in your Authorize.net dashboard. When you approve or decline it, the status updates in **Payments → Transactions**.
+- On **recurring invoice autopay** and **paid calendar bookings**, a held transaction is treated as declined: the appointment isn't booked and autopay isn't scheduled.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why doesn't PayPal appear as a default gateway option?">
+    Because the default is chosen among card processors, such as Stripe or Authorize.net. PayPal works alongside them as an extra option at checkout.
+  </Accordion>
+  <Accordion title="Where do I see payments processed with Authorize.net?">
+    In **Payments → Transactions**, like the rest. Orders, subscriptions, your workflow triggers, and attribution work the same as with other providers.
+  </Accordion>
+  <Accordion title="Can I issue refunds from Chateea?">
+    Yes. Open the transaction in **Payments → Transactions** and issue the refund.
+  </Accordion>
+  <Accordion title="Does Authorize.net work on courses and memberships?">
+    Yes. You can use it on course and community checkouts.
+  </Accordion>
+  <Accordion title="How do I choose between Stripe, PayPal, and Authorize.net?">
+    It depends on your business: the payment types you need, where your customers are, and the fees. Stripe is very flexible and offers many payment methods, PayPal brings a brand your customers already know, and Authorize.net stands out for its track record and anti-fraud tools. Compare current rates on the pricing pages of [Stripe](https://stripe.com/pricing), [PayPal](https://www.paypal.com/us/webapps/mpp/merchant-fees), and [Authorize.net](https://www.authorize.net/en-us/sign-up/pricing.html).
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Set up payment providers" icon="plug" href="/en/pagos/configurar-proveedores-pago">
+    Connect your processors to start getting paid.
+  </Card>
+  <Card title="Set up payment providers by channel" icon="shuffle" href="/en/pagos/proveedores-pago-por-canal">
+    Assign a different provider to each channel.
+  </Card>
+  <Card title="Payment providers and methods by area" icon="table" href="/en/pagos/proveedores-y-metodos-de-pago-por-area">
+    Where Authorize.net works.
+  </Card>
+  <Card title="Subscription statuses" icon="repeat" href="/en/pagos/gestionar-suscripciones">
+    Understand your subscriptions' life cycle.
+  </Card>
+</CardGroup>

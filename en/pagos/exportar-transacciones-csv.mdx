@@ -1,0 +1,154 @@
+---
+title: "Export transactions to CSV"
+description: "Download your transactions as a CSV for accounting and reconciliation, and understand each column and why there are multiple rows."
+icon: "file-csv"
+---
+
+Transaction export lets you download your charge details as a CSV file for reports, bank reconciliation, accounting, or compliance. You can export all transactions or only the ones that match your filters, and open the file in Excel, Google Sheets, or any spreadsheet tool.
+
+## How to export transactions
+
+<Steps>
+  <Step title="Open Transactions">
+    Go to **Payments → Transactions**.
+  </Step>
+  <Step title="Filter if you need to">
+    Apply filters or searches, for example date range, payment status, or source type. If you don't filter, everything is exported.
+  </Step>
+  <Step title="Download">
+    Click the **Download** icon.
+  </Step>
+  <Step title="Check your email">
+    The user who requested the export will receive a secure download link by email.
+  </Step>
+</Steps>
+
+## How the file is delivered
+
+- The link usually arrives within a few minutes.
+- The file is downloaded **from the link in the email**, not directly in Chateea.
+- The link is valid for **7 days** and is exclusive to the user who requested it.
+- If the link expires, generate a new export.
+
+## How the CSV is organized
+
+One row **doesn't always equal one transaction**. A single transaction can take up several rows when it includes:
+
+- **Multiple products:** one row per product.
+- **Multiple taxes:** one row for each different tax on each product.
+- **Additional charges:** processing fees, late fees, or tips.
+
+That way each financial component is identified separately. When a transaction takes up several rows, not every column is filled in on each one: the additional rows mostly show product or tax data, and the full transaction details appear on a single row.
+
+### Zeros and empty cells
+
+| Value | When it appears |
+| --- | --- |
+| **0** | The field applies and its value really is zero |
+| **Empty** | The field doesn't apply to that row or record |
+
+The column order is always the same, so you can use the file in pivot tables, imports, or business intelligence tools without readjusting it each time.
+
+<Warning>
+  Never add up a totals column directly: you'd count the same transaction several times. Group by `Internal transaction id` first, then sum.
+</Warning>
+
+## Column reference
+
+| Column | What it contains | Example |
+| --- | --- | --- |
+| `Internal transaction id` | Unique transaction identifier in Chateea | `69369a9968f735180bfeb6ed` |
+| `Location id` | Your Chateea account identifier | `NyGCsdhgRZ8Ffa8Ssagfhd` |
+| `Customer id` | Customer identifier in Chateea | `jbtyjkzMjvd8cLi9HUC` |
+| `Customer name` | Customer name on the transaction | `Alex Ray` |
+| `Customer email` | Email used to send the receipt | `alex@example.com` |
+| `Customer phone` | Phone used at checkout | `+1 555-012-2345` |
+| `Payment method` | Payment method | `Credit Card`, `Cash`, `Instant Transfer` |
+| `Currency` | Currency | `USD` |
+| `Sub total` | Product total before discounts and excluded taxes | `100.00` |
+| `Discount` | Discounts applied to the subtotal | `-15.00` |
+| `Total tax amount (excluded in prices)` | Tax added to the subtotal after discounts | `8.40` |
+| `Total tax amount (included in prices)` | Tax already included in the product price | `0.00` |
+| `Tip amount` | Voluntary customer tip; not part of the amount due | `5.00` |
+| `Late fees` | Late fee on top of the price | `10.00` |
+| `Total amount due` | Original amount of the order or invoice (subtotal, discount, taxes, and fees). Doesn't consider partial payments | `103.40` |
+| `Total amount paid` | Amount actually paid in this transaction, including tips and processing fees | `110.40` |
+| `Coupon code` | Coupon applied | `WELCOME15` |
+| `Status` | Transaction status | `Success`, `Refunded` |
+| `Live mode` | Whether it was in live mode (`Yes`) or test mode (`No`) | `Yes` |
+| `Source type` | Where the purchase was made | `Invoice`, `Funnel Page`, `Form` |
+| `Source id` | Internal source identifier | `inv_8281` |
+| `Source name` | Source name defined by your business | `Q4 Billing Invoice` |
+| `Internal order id` | Related order in Chateea, if any | `jfnkwbgfwbegiu234` |
+| `Payment provider` | Provider that processed the charge | `Stripe`, `NMI`, `Authorize.net` |
+| `Subscription id` | Related subscription, if any | `sub_7A91F` |
+| `Charge id` | Charge identifier at the provider | `ch_1NHXYZ` |
+| `Connected account` | Connected account of the payment provider | `acct_1sagewg732Hko` |
+| `Transaction date` | Charge date | `Dec 8, 2025` |
+| `Transaction time` | Charge time | `03:00 PM` |
+| `Timezone` | Time zone of the record | `America/New_York` |
+| `Is refunded` | Whether it was refunded | `Yes`, `No` |
+| `Amount refunded` | Total refunded (sum of all refunds) | `25.00` |
+| `Refund date` | Refund date (the latest one, if there were several) | `Dec 9, 2025` |
+| `Line item name` | Product name | `Annual Pro Plan` |
+| `Line item quantity` | Quantity of that product purchased | `1` |
+| `Line item price` | Unit price of that product | `100.00` |
+| `Line item coupon discount` | Portion of the coupon applied to that product | `15.00` |
+| `Line item subtotal` | Subtotal of that product | `85.00` |
+| `Line item product id` | Product identifier in Chateea | `prod_5449` |
+| `Tax name` | Tax name; appears once per transaction even if several products share it | `Sales Tax` |
+| `Tax amount` | Sum of that tax across all products that have it | `8.40` |
+| `Processing charge name` | Name of the additional charge (at most one per transaction); empty if none | `Platform Fee` |
+| `Processing charge amount` | Amount of the additional charge; empty if none | `2.00` |
+| `Gift card order number` | Number of the gift card used; empty if none was used | `GC-ORD-19202` |
+| `Gift card amount used` | Amount paid with a gift card; empty if none was used | `20.00` |
+
+## Format details
+
+- **Multiple products:** they generate several rows with the same transaction identifier.
+- **Multiple taxes:** each tax goes in its own row per product. For example, if two products have the same two taxes, the transaction takes 4 rows: product 1 with tax 1 and 2, and product 2 with tax 1 and 2.
+- **Combined payments** (for example, card plus gift card): each part appears in its own value column.
+- **Tax rates:** they're exported with 4 decimals (for example, `7.1250%`) to support fractional rates. Tax amounts are rounded to 2 decimals.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why does one transaction appear on several rows?">
+    Because products are recorded by line and taxes by tax name. This is the usual format in accounting reports.
+  </Accordion>
+  <Accordion title="Why is the amount due different from the amount paid?">
+    Processing fees, tips, and partial payments affect the final payment, not the original amount due.
+  </Accordion>
+  <Accordion title="Why are transactions missing from my export?">
+    Check that you don't have active filters and that the date range is correct.
+  </Accordion>
+  <Accordion title="Are failed transactions included?">
+    Yes, unless you filter for only successful or refunded ones.
+  </Accordion>
+  <Accordion title="Are partial refunds included?">
+    Yes. `Amount refunded` shows the cumulative total refunded.
+  </Accordion>
+  <Accordion title="Can I generate an export again?">
+    Yes, as many times as you like.
+  </Accordion>
+  <Accordion title="Who can export transactions?">
+    Only users with permission to view transactions and export records.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Export orders to CSV" icon="file-csv" href="/en/pagos/exportar-pedidos-csv">
+    Download your orders with product detail.
+  </Card>
+  <Card title="Export subscriptions to CSV" icon="file-csv" href="/en/pagos/exportar-suscripciones-csv">
+    Download your subscriptions for retention analysis.
+  </Card>
+  <Card title="Import transactions and orders" icon="file-import" href="/en/pagos/importar-transacciones-y-pedidos">
+    Bring your sales history from another platform.
+  </Card>
+  <Card title="User permissions for payments" icon="user-lock" href="/en/pagos/permisos-de-usuario-para-pagos">
+    Control who can export.
+  </Card>
+</CardGroup>

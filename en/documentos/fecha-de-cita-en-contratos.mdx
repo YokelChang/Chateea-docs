@@ -1,0 +1,126 @@
+---
+title: "Include the appointment date in a contract automatically"
+description: "Automate your contracts so they go out with the date of your client’s booking already filled in."
+icon: "calendar-check"
+---
+
+If your business works with bookings (photo sessions, consultations, events, installations) and the contract must include the exact date your client booked, you can automate it so the contract goes out with the date already filled in as soon as the appointment is scheduled. This guide shows you how, whether you use a simple process or work with an opportunity pipeline.
+
+## The challenge and the solution
+
+- **Goal:** have a workflow automatically send a contract with the appointment date and time as soon as your client books.
+- **Challenge:** you can’t put the appointment variable (for example, `{{appointment.start_time}}`) directly in the contract template. The send documents action takes field data from the **contact** or the **opportunity**, not from the appointment trigger.
+- **Solution:** the workflow first **copies the appointment date** into a custom field (on the contact or the opportunity) and then **sends the contract**, which reads that field.
+
+## Before you start
+
+You need two things ready.
+
+### 1. A custom field to store the date
+
+<Steps>
+  <Step title="Create the field">
+    Go to **Settings → Custom fields** and click **Add field**.
+  </Step>
+  <Step title="Choose where it’s stored">
+    Select **Contact** (simple method) or **Opportunity** (advanced method).
+  </Step>
+  <Step title="Configure it">
+    Choose the **Text** type and give it a clear name, such as “Session date”, “Event date”, or “Booking date”. Click **Save**.
+  </Step>
+</Steps>
+
+### 2. An updated contract template
+
+<Steps>
+  <Step title="Open your templates">
+    Go to **Payments → Documents & Contracts → Templates**.
+  </Step>
+  <Step title="Clone or create the template">
+    **Clone** your current template (for example, “Service contract with date”) or create a **New template**.
+  </Step>
+  <Step title="Insert the field">
+    Add the variable of the field you created where the date should appear:
+    - Contact method: `{{contact.session_date}}`
+    - Opportunity method: `{{opportunity.session_date}}`
+
+    The exact variable name depends on your field’s name. The safest way is to insert it from the merge fields menu. Save the template.
+  </Step>
+</Steps>
+
+<Tip>
+Use **opportunity** fields if the same client can have several bookings. That way each contract takes the date from its own opportunity and they don’t overwrite each other.
+</Tip>
+
+## Method 1: simple workflow with the contact
+
+This is the most direct route. Ideal if you don’t use pipelines for your bookings and just want to send the contract when the appointment is scheduled.
+
+<Steps>
+  <Step title="Set up the trigger">
+    Create a workflow with the **Customer booked appointment** trigger (Customer Booked Appointment). If you want, use the filters to choose the specific calendar.
+  </Step>
+  <Step title="Add the Update contact field action">
+    Click **+**, choose **Update contact field**, select your field (for example, “Session date”), and in the value, click the tag icon and choose **Appointment → Start time**. This copies the booking date to the contact.
+  </Step>
+  <Step title="Add the send contract action">
+    Right below, click **+** and choose **Send documents and contracts**. Under **Template**, select the updated template.
+  </Step>
+  <Step title="Save and publish">
+    Save and publish the workflow. The contract will go out with the booking date already filled in.
+  </Step>
+</Steps>
+
+## Method 2: advanced workflow with the opportunity
+
+For businesses that already work with pipelines. The workflow finds an existing opportunity for the contact and writes the booking date to it. You can also create a new opportunity after the booking and fill in the information there.
+
+<Steps>
+  <Step title="Set up the trigger">
+    Use the **Customer booked appointment** trigger and filter by the relevant calendar.
+  </Step>
+  <Step title="Add the Find opportunity action">
+    Click **+** and choose **Find opportunity**. For the opportunity to find, select **Most recently created opportunity**. Add a field filter: choose your field (for example, “Session date”) with the **Is empty** condition, so only opportunities that don’t have a date yet are updated.
+  </Step>
+  <Step title="Add the Update opportunity action">
+    In the **Opportunity found** branch, click **+** and choose **Update opportunity**. Add your opportunity field and, in the value, choose **Appointment → Start time** from the tag icon.
+  </Step>
+  <Step title="Add the send contract action">
+    Right below, add **Send documents and contracts** and select your opportunity-based template.
+  </Step>
+  <Step title="Save and publish">
+    The contract will be sent with the booking date already filled in.
+  </Step>
+</Steps>
+
+## The logic that must always hold
+
+Whichever method you use, the workflow order is:
+
+1. **Trigger:** appointment booked.
+2. **Update field:** on the contact or the opportunity.
+3. **Send contract:** with the updated template.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The contract was sent, but the date came out blank">
+    Check two things:
+    1. The workflow order. The **update field** action (contact or opportunity) must come **before** the send contract action.
+    2. If you update an opportunity, it must exist for the contact who booked. If it doesn’t, use the **Create opportunity** action instead of finding it.
+  </Accordion>
+  <Accordion title="The old contract was sent, without the date field">
+    Open the **Send documents and contracts** action and confirm that you chose the new template (the cloned or updated one) and not the previous one.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Opportunity values in templates" icon="file-contract" href="/en/documentos/valores-de-oportunidad-en-plantillas">
+    Fill your templates with data from each deal.
+  </Card>
+  <Card title="Action: Update contact field" icon="bolt" href="/en/automatizaciones/accion-actualizar-el-campo-de-contacto">
+    How this action works in workflows.
+  </Card>
+</CardGroup>

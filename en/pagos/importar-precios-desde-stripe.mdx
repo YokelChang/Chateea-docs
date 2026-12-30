@@ -1,0 +1,95 @@
+---
+title: "Import prices and plans from Stripe"
+description: "Bring your recurring plans created in Stripe into Chateea and understand how price changes sync."
+icon: "stripe"
+---
+
+If you already sell subscriptions with plans created directly in Stripe, you don't have to rebuild them by hand in Chateea. With the **Import From Stripe** option you bring those plans into your product catalog and can use them in funnels, websites, payment links, and the rest of your checkout processes. In this article you'll see which prices can be imported, what Chateea does during the import, and how changes sync between the two platforms.
+
+## Before you start
+
+- Your Stripe account must be connected to Chateea in **Payments → Integrations**.
+- The plan or price you want to import must be in **live mode** (Live) in Stripe. Prices created in test mode don't show up for import.
+
+## Which prices can be imported
+
+| Price type in Stripe | Can it be imported? |
+| --- | --- |
+| Recurring or subscription | Yes |
+| One-time payment | No. Create it directly in Chateea as a one-time product. |
+| Recurring with usage-based (metered) billing | No |
+| Price you already imported | Doesn't appear in the list, because it already exists in your catalog |
+
+## How to import a price from Stripe
+
+<Steps>
+  <Step title="Open your products">
+    Go to **Payments → Products**.
+  </Step>
+  <Step title="Choose to import">
+    Click **Import From Stripe**.
+  </Step>
+  <Step title="Select the plan">
+    Choose the Stripe recurring plan or price you want to bring into Chateea and confirm the import.
+  </Step>
+  <Step title="Check the created product">
+    The product appears in your product list with its price. From there you can assign it to an order form, a payment link, or any other checkout process.
+  </Step>
+</Steps>
+
+## What Chateea does when importing
+
+When you import a price, Chateea:
+
+1. Imports the Stripe product that price is linked to and creates it in your catalog, if it doesn't exist yet.
+2. Creates the price inside that product.
+3. Creates the same product and price in Stripe's **test mode**, so you can make test purchases without touching real data.
+4. If you have PayPal connected, it also creates the product and price in PayPal.
+
+## How changes sync
+
+Syncing works in one direction only: **from Chateea to Stripe**. Changes you make directly in Stripe aren't reflected in Chateea.
+
+### Products created in Chateea
+
+- When you create a product in Chateea, the matching plan or price is automatically created in Stripe.
+- If you edit the price in Chateea, the change is sent to Stripe by creating **a new price**. That's because the Stripe API doesn't allow modifying an existing price.
+- If you edit the price in Stripe, Chateea doesn't find out. To use that modified price you'd have to import it as a new product.
+
+### Products created directly in Stripe
+
+- Use **Import From Stripe** to bring them into Chateea as products.
+- If you need to change the price of an imported product, do it **in Chateea**: the change syncs with Stripe by creating a new price.
+- If you change the price in Stripe, the Chateea product isn't updated. You'd have to import the modified price as a new product.
+
+<Tip>
+To avoid duplicate or outdated prices, treat Chateea as the place where you create and edit your prices, and let Stripe receive the changes.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why don't I see my one-time price to import?">
+    Import only supports recurring or subscription prices. One-time products are created directly in **Payments → Products**.
+  </Accordion>
+  <Accordion title="Why doesn't a plan that exists in Stripe show up?">
+    Check three things: that the plan is in live mode, that it doesn't use usage-based (metered) billing, and that you haven't imported it before. Plans already imported don't appear in the list again.
+  </Accordion>
+  <Accordion title="I changed the price in Stripe and it's still the same in Chateea. Is that normal?">
+    Yes. Changes made in Stripe don't sync to Chateea. Import the modified price as a new product, or better, make the change from Chateea so it syncs with Stripe.
+  </Accordion>
+  <Accordion title="Is the old price in Stripe deleted when I edit the product in Chateea?">
+    No. Stripe doesn't allow editing existing prices, so Chateea creates a new price with the updated value.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Stripe payments integration" icon="stripe" href="/en/pagos/integracion-stripe">
+    Connect Stripe to charge cards and manage subscriptions.
+  </Card>
+  <Card title="Create products and sell them with funnels" icon="box-open" href="/en/pagos/productos-y-embudos">
+    Link your products to order forms.
+  </Card>
+</CardGroup>

@@ -1,0 +1,280 @@
+---
+title: "Integrate a custom carrier through the API"
+description: "Developer guide: show live shipping rates and sync orders and tracking with your carrier."
+icon: "truck-fast"
+---
+
+If you work with a shipping company that isn’t among the available integrations, a developer can connect it to your online store through the Chateea API. With a custom carrier integration you can show live shipping rates during checkout, send orders to the carrier automatically, and return the tracking number and URL to Chateea so your customers can see them.
+
+This guide is technical and intended for the developer who will build the integration.
+
+## Benefits
+
+- **Flexibility:** connect any carrier that has an API, in addition to the built-in options.
+- **Accurate rates:** the customer sees at checkout the real shipping cost based on your account with the carrier.
+- **Automated fulfillment:** paid orders are sent to the carrier with no manual work.
+- **Synced tracking:** the tracking number and URL come back to the order in Chateea.
+
+## How it works
+
+1. Your service registers the carrier in the Chateea account with a callback URL.
+2. During checkout, Chateea calls that URL with the cart and the destination address, and your service responds with the carrier’s rates.
+3. When an order comes in, Chateea sends a webhook to your service, which creates the shipment with the carrier.
+4. When the carrier generates tracking, your service creates the order fulfillment in Chateea.
+5. If the integration is uninstalled, your service deletes the registered carrier.
+
+## Requirements
+
+### Skills
+
+- Backend development (for example Node.js or Python).
+- REST APIs, webhooks, and the OAuth 2.0 authorization flow.
+
+### Backend service
+
+Your service must be able to:
+
+- Receive the OAuth redirect from Chateea.
+- Receive webhooks from Chateea (order events) and from the carrier (shipping updates).
+- Make calls to the Chateea API and the carrier’s API.
+- Serve the settings interface, if you don’t host it separately.
+
+### Database
+
+To securely store:
+
+- Chateea OAuth tokens (access and refresh) linked to each account’s ID.
+- The carrier credentials (keys and secrets) the user enters, linked to the account.
+- The mapping between Chateea orders and carrier shipments.
+
+### Endpoints you need to implement
+
+| Endpoint | What it’s for |
+| --- | --- |
+| OAuth redirect | Receives Chateea’s response after the app is authorized. |
+| Chateea webhook receiver | Receives events such as `OrderCreate` and `OrderStatusUpdate`. |
+| Credential management | Saves, updates, and deletes the carrier credentials. |
+| Carrier webhook receiver | Receives shipping updates. |
+| Live rates | Chateea calls it during checkout to get the rates. |
+
+## Step 1: Initial setup
+
+### Create the app
+
+To create an app with OAuth access to the Chateea API, get its credentials, and find out the API base URL, email Chateea support at **soporte@mail.chateea.com**. Set it up like this:
+
+- **App type:** account level, so it installs on specific accounts.
+- **Redirect URL:** your service’s endpoint that receives the OAuth response, for example `https://tu-backend.com/oauth/callback`.
+- **Webhook URL:** the endpoint that receives Chateea’s webhooks, for example `https://tu-backend.com/webhooks/chateea`. Turn on the `OrderCreate` and `OrderStatusUpdate` webhooks.
+
+### Required permissions
+
+- `orders.readonly`
+- `orders.write`
+- `shipping.readonly`
+- `shipping.write`
+
+### Settings interface
+
+Create a page where the user enters their carrier credentials (API key, secret, account ID, and so on) and embed it in Chateea as a custom menu link that points to your page.
+
+### Identify the user’s account
+
+Your page and backend need to know which account the user is working in. When your page loads, request the context from the parent window with a `REQUEST_USER_DATA` message and wait for the `REQUEST_USER_DATA_RESPONSE` reply. The reply carries the user data encrypted: send it to your backend and decrypt it there with your app’s shared secret to get the account ID.
+
+```javascript
+function getUserContext() {
+  return new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => reject(new Error('No context response')), 5000)
+    function handler(event) {
+      if (event.data && event.data.message === 'REQUEST_USER_DATA_RESPONSE') {
+        clearTimeout(timeout)
+        window.removeEventListener('message', handler)
+        resolve(event.data.payload) // encrypted data: decrypt it on your backend
+      }
+    }
+    window.addEventListener('message', handler)
+    window.parent.postMessage({ message: 'REQUEST_USER_DATA' }, '*') // use a specific origin in production
+  })
+}
+```
+
+<Warning>
+  Always decrypt the context on your backend, never in the browser, and don’t expose your app’s shared secret.
+</Warning>
+
+### Manage the carrier credentials
+
+1. Receive the credentials from your interface.
+2. Store them securely in your database, linked to the account ID.
+3. Validate them with a test call to the carrier’s API and report the result to the user.
+4. Once the credentials are validated, register your webhook receiver URL with the carrier, for example `https://tu-backend.com/webhooks/transportista`, so it notifies you of shipment changes.
+
+## Step 2: Live shipping rates
+
+### Register the carrier
+
+Send a `POST /shipping-carrier` request to the Chateea API with the account context and your integration’s details:
+
+```http
+POST /shipping-carrier
+Authorization: Bearer <account_access_token>
+Content-Type: application/json
+
+{
+  "altId": "<account_id>",
+  "altType": "location",
+  "name": "My Carrier",
+  "callbackUrl": "https://tu-backend.com/rates"
+}
+```
+
+- `name`: the name the user will see in shipping settings.
+- `callbackUrl`: the URL of your live rates endpoint. Make a test checkout and confirm in your logs that the calls reach the path you expect.
+
+The response includes the `_id` of the created carrier. Save it as `shippingCarrierId`, linked to the account and its credentials.
+
+### Implement the rates endpoint
+
+During checkout, Chateea sends a `POST` to your `callbackUrl` with the origin, destination, cart items, and currency:
+
+```json
+{
+  "rate": {
+    "altId": "<account_id>",
+    "altType": "location",
+    "origin": {
+      "name": "Owner name", "companyName": "My Store",
+      "address1": "123 Origin Street", "city": "City", "state": "CA",
+      "zip": "90210", "country": "US", "phone": "5551112222", "email": "tienda@ejemplo.com"
+    },
+    "destination": {
+      "name": "Customer name", "address1": "456 Destination Avenue",
+      "city": "City", "state": "NY", "zip": "10001", "country": "US",
+      "phone": "5553334444", "email": "cliente@ejemplo.com"
+    },
+    "items": [
+      {
+        "name": "Product A", "sku": "SKU123", "quantity": 2, "grams": 500,
+        "unitPrice": 25.0, "totalPrice": 50.0,
+        "productId": "<product_id>", "priceId": "<price_id>"
+      }
+    ],
+    "currency": "USD"
+  }
+}
+```
+
+`grams` is the weight per unit and `totalPrice` is the quantity times the unit price.
+
+Your endpoint must:
+
+1. Read the request.
+2. Look up the carrier credentials linked to the `altId`.
+3. Convert the data to the carrier API’s format and request the rates.
+4. Respond with the rates in this format:
+
+```json
+{
+  "rates": [
+    { "serviceName": "Standard ground", "amount": 15.5, "currency": "USD", "estimatedDays": 5 },
+    { "serviceName": "Next-day express", "amount": 45.0, "currency": "USD", "estimatedDays": 1 }
+  ]
+}
+```
+
+`estimatedDays` is optional.
+
+### Add the rate to shipping zones
+
+After registering the carrier, you need to add a rate based on it to every shipping zone where you want to offer it. The user can do it from their store’s shipping settings, or your integration can do it automatically:
+
+1. List the account’s shipping zones with `GET /shipping-zone?altId=<account_id>&altType=location`.
+2. In each zone, create a rate with `isCarrierRate` set to `true`, the `shippingCarrierId` you saved, and an `amount` of 0 as a reference, because the real cost is fetched live.
+
+```json
+{
+  "altId": "<account_id>",
+  "altType": "location",
+  "name": "My Carrier - Live rates",
+  "currency": "USD",
+  "amount": 0,
+  "conditionType": "NONE",
+  "isCarrierRate": true,
+  "shippingCarrierId": "<shippingCarrierId>"
+}
+```
+
+## Step 3: Sync orders and fulfillments
+
+### When an order comes in
+
+With the `OrderCreate` and `OrderStatusUpdate` webhooks on, your receiver gets order events. For each event:
+
+1. Verify the webhook’s authenticity.
+2. Check that the order is in a ready-to-ship status, for example completed or paid, and that it has physical products.
+3. Get the full details with `GET /orders/{orderId}`.
+4. Look up that account’s carrier credentials.
+5. Create the shipment in the carrier’s API.
+6. Save the mapping between the Chateea `orderId` and the carrier’s shipment ID.
+
+<Tip>
+  Reply to webhooks quickly with a 200 code and process the shipment in the background, with retries and error alerts. That way you avoid duplicates and lost orders.
+</Tip>
+
+### When the carrier updates the shipment
+
+When the carrier notifies you that it generated the label or tracking number, or that it shipped the package:
+
+1. Verify the webhook’s authenticity using the carrier’s mechanism.
+2. Extract the shipment ID, tracking number and URL, and status.
+3. Look up the matching `orderId` and account in your database.
+4. If there’s already a tracking number, create the order fulfillment in Chateea with `POST /orders/{orderId}/fulfillments`:
+
+```json
+{
+  "altId": "<account_id>",
+  "altType": "location",
+  "items": [
+    { "priceId": "<price_id>", "qty": 1 }
+  ],
+  "trackings": [
+    {
+      "trackingNumber": "<tracking_number>",
+      "shippingCarrier": "My Carrier",
+      "trackingUrl": "<tracking_url>"
+    }
+  ],
+  "notifyCustomer": true
+}
+```
+
+With `notifyCustomer` set to `true`, the customer gets the shipping notice and sees the tracking in the customer access center.
+
+## Step 4: Uninstallation
+
+Set up your app to receive the uninstall webhook. When it arrives for an account:
+
+1. Look up that account’s `shippingCarrierId`.
+2. Delete the carrier with `DELETE /shipping-carrier/{shippingCarrierId}?altId=<account_id>&altType=location`.
+3. Clean up your data: delete the stored credentials and the webhooks registered with the carrier.
+
+That way the store checkout won’t try to call a rates URL that no longer works.
+
+## Best practices
+
+- Handle errors carefully and log what happens to make debugging easier.
+- Protect credentials: encrypt them at rest and never expose them in the browser.
+- Prepare your service and database to grow with order volume.
+- Review changes to the Chateea API and your carrier’s API periodically.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Private integrations" icon="key" href="/en/integraciones/integraciones-privadas">
+    Connect your own systems with controlled permissions.
+  </Card>
+  <Card title="Customize the checkout page" icon="cart-shopping" href="/en/tienda/personalizar-pagina-de-pago">
+    Address fields that affect rate calculation.
+  </Card>
+</CardGroup>

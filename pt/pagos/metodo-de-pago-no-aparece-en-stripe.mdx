@@ -1,0 +1,73 @@
+---
+title: "Por que uma forma de pagamento não aparece na Stripe"
+description: "Descubra por que a Stripe oculta formas como Klarna ou Afterpay de alguns clientes e como encontrar a causa no seu painel."
+icon: "circle-question"
+---
+
+Quando você cobra com a Stripe, as formas de pagamento que seu cliente vê no pagamento (cartões, Klarna, Afterpay e outras) são decididas pela Stripe em cada transação. Por isso, uma forma pode estar ativada na Stripe e na Chateea e, mesmo assim, não aparecer para um cliente específico. Este artigo explica por que isso acontece e como encontrar a causa.
+
+## Por que uma forma de pagamento não aparece
+
+O elemento de pagamento da Stripe se adapta a cada comprador e a cada transação. A Stripe decide quais formas mostrar de acordo com:
+
+1. A moeda padrão da sua conta da Stripe.
+2. A moeda de apresentação, ou seja, a moeda do produto ou da fatura que está sendo paga.
+3. A localização e o endereço IP do comprador.
+4. A elegibilidade e as restrições dessa forma para a sua conta.
+5. Os limites de valor da transação para essa forma.
+6. Se a forma está disponível no país ou na região do comprador.
+
+Por isso é normal que dois clientes vejam formas diferentes na mesma página de pagamento.
+
+## Como encontrar a causa
+
+### Opção 1: a ferramenta de diagnóstico da Stripe
+
+A Stripe tem uma ferramenta específica para revisar formas de pagamento que não aparecem: [solucionar formas de pagamento ausentes](https://support.stripe.com/questions/troubleshoot-missing-payment-methods).
+
+### Opção 2: os requisitos da forma no seu painel da Stripe
+
+<Steps>
+  <Step title="Abra seu painel da Stripe">
+    Faça login na Stripe com a conta conectada à Chateea.
+  </Step>
+  <Step title="Entre nas configurações">
+    Clique no ícone de engrenagem (canto superior direito).
+  </Step>
+  <Step title="Abra as formas de pagamento">
+    Em **Product settings**, entre em **Payments** e abra a aba **Payment methods**.
+  </Step>
+  <Step title="Revise a forma que está faltando">
+    Procure a forma que seu cliente não vê e clique em **View details**. Um painel com os requisitos e as condições de elegibilidade é aberto.
+  </Step>
+</Steps>
+
+As causas mais comuns são diferenças em:
+
+| Requisito | Exemplo |
+| --- | --- |
+| **Limites de valor** | O total do carrinho está abaixo do mínimo ou acima do máximo da forma |
+| **Moeda de apresentação** | A forma não aceita a moeda do produto |
+| **Localização do cliente** | O comprador está em um país onde a forma não está disponível |
+| **Disponibilidade global** | A forma tem restrições para o seu tipo de conta |
+
+Por exemplo, em muitas contas a Klarna só aparece se o comprador estiver nos Estados Unidos ou em Porto Rico e a moeda do pagamento for USD. Se alguma condição não for cumprida, a Stripe oculta a forma.
+
+## O que a Chateea controla e o que a Stripe controla
+
+A Stripe gera o elemento de pagamento e decide quais formas são exibidas. A Chateea controla apenas se uma forma está habilitada de maneira geral na plataforma.
+
+Se a Stripe mostrar uma mensagem indicando que a forma está bloqueada pela plataforma de pagamentos, isso significa que essa forma ainda não está habilitada na Chateea. Escreva ao suporte da Chateea em **soporte@mail.chateea.com** para consultar a disponibilidade. Mesmo assim, a Chateea não pode obrigar a Stripe a mostrar uma forma: isso sempre depende das regras de elegibilidade para cada comprador e transação.
+
+<Tip>
+  Se você vende para vários países, crie preços na moeda local de cada mercado. Muitas formas de pagamento locais só aparecem quando a moeda coincide com a do país do comprador.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Formas de pagamento com a Stripe" icon="credit-card" href="/pt/pagos/metodos-de-pago-con-stripe">
+    Escolha quais formas da Stripe aparecem nos seus pagamentos.
+  </Card>
+  <Card title="Integração de pagamentos com a Stripe" icon="stripe" href="/pt/pagos/integracion-stripe">
+    Conecte sua conta da Stripe à Chateea.
+  </Card>
+</CardGroup>

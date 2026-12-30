@@ -1,0 +1,145 @@
+---
+title: "Exportar pedidos para CSV"
+description: "Baixe seus pedidos em CSV com detalhes por produto e imposto para relatórios, logística e análise de vendas."
+icon: "file-csv"
+---
+
+A exportação de pedidos permite baixar os detalhes dos seus pedidos em um arquivo CSV para relatórios, conciliação, análise financeira, logística ou para medir quais produtos vendem mais. Você pode exportar todos os pedidos ou só os que atendem aos seus filtros.
+
+## Como exportar pedidos
+
+<Steps>
+  <Step title="Abra Pedidos">
+    Vá em **Pagamentos → Pedidos**.
+  </Step>
+  <Step title="Filtre, se precisar">
+    Você pode filtrar por status do pedido, intervalo de datas, tipo de origem (funil, link de pagamento, checkout da loja etc.) ou tipo de produto (avulso ou recorrente).
+  </Step>
+  <Step title="Baixe">
+    Clique em **Baixar**.
+  </Step>
+  <Step title="Confira seu e-mail">
+    Você receberá um link seguro para baixar o arquivo.
+  </Step>
+</Steps>
+
+<Note>
+  O link de download vence em **7 dias**. Se vencer, basta gerar uma nova exportação.
+</Note>
+
+## Como o CSV é organizado
+
+Um pedido pode ter vários produtos e vários impostos, então **um mesmo pedido pode ocupar várias linhas**. Isso permite ver preços e impostos por produto, algo necessário para a contabilidade e a análise.
+
+### Zeros e células vazias
+
+| Valor | Quando aparece |
+| --- | --- |
+| **0** | O campo se aplica e o valor é realmente zero |
+| **Vazio** | O campo não se aplica, por exemplo a forma de pagamento de um pedido não pago |
+
+A ordem das colunas é sempre a mesma, então você pode usar o arquivo em tabelas dinâmicas, importações ou ferramentas de business intelligence.
+
+<Warning>
+  Para somar totais, agrupe primeiro por `Internal order id`. Se somar a coluna direto, você vai contar várias vezes os pedidos que ocupam mais de uma linha.
+</Warning>
+
+## Referência das colunas
+
+| Coluna | O que contém | Exemplo |
+| --- | --- | --- |
+| `Internal order id` | Identificador interno do pedido na Chateea | `69369a9968f735180bfeb6ed` |
+| `Location id` | Identificador da sua conta da Chateea | `NyGCsdhgRZ8Ffa8Ssagfhd` |
+| `Customer id` | Identificador do cliente que fez o pedido | `jbtyjkzMjvd8cLi9HUC` |
+| `Customer name` | Nome do cliente | `Jordan Lane` |
+| `Customer email` | E-mail coletado no checkout | `jordan@example.com` |
+| `Customer phone` | Telefone coletado no checkout | `+44 7700 900111` |
+| `Payment method` | Forma de pagamento; vazia se o pedido não foi pago | `Credit Card`, `Cash`, `Instant Transfer` |
+| `Currency` | Moeda dos preços | `USD` |
+| `Sub total` | Valor dos itens antes de descontos e impostos não incluídos | `120.00` |
+| `Discount` | Descontos aplicados | `-20.00` |
+| `Total tax amount (excluded in prices)` | Imposto somado ao subtotal | `8.40` |
+| `Total tax amount (included in prices)` | Imposto já incluído nos preços | `0.00` |
+| `Total amount` | Total a pagar depois de descontos, impostos e taxas adicionais | `108.40` |
+| `Coupon code` | Cupom usado no checkout | `SPRING20` |
+| `Status` | Status de pagamento do pedido | `Completed`, `Pending` |
+| `Live mode` | Se foi em modo real ou de teste | `Yes`, `No` |
+| `Total products` | Quantidade total de produtos do pedido | `3` |
+| `One-time products` | Quantidade de produtos de pagamento único | `2` |
+| `Recurring products` | Quantidade de produtos de assinatura | `1` |
+| `Source type` | Onde o pedido foi criado | `Store Checkout`, `Form`, `Funnel` |
+| `Source id` | Identificador interno da origem | `afalfgn4ag12neogho` |
+| `Source name` | Nome da origem | `Gift Card Store` |
+| `Order date` | Data em que o pedido foi fechado | `Dec 10, 2025` |
+| `Order time` | Hora em que o pedido foi fechado | `10:45 AM` |
+| `Timezone` | Fuso horário do registro | `America/Chicago` |
+| `Line item name` | Nome do produto | `Premium Coaching Plan` |
+| `Line item quantity` | Quantidade comprada | `1` |
+| `Line item price` | Preço unitário | `100.00` |
+| `Line item discount` | Desconto atribuído a esta linha | `20.00` |
+| `Line item subtotal` | Subtotal da linha | `80.00` |
+| `Line item product id` | Identificador do produto | `prod_52ZS` |
+| `Line item price id` | Identificador do preço ou variante | `price_00382` |
+| `Tax name` | Tipo de imposto aplicado | `Sales Tax` |
+| `Tax amount` | Imposto desta linha | `5.60` |
+| `Address line 1` | Rua de entrega ou cobrança, se coletada | `123 Main St` |
+| `City` | Cidade | `Austin` |
+| `State` | Estado ou região | `TX` |
+| `Country` | País | `US` |
+| `Postal code` | Código postal | `73301` |
+| `Processing charge name` | Nome da taxa adicional | `Handling Fee` |
+| `Processing charge amount` | Valor da taxa adicional | `2.80` |
+
+## Exemplos de pedidos em várias linhas
+
+**Exemplo 1.** Um pedido com 3 produtos e 2 impostos não incluídos no preço, aplicados aos três produtos: cada produto ocupa uma linha por imposto, então o pedido ocupa **6 linhas**, todas com o mesmo `Internal order id`.
+
+**Exemplo 2.** Um pedido com 3 produtos em que o produto 1 tem 2 impostos não incluídos, o produto 2 tem 2 impostos incluídos no preço e o produto 3 não tem impostos:
+
+| Linhas | Conteúdo |
+| --- | --- |
+| 2 linhas | Produto 1 com `Tax Name 1` e `Tax Name 2` |
+| 2 linhas | Produto 2 com `Tax Name 1 (Included in prices)` e `Tax Name 2 (Included in prices)` |
+| 1 linha | Produto 3, sem valores nas colunas de impostos |
+
+No total, **5 linhas** com o mesmo `Internal order id`.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que vejo várias linhas para o mesmo pedido?">
+    Porque cada produto e cada imposto de produto precisa da própria linha contábil para o relatório ser preciso.
+  </Accordion>
+  <Accordion title="Por que a forma de pagamento está vazia em alguns pedidos?">
+    Ela só aparece quando houve uma transação. Os pedidos não pagos não têm forma de pagamento.
+  </Accordion>
+  <Accordion title="Os pedidos não pagos ou abandonados são incluídos?">
+    Sim, a menos que você os exclua com os filtros.
+  </Accordion>
+  <Accordion title="Posso ver o histórico de cobranças das assinaturas?">
+    Não nesta exportação: ela só indica quantos produtos recorrentes cada pedido tem. Para os detalhes das assinaturas, use a exportação de assinaturas; para o histórico de cobranças, a de transações.
+  </Accordion>
+  <Accordion title="Posso exportar pedidos antigos de novo?">
+    Sim. Cada exportação é gerada na hora com os dados atuais.
+  </Accordion>
+  <Accordion title="Quem pode baixar exportações de pedidos?">
+    Os usuários com permissão para ver pedidos e exportar pedidos.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Exportar transações para CSV" icon="file-csv" href="/pt/pagos/exportar-transacciones-csv">
+    O histórico detalhado de cobranças.
+  </Card>
+  <Card title="Exportar assinaturas para CSV" icon="file-csv" href="/pt/pagos/exportar-suscripciones-csv">
+    Suas assinaturas com datas de teste, pausa e cancelamento.
+  </Card>
+  <Card title="Formato CSV de pedidos para importar" icon="file-import" href="/pt/pagos/importar-pedidos-csv">
+    Como carregar pedidos de outra plataforma.
+  </Card>
+  <Card title="Permissões de usuário para pagamentos" icon="user-lock" href="/pt/pagos/permisos-de-usuario-para-pagos">
+    Controle quem pode exportar.
+  </Card>
+</CardGroup>

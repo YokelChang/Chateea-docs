@@ -1,0 +1,113 @@
+---
+title: "Integre o Razorpay para cobrar na sua conta"
+description: "Instale o Razorpay, conecte suas chaves de API, configure os webhooks e registre seu domínio para que os pagamentos não sejam recusados."
+icon: "credit-card"
+---
+
+O Razorpay é um dos gateways de pagamento mais usados na Índia. Você pode conectá-lo à sua conta da Chateea para cobrar pagamentos únicos, valores personalizados e pagamentos recorrentes em todos os seus canais de cobrança, com as mesmas automações de qualquer outro gateway.
+
+A integração está disponível como aplicativo no **Marketplace de aplicativos** e também em **Pagamentos → Integrações**, na opção **Buscar mais**.
+
+## O que a integração permite
+
+| Capacidade | Detalhe |
+| --- | --- |
+| **Pagamentos únicos** | Cobranças pontuais em qualquer canal |
+| **Valores personalizados** | Cobranças de valores que não estão no seu catálogo |
+| **Pagamentos recorrentes** | Assinaturas de duração fixa |
+| **Gestão de assinaturas** | Cancelar e atualizar o cartão registrado |
+| **Reembolsos** | Devoluções pela Chateea |
+
+Funciona em formulários de pedido, faturas, links de pagamento, formulários, na ficha do contato e em outros canais.
+
+O Razorpay se comporta como a Stripe, a NMI ou o Authorize.net: você tem recibos de venda automáticos, reembolsos, gatilhos de **pagamento recebido** e **pedido enviado** e descontos com cupons.
+
+## Como conectar o Razorpay
+
+Os quatro passos são obrigatórios. Pular o quarto é o erro mais comum e faz os pagamentos falharem mesmo que todo o resto esteja certo.
+
+<Steps>
+  <Step title="Instale o aplicativo Razorpay">
+    Acesse o **Marketplace de aplicativos**, procure o Razorpay e instale-o. Revise as permissões solicitadas sobre os pagamentos da sua conta (pedidos, assinaturas, transações e provedor personalizado) e clique em **Permitir e instalar**.
+  </Step>
+  <Step title="Autentique com suas chaves de API">
+    Ao terminar a instalação, a página de autenticação é aberta. Copie suas chaves no painel do Razorpay, em **Accounts & Settings → API Keys**, e cole-as.
+
+    | Bloco | O que vai ali |
+    | --- | --- |
+    | **Credenciais de teste** | Key Id e chave secreta de teste, para validar sem cobranças reais |
+    | **Credenciais ao vivo** | Key Id e chave secreta de produção |
+
+    <Warning>
+      Cada bloco tem seu próprio botão de conexão. Conectar o de teste não habilita as cobranças reais.
+    </Warning>
+  </Step>
+  <Step title="Configure os webhooks">
+    No seu painel do Razorpay, acesse **Accounts & Settings → Webhooks** e adicione a URL de webhook que aparece na tela de configuração do aplicativo dentro da Chateea. Copie-a exatamente como está; se não a vir, peça ao suporte da Chateea em **soporte@mail.chateea.com**.
+
+    Ative **todos os eventos relacionados a pagamentos**. Sem os webhooks, a Chateea não recebe o status das transações, e você verá pagamentos cobrados que não são refletidos.
+
+    | Família | Eventos |
+    | --- | --- |
+    | **Pagamentos** | `payment.authorized`, `payment.failed`, `payment.captured` |
+    | **Pedidos** | `order.paid` |
+    | **Assinaturas** | `subscription.authenticated`, `subscription.paused`, `subscription.resumed`, `subscription.activated`, `subscription.pending`, `subscription.halted`, `subscription.charged`, `subscription.cancelled`, `subscription.completed`, `subscription.updated` |
+    | **Reembolsos** | `refund.processed`, `refund.created` |
+
+    <Tip>
+      O Razorpay recomenda adicionar um segredo ao webhook e um e-mail de alerta para você saber se o webhook falhar. Os dois campos estão na mesma tela.
+    </Tip>
+  </Step>
+  <Step title="Registre seu domínio e adicione-o à lista de permissões do Razorpay">
+    **Na Chateea:** acesse **Configurações → Perfil do negócio → Domínio de marca**, registre o domínio que você usa, verifique-o e clique em atualizar as informações.
+
+    **No Razorpay:** acesse **Accounts & Settings → Business Website Details → Add Additional Website/App Details** e adicione o mesmo domínio. O Razorpay vai verificá-lo e habilitá-lo.
+
+    <Warning>
+      O Razorpay só aceita pagamentos de domínios que estejam na sua lista de permissões. Se você pular este passo, os pagamentos vão falhar e o Razorpay enviará um e-mail de aviso.
+    </Warning>
+  </Step>
+</Steps>
+
+## Por que o passo 4 não é opcional
+
+| Elemento | Status | Resultado |
+| --- | --- | --- |
+| Aplicativo instalado | Correto | A integração aparece como ativa |
+| Chaves ao vivo | Corretas | A conexão é estabelecida |
+| Webhooks | Corretos | Os status chegariam corretamente |
+| **Domínio de marca próprio** | **Não registrado** | É usado o domínio padrão para links de pagamento, que não está autorizado para seu ID de comerciante |
+| **Resultado** | **Pagamento recusado** | O Razorpay envia um e-mail de tentativa malsucedida por domínio não registrado |
+
+A solução é exatamente o passo 4: registrar seu próprio domínio de marca e adicioná-lo no Razorpay.
+
+## Limitações
+
+- Só são aceitas assinaturas de **duração fixa**.
+- Por esta integração, o Razorpay não permite **cobranças fora de sessão** com cartões salvos (cobranças sem o cliente presente). Por isso, não serve para recarregar a carteira da sua conta nem para cobranças que dependam de um cartão salvo.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Recebi um e-mail do Razorpay dizendo que o pagamento falhou porque o domínio não está registrado">
+    O Razorpay restringe pagamentos de domínios não registrados ou não verificados: cada ID de comerciante precisa estar associado a domínios da sua lista de permissões, como parte da sua [política de site](https://razorpay.com/docs/payments/dashboard/account-settings/business-website-details/). O domínio padrão usado pelos links de pagamento não está autorizado para suas chaves. Registre seu próprio domínio de marca, como indica o passo 4, e adicione-o no Razorpay; a partir daí, os pagamentos serão processados corretamente.
+  </Accordion>
+  <Accordion title="Onde encontro minhas chaves de API?">
+    No painel do Razorpay, em **Accounts & Settings → API Keys**. Você precisa do Key Id e da chave secreta, com um par diferente para teste e para produção.
+  </Accordion>
+  <Accordion title="Os pagamentos são cobrados, mas o pedido não é atualizado">
+    Quase sempre são os webhooks. Confira se a URL está colada corretamente no Razorpay e se todos os eventos do passo 3 estão ativos, principalmente os de `payment` e `order.paid`.
+  </Accordion>
+  <Accordion title="Posso usar o Razorpay para recarregar a carteira da minha conta?">
+    Não. Essas recargas precisam de cobranças fora de sessão com cartão salvo, que o Razorpay não aceita nesta integração.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Configurar provedores de pagamento por canal" icon="shuffle" href="/pagos/proveedores-pago-por-canal">
+    Decida em quais canais você cobra com o Razorpay.
+  </Card>
+  <Card title="Como gerenciar reembolsos" icon="rotate-left" href="/pt/pagos/gestionar-reembolsos">
+    Devolva pagamentos pela Chateea.
+  </Card>
+</CardGroup>

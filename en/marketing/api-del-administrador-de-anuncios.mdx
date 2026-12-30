@@ -1,0 +1,118 @@
+---
+title: "Ads Manager API: campaigns and reports"
+description: "Automate campaign creation and report downloads for Meta, Google, and LinkedIn with the Chateea API."
+icon: "code"
+---
+
+The Ads Manager API lets your own software communicate directly with the Chateea Ads Manager. Instead of setting up each campaign by hand, your technical team can write code that creates campaigns, sets budgets and audiences, publishes ads, and downloads performance reports on **Facebook and Instagram**, **Google Ads**, and **LinkedIn Ads**, all automatically.
+
+You don’t need to be a developer to understand what it makes possible. This article explains what you can automate so you can plan it with your technical team or whoever builds your integrations.
+
+## What it’s for
+
+- **Unified control:** manage Meta, Google, and LinkedIn from a single system, without jumping between three different dashboards.
+- **Campaigns at scale:** create, update, pause, resume, and duplicate campaigns, ad sets or ad groups, and ads through code. Turn your winning structures into templates and launch them in seconds.
+- **Automated account connection:** link pages, ad accounts, and assets with no manual steps.
+- **Centralized reports:** pull impressions, clicks, spend, and conversions in a consistent format for your own dashboards or data warehouse.
+- **Faster launches:** publish complex campaigns on several platforms from your scripts or applications.
+- **End-to-end automation:** combine the API with your CRM, billing, or onboarding to create campaigns automatically when you open a branch, launch a product, or enter a new market.
+
+## Authentication and access
+
+The Ads Manager API is part of the Chateea API. Each request uses **Bearer authentication** with an access token (JWT): it’s the key that proves your software has permission to operate on your ad accounts. To use it with your account, the usual option is a **private integration token** from your account.
+
+To get your credentials, the base URL, and the full endpoint documentation, email Chateea support at **soporte@mail.chateea.com**.
+
+<Warning>
+  Keep the token in a safe place on your server, such as environment variables or a secrets manager. Never publish it in your website code or share it by chat or email.
+</Warning>
+
+## What you can do on each platform
+
+### Creating campaigns and ads
+
+| Platform | Capabilities |
+| --- | --- |
+| **Facebook and Instagram** | Search targeting options (locations, interests). Create or update campaigns, ad sets, and ads. Pause, resume, duplicate, and delete campaigns. Manage conversion pixels and custom audiences, including bulk member updates. Publish campaigns. |
+| **Google Ads** | Publish campaigns and ads. Manage conversions and conversion goals, creative assets, campaigns, ad groups, and ads. Search locations, keyword ideas, and interests (affinity and in-market). Manage audiences: offline user lists, segments, and combined audiences. |
+| **LinkedIn Ads** | Create or update campaign groups (with their campaigns and ads) and publish them. Search targeting by location, industry, or job title. Get or create lead forms. Pause or resume ads, campaigns, or ad groups. |
+
+### Account integration
+
+- **Facebook:** get the Facebook user connected to your account; list pages, linked Instagram accounts, ad accounts, lead forms, and conversation forms; create, check, or delete the Facebook ads integration; set the default page and remove connected pages.
+- **Google:** check and manage Google Ads conversions, assets, audiences, and campaigns.
+- **LinkedIn:** work with ad accounts through campaign groups and lead forms, and apply targeting criteria.
+
+These options complement the connections you can already make from the Ads Manager interface.
+
+### Reports
+
+The reporting API gives you performance metrics for all three platforms through the Ads Manager, without calling each ad network separately:
+
+- Impressions, clicks, and spend.
+- Conversions and related metrics.
+- Other indicators depending on the platform, such as cost per click, cost per acquisition, conversion rate, or return on investment.
+
+For example, for Google there are three main queries: aggregated account data, a list of campaigns and ad groups with their totals, and a detailed report for one campaign. Facebook and LinkedIn follow a similar scheme. The exact fields vary by platform, so your application can normalize them into its own "campaign performance" model.
+
+## Typical creation flow
+
+```text
+Integration → Targeting → Campaign → Ad set or ad group → Ad → Publishing
+```
+
+1. Use the integration calls to check that the platform account is connected.
+2. Use the targeting, keyword, or interest searches to define the audience.
+3. Create or update the campaign with its objective, budget, and status.
+4. Create or update the ad sets or ad groups with targeting, placements, and scheduling.
+5. Create or update the ads with their creatives and destination URLs.
+6. Publish the campaign with the corresponding publish call.
+
+## How to get started
+
+<Steps>
+  <Step title="Confirm you have the Ads Manager">
+    Check that **Marketing → Ads Manager** appears in your account. If you don’t have it active, see the options under **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios).
+  </Step>
+  <Step title="Get API access">
+    Email Chateea support at **soporte@mail.chateea.com** to receive the credentials, the base URL, and the API documentation. Store the token securely on your server and set up your client to send the `Authorization: Bearer` header with each request.
+  </Step>
+  <Step title="Connect your ad accounts">
+    Connect Facebook, Google, and LinkedIn from the Ads Manager or through the integration calls. Then verify the connection with a simple query, such as getting your Facebook pages, ad accounts, or Google conversions.
+  </Step>
+  <Step title="Make your first test call">
+    Start with a read-only query using Postman, curl, or your language’s HTTP client. Confirm you get the expected data before moving on to creating campaigns or downloading reports.
+  </Step>
+  <Step title="Build your automations">
+    With authentication and integration working, your team can create campaigns automatically, schedule report downloads, make bulk changes (pause, resume, adjust budgets), or build dashboards with consolidated performance.
+  </Step>
+</Steps>
+
+<Note>
+  Check the API documentation for each endpoint’s details, request and response schemas, rate limits, and error handling.
+</Note>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I need to be a developer to use the API?">
+    You need someone who writes code to connect your systems. It doesn’t have to be you: you can work with your technical team or hire a developer to build the integration.
+  </Accordion>
+  <Accordion title="Which ad platforms does it support?">
+    Facebook and Instagram (Meta), Google Ads, and LinkedIn Ads.
+  </Accordion>
+  <Accordion title="Can I keep using the interface if I automate with the API?">
+    Yes. The API complements the interface, so you can combine manual and automated setup depending on what suits each case.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Facebook and Instagram lead ads" icon="bullhorn" href="/en/marketing/anuncios-facebook-instagram">
+    Create campaigns to capture leads on Meta.
+  </Card>
+  <Card title="Ask AI in the Ads Manager" icon="robot" href="/en/marketing/ask-ai-en-el-administrador-de-anuncios">
+    Create and manage campaigns by chatting with AI.
+  </Card>
+</CardGroup>

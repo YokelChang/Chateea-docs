@@ -1,0 +1,73 @@
+---
+title: "Why a payment method doesn’t appear in Stripe"
+description: "Find out why Stripe hides methods like Klarna or Afterpay from some customers and how to find the cause in your dashboard."
+icon: "circle-question"
+---
+
+When you charge with Stripe, the payment methods your customer sees at checkout (cards, Klarna, Afterpay, and others) are decided by Stripe on each transaction. That’s why a method can be turned on in Stripe and in Chateea and still not appear to a particular customer. This article explains why and how to find the cause.
+
+## Why a payment method doesn’t appear
+
+Stripe’s payment element adapts to each buyer and each transaction. Stripe decides which methods to show based on:
+
+1. Your Stripe account’s default currency.
+2. The presentment currency, meaning the currency of the product or invoice being paid.
+3. The buyer’s location and IP address.
+4. That method’s eligibility and restrictions for your account.
+5. The method’s transaction amount limits.
+6. Whether the method is available in the buyer’s country or region.
+
+So it’s normal for two customers to see different methods on the same checkout page.
+
+## How to find the cause
+
+### Option 1: Stripe’s troubleshooting tool
+
+Stripe has a specific tool for reviewing payment methods that don’t appear: [troubleshoot missing payment methods](https://support.stripe.com/questions/troubleshoot-missing-payment-methods).
+
+### Option 2: The method’s requirements in your Stripe dashboard
+
+<Steps>
+  <Step title="Open your Stripe dashboard">
+    Sign in to Stripe with the account connected to Chateea.
+  </Step>
+  <Step title="Go to settings">
+    Click the gear icon (top right).
+  </Step>
+  <Step title="Open payment methods">
+    Under **Product settings**, go to **Payments** and open the **Payment methods** tab.
+  </Step>
+  <Step title="Review the missing method">
+    Find the method your customer doesn’t see and click **View details**. A panel opens with its requirements and eligibility conditions.
+  </Step>
+</Steps>
+
+The most common causes are differences in:
+
+| Requirement | Example |
+| --- | --- |
+| **Amount limits** | The cart total is below the method’s minimum or above its maximum |
+| **Presentment currency** | The method doesn’t accept the product’s currency |
+| **Customer location** | The buyer is in a country where the method isn’t available |
+| **Global availability** | The method has restrictions for your account type |
+
+For example, on many accounts Klarna only appears if the buyer is in the United States or Puerto Rico and the payment currency is USD. If any condition isn’t met, Stripe hides the method.
+
+## What Chateea controls and what Stripe controls
+
+Stripe generates the payment element and decides which methods are shown. Chateea only controls whether a method is enabled in general on the platform.
+
+If Stripe shows a message saying the method is blocked by the payments platform, that method isn’t enabled in Chateea yet. Email Chateea support at **soporte@mail.chateea.com** to ask about its availability. Even so, Chateea can’t force Stripe to show a method: it always depends on the eligibility rules for each buyer and transaction.
+
+<Tip>
+  If you sell to several countries, create prices in each market’s local currency. Many local payment methods only appear when the currency matches the buyer’s country.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Payment methods with Stripe" icon="credit-card" href="/en/pagos/metodos-de-pago-con-stripe">
+    Choose which Stripe methods appear at checkout.
+  </Card>
+  <Card title="Stripe payment integration" icon="stripe" href="/en/pagos/integracion-stripe">
+    Connect your Stripe account to Chateea.
+  </Card>
+</CardGroup>

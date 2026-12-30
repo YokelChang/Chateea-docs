@@ -1,0 +1,158 @@
+---
+title: "Perfis de entrega com tarifas por produto"
+description: "Cobre tarifas de entrega diferentes conforme o produto com perfis personalizados, um perfil geral de reserva e integrações."
+icon: "truck"
+---
+
+Os **perfis de entrega** permitem cobrar tarifas de entrega diferentes conforme o produto. Um móvel volumoso não deveria custar o mesmo para enviar que uma camiseta, e com os perfis você pode atribuir regras próprias a certos produtos enquanto um **perfil geral** cobre automaticamente todo o resto. Eles também servem para trabalhar com integrações de entrega que calculam tarifas em tempo real.
+
+## Para que servem
+
+- **Controle por produto:** tarifas diferentes para produtos pesados, leves ou especiais.
+- **Vários modelos de preço:** tarifa fixa, por valor do pedido, por peso ou entrega grátis.
+- **Integrações:** os aplicativos de entrega compatíveis sincronizam suas tarifas automaticamente.
+- **Totais corretos:** se o carrinho misturar produtos de vários perfis, o checkout combina as tarifas em um único total.
+- **Sempre há tarifa:** os produtos sem perfil personalizado usam o perfil geral, então nenhum checkout fica sem entrega.
+
+## Perfil geral
+
+O **perfil geral de entrega** é criado automaticamente para sua loja. Ele se aplica a todos os produtos que não estejam atribuídos a um perfil personalizado ou a um criado por um aplicativo.
+
+Use-o como suas tarifas padrão e como reserva quando um aplicativo de entrega não retornar tarifas.
+
+## Perfis personalizados
+
+Um perfil personalizado aplica tarifas específicas a certos produtos. Cada perfil pode:
+
+- Aplicar-se a uma ou várias lojas.
+- Incluir os produtos que você escolher.
+- Definir zonas por país, região ou estado.
+- Combinar qualquer tipo de tarifa: fixa, por valor, por peso ou grátis.
+
+<Note>
+  Um produto só pode pertencer a um perfil personalizado por vez. Se você o atribuir a outro perfil, ele sai do anterior.
+</Note>
+
+## Como a entrega é calculada no checkout
+
+Quando o cliente compra produtos de vários perfis, a Chateea soma as tarifas de todos os perfis que se aplicam:
+
+| Situação | Como é exibida |
+| --- | --- |
+| **Perfis com nomes diferentes** | Uma única linha chamada **Entrega** com o total combinado |
+| **Perfis com o mesmo nome de tarifa** | As tarifas são combinadas e exibidas sob esse nome compartilhado |
+
+Se houver várias opções de entrega, o checkout as ordena do menor para o maior preço e pré-seleciona a mais barata. Se houver **entrega grátis**, ela aparece primeiro e fica selecionada. Quando o cliente altera o endereço ou o carrinho, as tarifas são recalculadas e a mesma ordem é aplicada novamente.
+
+## Como criar um perfil de entrega
+
+<Steps>
+  <Step title="Abra os perfis">
+    Acesse **Pagamentos → Configurações → Envio e entrega → Perfis personalizados** e clique em **Adicionar personalizado**.
+  </Step>
+  <Step title="Dê um nome ao perfil">
+    Digite um nome único. É de uso interno.
+  </Step>
+  <Step title="Escolha lojas e produtos">
+    Selecione as lojas em que o perfil se aplica e os produtos ou grupos de produtos que ele inclui.
+  </Step>
+  <Step title="Adicione zonas">
+    Clique em **Adicionar zona** e selecione os países ou regiões para onde você envia.
+  </Step>
+  <Step title="Defina as tarifas de cada zona">
+    Adicione um ou vários tipos de tarifa:
+
+    | Tipo | Exemplo |
+    | --- | --- |
+    | **Fixa** | 5 USD por pedido |
+    | **Por valor** | Grátis em compras acima de 50 USD |
+    | **Por peso** | 10 USD de 0 a 10 lb |
+    | **Grátis** | Sem custo de entrega |
+  </Step>
+  <Step title="Salve e teste">
+    Clique em **Salvar** e faça um pedido de teste para confirmar que o checkout mostra as tarifas corretas.
+  </Step>
+</Steps>
+
+<Tip>
+  Configure primeiro o perfil geral direito e crie perfis personalizados somente para os produtos ou regiões que realmente precisam de tarifas diferentes. Menos perfis significam menos surpresas no checkout.
+</Tip>
+
+## Limitar uma zona a códigos postais
+
+Ao criar ou editar uma zona, você pode restringi-la a certos códigos postais. É útil para entregas locais ou para evitar que uma zona se aplique onde você não entrega.
+
+<Steps>
+  <Step title="Ative a restrição">
+    Na zona de entrega, ative **Limitar a entrega a códigos postais específicos**.
+  </Step>
+  <Step title="Digite os códigos">
+    Você pode usar qualquer um destes formatos:
+
+    | Formato | Exemplo |
+    | --- | --- |
+    | Um código | `100210` |
+    | Vários separados por vírgula | `100210,122021` |
+    | Prefixo com curinga | `46*` (todos os códigos que começam com 46) |
+  </Step>
+</Steps>
+
+Regras de validação:
+
+- O curinga só é aceito como asterisco no final, por exemplo `56*`.
+- Você não pode salvar a zona se ativar a restrição sem nenhum código válido.
+- Entradas inválidas ou duplicadas são bloqueadas ao serem digitadas.
+
+## Perfis criados por integrações
+
+Algumas integrações criam seu próprio perfil de entrega para calcular tarifas em tempo real:
+
+| Integração | Como funciona |
+| --- | --- |
+| **Printful** | Ao conectá-la e sincronizar produtos, é criado um perfil do Printful. Não o edite manualmente. Os produtos precisam continuar atribuídos a esse perfil para receber tarifas em tempo real; se você os remover, as tarifas de entrega deles são desativadas. Se excluir o perfil, ele não é recriado sozinho: reinstale a integração para recuperá-lo |
+| **Printify** | Ao conectá-la e sincronizar produtos, é criado um perfil do Printify. Os produtos precisam continuar atribuídos a ele para receber tarifas em tempo real |
+
+Se um aplicativo não retornar tarifas, a Chateea aplica a tarifa do perfil geral. Se você quiser ignorar as tarifas de um aplicativo para certos produtos, crie um perfil personalizado com esses produtos.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Dois perfis personalizados podem ter o mesmo nome?">
+    Não. Cada perfil precisa de um nome único para evitar confusões no checkout.
+  </Accordion>
+  <Accordion title="O que acontece se eu excluir um perfil personalizado?">
+    Os produtos dele voltam automaticamente para o perfil geral.
+  </Accordion>
+  <Accordion title="Como a entrega é calculada em um carrinho misto?">
+    As tarifas de todos os perfis que se aplicam são somadas e exibidas como uma única linha de entrega combinada.
+  </Accordion>
+  <Accordion title="Posso substituir as tarifas enviadas por um aplicativo?">
+    Sim. Crie um perfil personalizado com esses mesmos produtos para sobrescrever as tarifas do aplicativo.
+  </Accordion>
+  <Accordion title="O que acontece se um aplicativo não retornar tarifas?">
+    A Chateea aplica a tarifa de reserva do perfil geral.
+  </Accordion>
+  <Accordion title="O que acontece se o código postal do cliente não coincidir com minha zona restrita?">
+    Essa zona não é aplicada no checkout se o código postal não coincidir com nenhuma entrada nem padrão com curinga.
+  </Accordion>
+  <Accordion title="Como indico um intervalo de códigos postais?">
+    Use um curinga no final. Por exemplo, `56*` inclui todos os códigos que começam com 56.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Zonas e tarifas de entrega" icon="truck" href="/tienda/zonas-y-tarifas-de-envio">
+    Configure zonas e tarifas condicionais.
+  </Card>
+  <Card title="Integração com o Shippo" icon="box" href="/tienda/integracion-shippo">
+    Tarifas e etiquetas de transportadoras.
+  </Card>
+  <Card title="Integração com o Printful" icon="shirt" href="/tienda/integracion-printful">
+    Impressão sob demanda com tarifas em tempo real.
+  </Card>
+  <Card title="Integração com o ShipStation" icon="truck-fast" href="/tienda/integracion-shipstation">
+    Gerencie seus envios pelo ShipStation.
+  </Card>
+</CardGroup>

@@ -1,0 +1,152 @@
+---
+title: "Export subscriptions to CSV"
+description: "Download your subscriptions as a CSV with trial, pause, and cancellation dates to analyze recurring revenue and retention."
+icon: "file-csv"
+---
+
+Subscription export lets you download your subscriptions as a CSV file to analyze recurring revenue, measure retention, prepare compliance reports, or review billing. You can export all the subscriptions in your account or only the ones that match your filters.
+
+## How to export subscriptions
+
+<Steps>
+  <Step title="Open Subscriptions">
+    Go to **Payments → Subscriptions**.
+  </Step>
+  <Step title="Filter if you need to">
+    You can filter by status (Active, Canceled, Expired, etc.), product type, customer details, provider, currency, or date range.
+  </Step>
+  <Step title="Download">
+    Click **Download**.
+  </Step>
+  <Step title="Open the link in your email">
+    You'll receive a secure link by email. When you open it, the CSV downloads right away.
+  </Step>
+</Steps>
+
+<Note>
+  The link expires after **7 days**. If it expired, generate another export.
+</Note>
+
+## How the CSV is organized
+
+A subscription can include several products and several taxes, so **it can take up several rows**: one per product and per applicable tax. That's what allows accurate reporting by product and by tax.
+
+### Zeros and empty cells
+
+| Value | When it appears |
+| --- | --- |
+| **0** | The field applies and its value really is zero |
+| **Empty** | The field doesn't apply, for example the trial columns when there's no trial period |
+
+The column order is always the same, so you can use it in pivot tables, imports, or business intelligence tools.
+
+<Tip>
+  To add up totals in Excel or Google Sheets, group by `Subscription id` first. That way you avoid double-counting subscriptions that take up several rows.
+</Tip>
+
+## Column reference
+
+| Column | What it contains | Example |
+| --- | --- | --- |
+| `Subscription id` | Internal subscription identifier | `jfhbiabfoanfle13kj` |
+| `Location id` | Your Chateea account identifier | `NyGCsdhgRZ8Ffa8Ssagfhd` |
+| `Customer id` | Customer identifier | `jbtyjkzMjvd8cLi9HUC` |
+| `Customer name` | Customer name | `Maria Russell` |
+| `Customer email` | Subscriber's email | `maria@domain.com` |
+| `Customer phone` | Subscriber's phone | `+1 480-555-7002` |
+| `Subscription start` | Subscription creation date | `Jan 05, 2026` |
+| `Subscription end` | End date if canceled or expired; empty if still active | `May 30, 2026` |
+| `Number of trial days` | Trial days; empty if there's no trial | `14` |
+| `Trial start` | First day of the trial; empty if there's no trial | `Jan 05, 2026` |
+| `Trial end` | Last day of the trial; empty if there's no trial | `Jan 19, 2026` |
+| `Cancelled at` | Time of cancellation; empty if not canceled | `Mar 15, 2026` |
+| `Payment method` | Method of the last successful charge | `Visa •1234` |
+| `Currency` | Subscription currency | `USD` |
+| `Sub total` | Total before discounts and excluded taxes (without setup fees) | `200.00` |
+| `Discount` | Discount applied (coupon or other) | `-20.00` |
+| `Total tax amount (excluded in prices)` | Taxes added to the price (not including setup fees) | `14.40` |
+| `Total tax amount (included in prices)` | Taxes included in the price (not including setup fees) | `0.00` |
+| `Total amount` | Final charge after discounts and taxes; doesn't include processing fees | `194.40` |
+| `Coupon code` | Coupon applied | `WELCOME10` |
+| `Status` | Subscription status | `Active`, `Past Due`, `Cancelled` |
+| `Live mode` | Whether it's live or test | `Yes`, `No` |
+| `Source type` | Checkout source | `Funnel` |
+| `Source sub type` | More specific classification of the source | `One-Step Checkout` |
+| `Source id` | Internal checkout identifier | `fnl_0188` |
+| `Source name` | Source name | `Health Coaching Funnel` |
+| `Payment provider` | Payment provider | `Stripe`, `NMI`, `Authorize.net`, `PayPal`, `Square` |
+| `Connected account` | Provider account used to charge | `acct_5520XX` |
+| `Transaction date` | Date of the last charged renewal | `Mar 05, 2026` |
+| `Transaction time` | Time of the last charge | `2:10 PM` |
+| `Timezone` | Time zone | `America/New_York` |
+| `Total products` | Number of products in the subscription | `1` |
+| `Line item name` | Product name | `Monthly Yoga Plan` |
+| `Line item quantity` | Quantity | `1` |
+| `Line item price` | Unit price | `200.00` |
+| `Line item discount` | Discount applied to the product | `20.00` |
+| `Line item subtotal` | Product subtotal before taxes and fees | `180.00` |
+| `Line item product id` | Product identifier | `prod_X7E12` |
+| `Tax name` | Name of the line's tax | `NY Sales Tax` |
+| `Tax amount` | Portion of the tax allocated to the line | `14.40` |
+| `Last paused on date` | Date of the most recent pause | `April 01, 2026` |
+| `Resumed on date` | Actual date the subscription resumed | `April 10, 2026` |
+| `Pause end date` | Scheduled end date of the most recent pause | `April 10, 2026` |
+| `Processing charge name` | Name of the additional charge | `Platform Fee` |
+| `Processing charge amount` | Amount of the additional charge | `2.50` |
+
+## Examples of multi-row subscriptions
+
+**Example 1.** A subscription with 3 products and 2 taxes not included in the price, applied to all three: each product takes one row per tax, **6 rows** in total with the same `Subscription id`.
+
+**Example 2.** A subscription with 3 products where product 1 has 2 excluded taxes, product 2 has 2 taxes included in the price, and product 3 has no taxes:
+
+| Rows | Content |
+| --- | --- |
+| 2 rows | Product 1 with `Tax Name 1` and `Tax Name 2` |
+| 2 rows | Product 2 with `Tax Name 1 (Included in prices)` and `Tax Name 2 (Included in prices)` |
+| 1 row | Product 3, with no values in the tax columns |
+
+In total, **5 rows** with the same `Subscription id`.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why do I see several rows per subscription?">
+    Because each product and each tax is broken out separately for the report to be accurate.
+  </Accordion>
+  <Accordion title="Are canceled subscriptions included?">
+    Yes, unless you filter by status before exporting.
+  </Accordion>
+  <Accordion title="Does the export show the changes I made with Update?">
+    Yes. It always shows the latest subscription data. If you changed products or quantities, you'll see the current values.
+  </Accordion>
+  <Accordion title="Can I export a subscription's billing history?">
+    For the full billing history, use the transaction export.
+  </Accordion>
+  <Accordion title="Who can download subscription exports?">
+    Only users with permission to view subscriptions and export subscriptions.
+  </Accordion>
+  <Accordion title="Is the customer's address included?">
+    Only if it was collected at checkout. If not, those columns stay empty.
+  </Accordion>
+  <Accordion title="Why is the end date empty?">
+    Because the subscription hasn't ended yet: it may be active, unpaid, in trial, or scheduled.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Export transactions to CSV" icon="file-csv" href="/en/pagos/exportar-transacciones-csv">
+    The detailed billing history.
+  </Card>
+  <Card title="Export orders to CSV" icon="file-csv" href="/en/pagos/exportar-pedidos-csv">
+    Your orders with product detail.
+  </Card>
+  <Card title="Pause and resume subscriptions" icon="pause" href="/en/pagos/pausar-y-reanudar-suscripciones">
+    Where the pause columns come from.
+  </Card>
+  <Card title="Subscription statuses" icon="arrows-rotate" href="/en/pagos/gestionar-suscripciones">
+    What each status means.
+  </Card>
+</CardGroup>

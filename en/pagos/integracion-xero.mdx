@@ -1,0 +1,138 @@
+---
+title: "Xero integration"
+description: "Send your Chateea invoices to Xero with contact, taxes, currency, and status, and import your contacts."
+icon: "file-invoice-dollar"
+---
+
+If you keep your books in Xero, connecting Chateea saves you from typing every invoice again. The invoices you create in Chateea post to Xero on their own, with their contact, line items, taxes, currency, and status, so your accountant always works with up-to-date data.
+
+## How syncing works
+
+The integration is **one-way** for invoices:
+
+- **Contacts (Xero → Chateea):** when you connect, Chateea imports the active contacts from Xero so each invoice can be linked to the right contact.
+- **Invoices (Chateea → Xero):** every invoice you create in Chateea is created automatically in Xero. If its customer doesn’t match any imported contact, a new contact is created in Xero during the sync.
+
+### What syncs
+
+| Item | What happens in Xero |
+| --- | --- |
+| **Contact** | The matching contact is used or a new one is created |
+| **Invoice line items** | Name, quantity, amount, and discounts are sent. Products aren’t created in the Xero catalog |
+| **Taxes** | If the rate already exists in Xero, it’s applied. If not, it’s created and used on the invoice |
+| **Currency** | The invoice currency is sent. If it isn’t enabled in your organization, it’s added |
+| **Status** | Status changes show up in Xero, for example Sent, Partially paid, or Voided |
+
+### What doesn’t sync
+
+| Item | Detail |
+| --- | --- |
+| **Receipts** | Receipts and their PDFs aren’t sent |
+| **Product catalog** | Products or items aren’t created or updated in Xero. Line items live only inside the invoice |
+| **Invoices from before the connection** | Generally, only invoices created after you connect Xero are synced |
+
+<Warning>
+  To invoice in multiple currencies, your Xero plan must support **multi-currency**. If it doesn’t, the invoice will fail with an unsubscribed currency error.
+</Warning>
+
+## Benefits
+
+- **No double entry:** invoices appear in Xero as soon as you create them in Chateea.
+- **Consistent contacts:** they’re matched with existing ones or created on the fly.
+- **Correct taxes:** rates are assigned precisely, even with multi-component structures.
+- **Up-to-date statuses:** partial payments or voids show up in Xero and make reconciliation easier.
+- **Filtered accounts:** when choosing the default account, you only see those with payments enabled.
+
+## How to connect Xero
+
+<Steps>
+  <Step title="Open the integration">
+    In Chateea, go to **Settings → Integrations** and find **Xero**.
+  </Step>
+  <Step title="Connect">
+    Click the Xero tile and then **Connect**. A secure Xero window will open.
+  </Step>
+  <Step title="Sign in and authorize">
+    Sign in to Xero if asked, choose the organization you want to connect, and click **Allow access**. Chateea only requests the permissions needed to read contacts and settings and to create billing transactions.
+  </Step>
+  <Step title="Confirm the connection">
+    Back in Chateea, you’ll see the name of the connected organization and the connection status under **Settings → Integrations → Xero**.
+  </Step>
+  <Step title="Choose the default account">
+    In the Xero settings inside Chateea, select the organization and the account where invoices will be posted.
+  </Step>
+</Steps>
+
+<Note>
+  Only accounts with **payments enabled** in Xero appear in the account list. If you don’t see the one you need, follow the steps in [See your full Xero chart of accounts in Chateea](/en/pagos/plan-de-cuentas-xero).
+</Note>
+
+## Practical example
+
+You issue a 1,200 EUR invoice to a customer who doesn’t exist in Xero yet, with an 18% tax that isn’t set up there either.
+
+| Situation | What the integration does |
+| --- | --- |
+| The contact doesn’t exist in Xero | Creates it automatically |
+| The 18% rate doesn’t exist | Creates the rate during the sync |
+| The EUR currency isn’t enabled | Adds it to your organization, if your plan supports multi-currency |
+| The service line items | Appear inside the invoice, without creating products |
+| You mark the invoice as sent | The status shows up in Xero |
+
+## Best practices
+
+- If you use tracking categories or specific income accounts in Xero, choose the **default account** for posting invoices carefully.
+- Don’t assign **bank accounts** to invoice line items: Xero rejects those invoices with validation errors.
+- Create a test invoice after connecting and check in Xero that the contact, tax, and currency came out as you expected.
+
+## Disconnect and reconnect
+
+Under **Settings → Integrations → Xero** you can see the status, disconnect the integration, and connect it again with **Connect**. When you reconnect, you sign in again and choose your organization.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does the sync go one way or both ways?">
+    One way. Contacts are imported from Xero into Chateea for matching, and invoices travel from Chateea to Xero.
+  </Accordion>
+  <Accordion title="Does Chateea create new contacts in Xero?">
+    Yes. If the invoice customer doesn’t match any imported contact, it’s created in Xero during the sync.
+  </Accordion>
+  <Accordion title="Are products or items created in Xero?">
+    No. Line items are posted only inside the invoice.
+  </Accordion>
+  <Accordion title="How are taxes handled?">
+    If the assigned rate already exists in Xero, that one is used. If not, it’s created and applied to the invoice.
+  </Accordion>
+  <Accordion title="Are receipts synced?">
+    No, the integration doesn’t include receipts.
+  </Accordion>
+  <Accordion title="Can I connect several Xero organizations to my account?">
+    No. Each Chateea account connects to only one Xero organization at a time.
+  </Accordion>
+  <Accordion title='I get "Organisation is not subscribed to currency XXX". What do I do?'>
+    The invoice currency isn’t enabled in your Xero organization. Turn on multi-currency in Xero (or that specific currency) and try again.
+  </Accordion>
+  <Accordion title="Are invoices created before connecting Xero synced?">
+    Generally not. Automatic syncing applies to invoices created after you connect the integration.
+  </Accordion>
+</AccordionGroup>
+
+If an invoice doesn’t reach Xero or you see a validation error, email Chateea support at **soporte@mail.chateea.com** with the invoice number and the exact error message.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="See your full Xero chart of accounts" icon="list-check" href="/en/pagos/plan-de-cuentas-xero">
+    Enable the accounts you want to use in Chateea.
+  </Card>
+  <Card title="QuickBooks integration" icon="book" href="/en/pagos/integracion-quickbooks">
+    The alternative if you keep your books in QuickBooks.
+  </Card>
+  <Card title="Wave integration" icon="wave-square" href="/en/pagos/integracion-wave">
+    Send your invoices to Wave.
+  </Card>
+  <Card title="Create and send invoices" icon="file-invoice" href="/en/pagos/crear-y-enviar-facturas">
+    Set up and issue your invoices in Chateea.
+  </Card>
+</CardGroup>

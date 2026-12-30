@@ -1,0 +1,167 @@
+---
+title: "Conecte a NMI para cobrar no cartão"
+description: "Configure a NMI com seu Gateway ID e suas chaves, ative o 3D Secure e entenda como funcionam as assinaturas e as novas tentativas."
+icon: "credit-card"
+---
+
+A NMI (Network Merchants Inc.) é um gateway de pagamento que permite cobrar no cartão de crédito e débito a partir da sua conta da Chateea. Se o seu banco adquirente ou processador trabalha com a NMI, você pode conectá-la com três chaves e usá-la em formulários de pedido, faturas e links de pagamento por SMS, sem precisar recriar seus produtos.
+
+## O que a NMI oferece
+
+A NMI é um gateway pensado para comércios que já têm uma conta de comerciante em um banco ou processador compatível. Entre os recursos, destacam-se:
+
+| Recurso | Para que serve |
+| --- | --- |
+| **Várias moedas** | Cobrar clientes de diferentes países, conforme o que sua conta tenha aprovado |
+| **Tokenização e criptografia** | Os dados do cartão são transmitidos e armazenados com segurança |
+| **Ferramentas antifraude** | Verificação de endereço (AVS) e do código de segurança (CVV) |
+| **Cofre de clientes** | Salvar cartões com segurança para cobranças recorrentes |
+| **Relatórios** | Consultar e analisar suas transações no portal da NMI |
+
+## Antes de começar
+
+Você precisa de uma conta de comerciante ativa na NMI e destes três dados:
+
+| Dado | Onde encontrar |
+| --- | --- |
+| **Gateway ID** | No seu portal de comerciante da NMI, em **Settings → Account Information** |
+| **Security key** (chave de segurança) | Na seção de chaves de segurança do portal da NMI |
+| **Public key** (chave pública) | Na mesma seção de chaves de segurança |
+
+Se você ainda não tem as chaves, siga o [guia oficial da NMI sobre chaves de segurança](https://support.nmi.com/hc/en-gb/articles/360002575497-Security-Keys-).
+
+<Note>
+  Para cobrar com a NMI em formulários de pedido, seu funil precisa usar a versão 2 de funis.
+</Note>
+
+## Como conectar a NMI
+
+<Steps>
+  <Step title="Obtenha o Gateway ID">
+    Faça login no seu portal de comerciante da NMI e acesse **Settings → Account Information**. Copie o Gateway ID.
+  </Step>
+  <Step title="Gere ou copie suas chaves">
+    No portal da NMI, copie sua **Security key** e sua **Public key**. Se não existirem, crie-as seguindo o guia da NMI.
+  </Step>
+  <Step title="Abra as integrações de pagamento na Chateea">
+    Na sua conta da Chateea, acesse **Pagamentos → Integrações** e procure a NMI.
+  </Step>
+  <Step title="Cole os dados e salve">
+    Preencha os campos Gateway ID, Security key e Public key e clique em **Salvar**.
+  </Step>
+  <Step title="Escolha o provedor padrão">
+    Se você tiver outro gateway de cartões conectado (por exemplo, Stripe ou Authorize.net), defina qual será o padrão para cobrar no cartão.
+  </Step>
+</Steps>
+
+## Onde a NMI funciona
+
+| Canal | Compatível |
+| --- | --- |
+| Formulários de pedido de uma e de duas etapas (funis versão 2) | Sim |
+| Vendas adicionais com um clique (upsells) | Sim |
+| Faturas | Sim |
+| Links de pagamento por SMS | Sim |
+| Calendários e assinaturas de cursos | Não, continuam cobrando com a Stripe |
+
+<Warning>
+  Mesmo que a NMI seja seu gateway padrão, só são processados com a NMI os pagamentos de faturas, links de pagamento por SMS e formulários de pedido. As demais áreas continuam usando a Stripe.
+</Warning>
+
+### Formas de pagamento aceitas
+
+Com a NMI você só pode aceitar **cartões de crédito e débito**. Apple Pay, Google Pay e cheques não estão disponíveis nesta integração. Se precisar cobrar por conta bancária, veja [transferências bancárias ACH com a NMI](/pagos/transferencias-bancarias-ach-con-nmi), disponível em faturas e assinaturas.
+
+## Ative o 3D Secure (3DS) na NMI
+
+A NMI aceita o 3D Secure, a verificação adicional que alguns bancos exigem do titular do cartão. A configuração é feita uma única vez:
+
+<Steps>
+  <Step title="Inscreva-se no Payer Authentication 2.0">
+    Solicite pela sua conta da NMI.
+  </Step>
+  <Step title="Confirme que o serviço está ativo">
+    O status do serviço deve aparecer como **Active** na NMI.
+  </Step>
+  <Step title="Gere a Checkout Public Key">
+    No portal de comerciante da NMI, crie uma chave pública de checkout para o 3DS.
+  </Step>
+  <Step title="Adicione-a na Chateea">
+    Cole essa chave no campo correspondente da integração da NMI, em **Pagamentos → Integrações**.
+  </Step>
+</Steps>
+
+A partir desse momento, quando um cartão exigir 3DS, seu cliente verá uma janela para verificar a identidade e concluir o pagamento. Mais detalhes em [3D Secure com Square e NMI](/pt/pagos/3d-secure-en-square-y-nmi).
+
+## Assinaturas com a NMI
+
+Você pode vender produtos recorrentes com a NMI. As assinaturas aparecem em **Pagamentos → Assinaturas** e os detalhes de pedidos e cobranças em **Pedidos** e **Transações**.
+
+<Note>
+  Em um mesmo formulário de pedido, só é possível comprar um produto recorrente por vez.
+</Note>
+
+A Chateea gerencia o calendário de cobranças da assinatura: ela não usa o faturamento recorrente automático da NMI. Por isso, no portal da NMI você verá apenas as cobranças individuais, e a assinatura é cancelada na Chateea com a ação **Cancelar assinatura**.
+
+### Status da assinatura
+
+| Status | Significado | Pode ser cancelada? |
+| --- | --- | --- |
+| **Pendente** | A primeira cobrança não foi concluída ou está em análise | Não |
+| **Teste** | A assinatura está no período de teste | Sim |
+| **Ativa** | O último pagamento foi cobrado e há pagamentos futuros | Sim |
+| **Expirada** | Todos os pagamentos foram concluídos e a assinatura terminou | Não |
+| **Cancelada** | Seu negócio a cancelou e não haverá mais cobranças | Não |
+| **Inadimplente** | A última cobrança falhou, mas a assinatura continua em andamento | Sim |
+
+### O que acontece se uma cobrança falhar
+
+- Se o primeiro pagamento for aprovado, a assinatura passa a **Ativa** (ou a **Teste**, se o produto tiver período de teste).
+- Se uma cobrança posterior falhar, o sistema tenta **mais duas vezes, a cada 24 horas**, e a assinatura fica como **Inadimplente**.
+- As próximas cobranças programadas continuam sendo tentadas, cada uma com suas duas novas tentativas. Se alguma for aprovada, a assinatura volta a **Ativa**.
+- Após as novas tentativas da última cobrança, a assinatura passa a **Expirada**.
+- Se você desconectar a NMI com assinaturas em andamento, as cobranças não podem ser processadas e a assinatura passa a **Inadimplente**, seguindo a mesma lógica de novas tentativas.
+
+## Boas práticas
+
+- **Não desconecte a Stripe nem o PayPal** ao conectar a NMI. As assinaturas e transações pendentes que já rodam com esses provedores continuam funcionando enquanto a conexão existir. Escolher a NMI como padrão só muda as cobranças novas.
+- **Teste antes de vender.** Use os [cartões de teste da NMI](https://support.nmi.com/hc/en-gb/articles/115002375583-Test-Cards) e confira as [moedas disponíveis](https://support.nmi.com/hc/en-gb/articles/360005072012-Available-Currencies-Currency-Selection) para sua conta.
+- **Os reembolsos são feitos no portal da NMI.** Por enquanto, você não pode reembolsar pagamentos da NMI pela Chateea.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Preciso criar produtos novos ou sincronizá-los com a NMI?">
+    Não. Basta criar o produto (único ou recorrente) em **Pagamentos → Produtos**; ele será cobrado com o preço que você definiu. Se você já usa produtos com a Stripe ou o PayPal, eles funcionarão com a NMI ao trocar o provedor padrão em **Pagamentos → Integrações**, sem sincronizar nada.
+  </Accordion>
+  <Accordion title="Posso usar a Stripe para Apple Pay e Google Pay e a NMI para cartões?">
+    Não. Apple Pay e Google Pay só estão disponíveis com a Stripe, e nos formulários de pedido só pode haver um gateway de cartões padrão entre Stripe, Authorize.net e NMI. Eles não podem ser combinados no mesmo formulário.
+  </Accordion>
+  <Accordion title="Já uso a Stripe. Preciso desconectá-la para conectar a NMI?">
+    Não. Você pode manter os dois gateways conectados. Basta escolher qual será o padrão para cobrar no cartão.
+  </Accordion>
+  <Accordion title="O que significa o gateway padrão em Integrações?">
+    Quando há mais de um gateway de cartões conectado, o sistema precisa saber qual usar nas cobranças novas. Esse é o padrão, e sempre deve haver um escolhido.
+  </Accordion>
+  <Accordion title="Por que o PayPal não aparece como opção padrão?">
+    Porque o PayPal funciona como forma de pagamento adicional, ao lado dos cartões. O padrão é escolhido entre Stripe, Authorize.net e NMI, e o PayPal continua disponível nos seus formulários de pedido de forma independente.
+  </Accordion>
+  <Accordion title="Não consigo excluir o último cartão salvo de um cliente">
+    A NMI não permite excluir o único cartão que resta em um perfil de cobrança e recusa a solicitação. Adicione primeiro outra forma de pagamento ao perfil e depois você poderá excluir o cartão anterior.
+  </Accordion>
+  <Accordion title="Meus relatórios, gatilhos ou atribuição mudam ao usar a NMI?">
+    Não. Os pagamentos com a NMI aparecem em **Pagamentos → Transações**, como os demais, e os gatilhos e a atribuição dos formulários de pedido funcionam exatamente da mesma forma.
+  </Accordion>
+  <Accordion title="Posso fazer reembolsos pela Chateea?">
+    Por enquanto, não. Faça os reembolsos de pagamentos com a NMI no portal de comerciante da NMI.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Países e bancos adquirentes da NMI" icon="building-columns" href="/pt/pagos/nmi-paises-y-bancos-adquirentes">
+    Veja se seu país e seu banco trabalham com a NMI.
+  </Card>
+  <Card title="Configurar provedores de pagamento" icon="credit-card" href="/pt/pagos/configurar-proveedores-pago">
+    Conecte e ordene os gateways da sua conta.
+  </Card>
+</CardGroup>

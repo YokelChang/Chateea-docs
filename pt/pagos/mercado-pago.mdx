@@ -1,0 +1,159 @@
+---
+title: "Integre o Mercado Pago para aceitar pagamentos"
+description: "Conecte o Mercado Pago com suas credenciais de produção, configure o webhook e atribua-o aos seus canais de cobrança."
+icon: "wallet"
+---
+
+O Mercado Pago é o meio de pagamento que milhões de pessoas na América Latina usam no dia a dia. Ao conectá-lo à sua conta da Chateea, seus clientes pagam com uma marca que já conhecem e na moeda local, o que reduz o atrito no pagamento e melhora a conversão. Para conectá-lo, você precisa das suas credenciais de produção e configurar um webhook no seu painel de desenvolvedor do Mercado Pago.
+
+## Por que usar o Mercado Pago
+
+| Benefício | O que oferece |
+| --- | --- |
+| **Experiência local** | Formas de pagamento em que seus clientes já confiam |
+| **Mais conversões** | Menos abandono no pagamento com um provedor conhecido |
+| **Expansão regional** | Acesso ao ecossistema de pagamentos que mais cresce na região |
+| **Controle** | Você decide em quais canais de cobrança ele aparece |
+
+Depois de conectado, você o gerencia em **Pagamentos → Integrações** e escolhe em quais canais usá-lo.
+
+## Países compatíveis
+
+Colômbia, Argentina, Chile, México, Uruguai, Peru e Brasil.
+
+## Antes de começar
+
+- Uma conta do Mercado Pago com o **pagamento sem CVV** (CVV/CVC less) habilitado. Se não souber se tem, pergunte ao suporte do Mercado Pago.
+- Acesso ao seu painel de desenvolvedor do Mercado Pago.
+- A URL do site do seu negócio, caso o Mercado Pago a solicite ao ativar as credenciais de produção.
+
+Você vai precisar destes quatro dados:
+
+| Dado | Onde obter |
+| --- | --- |
+| **Public Key** (chave pública) | Credenciais de produção do seu aplicativo no Mercado Pago |
+| **Access Token** (token de acesso) | Credenciais de produção do seu aplicativo no Mercado Pago |
+| **País da conta** | O país em que sua conta do Mercado Pago está registrada |
+| **Segredo do webhook** | Você o gera; precisa ser idêntico na Chateea e no Mercado Pago |
+
+<Warning>
+  As cobranças reais exigem **credenciais de produção**. As de teste servem apenas para testar e não processam transações. Guarde seu Access Token em um lugar seguro e não o compartilhe.
+</Warning>
+
+## Como conectar o Mercado Pago
+
+### Passo 1: abra o Mercado Pago na Chateea
+
+<Steps>
+  <Step title="Acesse Pagamentos → Integrações">
+    No menu lateral da sua conta.
+  </Step>
+  <Step title="Procure o Mercado Pago e clique em Conectar">
+    A tela com os campos de credenciais é aberta.
+  </Step>
+</Steps>
+
+### Passo 2: obtenha suas credenciais de produção
+
+<Steps>
+  <Step title="Entre na área de desenvolvedores do Mercado Pago">
+    Faça login com a conta que receberá as cobranças e abra **Suas integrações**.
+  </Step>
+  <Step title="Abra ou crie um aplicativo">
+    Se não tiver um, crie-o: dê um nome, escolha pagamentos online como tipo de integração, confirme os dados e ative as credenciais de produção.
+  </Step>
+  <Step title="Copie as credenciais">
+    Em **Credenciais de produção**, copie a **Public Key** e o **Access Token**. Se ainda não estiverem ativas, preencha os dados que o Mercado Pago pedir (ramo de atividade, site).
+  </Step>
+</Steps>
+
+### Passo 3: insira as credenciais na Chateea
+
+<Steps>
+  <Step title="Cole a Public Key e o Access Token">
+    Cada um no seu campo.
+  </Step>
+  <Step title="Escolha o país da conta">
+    Precisa coincidir com o país em que sua conta do Mercado Pago está registrada.
+  </Step>
+  <Step title="Gere ou digite o segredo do webhook">
+    Guarde-o: você vai precisar dele idêntico no próximo passo.
+  </Step>
+  <Step title="Salve">
+    Clique em **Salvar** ou **Conectar**. Sua conta fica vinculada.
+  </Step>
+</Steps>
+
+### Passo 4: configure o webhook no Mercado Pago
+
+O webhook permite que os eventos de pagamento voltem para a Chateea e suas transações sejam atualizadas.
+
+<Steps>
+  <Step title="Abra Webhooks no seu aplicativo">
+    No [painel de desenvolvedores do Mercado Pago](https://www.mercadopago.com.br/developers/en), abra o aplicativo que você usou e entre em **Webhooks**.
+  </Step>
+  <Step title="Clique em Configurar notificações">
+    O formulário de URLs é aberto.
+  </Step>
+  <Step title="Cole a URL do webhook no modo de produção">
+    Copie a URL exatamente como aparece na tela de configuração do Mercado Pago dentro da Chateea. Se não a vir, peça ao suporte em **soporte@mail.chateea.com**. Um único caractere diferente impede que os eventos cheguem.
+  </Step>
+  <Step title="Adicione o mesmo segredo do webhook">
+    Precisa ser idêntico ao que você salvou na Chateea.
+  </Step>
+  <Step title="Selecione o evento Pagamentos e salve">
+    É o evento de que a integração precisa.
+  </Step>
+</Steps>
+
+### Passo 5: atribua o Mercado Pago aos seus canais
+
+Na Chateea, abra **Gerenciar configurações de provedor** do Mercado Pago:
+
+- Alterne entre o modo **ao vivo** e **de teste** conforme precisar.
+- Ative o Mercado Pago nos canais em que quiser cobrar com ele.
+
+## Limitações importantes
+
+- **Um único elemento de pagamento por página.** O Mercado Pago não permite abrir duas telas de pagamento na mesma sessão. Por exemplo, dois formulários de pedido de uma etapa com captura de cartão na mesma página de um funil não vão carregar.
+- **Sem conversão de moeda.** Cobre na moeda local da sua conta do Mercado Pago. Se sua conta é da Argentina, coloque seus preços em pesos argentinos.
+- **Valores mínimos e máximos.** Cada país e forma de pagamento tem seus limites; se um produto não os atender, o pagamento pode falhar.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Há valores mínimos ou máximos no meu país?">
+    Sim. O Mercado Pago define limites por forma de pagamento. Como referência, na Argentina:
+
+    | Forma | Mínimo | Máximo |
+    | --- | --- | --- |
+    | **Cartões de crédito e débito** (Visa, Mastercard, American Express, Naranja, Cabal, Sucrédito) | 100 pesos por pagamento único ou por parcela | 15.000.000 pesos |
+    | **Pago Fácil e Rapipago** | 100 pesos | 1.000.000 pesos |
+
+    Esses valores podem mudar. Confirme sempre na [ajuda oficial do Mercado Pago](https://www.mercadopago.com.ar/ayuda/monto-minimo-maximo-medios-de-pago_620) para o seu país.
+  </Accordion>
+  <Accordion title="O que acontece se eu criar um produto em dólares?">
+    O Mercado Pago não converte a moeda nesta integração. Use a mesma moeda da sua conta local do Mercado Pago.
+  </Accordion>
+  <Accordion title="Coloquei dois elementos de pagamento no meu funil e eles não funcionam">
+    Por segurança, o Mercado Pago só permite uma tela de pagamento ativa por sessão. Deixe um único elemento de pagamento do Mercado Pago por página.
+  </Accordion>
+  <Accordion title="O que acontece se minha conta não tiver o pagamento sem CVV?">
+    É altamente recomendável ativá-lo. Sem ele, as assinaturas e as cobranças fora de sessão (com cartão salvo, sem o cliente presente) podem não funcionar bem.
+  </Accordion>
+  <Accordion title="O que é o pagamento sem CVV/CVC?">
+    O CVV ou CVC é o código de segurança de 3 ou 4 dígitos do cartão. Em cobranças com cartão salvo, pedi-lo toda vez gera atrito e abandono. Com o pagamento sem CVV, o cartão fica salvo com segurança e as cobranças repetidas são mais fluidas. Sua conta pode já ter esse recurso; confirme com o suporte do Mercado Pago e, se não tiver, peça a ativação.
+  </Accordion>
+  <Accordion title="Como gero o segredo do webhook?">
+    É uma sequência aleatória usada para assinar as notificações. Pode ser uma senha que você lembre, mas é mais seguro usar um gerador de segredos HMAC-SHA256. O importante é que seja exatamente igual na Chateea e no Mercado Pago.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Configurar provedores de pagamento por canal" icon="shuffle" href="/pagos/proveedores-pago-por-canal">
+    Defina em quais canais o Mercado Pago aparece.
+  </Card>
+  <Card title="Cobrança simplificada com links de pagamento" icon="link" href="/pt/pagos/enlaces-de-pago">
+    Compartilhe um link e cobre com o Mercado Pago.
+  </Card>
+</CardGroup>
