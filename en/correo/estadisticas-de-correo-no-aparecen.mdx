@@ -1,0 +1,85 @@
+---
+title: "Email statistics aren't showing up"
+description: "Find out why opens, clicks, delivered, or bounces are missing and how to fix it based on your sending provider."
+icon: "chart-line"
+---
+
+If you don't see your email statistics (opens, clicks, delivered, or bounces), it's usually due to one of three things: you're looking in the wrong place for the way you sent the email, your sending provider doesn't report every event, or a technical setting such as the tracking CNAME is missing. Check these points in order.
+
+## 1. Check how you sent the email
+
+Each sending method keeps its statistics in its own section:
+
+| Sending method | Where to see the statistics |
+| --- | --- |
+| Campaign from the email builder (bulk send) | In the campaign, under **Marketing → Emails** |
+| Bulk action from a smart list | In the bulk action history in **Contacts** |
+| **Send Email** action in a workflow | In that action's statistics inside the workflow |
+
+<Note>
+  If you open an email template in the builder, you'll only see statistics if that template was sent as a bulk campaign from there. Emails sent by a workflow show their data in the workflow, not in the template.
+</Note>
+
+## 2. Check which provider sends the email
+
+Not every provider reports the same events:
+
+| Provider | Available statistics |
+| --- | --- |
+| Chateea's email | Opens, clicks, delivered, bounces, and unsubscribes |
+| External sending provider connected by API | Opens, clicks, delivered, bounces, and unsubscribes, if the CNAME and webhooks are set up correctly |
+| SMTP provider | Opens and clicks only. Delivered and bounces can't be retrieved |
+
+<Tip>
+  For complete and reliable statistics, send with Chateea's email. See [What is Chateea email?](/en/correo/que-es-el-correo-de-chateea).
+</Tip>
+
+If your account used an SMTP provider before and the workflow keeps statistics from that period, they may not display correctly. Duplicate the workflow and keep sending from the copy so the new statistics are recorded properly.
+
+## 3. If you use an external sending provider
+
+### Reconnect the API key
+
+In **Settings → Email services**, remove your provider's integration and connect it again with your API key. This recreates the connection and the webhooks. See [Connect an external sending provider with an API key](/en/correo/conectar-proveedor-de-envio-externo-con-clave-api).
+
+### Check the CNAME record
+
+The tracking CNAME is what makes it possible to record opens, clicks, and unsubscribes. The check is the same as when links won't open: see [Links in my emails won't open](/en/correo/enlaces-del-correo-no-abren).
+
+### Check the webhooks
+
+1. In your provider's panel, open **Sending → Webhooks**.
+2. Select the domain or subdomain your Chateea account uses.
+3. Confirm there's a webhook set up for **each event type** (delivered, opened, click, bounce, unsubscribe, complaint, etc.).
+4. If any is missing, add it with **Add Webhook**. If you don't know which URL to use, reconnect the API key or email Chateea support at **soporte@mail.chateea.com**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why don't I see delivered or bounces with my SMTP provider?">
+    The SMTP connection only lets you record opens and clicks. Delivery and bounce events require access to the provider's data at the time of sending, which is only available with Chateea's email or with a provider connected by API.
+  </Accordion>
+  <Accordion title="If I switch from SMTP to another provider, will past statistics be filled in?">
+    No. Emails already sent through SMTP don't gain delivery data later. Only new sends will have complete statistics.
+  </Accordion>
+  <Accordion title="What happens if only one webhook is missing?">
+    Only that event's data will be missing (for example, bounces). The other events are still recorded as usual.
+  </Accordion>
+  <Accordion title="How do I know if my CNAME is set up correctly?">
+    Look up the name `email.` followed by your sending domain in the MXToolbox CNAME tool. If it doesn't resolve, opens, clicks, and unsubscribes won't be recorded.
+  </Accordion>
+  <Accordion title="Do I need to set up webhooks with Chateea's email?">
+    No. Chateea's email records all statistics without you having to manage webhooks. You only need your sending domain to be verified.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Deliverability statistics" icon="chart-line" href="/en/correo/estadisticas-de-entregabilidad-de-correo">
+    Which metrics to check and how to read them.
+  </Card>
+  <Card title="Bot detection in opens and clicks" icon="robot" href="/en/correo/deteccion-de-bots-en-aperturas-y-clics">
+    Why some opens and clicks aren't counted.
+  </Card>
+</CardGroup>

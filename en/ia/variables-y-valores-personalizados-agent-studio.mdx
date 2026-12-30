@@ -1,0 +1,114 @@
+---
+title: "Variables and custom values in Agent Studio"
+description: "Use data from your account, contacts, forms and the current date in your AI agents."
+icon: "code"
+---
+
+Variables and custom values let your Agent Studio agents use real data automatically. Instead of typing your business phone or the customer’s name by hand in every node, you insert a placeholder that’s replaced with the right data when the agent runs.
+
+## What a variable is
+
+A variable is a placeholder between double curly braces, such as `{{contact.first_name}}`. For example, if you write `Hi {{contact.first_name}}` and the contact’s name is Juan, the agent will send “Hi Juan”.
+
+You can use variables in any Agent Studio text field: AI agent node prompts, text generation nodes, tool inputs, messages and condition fields. Click the arrow on the field to open the variable picker, or type `{{` by hand.
+
+## What it’s for
+
+- **Build once and reuse:** the same agent works with each contact’s data with no changes.
+- **No manual updates:** if you change your phone or address, it updates everywhere you use it.
+- **Automatic personalization:** names and CRM data appear in conversations on their own.
+- **Current date and time:** the agent knows what day and time it is.
+- **Safe execution:** if a variable has no value, it stays blank and the agent keeps working.
+
+## Variable categories
+
+| Category | What it contains | Example |
+| --- | --- | --- |
+| **Account** | Your business data in your account settings: name, phone, address, website, logo URL. | `{{account.name}}`, `{{account.primary_phone}}` |
+| **Custom values** | Key and value pairs you define in **Settings → Custom values**. | `{{custom_values.support_email}}` |
+| **Right now** | Current date and time: full date, time, day of the week, month or year, based on your account’s time zone. | `{{right_now.date}}` |
+| **Form data** | Each field of the form that triggered the agent. | `{{form.service_type}}` |
+| **Contact** | Standard and custom fields from the contact record in the CRM. | `{{contact.first_name}}`, `{{contact.email}}` |
+
+### Custom values
+
+You create them once and use them wherever you like. For example, with the key `support_email` and the value `soporte@tunegocio.com`, you can write in the agent: “If you need help, write to `{{custom_values.support_email}}`”. If you change the email later, it updates everywhere.
+
+In addition, workflows that use the **AI Agent** action can update custom values during execution with the **Update custom value** tool.
+
+### Form data
+
+<Note>
+Form variables only have a value when the agent starts with the **Form submitted** trigger.
+</Note>
+
+### Contact
+
+If the contact record changes, the next time the agent runs it will use the updated data.
+
+## Contact variables or runtime variables
+
+- **Contact variables** read data already saved in the CRM. Use them if the information exists before the conversation starts.
+- **Runtime variables** (runtime) hold temporary data collected during the current conversation. Use them if the data is obtained in the moment, for example with a capture node.
+
+Some nodes, such as API calls, generate runtime variables with their response. You can reuse them in later steps by choosing them in the variable picker.
+
+## How to use variables in your agent
+
+<Steps>
+  <Step title="Create your custom values">
+    Go to **Settings → Custom values**, click **Add custom value**, enter the name and value and click **Create**.
+  </Step>
+  <Step title="Open the agent">
+    Go to **AI → Agent Studio** and open the agent you want to personalize.
+  </Step>
+  <Step title="Insert the variable">
+    Click a prompt or message field, open the picker with the arrow (or type `{{`), choose the category (Account, Custom values, Right now, Form data or Contact) and click the variable.
+  </Step>
+  <Step title="Save and test">
+    Click **Save** and then **Test**. Run a sample conversation and confirm that the variables show the right data. If any come out blank, check that the data exists in the CRM or in your account settings.
+  </Step>
+  <Step title="Publish">
+    When everything works, promote the agent to production.
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What happens if I delete a custom value the agent uses?">
+    The variable returns an empty value. It doesn’t cause an error.
+  </Accordion>
+  <Accordion title="What happens if a variable has no value?">
+    It stays blank and the agent keeps working as usual.
+  </Accordion>
+  <Accordion title="Can I use opportunity or task fields?">
+    For now the available sources are Account, Custom values, Right now, Form data and Contact.
+  </Accordion>
+  <Accordion title="Do date and time variables respect my time zone?">
+    Yes. They use the time zone set in your account.
+  </Accordion>
+  <Accordion title="Can I use form variables in any agent?">
+    They only have a value when the agent starts with the **Form submitted** trigger.
+  </Accordion>
+  <Accordion title="Do capital letters matter in variable names?">
+    Yes. Use exactly the keys that appear in the variable picker.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Triggers for flow agents" icon="bolt" href="/en/ia/disparadores-agentes-de-flujo">
+    Start your agent with forms, tags or chats.
+  </Card>
+  <Card title="Router node" icon="route" href="/en/ia/nodo-enrutador-agent-studio">
+    Use variables to decide the next step.
+  </Card>
+  <Card title="Flow agents in Agent Studio" icon="diagram-project" href="/en/ia/agentes-de-flujo-agent-studio">
+    Get to know the builder and its nodes.
+  </Card>
+  <Card title="Test and debug agents" icon="bug" href="/en/ia/probar-y-depurar-agentes-agent-studio">
+    Check that your variables resolve correctly.
+  </Card>
+</CardGroup>

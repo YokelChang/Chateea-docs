@@ -1,0 +1,233 @@
+---
+title: "VoIP (SIP) desk phones"
+description: "Connect a physical SIP phone to Chateea, assign it to a user, test it, and fix registration, audio, or one-way calling problems."
+icon: "headset"
+---
+
+If your team prefers to work with a physical desk phone, you can connect a SIP-compatible VoIP phone to Chateea. Your users make and receive calls from a familiar handset, and all activity is logged in the Chateea phone system and on each contact record.
+
+For it to work well, entering the SIP credentials on the phone isn't enough: the device must register, the assigned user must have the desk phone enabled to receive calls, and the network must let SIP and audio traffic through. This guide covers the whole process, from setup to troubleshooting.
+
+<Tip>
+  Does only one call direction work? Go straight to the **Troubleshooting when only one direction works** section below.
+</Tip>
+
+## What you can do with a desk phone
+
+- **Make and take calls on a physical handset** through the Chateea phone system.
+- **Keep everything connected to the CRM:** calls are saved in the contact history and your reports.
+- **Route by user:** each phone is assigned to a user, and you decide whether it receives direct, **Ring All**, or IVR calls.
+- **Dial by extension** to another configured desk phone.
+- **Transfer calls** (blind transfer) to a teammate's extension.
+- **Test before using:** the test calls section checks outbound dialing and inbound ringing.
+
+Call recording and transcription keep working if you have them turned on. Transcription requires recording and is a separate paid service.
+
+## Who can set it up
+
+Only **administrators** of your account can create and manage desk phones, because credentials and routing are changed. Other users have read-only access and will see a notice to ask an administrator for help.
+
+## Technical requirements
+
+### Network and protocol
+
+| Requirement | Detail |
+| --- | --- |
+| SIP transport | UDP, TCP, or TLS. |
+| SIP signaling | Allows outbound on ports **5060 and 5061**. |
+| Audio (RTP) | Allows UDP from **10000 to 20000**. |
+| SIP ALG | Turn it off on the router or firewall if it interferes with registration, audio, answering, or inbound calls. |
+| Power | Network connection with PoE or the phone's power adapter. |
+
+<Warning>
+  Ports 5060 and 5061 are **outbound**. Don't open SIP ports to the internet or create inbound port forwarding rules just because a call fails. First check registration, routing in Chateea, Keep Alive, SIP ALG, and device settings.
+</Warning>
+
+### How to choose the phone
+
+- It should support standard **open SIP**.
+- With **PoE** if your office uses it.
+- With at least **two programmable line keys** if your team uses them.
+- Avoid carrier-locked devices or ones with proprietary provisioning that prevent setting up the SIP account manually.
+
+Some frequently used models are **Yealink T54W / T58W**, **Poly VVX 450**, **Grandstream GXP 2170**, **Snom D785**, and **Cisco 7841**. It's not a closed list: most phones with standard SIP registration work. If you're reusing a phone, factory reset it before setting it up.
+
+### Data the phone asks for
+
+Each manufacturer names the fields its own way, but they all need this data generated in Chateea:
+
+| Field on the phone | What to enter |
+| --- | --- |
+| Registrar, SIP Server, Server, or Proxy | The **SIP domain** (SIP Endpoint) created in Chateea. |
+| User, Extension, or User ID | The exact SIP user or extension. It's case-sensitive. |
+| Password | The SIP user's password. Save it: Chateea can't show it afterward. |
+| Transport | UDP, TCP, or TLS, depending on what your network allows. |
+| Keep Alive | If the phone has it, turn it on with the **Options** type. |
+
+## Set up a desk phone
+
+<Steps>
+  <Step title="Open SIP phone settings">
+    Go to **Settings → Phone System → Advanced Settings**, select **VoIP (SIP) Desk Phone**, and click **Get Started**.
+  </Step>
+  <Step title="Set up the SIP domain">
+    In **Setup SIP**, review the suggested domain and choose your business prefix before saving.
+
+    <Warning>
+      The SIP domain can only be set **once**. Check it carefully before saving.
+    </Warning>
+  </Step>
+  <Step title="Create the SIP user">
+    Set the extension or username and a strong password:
+
+    - Use numeric extensions of **3 to 5 digits**.
+    - Don't start with **0**, **1**, or **9**.
+    - A good trick is to use the last digits of the user's direct number.
+
+    Keep the password somewhere safe. If you lose it, you'll have to reset it.
+  </Step>
+  <Step title="Assign the phone to a user">
+    With **Assign to user**, link the SIP device to the team member who will use it. Each phone needs its own user: two phones can't point to the same user.
+  </Step>
+  <Step title="Turn on inbound calls for the user">
+    Go to **Settings → My Staff**, edit the user, and open **Call & Voicemail Settings**:
+
+    - Under **Forward calls to**, turn on **Desk phone (SIP)** so direct calls ring it.
+    - Under **Default channel for Ring All**, choose **Desk phone (SIP)** if they receive shared calls.
+    - Under **Default channel for IVR**, choose **Desk phone (SIP)** if calls routed by IVR reach them.
+  </Step>
+  <Step title="Set up the physical phone">
+    In the phone's SIP account menu, enter the SIP domain, user or extension, and password. Save and check that the phone shows the account as **Registered** or an equivalent indicator.
+  </Step>
+  <Step title="Make the test calls">
+    Go to **VoIP (SIP) Desk Phone → Test Calls** and choose the SIP user:
+
+    - **Outbound test:** dial the displayed test number from the physical phone. If all goes well, you'll hear a confirmation message.
+    - **Inbound test:** use **Test Ring** and confirm the phone rings.
+  </Step>
+</Steps>
+
+## Manage devices
+
+### Reset a SIP user's password
+
+Go to **Settings → Phone System → Advanced Settings → VoIP (SIP) Desk Phone → Manage Devices** and click the SIP user's **pencil**. Enter the new password, save, and **also update the password on the physical phone**. If you don't, the phone will stop registering.
+
+### Delete a device
+
+In **Manage Devices**, click the **trash can** next to the SIP user. Its credentials are deleted instantly and the phone will no longer be able to register with them.
+
+## Internal calls and transfers
+
+### Dial by extension
+
+To call another configured desk phone, dial its extension. If your teammate's extension is **201**, dial **201**. You don't need an external number, but both phones must be set up and registered. This feature is only available between desk phones.
+
+### Blind transfer
+
+During a call, including ones arriving through IVR:
+
+1. Press the phone's transfer function.
+2. Dial your teammate's extension.
+3. Complete the transfer from the phone.
+
+<Note>
+  Only **blind transfers** are supported from the desk phone. Assisted transfers (warm transfer) are available from the web dialer.
+</Note>
+
+## Troubleshooting when only one direction works
+
+### I receive calls but can't make them
+
+1. **Confirm the phone is registered.** If it isn't, check domain, user, and password before anything else.
+2. **Verify the exact data:** the SIP domain as the server, and the user and password created in Chateea.
+3. **Check outbound on ports 5060 and 5061.**
+4. **Check the audio range UDP 10000 to 20000.** If the call connects but there's no audio or it's only heard one way, the problem is usually here or in SIP ALG.
+5. **Turn off SIP ALG** if it's altering SIP traffic.
+6. **Run the outbound test** in **Test Calls**.
+7. **If you see 401 or 403 errors,** the user or password doesn't match. Enter them again.
+8. **If the test still fails,** gather the data in the list below and email support.
+
+### I can make calls but my phone doesn't ring
+
+1. **Run the ring test** in **Test Calls**.
+2. **If it doesn't ring,** confirm the phone is still registered and the data is correct.
+3. **Check the assigned user** in **Setup SIP** or **Manage Devices**.
+4. **Check the user's call settings** in **Settings → My Staff → Edit user → Call & Voicemail Settings**: **Desk phone (SIP)** must be on under **Forward calls to**.
+5. **Check the Ring All and IVR channels** if the call arrives through those routes.
+6. **Check the routing of the called number:** the user must be part of the call flow, and no other route (such as an IVR or Voice AI) should answer the call first.
+7. **Turn on Keep Alive** with the **Options** type. On many phones it's under **Account → Advanced**, though it depends on the manufacturer.
+8. **Turn off SIP ALG** if the problem continues.
+9. **Repeat the ring test and a real call.** If the test rings but real calls don't, the problem is in the number routing in Chateea, not the phone.
+
+### What to send support
+
+If it still fails after these checks, email Chateea support at **soporte@mail.chateea.com** with:
+
+- SIP domain and user or extension (**never send the password**).
+- Assigned Chateea user.
+- Phone brand, model, and firmware version.
+- Registration status shown on the phone.
+- Result of the outbound test and ring test.
+- Date, time, and time zone of a failed call.
+- Calling number and Chateea number called.
+- Error code shown.
+- Screenshots of the routing settings.
+- Whether SIP ALG is on or off on your network.
+
+## Quick symptom table
+
+| Symptom | What to check |
+| --- | --- |
+| **401 / 403 Unauthorized** | Exact user and password (capitalization, spaces when copying and pasting). |
+| **Phone won't register** | SIP domain, credentials, transport, outbound on 5060 and 5061, SIP ALG. |
+| **Receives but can't call** | Outbound test, ports 5060 and 5061, credentials, transport, SIP ALG. |
+| **Calls but doesn't ring** | Ring test, assigned user, desk phone channel, Keep Alive on Options, SIP ALG. |
+| **No audio or one-way audio** | UDP 10000 to 20000 open and SIP ALG off. |
+| **Rings but can't be answered** | NAT, SIP ALG, and allowed RTP traffic. |
+| **Test rings but real calls don't** | Number routing, assigned users, IVR or Voice AI, Ring All. |
+| **SIP domain can't be saved** | The name is already in use. Accept the suggestion or choose another available one. |
+| **Stopped registering after changing the password** | Update the new password on the physical phone. |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Which phones are compatible?">
+    Most phones with standard open SIP registration. Some examples are Yealink T54W/T58W, Poly VVX 450, Grandstream GXP 2170, Snom D785, and Cisco 7841.
+  </Accordion>
+  <Accordion title="Can I connect my PBX by SIP trunk?">
+    No. The feature creates individual SIP extensions and doesn't offer SIP trunks to connect an existing PBX, such as Asterisk.
+  </Accordion>
+  <Accordion title="Can I have several SIP domains?">
+    Not for now. Each account uses a single SIP domain, which is set once.
+  </Accordion>
+  <Accordion title="Can two phones use the same user?">
+    No. Create a separate user in Chateea for each desk phone.
+  </Accordion>
+  <Accordion title="Are calls recorded and transcribed?">
+    It depends on your voice settings. Transcription needs recording and is a paid service. Check your country's recording consent requirements before turning it on.
+  </Accordion>
+  <Accordion title="Does using a desk phone cost extra?">
+    Calls are charged at the usual voice rates, the same as from the web dialer or the app. Transfers from the desk phone, recording, its storage, and transcription may carry additional charges. Usage is deducted from your wallet, and current rates are in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios).
+  </Accordion>
+  <Accordion title="Does the phone's voicemail button open the Chateea voicemail?">
+    No. The phone's own voicemail is separate. Chateea voice messages are checked in **Conversations** and in call reports.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Assign numbers to users" icon="user-tag" href="/en/telefonia/asignar-numeros-a-usuarios">
+    Give each person on your team their own number.
+  </Card>
+  <Card title="Fix poor call quality" icon="signal" href="/en/telefonia/solucionar-mala-calidad-de-llamadas">
+    What to check if audio cuts out or sounds bad.
+  </Card>
+  <Card title="Ring calls to multiple users" icon="users" href="/en/telefonia/sonar-llamadas-en-varios-usuarios">
+    Set up Ring All for your team.
+  </Card>
+  <Card title="The Chateea phone dialer" icon="phone" href="/en/telefonia/marcador-telefonico">
+    Everything about the Chateea phone dialer.
+  </Card>
+</CardGroup>

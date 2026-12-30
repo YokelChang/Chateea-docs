@@ -1,0 +1,87 @@
+---
+title: "Python and PHP SDKs for the Chateea API"
+description: "Official libraries that handle OAuth, tokens and webhooks so you can integrate faster with the Chateea public API v2."
+icon: "code"
+---
+
+If you're going to build an integration with the Chateea API in Python or PHP, you can use the official SDKs instead of hand-coding the OAuth flow and token refresh. The SDKs cover the entire public API v2, manage tokens automatically and offer typed methods for each endpoint, so you can focus on your integration's features instead of authentication.
+
+<Note>
+  This guide is technical and meant for developers. To get the exact package names, the SDK documentation, sample projects and the Chateea API base URL, write to Chateea support at **soporte@mail.chateea.com**.
+</Note>
+
+## What the SDKs solve for you
+
+- **OAuth 2.0 in one line:** they exchange, store and refresh tokens for you.
+- **Flexible token storage:** adapters for memory, MongoDB, Redis, MySQL and others.
+- **Webhook helpers:** they validate signatures and process install and uninstall events (`INSTALL` and `UNINSTALL`) automatically.
+- **Typed methods** for each public endpoint, with less boilerplate and fewer runtime errors.
+- **Always up to date:** they're regenerated with each API version, so your client stays current without manual changes.
+
+## OAuth 2.0 flows they cover
+
+The SDKs' token engine handles all the usual installation paths:
+
+- Account installations from the **Connect** button in the App Marketplace.
+- Silent daily refresh before the token expires.
+- Orderly token cleanup when the app is uninstalled.
+
+## Where to store tokens
+
+The SDKs use swappable storage adapters, so you store tokens wherever you already store your data:
+
+| Environment | Recommended option |
+| --- | --- |
+| Local development | In-memory cache |
+| Production | MongoDB, Redis, MySQL or PostgreSQL |
+| Special cases | Your own class that implements the storage interface |
+
+<Tip>
+  Never store tokens in source code or repository files. Use a secrets manager or a protected database.
+</Tip>
+
+## SDK updates
+
+Both SDKs are generated automatically from the OpenAPI specification every time new endpoints or fields are published. To update, just run `composer update` in PHP or `pip install --upgrade` in Python.
+
+Releases follow semantic versioning: breaking changes bump the major version, so you can pin a version and update when you're ready.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I have to refresh tokens manually?">
+    No. Once session storage is set up, the SDK refreshes tokens in the background before they expire.
+  </Accordion>
+  <Accordion title="Can I store tokens in MySQL instead of MongoDB?">
+    Yes. Extend the base storage class with your own logic to create, read and update tokens.
+  </Accordion>
+  <Accordion title="Do they work with private integration tokens?">
+    Yes. If you don't need the OAuth flow, pass your private integration token with the `privateIntegrationToken` parameter.
+  </Accordion>
+  <Accordion title="How do I validate webhook signatures?">
+    In Python use `client.webhooks.subscribe()` and in PHP use `getWebhookManager()->verifySignature()`.
+  </Accordion>
+  <Accordion title="Are they compatible with API v1?">
+    No. The SDKs work only with the public API v2.
+  </Accordion>
+  <Accordion title="Can updates break my code?">
+    Incompatible changes only arrive in major versions. Pin the version in your project and update deliberately.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Private integrations" icon="key" href="/en/integraciones/integraciones-privadas">
+    Create tokens with controlled permissions for your systems.
+  </Card>
+  <Card title="Automatic webhook retries" icon="rotate" href="/en/integraciones/reintentos-automaticos-de-webhooks-del-marketplace">
+    How Chateea retries event delivery to your server.
+  </Card>
+  <Card title="Permissions when installing Marketplace apps" icon="shield-check" href="/en/integraciones/permisos-al-instalar-apps-del-marketplace">
+    What the user sees on the OAuth consent screen.
+  </Card>
+  <Card title="Create a custom payment integration" icon="credit-card" href="/pagos/integracion-de-pagos-personalizada">
+    Connect your own gateway as a Marketplace app.
+  </Card>
+</CardGroup>

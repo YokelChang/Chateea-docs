@@ -1,0 +1,193 @@
+---
+title: "DMARC: o que é e como configurar"
+description: "Entenda o registro DMARC, suas tags e políticas, e resolva o erro de DMARC ao enviar pelo domínio compartilhado."
+icon: "shield-check"
+---
+
+O DMARC é o registro DNS que diz ao Gmail, ao Outlook, ao Yahoo e a outros provedores o que fazer com os e-mails que dizem vir do seu domínio mas não passam na autenticação. Configurá-lo corretamente protege sua marca contra falsificação (spoofing) e melhora a chegada dos seus e-mails à caixa de entrada.
+
+Neste guia você vê o que é DMARC, como ler e escrever um registro, como funciona a validação e como resolver o erro de DMARC que aparece quando você envia pelo domínio compartilhado do e-mail da Chateea.
+
+<Warning>
+Desde fevereiro de 2024, o [Gmail](https://blog.google/products/gmail/gmail-security-authentication-spam-protection/) e o [Yahoo](https://blog.postmaster.yahooinc.com/post/730172167494483968/more-secure-less-spam) exigem DKIM e DMARC dos remetentes, e eles são obrigatórios para quem envia mais de 5.000 e-mails por dia. Configure os dois mesmo que envie menos: sua entregabilidade agradece.
+</Warning>
+
+## O que é DMARC
+
+DMARC (Domain-based Message Authentication, Reporting and Conformance) é um padrão gratuito que combina os resultados de **SPF** e **DKIM** para verificar que um e-mail realmente sai de quem diz enviá-lo. Com a tag de política `p=`, você decide o que acontece com os e-mails que não passam na verificação:
+
+| Política | O que faz | Quando usar |
+| --- | --- | --- |
+| `p=none` | Apenas monitora. Nenhuma ação é tomada sobre os e-mails que falham. | No começo, para conhecer seu tráfego sem afetar entregas. |
+| `p=quarantine` | Envia os e-mails que falham para a pasta de spam ou lixo eletrônico. | Fase intermediária, depois de validar suas fontes legítimas. |
+| `p=reject` | Bloqueia totalmente os e-mails que falham. Nunca chegam ao destinatário. | Objetivo final: proteção máxima do seu domínio. |
+
+## Como é um registro DMARC
+
+O registro DMARC é uma entrada DNS do tipo **TXT** com o nome `_dmarc`. É formado por tags com valores, separadas por ponto e vírgula. O registro mínimo válido é:
+
+```text
+v=DMARC1; p=none;
+```
+
+Estas são todas as tags disponíveis e seus valores padrão:
+
+| Tag | Nome | Valor padrão | Descrição |
+| --- | --- | --- | --- |
+| `v` | Versão | DMARC1 | Deve ser sempre `DMARC1`. Se faltar ou estiver errada, o registro inteiro é ignorado. |
+| `p` | Política | none | Ação para os e-mails que falham: `none` (monitorar), `quarantine` (spam) ou `reject` (bloquear). |
+| `adkim` | Alinhamento DKIM | r | `r` (relaxado): passam os domínios DKIM que compartilham o mesmo domínio organizacional. `s` (estrito): exige correspondência exata. |
+| `aspf` | Alinhamento SPF | r | Igual a `adkim`, mas para SPF: compara o domínio SPF com o domínio do remetente (From). |
+| `sp` | Política de subdomínios | valor de `p` | Política específica para os subdomínios. Se não for definida, herdam a de `p`. |
+| `fo` | Opções de relatórios forenses | 0 | `0`: informa se todos os mecanismos falharem. `1`: se algum falhar. `d`: se o DKIM falhar. `s`: se o SPF falhar. |
+| `ruf` | Destino dos relatórios forenses | nenhum | Endereço que recebe os relatórios de falhas individuais. Formato: `mailto:direccion@tudominio.com` |
+| `rua` | Destino dos relatórios agregados | nenhum | Endereço que recebe os relatórios XML periódicos. Formato: `mailto:direccion@tudominio.com` |
+| `rf` | Formato dos relatórios | afrf | Formato dos relatórios forenses individuais. |
+| `pct` | Porcentagem | 100 | Porcentagem de e-mails com falha aos quais a política é aplicada. Válido só com `quarantine` ou `reject`. |
+| `ri` | Intervalo dos relatórios | 86400 | De quantos em quantos segundos você recebe relatórios agregados. 86400 equivale a 24 horas. |
+
+<Tip>
+Se você não sabe como montar seu registro, use um gerador gratuito como o [assistente de registros DMARC da dmarcian](https://dmarcian.com/dmarc-record-wizard/).
+</Tip>
+
+## Como funciona o DMARC
+
+### 1. Autenticação
+
+O servidor que recebe seu e-mail faz três verificações:
+
+- **SPF ou DKIM:** verifica que pelo menos um dos dois métodos de autenticação passe.
+- **Alinhamento de domínio:** confere se o domínio do SPF (Return-Path) ou o do DKIM (`d=`) corresponde ao domínio do remetente que o destinatário vê (From).
+- **Política DMARC:** lê o registro DMARC do domínio do remetente e aplica a política definida.
+
+Exemplos:
+
+```text
+v=DMARC1; p=none; aspf=r;
+```
+O SPF passa e está alinhado com o domínio do remetente: o DMARC passa.
+
+```text
+v=DMARC1; p=none; adkim=s;
+```
+O DKIM passa e corresponde exatamente ao domínio do remetente: o DMARC passa.
+
+```text
+v=DMARC1; p=reject;
+```
+Se SPF e DKIM falharem, o DMARC falha e o e-mail é bloqueado.
+
+### 2. Modos de alinhamento
+
+- **Relaxado (`r`):** aceita subdomínios. Por exemplo, um DKIM assinado por `mail.tudominio.com` se alinha com um remetente `hola@tudominio.com`.
+- **Estrito (`s`):** exige que o domínio do SPF ou do DKIM seja exatamente igual ao do remetente, sem exceções para subdomínios.
+
+### 3. Relatórios
+
+- **Relatórios agregados (`rua`):** resumos XML periódicos com os resultados de aprovação e falha.
+- **Relatórios forenses (`ruf`):** detalhe de cada falha. Muitos provedores os limitam por privacidade.
+- **Intervalo (`ri`):** frequência dos relatórios agregados.
+
+```text
+v=DMARC1; p=none; rua=mailto:postmaster@tudominio.com; ri=86400;
+```
+Relatórios agregados a cada 24 horas.
+
+```text
+v=DMARC1; p=none; ruf=mailto:postmaster@tudominio.com; ri=604800;
+```
+Relatórios forenses a cada 7 dias.
+
+### 4. Aplicação da política
+
+- **Política (`p`):** define o que o servidor receptor faz com os e-mails que falham.
+- **Porcentagem (`pct`):** aplica a política só a parte dos e-mails com falha, ideal para uma implantação gradual.
+
+```text
+v=DMARC1; p=quarantine; pct=50;
+```
+Teste: envia para o spam apenas metade dos e-mails que falham.
+
+```text
+v=DMARC1; p=reject;
+```
+Aplicação total.
+
+## Como chegar a p=reject passo a passo
+
+<Steps>
+<Step title="Comece no modo de monitoramento">
+Publique `v=DMARC1; p=none; rua=mailto:tu-direccion@tudominio.com;` e revise os relatórios agregados por algumas semanas para identificar todas as fontes legítimas que enviam com seu domínio (Chateea, seu e-mail corporativo, seu sistema de faturamento etc.).
+</Step>
+<Step title="Passe para a quarentena aos poucos">
+Quando todas as suas fontes legítimas passarem em SPF ou DKIM alinhado, mude para `p=quarantine; pct=25` e vá aumentando a porcentagem.
+</Step>
+<Step title="Ative a rejeição">
+Quando tiver certeza de que todo o seu e-mail legítimo passa, mude para `p=reject` para ter proteção máxima.
+</Step>
+</Steps>
+
+## Erro de DMARC ao enviar pelo domínio compartilhado
+
+Se você ainda não configurou um domínio de envio dedicado (nem seu próprio SMTP), seus e-mails saem por um **domínio compartilhado** do e-mail da Chateea. Para enviar pelo domínio compartilhado você não precisa de DMARC. Mas se o domínio do seu endereço de remetente tem uma política estrita (`p=reject` ou `p=quarantine`), você verá um aviso como este:
+
+```text
+O domínio do seu endereço de remetente tem uma política DMARC p=reject. Sem um domínio de envio dedicado, a maioria dos provedores vai rejeitar suas mensagens e aumentar os bounces.
+```
+
+Isso acontece porque o e-mail sai de um domínio diferente do domínio do remetente, então não consegue se alinhar à sua política DMARC.
+
+### Como resolver
+
+<Steps>
+<Step title="Configure um domínio de envio dedicado (solução recomendada)">
+Adicione e verifique seu próprio domínio ou subdomínio de envio. Assim seus e-mails ficam alinhados com seu DMARC e você pode manter uma política estrita. Siga o guia [Adicionar e verificar seu domínio de envio](/pt/correo/agregar-y-verificar-dominio-de-envio).
+</Step>
+<Step title="Enquanto isso, flexibilize temporariamente a política">
+Entre no painel do seu provedor de DNS e altere o registro TXT `_dmarc` para que a política seja `p=none`. Assim suas mensagens são entregues mesmo que o DMARC falhe enquanto você termina de configurar o domínio dedicado.
+</Step>
+</Steps>
+
+<Warning>
+Mudar para `p=none` reduz a proteção do seu domínio contra falsificação. Use apenas como medida temporária e volte a uma política estrita assim que seu domínio dedicado estiver funcionando.
+</Warning>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Preciso de DMARC para poder enviar e-mails?">
+Não é estritamente obrigatório para enviar, mas o Gmail e o Yahoo o exigem de quem envia mais de 5.000 e-mails por dia. Mesmo que você envie menos, configurá-lo melhora sua entregabilidade e protege seu domínio.
+</Accordion>
+<Accordion title="Qual a diferença entre p=quarantine e p=reject?">
+Com `p=quarantine`, os e-mails que falham vão para a pasta de spam: o destinatário ainda pode encontrá-los. Com `p=reject`, o servidor receptor os bloqueia e eles nunca chegam.
+</Accordion>
+<Accordion title="Onde adiciono meu registro DMARC?">
+Nas configurações de DNS do seu domínio, como um registro **TXT**. No campo de nome ou host, escreva `_dmarc` e, no valor, sua política, por exemplo `v=DMARC1; p=none;`.
+</Accordion>
+<Accordion title="Por que o DMARC falha se já tenho SPF e DKIM?">
+O DMARC exige autenticação e também alinhamento. SPF ou DKIM podem passar tecnicamente, mas se o domínio autenticado não coincidir com o do remetente, o DMARC falha. Verifique se o domínio do Return-Path ou o `d=` do DKIM coincide com seu domínio de envio.
+</Accordion>
+<Accordion title="Posso usar um endereço do Gmail ou Yahoo como remetente?">
+Não é recomendável. Gmail e Yahoo aplicam `p=reject` aos próprios domínios, então e-mails enviados de plataformas externas com um endereço `@gmail.com` ou `@yahoo.com` podem ser rejeitados. Use sempre um domínio próprio.
+</Accordion>
+<Accordion title="Quanto tempo leva para uma mudança no DMARC valer?">
+Normalmente entre 15 minutos e 1 hora, mas a propagação completa pode levar até 48 horas, dependendo do seu provedor de DNS e do TTL do registro.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Adicionar e verificar seu domínio de envio" icon="globe" href="/pt/correo/agregar-y-verificar-dominio-de-envio">
+Configure SPF, DKIM e DMARC no seu domínio dedicado.
+</Card>
+<Card title="Boas práticas e aquecimento de e-mail" icon="envelope" href="/pt/correo/buenas-practicas-y-calentamiento-de-correo">
+Tudo o que você precisa para chegar à caixa de entrada.
+</Card>
+<Card title="Por que meus e-mails caem no spam?" icon="circle-question" href="/pt/correo/por-que-mis-correos-llegan-a-spam">
+Guia de diagnóstico passo a passo.
+</Card>
+<Card title="Google Postmaster Tools" icon="chart-line" href="/pt/correo/google-postmaster-tools">
+Monitore sua reputação e autenticação no Gmail.
+</Card>
+</CardGroup>

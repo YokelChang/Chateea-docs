@@ -1,0 +1,172 @@
+---
+title: "Meta Conversion Leads with the Conversions API"
+description: "Send Meta how your leads progress through the pipeline so it optimizes your ads for lead quality."
+icon: "filter"
+---
+
+Meta Conversion Leads teach Meta which leads from your ads end up becoming customers. Chateea sends Meta how each lead progresses through your pipeline (for example, from “New” to “Appointment booked” or “Sale closed”), and Meta uses that information to optimize your instant form ads for lead **quality** instead of quantity.
+
+It's the way to stop paying for leads that never answer and start attracting more people like the ones who actually buy from you.
+
+## Funnel events and lead events
+
+Chateea sends two types of events to the Meta Conversions API:
+
+| Type | What it sends | Data source |
+| --- | --- | --- |
+| **Funnel event** | What happens on your site: visits, forms, bookings, purchases, subscriptions. | Your funnel or website. See [Funnel events with the Conversions API](/en/integraciones/eventos-de-embudo-api-de-conversiones-de-meta). |
+| **Lead event** | How the lead moves through your pipeline stages. | Your Chateea CRM. This is what Conversion Leads uses. |
+
+## Is your business a fit?
+
+Meta recommends this integration if you meet the following:
+
+- You use Facebook or Instagram lead ads (instant forms) with Facebook form mapping in Chateea.
+- The **Meta lead ID** (15 or 16 digits) is saved in your CRM.
+- You generate **at least 250 leads per month**.
+- You can send data **at least once a day**.
+- The stage you want to optimize for happens **within 28 days** after the lead is created.
+- That stage has a conversion rate **between 1% and 40%**.
+
+## Before you begin
+
+- Facebook is connected in **Settings → Integrations** with a user who is an admin of the page. See [Connect Facebook Lead Ads and multiple pages](/en/integraciones/facebook-lead-ads-y-varias-paginas).
+- Your ad's form is mapped and has active status in **Settings → Integrations → Facebook Form Fields Mapping**.
+- You have a pipeline with the stages your leads go through. See [Create a pipeline](/en/oportunidades/crear-un-pipeline).
+
+## Step 1: Connect your CRM in Events Manager
+
+<Steps>
+  <Step title="Open Events Manager">
+    In Meta Business Suite, open **Events Manager**. Confirm that you're in the correct ad account and have full access to the page.
+  </Step>
+  <Step title="Connect a data source">
+    Click **Connect data sources**, choose **CRM** and click **Next**. You'll see some best practices from Meta; click **Next** again.
+  </Step>
+  <Step title="Create or choose the pixel">
+    Create a new pixel or choose an existing one and click **Continue**.
+  </Step>
+  <Step title="Choose the CRM partner">
+    From the list, choose the CRM partner that Chateea works with and click **Next**. If Meta asks you to sign in on the partner's site, you can ignore it: you'll send the events from Chateea workflows. If you don't know which one to choose, write to Chateea support at **soporte@mail.chateea.com**.
+  </Step>
+  <Step title="Leave the tab open">
+    You'll see your CRM selected. Leave the **Events Manager → Data sources → Settings** tab open; you'll need it to copy the token and the pixel ID.
+  </Step>
+</Steps>
+
+## Step 2: Create two workflows
+
+You need two workflows:
+
+1. The first receives the lead, sends it to Meta and creates its opportunity in the right pipeline stage.
+2. The second notifies Meta every time that lead changes stage.
+
+### Data you'll need
+
+- **Access token**: in Events Manager, go to **Data sources → Settings**, scroll down and click **Generate access token**. Copy it.
+- **Pixel ID**: on the same screen, copy the **Dataset ID**. That's the pixel ID.
+
+You can save both as custom values to reuse them in several workflows.
+
+### Workflow 1: Create or update the opportunity
+
+<Steps>
+  <Step title="Create the workflow">
+    Go to **Automation → Workflows** and create a new workflow.
+  </Step>
+  <Step title="Add the trigger">
+    Use **Facebook Lead Form Submitted**. Add a filter so it only fires for your ad's form.
+  </Step>
+  <Step title="Add the Conversions API action">
+    Add the **Meta Conversions API** action, choose the **Lead event** type and fill in **Access Token**, **Pixel ID** and **Stage Name**.
+  </Step>
+  <Step title="Create the opportunity">
+    Add the **Create or update opportunity** action and choose the pipeline and initial stage. For the opportunity name you can use the lead's full name with the custom value picker.
+  </Step>
+  <Step title="Allow duplicate opportunities">
+    Turn on **Allow duplicate opportunities** in this action.
+  </Step>
+  <Step title="Save and publish">
+    Save and publish the workflow.
+  </Step>
+</Steps>
+
+### Workflow 2: Send stage changes to Meta
+
+<Steps>
+  <Step title="Create another workflow">
+    Add the **Pipeline Stage Change** trigger.
+  </Step>
+  <Step title="Add the Conversions API action">
+    Add the **Meta Conversions API** action, choose **Lead event** and fill in **Access Token** and **Pixel ID**.
+  </Step>
+  <Step title="Set the stage name">
+    In **Stage Name**, use the tag icon at the end of the field to insert the custom value for the opportunity's pipeline and stage. That way Meta receives the real name of each stage and your reports stay clear.
+  </Step>
+  <Step title="Save and publish">
+    Save the action, then save and publish the workflow.
+  </Step>
+</Steps>
+
+<Warning>
+In the settings of **both** workflows, turn on **Allow Multiple** so the same contact can go through the workflow more than once.
+</Warning>
+
+## Step 3: Test the integration
+
+<Steps>
+  <Step title="Create a test lead">
+    Open [Meta's lead ads testing tool](https://developers.facebook.com/tools/lead-ads-testing), choose your page and form, and click **Create lead**.
+  </Step>
+  <Step title="Move the lead to another stage">
+    In **Opportunities**, move the test opportunity to another of the stages you set up.
+  </Step>
+  <Step title="Check the results">
+    Confirm that the workflows show as executed and that the event reaches Events Manager. Meta can take up to a day to register the first event.
+  </Step>
+  <Step title="Track progress">
+    On the **Settings** tab in Events Manager you can see the progress of the Conversion Leads integration.
+  </Step>
+</Steps>
+
+### If Meta stays on “Waiting for seven days of CRM events”
+
+- Send data **every day**, consistently.
+- Make sure you reach **at least 50 events in 7 days**.
+- Test events **don't count** as real events.
+- At least **two stages** of your pipeline must have events sent to the pixel.
+
+## Use stage changes with funnel events
+
+Pipeline stage changes are usually used with lead events, but you can also send **funnel events** from a workflow with the **Pipeline Stage Change** trigger, as long as you have the necessary attribution data:
+
+1. Save the **FBCLID** (Facebook click identifier) when the lead enters your account, for example in a custom field.
+2. In the Conversions API action, turn on **custom mapping** and send that saved FBCLID.
+3. That way Meta can attribute the conversion even if the workflow is triggered by a stage change.
+
+Example: someone submits a form from your ad, their FBCLID is saved, the lead moves through the pipeline and, on reaching the chosen stage, the action sends a funnel event with that FBCLID.
+
+<Note>
+Without a valid FBCLID (or other equivalent attribution data), Meta may not match the conversion with the right ad.
+</Note>
+
+### Custom mapping
+
+Custom mapping is off by default. When you turn it on, you can provide the **FBCLID** for funnel events and the **Facebook lead ID** for lead events. If you fill in these fields, they take priority over the system values; if you leave them empty, Chateea uses its internal values.
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Meta Conversions API in workflows" icon="bolt" href="/en/integraciones/api-de-conversiones-de-meta-en-flujos">
+    Supported triggers, parameters and frequently asked questions.
+  </Card>
+  <Card title="Funnel events with the Conversions API" icon="chart-line" href="/en/integraciones/eventos-de-embudo-api-de-conversiones-de-meta">
+    Measure what happens in your funnels and sites.
+  </Card>
+  <Card title="Connect Facebook Lead Ads and multiple pages" icon="facebook" href="/en/integraciones/facebook-lead-ads-y-varias-paginas">
+    Connection and form mapping.
+  </Card>
+  <Card title="The Conversions API isn't working" icon="circle-question" href="/en/automatizaciones/conversion-api-de-facebook-no-funciona">
+    Common causes when events don't arrive.
+  </Card>
+</CardGroup>

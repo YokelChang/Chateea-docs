@@ -1,0 +1,202 @@
+---
+title: "Adicionar seu próprio serviço de e-mail SMTP"
+description: "Conecte Gmail, SendGrid, Amazon SES, Zoho ou outro SMTP à sua conta da Chateea e conheça os limites e as estatísticas."
+icon: "server"
+---
+
+Por padrão, seus e-mails saem pelo **e-mail da Chateea**, o serviço de envio integrado da plataforma. Se você já tem um provedor de e-mail com boa reputação, precisa de mais volume ou prefere gerenciar sua própria infraestrutura, pode conectar seu próprio serviço SMTP (Gmail, SendGrid, Amazon SES, Zoho, Postmark ou outro compatível) e enviar pela sua conta da Chateea por meio dele.
+
+<Warning>
+  **Antes de usar SMTP, veja se vale a pena.** Se você trabalha com Gmail, Google Workspace ou Outlook, o recomendado é a integração direta com sincronização bidirecional: veja [Conecte seu e-mail pessoal](/pt/primeros-pasos/conecta-tu-correo-personal). O SMTP é um caso de uso avançado, não a forma como a maioria dos negócios deveria enviar pela Chateea, e a ajuda para configurá-lo é dada na medida do possível.
+</Warning>
+
+## E-mail da Chateea ou SMTP próprio
+
+| | E-mail da Chateea (padrão) | SMTP próprio |
+| --- | --- | --- |
+| **Gestão** | Feita pela Chateea | Feita por você com seu provedor |
+| **Ferramentas de entregabilidade** | Todas disponíveis | Algumas não estão disponíveis |
+| **Configuração** | Nenhuma adicional | Você precisa das credenciais SMTP do seu provedor |
+| **Estatísticas** | Completas, incluindo a entrega | Parciais (veja abaixo) |
+| **Recomendado para** | A maioria dos negócios | Quem já tem infraestrutura de envio própria |
+
+## Provedores que você pode escolher
+
+Ao adicionar um serviço, o menu **Provedor SMTP** oferece:
+
+- **Gmail**: Google Workspace ou Gmail pessoal. Guia: [Usar Gmail ou Google Workspace como provedor SMTP](/pt/correo/gmail-google-workspace).
+- **Yahoo Mail**. O envio por SMTP do Yahoo pode estar temporariamente desativado.
+- **SendGrid**. Guia: [Usar o SendGrid como provedor SMTP](/pt/correo/usar-sendgrid-como-proveedor-smtp).
+- **Outro**: qualquer serviço compatível com SMTP, como Amazon SES, Postmark ou Zoho. Guia do Zoho: [Usar o Zoho Mail como provedor SMTP](/pt/correo/usar-zoho-mail-como-proveedor-smtp).
+
+<Tip>
+  Se você não sabe os dados de servidor do seu provedor, esta [lista de servidores SMTP e IMAP](https://www.arclab.com/en/kb/email/list-of-smtp-and-imap-servers-mailserver-list.html) serve como referência.
+</Tip>
+
+## Adicionar seu serviço SMTP
+
+<Steps>
+  <Step title="Abra os serviços de e-mail">
+    Vá em **Configurações → Serviços de e-mail** (Email Services) e entre na aba **Serviço SMTP** (SMTP Service). Dependendo da versão da interface, ela pode aparecer como **Configurações avançadas** (Advanced Settings); as duas levam ao mesmo lugar.
+  </Step>
+  <Step title="Clique em Adicionar serviço">
+    No canto superior direito, clique em **+ Adicionar serviço** (Add Service). Abre a janela **Adicione seu próprio serviço de e-mail**.
+  </Step>
+  <Step title="Escolha seu provedor">
+    No menu **Provedor SMTP**, selecione Gmail, Yahoo Mail, SendGrid ou **Outro**.
+  </Step>
+  <Step title="Preencha as credenciais">
+    Copie os dados do painel do seu provedor:
+
+    | Campo | O que colocar |
+    | --- | --- |
+    | **Servidor SMTP** | O endereço do servidor de saída, por exemplo `smtp.sendgrid.net` |
+    | **Porta** | Normalmente `587` (TLS) ou `465` (SSL) |
+    | **Usuário** | Seu usuário SMTP ou o identificador da sua chave de API |
+    | **Senha ou chave de API** | A senha SMTP ou a chave de API que o provedor forneceu |
+    | **Nome do remetente** | O nome que os destinatários vão ver |
+    | **E-mail do remetente** | O endereço de onde os e-mails serão enviados |
+  </Step>
+  <Step title="Salve e ative">
+    O serviço aparece na lista de provedores. Localize-o, clique em **Definir como ativo** (Set as active) e confirme.
+  </Step>
+</Steps>
+
+<Note>
+  Você pode salvar vários serviços SMTP e alternar entre eles quando quiser, mas só um pode ficar ativo por vez. Não é possível adicionar duas vezes as mesmas credenciais (o mesmo endereço em integrações diferentes) nem dois serviços do mesmo provedor, por exemplo dois do Gmail.
+</Note>
+
+## Dados SMTP dos provedores mais comuns
+
+Sempre confira os valores no painel do seu provedor antes de colá-los.
+
+| Provedor | Servidor SMTP | Porta | Observações |
+| --- | --- | --- | --- |
+| Gmail | `smtp.gmail.com` | 587 ou 465 | Exige senha de app se você usa a verificação em duas etapas |
+| SendGrid | `smtp.sendgrid.net` | 587 | O usuário é sempre `apikey` |
+| Amazon SES | `email-smtp.[región].amazonaws.com` | 587 ou 465 | Exige credenciais SMTP do IAM |
+| Postmark | `smtp.postmarkapp.com` | 587 | Usa o token de API do servidor como credenciais |
+| Yahoo Mail | `smtp.mail.yahoo.com` | 587 | Exige senha de app |
+| Zoho Mail | `smtp.zoho.com` ou `smtppro.zoho.com` | 587 ou 465 | Veja o guia do Zoho |
+
+### Amazon SES
+
+- Use o nome de servidor exato que aparece na página **SMTP Settings** do seu console do Amazon SES.
+- Use a porta `465`.
+- Use o **usuário e a senha SMTP do IAM** que você criou. Guarde-os na criação: não é possível consultá-los depois.
+- Como e-mail, use o endereço de e-mail do usuário raiz da sua conta da AWS.
+
+Recursos oficiais: [guia de início rápido do Amazon SES](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/quick-start.html), [cotas de envio](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/manage-sending-quotas.html) e [como sair do ambiente de testes (sandbox)](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/request-production-access.html).
+
+### Outlook e Microsoft 365
+
+É comum ver o erro **Authentication unsuccessful** mesmo com a verificação em duas etapas desativada. A Microsoft agora exige que a **autenticação SMTP** seja habilitada explicitamente para aplicativos externos. Siga o [guia da Microsoft para habilitar a autenticação SMTP](https://learn.microsoft.com/pt-br/exchange/mail-flow-best-practices/how-to-set-up-a-multifunction-device-or-application-to-send-email-using-microsoft-365-or-office-365). Se mesmo assim não funcionar, entre em contato com o suporte da Microsoft para autorizarem a conta.
+
+## O remetente precisa ser igual à conta SMTP
+
+O endereço de remetente com o qual você envia precisa ser **o mesmo que você conectou por SMTP**, ou estar verificado no seu provedor. Se não for, o e-mail **não é entregue**.
+
+Quando você envia um e-mail manual em **Conversas**, o remetente aparece por padrão com o seu e-mail de login: troque pelo endereço conectado por SMTP. Revise também o remetente das suas campanhas, fluxos de trabalho e calendários. Mais detalhes em [Solucionar problemas de entrega SMTP](/pt/correo/solucion-de-problemas).
+
+## Limites diários de envio
+
+Seu provedor SMTP pode limitar quantos e-mails você envia por dia. O Gmail, por exemplo, permite [cerca de 100 a 150 e-mails por dia](https://support.google.com/a/answer/166852?hl=pt-BR) quando a conexão é feita a partir de um cliente de e-mail externo. Consulte os limites do seu plano antes de programar envios grandes e leia [Por que não usar um e-mail gratuito como SMTP](/pt/correo/por-que-no-usar-un-correo-gratuito-como-smtp).
+
+## Estatísticas: por que os e-mails ficam como Enviado
+
+Com um SMTP próprio, a Chateea recebe apenas os eventos de **enviado**, **aberto**, **clique** e **bounce** (devolução). Os provedores SMTP não informam o evento de **entregue**.
+
+Por isso, a Chateea marca um e-mail como entregue **somente quando recebe um evento de abertura**. Até lá, o e-mail aparece como **Enviado**. Quando o destinatário o abre, o status é atualizado.
+
+<Tip>
+  Se você precisa de estatísticas completas de entrega, use o e-mail da Chateea.
+</Tip>
+
+## Recursos indisponíveis com SMTP próprio
+
+Ao enviar por um serviço externo, você perde estas ferramentas de entregabilidade do e-mail da Chateea:
+
+- Criar um domínio de envio dedicado pelo aplicativo
+- Integração com o Google Postmaster Tools
+- Integração com o Microsoft Postmaster (SNDS)
+- Avaliação de risco de listas
+- Classificação de bounces
+- Testes de posicionamento na caixa de entrada
+- Verificador de pontuação de spam
+- Monitor de listas negras
+- Domínios e IPs gerenciados
+
+Se algum desses recursos é importante para sua estratégia, continue com o e-mail da Chateea.
+
+## Receber respostas em Conversas
+
+Ao ver seu serviço SMTP ativo, você encontra a caixa **Habilitar respostas** (Enable reply). Marque-a para que as respostas aos e-mails enviados pelo seu SMTP cheguem e fiquem registradas em **Conversas**. Se você precisa de comunicação de ida e volta com seus contatos, confirme que ela está marcada.
+
+## Voltar ao e-mail da Chateea
+
+<Steps>
+  <Step title="Abra a aba de serviços SMTP">
+    Vá em **Configurações → Serviços de e-mail → Serviço SMTP**.
+  </Step>
+  <Step title="Selecione o e-mail da Chateea">
+    Clique no serviço de e-mail da Chateea e depois em **Definir como ativo**.
+  </Step>
+</Steps>
+
+Seus serviços SMTP ficam salvos e você pode reativá-los mais tarde. A mudança só afeta os e-mails futuros; os já enviados não mudam.
+
+## Problemas comuns
+
+<AccordionGroup>
+  <Accordion title="A conexão SMTP falha">
+    - Verifique se o servidor, a porta, o usuário e a senha estão corretos.
+    - Confira se a porta 587 ou 465 não está bloqueada; se uma falhar, teste a outra.
+    - No Gmail, use uma **senha de app**, não sua senha normal, se a verificação em duas etapas estiver ativa.
+    - No SendGrid, confirme que seu remetente ou domínio está verificado na sua conta.
+    - Confirme que o endereço de envio está autorizado no seu provedor.
+    - Teste suas credenciais com uma ferramenta externa como o [teste SMTP do GMass](https://www.gmass.co/smtp-test).
+  </Accordion>
+  <Accordion title="Não vejo o botão Adicionar serviço">
+    Pode ser que a opção de adicionar serviços de e-mail não esteja habilitada na sua conta. Escreva para o suporte da Chateea em **soporte@mail.chateea.com** e ajudamos você a ativá-la.
+  </Accordion>
+  <Accordion title="Meus e-mails ficam com o status Enviado">
+    É normal com SMTP: o provedor não informa a entrega, então o status muda quando o destinatário abre o e-mail.
+  </Accordion>
+</AccordionGroup>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso ter vários serviços SMTP salvos?">
+    Sim, quantos quiser. Só um pode ficar ativo por vez para os e-mails de saída.
+  </Accordion>
+  <Accordion title="Meus contatos veem qual provedor SMTP eu uso?">
+    Não. Eles veem apenas o nome e o e-mail do remetente que você configurou.
+  </Accordion>
+  <Accordion title="O que acontece com os e-mails já enviados se eu trocar de provedor?">
+    Nada. A mudança só afeta os e-mails enviados a partir desse momento.
+  </Accordion>
+  <Accordion title="Qual porta uso, 587 ou 465?">
+    A `587` com TLS é a recomendada pela maioria dos provedores modernos; a `465` usa SSL. Se sua rede bloquear uma, teste a outra.
+  </Accordion>
+  <Accordion title="As respostas chegam à Chateea?">
+    Somente se você ativar **Habilitar respostas** no seu serviço SMTP ativo.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Gmail ou Google Workspace como SMTP" icon="google" href="/pt/correo/gmail-google-workspace">
+    Configure sua conta do Google passo a passo.
+  </Card>
+  <Card title="SendGrid como SMTP" icon="paper-plane" href="/pt/correo/usar-sendgrid-como-proveedor-smtp">
+    Conecte o SendGrid com sua chave de API.
+  </Card>
+  <Card title="Zoho Mail como SMTP" icon="envelope" href="/pt/correo/usar-zoho-mail-como-proveedor-smtp">
+    Dados de servidor para contas pessoais e de domínio.
+  </Card>
+  <Card title="Solucionar problemas de entrega SMTP" icon="wrench" href="/pt/correo/solucion-de-problemas">
+    O que verificar quando seus e-mails não saem.
+  </Card>
+</CardGroup>

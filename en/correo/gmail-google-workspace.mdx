@@ -1,0 +1,136 @@
+---
+title: "Use Gmail or Google Workspace as your SMTP provider"
+description: "Set up your Google account to send Chateea emails from your own address."
+icon: "google"
+---
+
+SMTP is the protocol that handles **sending** email. When you set up your own SMTP provider, Chateea emails go out through your Google account instead of the default sending infrastructure.
+
+## Is it right for you?
+
+|  | Default sending | Your own SMTP with Google |
+| --- | --- | --- |
+| **Setup** | Already works, you just verify your domain | Requires configuring the Google account |
+| **Volume** | High, built for mass campaigns | Limited by Google's daily quotas |
+| **Sender reputation** | Shared and managed | That of your own Google account |
+| **Copy in Sent** | Not saved in your Gmail | Every email stays in your Sent folder |
+| **Best for** | Campaigns, newsletters, bulk automations | One-to-one and low-volume transactional emails |
+
+<Warning>
+  **Don't use Gmail for mass campaigns.** Google accounts have daily sending limits meant for normal correspondence, not marketing. Exceeding them can temporarily suspend sending on your Google account, which also affects your work email.
+
+  For campaigns, use default sending with your [verified domain](/en/configuracion/introduccion).
+</Warning>
+
+## Prerequisite: 2-Step Verification
+
+Google doesn't let external apps connect with your account's regular password. You need an **app password**, and that option **only appears if you have 2-Step Verification turned on**.
+
+<Steps>
+  <Step title="Open your Google account security">
+    From your Google Account management, the **Security** section.
+  </Step>
+  <Step title="Turn on 2-Step Verification">
+    Follow the wizard. You'll need a phone to receive the code.
+  </Step>
+  <Step title="Confirm it before continuing">
+    If 2-Step Verification isn't on, the app passwords menu simply doesn't exist. It's the number one cause of “I can't find that option”.
+  </Step>
+</Steps>
+
+<Note>
+  In **Google Workspace**, the administrator may have disabled app passwords for the whole organization. If you're a user and don't see the option even with 2-Step Verification on, talk to your administrator.
+</Note>
+
+## Generate the app password
+
+<Steps>
+  <Step title="Search for “app passwords”">
+    In the security section of your Google Account.
+  </Step>
+  <Step title="Create a new one">
+    Give it a name you'll recognize later, for example `Chateea`.
+  </Step>
+  <Step title="Copy the generated password">
+    Google shows a **16-character** key, usually grouped in four blocks of four.
+
+    <Warning>
+      **It's shown only once.** Copy it right then. If you lose it, you have to generate another one.
+    </Warning>
+  </Step>
+</Steps>
+
+<Tip>
+  When you paste it into Chateea you can type it with or without spaces: both formats work. What it **shouldn't** have are leading or trailing spaces, which often sneak in when copying.
+</Tip>
+
+## Set up Chateea
+
+Go to **Settings → Email → Email services** and add an SMTP provider with these values:
+
+| Field | Value |
+| --- | --- |
+| **SMTP server** | `smtp.gmail.com` |
+| **Port** | `587` with TLS, or `465` with SSL |
+| **Encryption** | TLS for port 587, SSL for 465 |
+| **Username** | Your **full** email address, including the domain |
+| **Password** | The 16-character app password |
+| **Sender email** | The same address as the username |
+| **Sender name** | Your business name, as you want it to appear |
+
+<Warning>
+  The username field takes the **full** address. `contacto` doesn't work; `contacto@tunegocio.com` does.
+</Warning>
+
+<Note>
+  If port 587 doesn't connect, try 465 with SSL. Some networks and servers block one of the two.
+</Note>
+
+## Check that it works
+
+<Steps>
+  <Step title="Send a test email">
+    From the settings screen itself, to a personal address you have access to.
+  </Step>
+  <Step title="Check the sender">
+    Your address and business name should appear, not a generic address.
+  </Step>
+  <Step title="Check whether it landed in spam">
+    If it went to spam, check your domain authentication. See [Domains and email](/en/configuracion/introduccion).
+  </Step>
+  <Step title="Check your Sent folder">
+    With Google SMTP, the email is recorded there. It's a good sign that the send really went out through your account.
+  </Step>
+</Steps>
+
+## Sending limits
+
+Google applies daily quotas that vary by account type and can change over time. Broadly speaking, a free Gmail account has a fairly low limit, and Google Workspace accounts a higher one.
+
+<Warning>
+  Check the current quotas in Google's documentation before planning your sends. If you exceed the limit, Google temporarily blocks sending, usually for about 24 hours, and that affects your **entire** email account, not just Chateea.
+</Warning>
+
+The limit counts recipients, not messages: an email sent to 50 people uses 50.
+
+## When to use each one
+
+<CardGroup cols={2}>
+  <Card title="Google SMTP" icon="envelope">
+    One-to-one emails, replies from the inbox, confirmations, and low-volume notifications.
+  </Card>
+
+  <Card title="Default sending" icon="paper-plane">
+    Campaigns, newsletters, automation sequences, and any send to dozens or hundreds of people.
+  </Card>
+</CardGroup>
+
+<Tip>
+  You can use both: Google SMTP for transactional email and default sending for bulk. It's the most robust setup.
+</Tip>
+
+## Next step
+
+<Card title="Troubleshoot SMTP delivery problems" icon="wrench" href="/en/correo/solucion-de-problemas">
+  What to do when emails don't arrive.
+</Card>

@@ -1,0 +1,93 @@
+---
+title: "Links in my emails won't open"
+description: "Fix the CNAME, DNS, or HTTPS on your tracking domain when the links in your emails won't open."
+icon: "link"
+---
+
+If your contacts click a link in one of your emails and it doesn't open, the problem is almost always the **tracking domain**: it's missing the CNAME record, it doesn't resolve in DNS, or HTTPS isn't active. Here's why it happens and how to fix it step by step.
+
+## Why links stop opening
+
+To measure clicks, the original link in your email is replaced with a tracking link. That link first goes through one of your subdomains and then redirects the contact to the final page.
+
+1. Your original link is replaced with a tracking link.
+2. The tracking link goes through a subdomain, for example `email.envios.tunegocio.com`.
+3. That subdomain depends on a **CNAME record** in your DNS.
+4. If the CNAME is missing, points somewhere else, or SSL isn't active, the redirect fails and the link doesn't open.
+
+<Note>
+  Almost every sending provider uses this redirect system, so the problem can happen with any provider. Open and click reports inside Chateea are available when you send with Chateea's email.
+</Note>
+
+## How to fix it
+
+<Steps>
+  <Step title="Identify your sending domain">
+    In **Settings → Email services**, check which domain or subdomain your account uses to send (for example, `envios.tunegocio.com`).
+  </Step>
+  <Step title="Look up the tracking CNAME">
+    Add `email.` in front of your sending domain and look up that name in a tool such as [MXToolbox](https://mxtoolbox.com/CnameLookup.aspx) or [WhatsMyDNS](https://www.whatsmydns.net/).
+
+    | Sending domain | CNAME to look up |
+    | --- | --- |
+    | `mg.tunegocio.com` | `email.mg.tunegocio.com` |
+    | `replies.tunegocio.com` | `email.replies.tunegocio.com` |
+    | `support.tunegocio.com` | `email.support.tunegocio.com` |
+
+    The result should show a valid CNAME. If you see **DNS record not found**, the record is missing or misspelled.
+  </Step>
+  <Step title="Check the record at your domain provider">
+    Open your domain's DNS panel and find the tracking CNAME. Make sure that:
+
+    - The **host** contains only the subdomain part (for example, `email.mg`), not the full domain.
+    - The **value** points to the tracking destination shown on your sending domain's verification screen.
+  </Step>
+  <Step title="Confirm that HTTPS is active">
+    Tracking domains must work over HTTPS. If you use an external sending provider, check in its panel that the tracking protocol is set to **HTTPS**. If you just changed it, wait for the SSL certificate to be issued.
+  </Step>
+  <Step title="Test the links">
+    Send yourself a test email from Chateea, click the link, and confirm that you land on the right page.
+  </Step>
+  <Step title="Ask for help if it still fails">
+    Contact your domain provider (GoDaddy, Cloudflare, Namecheap, etc.) and ask them to confirm that the tracking CNAME is configured correctly and resolves. Share a screenshot of your DNS records with them. If they confirm everything is fine and the problem continues, email Chateea support at **soporte@mail.chateea.com**.
+  </Step>
+</Steps>
+
+## Common problems
+
+| Problem | Solution |
+| --- | --- |
+| The CNAME doesn't show up (**DNS record not found**) | Create the record again at your domain provider. |
+| The CNAME points to a different destination | Correct the value with the right tracking destination. |
+| You entered the full domain in the host | With most providers (GoDaddy, Namecheap) the host should be just `email` or `email.mg`, not `email.tunegocio.com`. |
+| You use Cloudflare with the proxy on | The record must be set to **DNS only** (gray cloud), with no proxy. |
+| HTTPS isn't active | Turn on HTTPS tracking at your provider and wait for the SSL certificate. |
+| Recent changes | DNS propagation can take up to 24 or 48 hours. |
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why do links work in some email clients and not in others?">
+    Some clients cache DNS or certificates, or scan links for security. If the CNAME or SSL is still propagating, you may see different results until it finishes.
+  </Accordion>
+  <Accordion title="Should I use the main domain or a subdomain for tracking?">
+    A subdomain. It keeps tracking traffic separate from your main domain and avoids conflicts with the records you already have.
+  </Accordion>
+  <Accordion title="Everything looks fine in Cloudflare, but the links still fail">
+    Check whether the record has the orange cloud (proxy on). Tracking CNAMEs must be set to **DNS only** (gray cloud).
+  </Accordion>
+  <Accordion title="How do I confirm that HTTPS tracking is active?">
+    Send yourself a test email, hover over a link or click it, and check that the address starts with `https://` and not `http://`.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="SSL certificate for your dedicated domain" icon="lock" href="/en/correo/certificado-ssl-dominio-dedicado">
+    How SSL works on your sending domain.
+  </Card>
+  <Card title="Email statistics aren't showing up" icon="chart-line" href="/en/correo/estadisticas-de-correo-no-aparecen">
+    The same CNAME affects opens, clicks, and unsubscribes.
+  </Card>
+</CardGroup>

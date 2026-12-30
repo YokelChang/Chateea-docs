@@ -1,0 +1,138 @@
+---
+title: "Verificação de e-mails"
+description: "Ative a verificação de endereços antes do primeiro envio para reduzir bounces e proteger sua reputação de envio."
+icon: "envelope-circle-check"
+---
+
+A verificação de e-mails confere se um endereço de e-mail é real e está ativo antes de você enviar a primeira mensagem. Ela funciona em segundo plano: depois de ativada, você não precisa fazer mais nada. Ao filtrar endereços falsos ou inativos, você reduz os bounces, mantém sua lista limpa e protege a reputação do seu domínio de envio.
+
+<Note>
+A verificação de e-mails é um serviço pago disponível quando você envia com o e-mail da Chateea. Cada verificação é descontada da **carteira** da sua conta. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios).
+</Note>
+
+## Como ativar a verificação de e-mails
+
+<Steps>
+<Step title="Abra o perfil da empresa">
+Acesse **Configurações → Perfil da empresa → Geral**.
+</Step>
+<Step title="Ative a verificação">
+Marque a caixa **Verificar e-mail** (Verify Email Address when the first email is sent to a new contact).
+</Step>
+<Step title="Salve as alterações">
+A partir de agora, cada endereço novo será verificado antes de receber o primeiro e-mail.
+</Step>
+</Steps>
+
+### Verificar de novo a cada 90 dias
+
+Um endereço que era válido há seis meses pode estar abandonado hoje. Se você quiser que as verificações expirem após 90 dias e os endereços sejam revisados de novo antes do próximo envio, escreva para o suporte da Chateea em **soporte@mail.chateea.com** para ativar a reverificação a cada 90 dias na sua conta.
+
+## Como funciona
+
+- Quando a verificação está ativa, cada endereço é verificado **antes do primeiro e-mail** que você envia, se ainda não tiver sido verificado.
+- Se você também ativou a reverificação a cada 90 dias, as verificações com mais de 90 dias expiram e o endereço é revisado de novo antes do próximo envio.
+- Os e-mails que você já enviou não são afetados: a verificação só atua antes do próximo envio.
+
+<Info>
+Se sua conta tem menos de 30 dias e uma importação de contatos retorna menos de 90% de endereços entregáveis, a verificação de e-mails é ativada automaticamente para proteger sua reputação de envio. Consulte [Avaliação de risco de listas de e-mail](/pt/correo/evaluacion-de-riesgo-de-listas).
+</Info>
+
+## Ver o status de verificação de um contato
+
+<Steps>
+<Step title="Abra o contato">
+Acesse **Contatos** e clique no contato que você quer revisar.
+</Step>
+<Step title="Expanda a seção Contato">
+No painel de detalhes, abra a seção **Contato**.
+</Step>
+<Step title="Confira o campo de e-mail">
+Ao lado do campo **E-mail**, você verá o status de verificação do endereço.
+</Step>
+</Steps>
+
+| Status | Significado |
+| --- | --- |
+| **Não verificado** | O endereço ainda não passou pela verificação. |
+| **Inválido** | O endereço falhou na verificação. Nenhum e-mail será enviado para ele. |
+| **Verificado** | O endereço passou na verificação. É seguro para enviar. |
+
+<Tip>
+Se você quiser verificar endereços dentro de uma automação, por exemplo logo antes de um e-mail importante, use a [ação Verificação de e-mail em fluxos](/pt/automatizaciones/accion-verificacion-de-correo).
+</Tip>
+
+## O que a verificação confere
+
+| Verificação | O que confere |
+| --- | --- |
+| **Sintaxe** | Se o endereço tem um formato correto (nome@dominio.com) e não faltam caracteres como a @. |
+| **Domínio e registros MX** | Se o domínio (por exemplo, gmail.com) tem registros MX ativos, ou seja, se está configurado para receber e-mail. |
+| **Existência da caixa** | Conecta-se ao servidor de e-mail e pergunta se a caixa existe, sem enviar nenhuma mensagem. |
+| **Risco e tipo de endereço** | Se o endereço não está em listas conhecidas de endereços problemáticos, não é de alto risco e não é genérico (como info@ ou admin@). |
+
+Passar por essas verificações significa que o endereço **parece existir no momento da verificação**. Não garante que seu e-mail chegue à caixa de entrada.
+
+## O que a verificação não garante
+
+A verificação é uma checagem prévia ao envio e não controla o que acontece depois:
+
+- Que o e-mail não dê bounce: um endereço válido pode recusar a mensagem depois.
+- Que chegue à caixa de entrada e não ao spam.
+- Que a caixa continue ativa: ela pode ser desativada depois de verificada.
+- Que seu domínio ou IP de envio não esteja em uma lista negra.
+- Que a caixa do destinatário não esteja cheia ou o servidor não tenha problemas temporários.
+
+Pense nisso como confirmar que um endereço postal existe no mapa: não garante que alguém receba o pacote nem que ninguém tenha se mudado.
+
+## Por que um endereço verificado pode dar bounce
+
+| Causa | Por que a verificação não detecta |
+| --- | --- |
+| Domínio catch-all | O servidor aceita qualquer endereço durante a verificação e rejeita as caixas inexistentes depois da entrega. |
+| Caixa desativada depois de verificar | O endereço era válido quando foi verificado, mas a conta foi excluída ou suspensa depois. |
+| Reputação do remetente ou lista negra | A verificação analisa o destinatário, não se o seu domínio ou IP são confiáveis. |
+| Filtros de spam ou de conteúdo | O servidor rejeita a mensagem pelo conteúdo ou por falhas de DMARC, SPF ou DKIM. |
+| Filtros de endereços genéricos | Endereços como info@, admin@ ou noreply@ podem ser válidos, mas recusar e-mail de marketing por política. |
+| Bounce temporário | O servidor estava fora do ar, sem espaço ou aplicando greylisting no momento da entrega. |
+
+<Warning>
+Os domínios catch-all são a causa mais comum. Não há forma confiável de distinguir uma caixa real de uma catch-all, porque o servidor aceita tudo de propósito durante a verificação.
+</Warning>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Por que é importante verificar os e-mails?">
+Porque os bounces prejudicam a reputação do seu domínio e IP. Quando muitos e-mails não podem ser entregues, os provedores começam a desconfiar de você e seus próximos e-mails acabam no spam ou bloqueados. Verificar antes de enviar reduz os bounces e melhora suas métricas de abertura e cliques.
+</Accordion>
+<Accordion title="Por que a verificação foi ativada automaticamente na minha conta?">
+Ela é ativada em contas criadas há menos de 30 dias quando uma lista importada tem menos de 90% de endereços entregáveis. É uma proteção enquanto a qualidade da sua lista é estabelecida.
+</Accordion>
+<Accordion title="Quando vale a pena verificar minha lista?">
+Se você herdou uma lista que não conhece, se sua lista cresceu muito ou se faz tempo que você não a limpa. Comprar listas não é recomendável, mas, se você fez isso, verifique-a sem falta antes de enviar.
+</Accordion>
+<Accordion title="Onde vejo quanto gastei em verificações?">
+Cada verificação é registrada como um movimento da sua carteira. Consulte em **Configurações → Faturamento**.
+</Accordion>
+<Accordion title="A verificação afeta contatos para os quais já enviei e-mails?">
+Não. Ela só é executada antes do próximo envio para cada contato. Se você tem a reverificação a cada 90 dias, o status expira após 90 dias e o endereço é verificado antes do próximo envio.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Avaliação de risco de listas de e-mail" icon="shield-check" href="/pt/correo/evaluacion-de-riesgo-de-listas">
+Analise a qualidade das suas importações de contatos.
+</Card>
+<Card title="Ação Verificação de e-mail em fluxos" icon="envelope-circle-check" href="/pt/automatizaciones/accion-verificacion-de-correo">
+Verifique endereços dentro das suas automações.
+</Card>
+<Card title="Boas práticas e aquecimento de e-mail" icon="envelope" href="/pt/correo/buenas-practicas-y-calentamiento-de-correo">
+Tudo o que você precisa para chegar à caixa de entrada.
+</Card>
+<Card title="Por que meus e-mails caem no spam?" icon="circle-question" href="/pt/correo/por-que-mis-correos-llegan-a-spam">
+Guia de diagnóstico passo a passo.
+</Card>
+</CardGroup>

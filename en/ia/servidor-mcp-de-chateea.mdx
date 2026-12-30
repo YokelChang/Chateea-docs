@@ -1,0 +1,186 @@
+---
+title: "Chateea MCP server"
+description: "Connect AI assistants such as Cursor, n8n or your own apps to your account through the MCP protocol."
+icon: "server"
+---
+
+The Chateea MCP server lets external AI assistants and agents (such as Cursor, Windsurf, OpenAI Playground, Claude-compatible clients, n8n or your own applications) connect securely to your account. Once connected, they can search contacts, update data, send messages, look up opportunities and calendars, or create posts and blogs from natural language instructions.
+
+MCP (Model Context Protocol) is a standard protocol that works as a bridge between an AI client and a service: the client discovers which tools are available, queries data and runs the actions you’ve authorized. You don’t need to install any SDK: the connection is over HTTP.
+
+## What it’s good for
+
+- **A single access point:** you connect your AI to contacts, conversations, calendars, opportunities, payments, blogs, emails and social media from one server.
+- **Controlled access:** you use a private integration token with the permissions (scopes) you choose.
+- **Natural language automation:** your assistant runs tasks from simple instructions.
+- **Works with many tools:** any client that supports MCP servers over HTTP and can send authentication headers.
+
+## Before you start
+
+You need:
+
+- Access to your Chateea account with permission to create private integrations.
+- A **private integration token** with the required permissions.
+- Your **account ID**, which you’ll find in **Settings → Business profile**.
+- The **Chateea MCP server URL**. Request it from support at **soporte@mail.chateea.com**.
+- An MCP-compatible client.
+
+## Set up the connection
+
+<Steps>
+  <Step title="Create a private integration token">
+    Go to **Settings → Private integrations** and click **Create new integration**. Choose the permissions your workflow needs (see the table of recommended permissions), click **Create integration** and copy the generated token. Keep it somewhere safe.
+  </Step>
+  <Step title="Add the server to your MCP client">
+    In your client’s MCP server settings, add the server URL and the authentication headers:
+
+    ```json
+    {
+      "mcpServers": {
+        "chateea": {
+          "url": "<URL-of-Chateea-MCP-server>",
+          "headers": {
+            "Authorization": "Bearer <your-token>",
+            "locationId": "<your-account-id>"
+          }
+        }
+      }
+    }
+    ```
+
+    Replace `<your-token>` with your private integration token and `<your-account-id>` with your account ID.
+  </Step>
+  <Step title="Choose the tools">
+    When the client connects, you’ll see the tools available based on the token’s permissions. Turn on only the ones your agent needs.
+  </Step>
+</Steps>
+
+## Recommended permissions
+
+Grant only the permissions your use case requires.
+
+| Area | Permissions |
+| --- | --- |
+| **Contacts** | View contacts, Edit contacts |
+| **Conversations** | View conversations, Edit conversations |
+| **Messages** | View conversation messages, Edit conversation messages |
+| **Opportunities** | View opportunities, Edit opportunities |
+| **Calendars** | View calendars, Edit calendars |
+| **Calendar events** | View events, Edit events |
+| **Payments** | View payment orders, View transactions |
+| **Other** | View custom fields, View forms, View account data |
+
+## Available tools
+
+The tools your client sees depend on the token’s permissions. These are some of the main ones:
+
+| Area | Tools |
+| --- | --- |
+| **Calendars** | `calendars_get-calendar-events` (events by user, group or calendar), `calendars_get-appointment-notes` (notes on an appointment) |
+| **Contacts** | `contacts_get-contact`, `contacts_get-contacts`, `contacts_create-contact`, `contacts_update-contact`, `contacts_upsert-contact` (creates or updates), `contacts_add-tags`, `contacts_remove-tags`, `contacts_get-all-tasks` |
+| **Conversations** | `conversations_search-conversation`, `conversations_get-messages`, `conversations_send-a-new-message` |
+| **Account** | `locations_get-location` (account data), `locations_get-custom-fields` (custom fields) |
+| **Opportunities** | `opportunities_search-opportunity`, `opportunities_get-pipelines`, `opportunities_get-opportunity`, `opportunities_update-opportunity` |
+| **Payments** | `payments_get-order-by-id`, `payments_list-transactions` |
+| **Blogs** | `blogs_get-blogs`, `blogs_get-blog-post`, `blogs_create-blog-post`, `blogs_update-blog-post`, `blogs_check-url-slug-exists` (checks the slug before publishing), `blogs_get-all-blog-authors-by-location`, `blogs_get-all-categories-by-location` |
+| **Emails** | `emails_create-template`, `emails_fetch-template` |
+| **Social media** | `socialmediaposting_get-account`, `socialmediaposting_create-post`, `socialmediaposting_edit-post`, `socialmediaposting_get-post`, `socialmediaposting_get-posts`, `socialmediaposting_get-social-media-statistics` |
+
+### Sample call
+
+```python
+import requests
+
+headers = {
+    "Authorization": "Bearer YOUR_TOKEN",
+    "locationId": "YOUR_ACCOUNT_ID"
+}
+
+data = {
+    "tool": "contacts_get-contact",
+    "input": {"contactId": "abc123"}
+}
+
+response = requests.post("MCP_SERVER_URL", headers=headers, json=data)
+print(response.json())
+```
+
+## What you can ask your AI
+
+With the server connected, your assistant uses the tools in the background. For example:
+
+- “Do I have a contact named Ana Torres?” (searches with the contact tools).
+- “Show me the open opportunities in my account.” (queries and summarizes the opportunities).
+- Create or update a contact, add or remove tags.
+- Search conversation history and send a message to a contact.
+- Review calendar events or the details of a payment order.
+
+## Use it with n8n
+
+The Chateea MCP server works with n8n without custom plugins. That way you can connect your account data with your n8n workflows and automate processes between both platforms, even with n8n workflows you already have.
+
+<Steps>
+  <Step title="Set up the MCP connection">
+    In the n8n agent or MCP client, add the Chateea MCP server URL and the authentication headers (the token and, if you want to limit requests to one account, the `locationId`), in the same format as the example above.
+  </Step>
+  <Step title="Build your workflow in n8n">
+    Set up the steps of your n8n workflow that will use the Chateea tools.
+  </Step>
+  <Step title="Test">
+    Run a test of the workflow and confirm that data moves correctly between both platforms.
+  </Step>
+</Steps>
+
+## Security
+
+Every request must include a valid private integration token, your account ID and the permissions needed for the tool being used. Everything travels encrypted over HTTPS.
+
+<Warning>
+  Treat your token like a password. Never post it in public repositories, screenshots, shared prompts or code that runs in the browser.
+</Warning>
+
+## Best practices
+
+- **Least privilege:** turn on only the permissions the workflow needs.
+- **Careful with writing:** grant edit permissions only if the agent must create or update data.
+- **Test before real use:** confirm that the client calls the right tools and returns what you expect.
+- **Monitor activity:** review what the AI does when it has write permissions.
+- **Rotate tokens:** change them periodically or whenever you want to revoke access.
+- **Clear instructions:** tell your agent when to read data, when to update it and when to ask for confirmation.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What does MCP mean?">
+    Model Context Protocol. It’s a standard protocol that lets AI agents and assistants connect to external tools and services.
+  </Accordion>
+  <Accordion title="Can I use it with Cursor, Windsurf, OpenAI Playground or Claude?">
+    Yes. Any client that supports MCP servers over HTTP and can send the authentication headers can connect. For Claude there’s also a dedicated connection with OAuth and more operations available.
+  </Accordion>
+  <Accordion title="Do I need to install an SDK?">
+    No. MCP uses a standard HTTP connection.
+  </Accordion>
+  <Accordion title="Is my data secure?">
+    Yes. Access is limited to the private integration token’s permissions and the connection is encrypted over HTTPS.
+  </Accordion>
+  <Accordion title="Can the AI change data in my account?">
+    Yes, if the token includes edit permissions. If you only want it to look up information, grant read permissions only.
+  </Accordion>
+  <Accordion title="Can I connect my own AI agents?">
+    Yes. Any application that supports MCP over HTTP and sends the required headers can connect.
+  </Accordion>
+  <Accordion title="Do I need a special plugin for n8n?">
+    No. The n8n integration works without custom plugins.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Connect Claude to Chateea with MCP" icon="plug" href="/en/ia/conectar-claude-a-chateea-con-mcp">
+    Extended access with OAuth from Claude.ai, Claude Code and Claude Cowork.
+  </Card>
+  <Card title="MCP apps for managed agents" icon="puzzle-piece" href="/en/ia/apps-mcp-para-agentes-gestionados">
+    Connect your agents with HubSpot, Notion, Google and more.
+  </Card>
+</CardGroup>

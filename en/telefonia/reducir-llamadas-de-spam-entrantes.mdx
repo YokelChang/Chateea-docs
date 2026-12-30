@@ -1,0 +1,161 @@
+---
+title: "How to reduce inbound spam calls"
+description: "Combine number intelligence, dispositions, Do Not Disturb, and a simple IVR to detect and block spam calls."
+icon: "phone-slash"
+---
+
+Spam calls interrupt your team and make it harder to serve real customers. In Chateea you can combine several tools to detect and stop them: **number intelligence** flags suspicious calls, a **disposition** lets your team label them, a **workflow** turns on inbound **Do Not Disturb** to block repeat callers, and, if you need it, a simple **IVR** filters automated calls before they reach your team.
+
+<Note>
+  Number intelligence **flags** calls as possible spam, but doesn't block them. To stop future calls you need to set up Do Not Disturb or a filter in your routing.
+</Note>
+
+## Before you start
+
+- Your account already blocks calls from hidden or private numbers.
+- Many spammers **spoof local numbers**, so blocking individual numbers by hand isn't a reliable solution.
+- The most effective approach combines **detection** with some **friction** for suspicious callers.
+
+## How the strategy works
+
+1. An unknown number calls your Chateea number.
+2. Number intelligence checks the call.
+3. If it looks suspicious, it shows as **Spam Likely**.
+4. When it ends, your agent marks the call with the **Spam call** disposition.
+5. A workflow detects that disposition and turns on inbound Do Not Disturb for the contact.
+6. That contact's next calls no longer ring your team.
+
+Optionally, you can put a "press 1" IVR in front of your routing to stop automated calls.
+
+| Layer | What it does | Where to set it up |
+| --- | --- | --- |
+| Number intelligence | Detects suspicious numbers | **Settings → Phone System → Additional Settings** |
+| Disposition and Do Not Disturb | Blocks callers you already marked as spam | **Settings → Phone System → Voice** and **Automation** |
+| IVR filter (optional) | Requires pressing a key, which stops robots | Workflow with the **Start IVR** trigger |
+
+## Step 1: turn on number intelligence
+
+Number intelligence checks inbound calls from unknown U.S. numbers and flags those likely to be spam.
+
+<Steps>
+  <Step title="Open additional settings">
+    Go to **Settings → Phone System → Additional Settings → Number Intelligence**.
+  </Step>
+  <Step title="Turn it on">
+    Check **Gather Intelligence on Unknown Phone Numbers** and save.
+  </Step>
+</Steps>
+
+It's a pay-per-use service: usage is deducted from your wallet, and the current rate is in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios). The **Spam Likely** label also appears in the call list and call details in the Chateea mobile app, as long as it's up to date.
+
+## Step 2: create the "Spam call" disposition
+
+<Steps>
+  <Step title="Open dispositions">
+    Go to **Settings → Phone System → Voice → Call Dispositions**.
+  </Step>
+  <Step title="Add the disposition">
+    Click **Add disposition**, enter **Spam call** as the name, and save.
+  </Step>
+</Steps>
+
+After a suspicious call, your agent chooses **Spam call** on the summary screen. Explain to your team when to use it so everyone applies it the same way.
+
+## Step 3: block repeat callers with Do Not Disturb
+
+<Steps>
+  <Step title="Create a workflow">
+    Go to **Automation** and create a new workflow.
+  </Step>
+  <Step title="Add the trigger">
+    Choose **Call Details** with these filters: **Call direction = Inbound** and **Custom disposition = Spam call**.
+  </Step>
+  <Step title="Add the Do Not Disturb action">
+    Add **Enable/Disable DND**, with **Inbound** direction and only the **calls** channel.
+  </Step>
+  <Step title="Publish">
+    Save and publish the workflow.
+  </Step>
+</Steps>
+
+<Tip>
+  Start by blocking only **inbound calls**. If you turn on Do Not Disturb for all channels, you might stop receiving legitimate SMS or emails. Widen the scope only if the spam continues.
+</Tip>
+
+### Protect your important contacts
+
+False positives happen. Two patterns help you correct them:
+
+- **Safe list (VIP):** tag key customers and vendors **VIP**. In the Do Not Disturb workflow, add an **If/Else** condition before the action: if the contact has the VIP tag, Do Not Disturb isn't applied.
+- **Lift the block automatically:** create another workflow with the contact's Do Not Disturb trigger, a wait of, say, **30 days**, and the action that turns off Do Not Disturb (or that notifies someone to review it).
+
+## Step 4 (optional): filter with a "press 1" IVR
+
+A minimal IVR stops automated calls and barely bothers real customers. Keep it short if your business handles emergencies.
+
+<Steps>
+  <Step title="Create the IVR workflow">
+    In **Automation**, create a workflow with the **Start IVR** trigger and, in the filters, choose the public number you want to protect. Each number can only be assigned to one IVR workflow at a time: if it doesn't appear, another workflow is already using it.
+  </Step>
+  <Step title="Ask for a key press">
+    Add **Gather input on call** with a brief message, for example: "Thanks for calling [your business]. To connect, press 1." Choose the language and voice, keep a single repetition, and set a 3 to 5 second timeout with one retry. Accept only the **1** key.
+  </Step>
+  <Step title="Connect whoever presses 1">
+    For option **1**, add **Connect call** to your users or a number. If you want, turn on voicemail detection and recording, and set a reasonable timeout.
+  </Step>
+  <Step title="Define what happens if they don't press">
+    For anyone who doesn't respond or presses another key, add a brief message ("We didn't get your response") and end the call, or send it to voicemail.
+  </Step>
+  <Step title="Publish and test">
+    Publish the workflow and make test calls from a cell phone and a landline to confirm that "press 1" connects and the fallback path ends properly.
+  </Step>
+</Steps>
+
+If you prefer a menu with options, you can use two: "For support, press 1. For new inquiries, press 2," and connect each one to the matching team.
+
+## Step 5: validate and adjust
+
+1. Open the number settings in **Settings → Phone System → Manage Numbers** and check the inbound call settings: confirm the assigned workflow and a reasonable ring time (for example, about 20 seconds).
+2. Make 3 to 5 test calls: from an unknown number, from one marked as spam, and from a VIP one.
+3. Every week, review the call log, disposition usage, how many people don't press a key in the IVR, and which contacts have inbound Do Not Disturb. Adjust messages, timing, and team training based on what you see.
+
+<Note>
+  If it's **your** numbers that show up as "Spam Likely" when you call customers, that's a different problem: the reputation of your outbound calls. It's solved with good reputation practices and registering your caller ID.
+</Note>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does number intelligence block calls?">
+    No. It only flags them as Spam Likely. Blocking is done by your Do Not Disturb workflows or your IVR.
+  </Accordion>
+  <Accordion title="Should I turn on Do Not Disturb for all channels?">
+    Start with inbound and calls only. Blocking all channels can stop legitimate SMS or emails.
+  </Accordion>
+  <Accordion title="What if an agent marks a real customer by mistake?">
+    Turn off Do Not Disturb on the contact record (or let your workflow lift it after the number of days you set), add a note, and give them the VIP tag.
+  </Accordion>
+  <Accordion title="Can I send spam calls straight to voicemail?">
+    Yes. Use the IVR's timeout or invalid response path, or add a branch in your workflow that sends calls marked as Spam call to voicemail.
+  </Accordion>
+  <Accordion title="Does it affect my outbound calls?">
+    No. Do Not Disturb set to inbound only doesn't block your outbound calls to that contact.
+  </Accordion>
+  <Accordion title="Can I also filter SMS spam?">
+    Yes, by applying Do Not Disturb to the SMS channel. Assess the impact first and use separate logic for SMS and calls.
+  </Accordion>
+  <Accordion title="Is the IVR required?">
+    No. Many businesses use only number intelligence, disposition, and Do Not Disturb, especially if they handle emergencies.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Call Details trigger" icon="bolt" href="/en/telefonia/disparador-detalles-de-llamada">
+    Automate actions based on each call's outcome.
+  </Card>
+  <Card title="The Chateea phone dialer" icon="phone" href="/en/telefonia/marcador-telefonico">
+    Make and receive calls from your browser.
+  </Card>
+</CardGroup>

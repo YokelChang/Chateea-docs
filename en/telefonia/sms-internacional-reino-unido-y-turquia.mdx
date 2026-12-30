@@ -1,0 +1,171 @@
+---
+title: "International SMS: requirements for the United Kingdom and Turkey"
+description: "Required senders and registration to send SMS to the United Kingdom, and the ban on links in international SMS to Turkey."
+icon: "globe"
+---
+
+Whether an international SMS arrives depends on the rules set by regulators and carriers in the destination country. A sender that works in one country may not be valid in another. This guide covers the requirements that most affect sends to the **United Kingdom** (sender type and UK number registration) and to **Turkey** (ban on links in international SMS since April 1, 2026), what to do to comply, and which errors you'll see if a message is blocked.
+
+## Why country-level compliance matters
+
+- **Better delivery:** you use sender types and formats that the country's carriers accept.
+- **Fewer failures:** you avoid unsupported routes, unregistered senders, and prohibited content.
+- **Clearer diagnosis:** you recognize errors like 21612 or 30007 and know what they indicate.
+- **Safe automations:** you adjust your workflows, campaigns, and templates before they start failing.
+
+## United Kingdom
+
+UK carriers restrict A2P SMS arriving from international long numbers and require UK numbers to be linked to approved regulatory compliance information.
+
+### Enforcement timeline
+
+| Date | Requirement |
+| --- | --- |
+| June 1, 2023 | UK carriers begin blocking A2P traffic from international long numbers |
+| May 27, 2024 | Buying new UK numbers requires an approved regulatory bundle |
+| July 30, 2024 | Full enforcement of international number blocking across all UK networks |
+| September 30, 2024 | All UK numbers, new and existing, must be linked to an approved regulatory bundle |
+
+### Supported sender types
+
+- **UK long number:** requires identity verification (KYC) data and an approved regulatory bundle. It's the option for two-way conversations.
+- **Alphanumeric sender ID:** for one-way branded messages, in supported use cases.
+- **Short code:** for high volumes, with dedicated provisioning.
+
+<Warning>
+  SMS from a United States number to a UK recipient **aren't supported** and fail with [error 21612](/en/telefonia/error-21612-mensajes-a-to-country-no-permitidos-con-numeros-de). To text the United Kingdom, use a UK sender.
+</Warning>
+
+### Verification data (KYC)
+
+The exact information depends on the number type (local, national, mobile, or toll-free) and on whether the registrant is a person or a company. It usually includes the holder's name, company name, registered address, business registration details, authorized representative, contact details, and supporting documents when requested.
+
+### Register a UK number in Chateea
+
+<Steps>
+  <Step title="Open the phone system">
+    Go to **Settings → Phone System**.
+  </Step>
+  <Step title="Open the regulatory bundle">
+    Open **Regulatory Bundle / Address**.
+  </Step>
+  <Step title="Create or open the UK bundle">
+    Create a new bundle for the United Kingdom or open the one you already have.
+  </Step>
+  <Step title="Complete the data">
+    Enter the requested KYC information and upload supporting documents if asked.
+  </Step>
+  <Step title="Submit for review">
+    Submit the bundle for approval.
+  </Step>
+  <Step title="Link the bundle to the number">
+    Once approved, associate it with the UK number you're going to use.
+  </Step>
+</Steps>
+
+<Tip>
+  When buying a UK number, check its capabilities and address requirements first. Numbers that require regulatory information must be linked to an approved bundle as part of setup.
+</Tip>
+
+## Turkey
+
+Since **April 1, 2026**, the Turkish telecommunications authority (BTK) has required carriers to block international A2P SMS containing links. The rule applies to message content, not just promotional traffic.
+
+<Warning>
+  International A2P SMS sent to recipients in Turkey can't contain URLs, hyperlinks, shortened links, or tracking links.
+</Warning>
+
+### What to remove
+
+Review every template, workflow, campaign, and automated notification that could reach a contact in Turkey. Treat hand-typed links and those inserted by a custom value the same way.
+
+- Full website URLs
+- Shortened links, public or branded
+- Tracking links
+- Hyperlinks or web addresses
+- Dynamic fields that generate a URL
+
+### Affected messages
+
+The restriction isn't limited to marketing. The following can be blocked:
+
+- Order confirmations
+- Shipping notices
+- Appointment reminders
+- Transactional notifications
+- One-time passwords (OTP)
+
+### Error 30007 and Turkey
+
+A message blocked by a Turkish carrier for containing a link may return [error 30007](/en/telefonia/error-30007-como-evitar-el-filtrado-de-sms-por-los-operadores). But 30007 is a general filtering error: it also appears because of content, sender identity, consent, or other requirements. Always check the destination country, the text, the sender, and applicable rules before concluding the cause.
+
+### If you have a company registered in Turkey
+
+Companies formally incorporated in Turkey that need to keep sending SMS with links have a local route. It requires meeting local company requirements and extra setup:
+
+1. Sign a direct contract with Posta Güvercini.
+2. Authorize Posta Güvercini as a service provider in Turkey's Message Management System (IYS).
+3. Email Chateea support at **soporte@mail.chateea.com** to complete technical setup and routing.
+
+<Note>
+  If you don't have a local company in Turkey that meets the requirements, remove links from all international SMS you send to Turkish recipients.
+</Note>
+
+## How to prepare
+
+1. **Identify which countries you send to.** Confirm whether your workflows, campaigns, or users text contacts in the United Kingdom or Turkey.
+2. **Check your UK sender.** Don't rely on an unsupported international route. Use a valid UK sender and complete registration.
+3. **Complete KYC and the regulatory bundle** for your UK numbers from **Settings → Phone System**.
+4. **Check routes from the United States to the United Kingdom.** If you send from a US number, change the route: that combination isn't supported.
+5. **Audit content reaching Turkey.** Look for links in workflows, campaigns, templates, custom values, and automated notifications.
+6. **Replace links** with instructions without URLs, a phone number, or another channel when the contact needs more information.
+7. **Test and monitor delivery.** Send controlled test messages and review errors to catch unsupported routes or filtering early.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Error 21612 when texting the United Kingdom | The sender and recipient countries. United States to United Kingdom isn't supported: use a UK sender |
+| A UK number doesn't send | That the number type is valid and the regulatory bundle is approved and linked to the number |
+| Error 30007 when texting Turkey | Look for links, short links, tracking links, or dynamic values that generate a URL. If there are none, investigate other filtering causes |
+| Messages fail in only one country | Sender and content rules vary by country. A template that works elsewhere may be blocked in that destination |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I send SMS from a US number to the United Kingdom?">
+    No. That route isn't supported and fails with error 21612. Use a UK sender.
+  </Accordion>
+  <Accordion title="Do all UK numbers need regulatory approval?">
+    Yes. UK numbers, new and existing, must be linked to an approved regulatory bundle.
+  </Accordion>
+  <Accordion title="Can I use a link shortener in SMS to Turkey?">
+    No. The restriction includes shortened links, full URLs, tracking links, and any web address.
+  </Accordion>
+  <Accordion title="Does the Turkey rule affect OTPs and transactional messages?">
+    Yes. International A2P SMS with links can be blocked whether they're promotional, transactional, or authentication messages.
+  </Accordion>
+  <Accordion title="Does error 30007 always mean Turkey blocked a link?">
+    No. 30007 indicates carrier filtering and can have several causes. For messages to Turkey, a link is one of the first things to check.
+  </Accordion>
+  <Accordion title="Does the Turkey rule also block WhatsApp or email?">
+    No. The rule described here applies to international A2P SMS. Other channels have their own policies.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Error 21612" icon="triangle-exclamation" href="/en/telefonia/error-21612-mensajes-a-to-country-no-permitidos-con-numeros-de">
+    Origin and destination country combination not allowed.
+  </Card>
+  <Card title="Error 30007: carrier filtering" icon="filter" href="/en/telefonia/error-30007-como-evitar-el-filtrado-de-sms-por-los-operadores">
+    How to keep carriers from blocking your SMS.
+  </Card>
+  <Card title="SMS in Mexico from another number" icon="mobile-screen" href="/en/telefonia/sms-en-mexico-remitente-diferente">
+    Why the sender can change in Mexico.
+  </Card>
+  <Card title="Shortened links and deliverability" icon="link" href="/en/telefonia/enlaces-acortados-y-entregabilidad-sms">
+    Best practices for links in SMS.
+  </Card>
+</CardGroup>

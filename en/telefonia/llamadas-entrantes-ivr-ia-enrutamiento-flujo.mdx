@@ -1,0 +1,275 @@
+---
+title: "Inbound calls: IVR, voice AI, routing, and the full flow"
+description: "Understand the order in which each inbound call is handled: IVR, voice AI, owners, team, forwarding, timeout, and backup."
+icon: "phone-arrow-down-left"
+---
+
+When someone dials your business number, Chateea decides who answers the call by following an order: an IVR menu or a voice AI agent, the user responsible for the contact or number, your team, a forwarding number, and, if no one answers, a backup such as voicemail. Understanding that order helps you design a predictable flow and quickly find why a call reached someone you didn’t expect.
+
+<Warning>
+A configured forwarding number does **not** receive all calls first. If the caller is a contact assigned to a user, or if the number called has an assigned user, that assignment can take priority over the general forwarding number.
+</Warning>
+
+## The flow at a glance
+
+1. **IVR or voice AI as primary:** if the number has an IVR or a voice AI agent set to answer directly, they handle the call.
+2. **Owner routing:** Chateea checks whether there is a number or contact owner who should receive the call.
+3. **Simultaneous team ringing:** the user’s devices, additional users, and a forwarding number ring at once.
+4. **Timeout:** if no one answers within the set time, the call moves to backup.
+5. **Backup:** voice AI in backup mode or voicemail handles the call.
+
+Chateea stops advancing through the flow as soon as someone answers the call.
+
+## Benefits of understanding the flow
+
+- **Predictable routing:** you know which user or destination receives the call first.
+- **Fewer missed calls:** you combine users, forwarding, and backups to cover every case.
+- **Faster diagnosis:** you identify why a call reached an assigned user and not the forwarding number.
+- **Better caller experience:** they reach the right person without unnecessary transfers.
+
+## Where it’s set up
+
+| What | Where |
+| --- | --- |
+| Per-number forwarding (IVR, team member, external number, voice AI, business number, more team members, timeout, and backup) | **Settings → Phone system → Phone numbers → Edit configuration**, call forwarding tab |
+| Advanced per-number settings (call connect, whisper message, caller ID, owner preference, recording) | Same window, **Advanced settings** tab |
+| General inbound call settings for your whole account | **Settings → Phone system → Voice → Other settings → Inbound calls** |
+| Voice AI mode | **AI → Voice AI → your agent → Deploy** |
+| IVR menus | **Automation → Workflows** |
+
+## Priority order
+
+| Layer | What happens |
+| --- | --- |
+| **IVR or workflow** | If an IVR controls the number, its logic handles the call. |
+| **Voice AI: answer directly** | The agent answers before routing to people. |
+| **Owner routing** | The number or contact owner can receive the call before general forwarding. |
+| **Team and devices** | The user’s devices and additional members ring. |
+| **Forwarding number** | The external or business number is used if no previous layer answered. |
+| **Backup** | After the timeout, the call goes to voice AI or voicemail. |
+
+Priority defines which rule applies. Simultaneous ringing describes how devices ring once that path is chosen.
+
+## IVR and voice AI
+
+### IVR
+
+IVR (interactive voice response) is a menu where the caller chooses an option with the keypad, for example: “Press 1 for Sales, press 2 for Support”. It can play messages, collect options, and send the call to different users, departments, or destinations.
+
+You create it in **Automation → Workflows** and then connect it to the number in the forwarding settings. When an IVR is active, it controls the call before the rest of the flow.
+
+### Voice AI: answer directly or as backup
+
+| Mode | Behavior |
+| --- | --- |
+| **Answer calls directly** | The agent answers immediately. Your team isn’t rung. |
+| **Use as backup** | The agent answers only if no one on the team answered before the timeout. |
+
+Change it in **AI → Voice AI → your agent → Deploy**. You can also set **business hours** so the agent only answers at certain times.
+
+## Owner routing
+
+It gets the call to the person already responsible for the contact or number. In **Advanced settings → Prefer to forward calls to** you choose:
+
+- **Contact owner:** if the caller is a contact assigned to a user, Chateea can prioritize that user before general forwarding.
+- **Number owner:** Chateea can prioritize the user assigned to the number that was dialed.
+
+Also, in **Settings → Phone system → Voice → Other settings → Inbound calls** you have two account-wide toggles:
+
+| Toggle | On | Off |
+| --- | --- | --- |
+| **Ring the user assigned to the called number** | The user assigned to the dialed number is tried first. | The contact owner or general forwarding is used. |
+| **Forward calls to business number** | Your business number is the last forwarding resort. It’s on by default. | Calls don’t fall back to your business line. |
+
+<Note>
+None of these settings apply when the number has an IVR or voice AI as primary: those always go first.
+</Note>
+
+## Team, devices, and simultaneous ringing
+
+When the call reaches your team, Chateea makes **a single dial to all destinations at once**. It isn’t sequential: everything rings at the same time and **whoever answers first gets the call**. The others stop ringing.
+
+### Each user’s devices
+
+| Device | How it receives the call | Requirement |
+| --- | --- | --- |
+| **Web app** | An alert appears in the browser. | Have the session open. |
+| **Mobile app** | A notification arrives in the Chateea mobile app. | Call and notification permissions turned on. |
+| **Phone number** | Chateea calls the user’s personal number. | Have a personal number set up. |
+| **VoIP desk phone** | The user’s SIP phone rings. | Set it up first in the user’s row. |
+
+### Ring more team members
+
+Turn on **Ring More Team Members** so additional users ring in the same dial:
+
+- Up to **6 additional users**.
+- Each one rings on their preferred devices.
+- The first to answer gets the call.
+- If a user declines the call, the others keep ringing.
+- Doesn’t apply when IVR or voice AI as primary is active.
+
+### Which phone number is included
+
+Only **one** phone number enters the simultaneous ring, chosen in this order:
+
+| Priority | Number | When it’s used |
+| --- | --- | --- |
+| **1st** | Team member’s personal phone | If their **Phone number** device is checked. In that case neither the external nor the business number is used. |
+| **2nd** | External number | If the member’s phone isn’t checked and there is an external number set up. |
+| **3rd** | Business number | As a last resort, if turned on. |
+
+If there is none, only digital devices ring (web and mobile). The priority labels you see on the forwarding screen indicate which number enters the dial, not a ringing order.
+
+## Timeout and backup
+
+### Incoming call timeout
+
+It defines how long your team’s devices ring before moving to backup. The default is **20 seconds** and you can change it in **Incoming Call Timeout**.
+
+- If it’s too short, your team doesn’t get a chance to answer.
+- If it’s too long, the carrier voicemail on an external phone may answer before Chateea’s backup.
+
+### Backup options
+
+If no one answers, the call goes to:
+
+1. **Voice AI in backup mode**, if you’ve set it up.
+2. The **Backup** section: **voicemail** (the caller leaves a message, which stays in Conversations) or **voice AI**.
+
+### Voicemail greeting
+
+Chateea uses the first greeting it finds in this order:
+
+| Order | Greeting | Where it’s set |
+| --- | --- | --- |
+| 1 | User’s personal voicemail | User profile, call and voicemail settings |
+| 2 | Account voicemail | **Settings → Phone system**, call and voicemail settings |
+| 3 | System default greeting | Automatic |
+
+So the audio plays well, upload an **MP3 or WAV** file, ideally at 64 kbps.
+
+## Advanced settings
+
+| Setting | What it does | When to use it |
+| --- | --- | --- |
+| **Call Connect** | The person receiving must press a key to confirm they’re human. If they don’t, the call goes to backup. | External or business numbers, where an answering machine could “answer” for you. |
+| **Whisper Message** | Plays a message only to the person receiving (for example, the contact’s name or the source) before connecting. The caller hears hold music. | To give the agent context before talking. |
+| **Displayed caller ID** | Defines which number the user sees when receiving a forwarded call. | To know at a glance which line or who is calling. |
+| **Prefer to forward calls to** | Prioritizes the contact or number owner. | Check it if a call seems to skip general forwarding. |
+| **Call recording** | Records both sides of the call. Recordings stay in Conversations. | Review and quality. Comply with your region’s consent and recording notice laws. |
+
+## How to set up inbound call routing
+
+<Steps>
+  <Step title="Open the number settings">
+    Go to **Settings → Phone system → Phone numbers** and click **Edit configuration** on the number.
+  </Step>
+  <Step title="Check the owners">
+    See whether the number is assigned to a user and whether your regular contacts have an assigned user.
+  </Step>
+  <Step title="Set up IVR if you need it">
+    If callers should go through a menu, create the IVR in a workflow and connect it to the number.
+  </Step>
+  <Step title="Set up the team member">
+    Choose the main user and the devices they should ring on.
+  </Step>
+  <Step title="Add more users if needed">
+    Turn on **Ring More Team Members** and choose up to six additional users.
+  </Step>
+  <Step title="Define the forwarding number">
+    Add an external number or use the business number if calls should leave the main team.
+  </Step>
+  <Step title="Adjust the timeout">
+    Start at about 20 seconds and adjust based on how your team answers.
+  </Step>
+  <Step title="Choose the backup">
+    Select voice AI or voicemail for unanswered calls.
+  </Step>
+  <Step title="Check advanced settings">
+    Confirm call connect, whisper message, caller ID, and **Prefer to forward calls to**.
+  </Step>
+  <Step title="Set up voice AI separately">
+    If you use it, go to **AI → Voice AI → your agent → Deploy** and choose **Answer directly** or **Use as backup**.
+  </Step>
+  <Step title="Save and test">
+    Make a test call from a contact with an assigned user and another from an unknown number, and confirm each follows the expected path.
+  </Step>
+</Steps>
+
+## Common scenarios
+
+| Goal | How to set it up |
+| --- | --- |
+| **Each contact talks with their advisor** | Assign the contact to the user, choose **Contact owner** in **Prefer to forward calls to**, and set a forwarding or backup in case the advisor doesn’t answer. |
+| **A dedicated number rings its owner** | Assign the number to the user, choose **Number owner**, and add additional users or a backup. |
+| **Several people ring at once** | Set up the main member, turn on **Ring More Team Members**, check their devices, and adjust timeout and backup. |
+| **Voice AI answers all calls** | In the agent’s **Deploy** tab, choose **Answer directly**, assign the number, and set the hours. |
+| **People first, then voice AI** | Set up users and forwarding, set the timeout, and put voice AI in **Use as backup**. Test that it only answers when no one picks up. |
+| **Options menu** | Create the IVR in **Automation → Workflows** and connect it to the number. |
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Another user receives the call or it doesn’t reach the forwarding number">
+    - Check whether the caller is an existing contact and whether they have an assigned user.
+    - Check whether the number called has an assigned user.
+    - Check **Prefer to forward calls to** and the **Ring the user assigned to the called number** toggle.
+    - Check **Ring More Team Members**.
+    - Confirm the external or business number set up. If you checked a user’s **Phone number** device, it takes the place of the external number.
+  </Accordion>
+  <Accordion title="A team member doesn’t receive calls">
+    - Confirm they’re assigned to the number, the contact, or the additional members.
+    - Check their active devices.
+    - If they use the mobile app, confirm call and notification permissions.
+    - Make sure an IVR or voice AI isn’t answering first.
+  </Accordion>
+  <Accordion title="Calls reach voicemail too quickly">
+    - Check the timeout.
+    - Confirm the user or forwarding number is available.
+    - If you use call connect with an external number, remember that without pressing a key the call goes to backup.
+    - Check the backup you chose.
+  </Accordion>
+  <Accordion title="The carrier’s voicemail answers instead of Chateea’s">
+    The external phone rang so long that its own voicemail answered. Lower the timeout (start with 20 seconds), measure how long that phone takes to go to voicemail, and turn on call connect.
+  </Accordion>
+  <Accordion title="Voice AI doesn’t answer">
+    - In **AI → Voice AI → your agent → Deploy**, check whether it’s on **Answer directly** or **Use as backup**.
+    - Confirm the right number or number group is assigned.
+    - Check the agent’s business hours.
+    - In backup mode, verify that the previous flow actually reaches the timeout with no answer.
+  </Accordion>
+</AccordionGroup>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What happens if the caller isn’t saved as a contact?">
+    Contact owner routing doesn’t apply and the call continues with the next rules in the flow.
+  </Accordion>
+  <Accordion title="Does the external number always receive the call before other destinations?">
+    No. Owner routing and other higher-priority rules are evaluated first.
+  </Accordion>
+  <Accordion title="Does the timeout have to be 20 seconds?">
+    No. It’s the default and a good starting point, but you can change it.
+  </Accordion>
+  <Accordion title="Can voice AI answer only at certain times?">
+    Yes. Set its business hours in the agent settings.
+  </Accordion>
+  <Accordion title="Do calls have a maximum duration?">
+    Yes. Calls are cut off automatically at **2 hours**. If you need to keep talking, start a new call.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Inbound call flow with voice AI" icon="robot" href="/en/ia/flujo-de-llamadas-entrantes-voz-ia">
+    Set up the agent to answer or back up.
+  </Card>
+  <Card title="IVR guide" icon="diagram-project" href="/en/automatizaciones/guia-de-ivr-disparadores-y-acciones">
+    Triggers and actions for creating phone menus.
+  </Card>
+  <Card title="Inbound call limits" icon="gauge-high" href="/en/telefonia/limites-de-llamadas-entrantes">
+    How many calls per minute each number type accepts.
+  </Card>
+</CardGroup>

@@ -1,0 +1,122 @@
+---
+title: "Conectar um provedor de envio externo com chave de API"
+description: "Conecte seu próprio provedor de envio à Chateea com a chave de API privada e escolha qual provedor sua conta usa."
+icon: "key"
+---
+
+Por padrão, sua conta envia pelo e-mail da Chateea. Se você já tem uma conta própria em um provedor de envio externo que se conecta por API, pode conectá-la à Chateea com a **chave de API privada** para que seus e-mails saiam pela sua própria infraestrutura e pelo seu domínio verificado.
+
+Neste artigo você vê o que preparar antes de conectar, como adicionar o serviço, qual provedor sua conta usa quando há vários configurados e como resolver os problemas mais comuns.
+
+<Warning>
+  A chave de API privada é um segredo. Não a compartilhe em capturas de tela, e-mails, chats nem tickets de suporte. Se você acha que ela foi exposta, gere uma nova no seu provedor e atualize-a na Chateea.
+</Warning>
+
+## Antes de começar
+
+- Tenha uma conta ativa no seu provedor de envio externo.
+- Tenha pelo menos um **domínio ou subdomínio verificado** nesse provedor, criado na região dos **Estados Unidos (US)**. Domínios da região da Europa não aparecem na Chateea.
+- Preencha todos os registros DNS que o provedor pede (SPF, DKIM, MX e CNAME). Se seu domínio está na SiteGround, veja [Registros DNS de e-mail na SiteGround](/pt/correo/registros-dns-de-correo-en-siteground).
+- Tenha em mãos a **chave de API privada** (não a pública).
+
+<Tip>
+  Se seu domínio principal já recebe e-mail no Google Workspace ou no Microsoft 365, use um subdomínio para enviar, por exemplo `mg.tunegocio.com`. Assim você não interfere na sua caixa atual.
+</Tip>
+
+## Conectar o provedor
+
+<Steps>
+  <Step title="Copie sua chave de API privada">
+    Faça login no seu provedor de envio, entre na seção de chaves de API (normalmente **Settings → API Keys**), crie uma chave privada se ainda não tiver e copie-a para um local seguro.
+  </Step>
+  <Step title="Abra os serviços de e-mail da sua conta">
+    Na Chateea, vá em **Configurações → Serviços de e-mail**.
+  </Step>
+  <Step title="Adicione o serviço">
+    Clique em **Adicionar serviço** (Add Service), escolha seu provedor na janela **Adicione seu próprio serviço de e-mail**, cole a **chave de API** e selecione o **domínio** verificado. Salve as alterações.
+  </Step>
+  <Step title="Marque-o como provedor padrão">
+    Salvar o serviço não o ativa. Localize o serviço que você adicionou e marque-o como **padrão** para que sua conta comece a enviar por ele.
+  </Step>
+</Steps>
+
+<Note>
+  Se você não vir a opção para adicionar seu próprio serviço de e-mail, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+</Note>
+
+## Qual provedor sua conta usa para enviar
+
+Quando você envia um e-mail, a Chateea escolhe o provedor nesta ordem:
+
+| Prioridade | Provedor |
+| --- | --- |
+| 1 | O provedor que você marcou como **padrão** em **Configurações → Serviços de e-mail**. |
+| 2 | Se nenhum estiver marcado, **o e-mail da Chateea**. |
+
+Você pode ter vários serviços salvos, mas só um funciona como padrão por vez. Para voltar ao e-mail da Chateea, marque-o novamente como padrão na mesma tela.
+
+## Verificar se está funcionando
+
+1. Confirme que o serviço aparece como **padrão** e com o domínio correto.
+2. Crie ou abra um contato de teste com um e-mail ao qual você tenha acesso.
+3. Envie um e-mail pela conversa do contato e confirme que ele chega.
+4. Responda esse e-mail e verifique se a resposta aparece em **Conversas**.
+
+Se precisar do passo a passo, veja [Enviar um e-mail de teste em Conversas](/pt/correo/enviar-correo-de-prueba-desde-conversaciones).
+
+<Info>
+  Conectar a chave de API configura o envio, mas o recebimento de respostas também depende da rota de recebimento no seu provedor e dos registros MX. Se os e-mails saem mas as respostas não chegam, veja [As respostas de e-mail não chegam em Conversas](/pt/correo/respuestas-no-llegan-a-conversaciones).
+</Info>
+
+## Solução de problemas
+
+<AccordionGroup>
+  <Accordion title="Meu domínio não aparece na lista">
+    - Confirme que o domínio pertence à mesma conta do provedor que a chave de API.
+    - Verifique se ele está totalmente verificado.
+    - Certifique-se de que você o criou na região dos Estados Unidos (US).
+    - Confira se todos os registros DNS estão completos.
+  </Accordion>
+  <Accordion title="A chave de API não recupera os domínios">
+    - Use a chave **privada**, não a pública.
+    - Confirme que a chave pertence à conta correta e que não foi excluída nem substituída.
+    - Se seu provedor tem restrições por IP, desative-as temporariamente, conecte de novo e restaure-as após validar.
+  </Accordion>
+  <Accordion title="Salvei o serviço, mas os e-mails saem por outro provedor">
+    Verifique se o serviço que você adicionou está marcado como **padrão** em **Configurações → Serviços de e-mail**.
+  </Accordion>
+  <Accordion title="Os e-mails saem, mas as respostas não chegam em Conversas">
+    Revise a rota de recebimento e os registros MX do domínio. Veja [As respostas de e-mail não chegam em Conversas](/pt/correo/respuestas-no-llegan-a-conversaciones).
+  </Accordion>
+</AccordionGroup>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Uso a chave de API pública ou a privada?">
+    A **privada**. A chave pública não serve para autenticar a conexão.
+  </Accordion>
+  <Accordion title="Por que meu domínio da região da Europa não aparece?">
+    A Chateea só lê domínios verificados da região dos Estados Unidos. Crie um domínio ou subdomínio nessa região.
+  </Accordion>
+  <Accordion title="Posso voltar ao e-mail da Chateea depois?">
+    Sim. Em **Configurações → Serviços de e-mail**, marque o e-mail da Chateea como padrão.
+  </Accordion>
+  <Accordion title="Quem me cobra pelos envios quando uso meu próprio provedor?">
+    Seu provedor externo. A cobrança, os limites de volume e as restrições dessa conta são gerenciados diretamente com ele.
+  </Accordion>
+  <Accordion title="Posso usar o mesmo domínio em várias contas da Chateea?">
+    Para enviar, sim. Mas se você quer receber e-mails que os contatos escrevem direto para o seu domínio (sem responder a um e-mail seu), use um domínio ou subdomínio exclusivo para cada conta. Veja [Receber e-mails de entrada com um provedor externo](/pt/correo/recibir-correos-entrantes-con-proveedor-externo).
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="O que é o e-mail da Chateea?" icon="envelope" href="/pt/correo/que-es-el-correo-de-chateea">
+    O serviço de envio incluído na sua conta.
+  </Card>
+  <Card title="Adicionar seu próprio serviço SMTP" icon="server" href="/pt/correo/agregar-tu-propio-servicio-smtp">
+    Conecte um provedor por SMTP em vez de API.
+  </Card>
+</CardGroup>

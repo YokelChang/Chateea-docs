@@ -1,0 +1,138 @@
+---
+title: "Google Postmaster Tools"
+description: "Conecte o Google Postmaster Tools à Chateea para acompanhar sua reputação, taxa de spam e autenticação no Gmail."
+icon: "chart-line"
+---
+
+O Google Postmaster Tools é uma ferramenta gratuita do Google que mostra como o Gmail vê seus e-mails: a reputação do seu domínio e do seu IP, sua taxa de spam, se sua autenticação funciona e quais erros impedem a entrega. Se você conectar sua conta do Postmaster à Chateea, pode consultar todos esses dados sem sair da sua conta.
+
+## Por que usar
+
+O Gmail decide se seus e-mails chegam à caixa de entrada com base na sua reputação como remetente. O Postmaster Tools dá visibilidade sobre os fatores principais:
+
+- **Reputação de domínio e IP:** quanto o Gmail confia no seu domínio e na infraestrutura de onde você envia.
+- **Taxa de spam:** quantos dos seus e-mails os usuários do Gmail marcam como spam. Se for alta, sua reputação cai.
+- **Autenticação:** se seus e-mails passam em SPF, DKIM e DMARC.
+- **Erros de entrega:** quais problemas impedem que seus e-mails cheguem.
+
+Com esses dados você pode corrigir problemas antes que afetem suas campanhas.
+
+## Passo 1: configure o Google Postmaster Tools
+
+<Steps>
+<Step title="Faça login">
+Entre em [postmaster.google.com](https://postmaster.google.com) com sua conta do Google.
+</Step>
+<Step title="Adicione seu domínio de envio">
+Adicione o domínio com o qual você envia. Precisa ser um domínio que você controle e que tenha SPF, DKIM e DMARC bem configurados.
+</Step>
+<Step title="Verifique que o domínio é seu">
+O Google vai fornecer um registro TXT. Adicione-o nas configurações de DNS do seu domínio e conclua a verificação.
+</Step>
+<Step title="Espere os primeiros dados">
+Podem passar alguns dias até você ver dados de reputação, taxa de spam e outras métricas.
+</Step>
+</Steps>
+
+<Note>
+O Postmaster Tools precisa de um volume de envio significativo para endereços do Gmail para mostrar dados confiáveis. Se você envia poucos e-mails, os painéis podem aparecer vazios ou incompletos até seu volume crescer.
+</Note>
+
+## Passo 2: conecte o Postmaster Tools à Chateea
+
+<Steps>
+<Step title="Abra as ferramentas do Postmaster">
+Vá em **Configurações → Serviços de e-mail → Ferramentas do Postmaster → Google Postmaster Tool**.
+</Step>
+<Step title="Clique em Conectar">
+Clique em **Conectar com o Google Postmaster** (Connect to Google Postmaster).
+</Step>
+<Step title="Escolha sua conta do Google">
+Selecione a conta do Google que tem acesso aos domínios registrados no Postmaster Tools.
+</Step>
+<Step title="Conceda a permissão">
+Na tela de permissões, marque a caixa para ver as métricas de tráfego de e-mail dos domínios registrados no Gmail Postmaster Tools e clique em **Continuar**.
+</Step>
+</Steps>
+
+Depois de conectada, seus domínios dedicados verificados começam a mostrar as métricas do Google Postmaster dentro da Chateea.
+
+## Que dados aparecem
+
+| Painel | O que mostra |
+| --- | --- |
+| **Taxa de spam** | Porcentagem dos seus e-mails que os usuários do Gmail marcaram como spam. |
+| **Reputação do domínio** | Como o Google percebe suas práticas de envio com esse domínio. |
+| **Reputação de IP** | Reputação dos IPs de onde você envia. Quanto maior a reputação, melhor a entregabilidade. |
+| **Autenticação** | Porcentagem de e-mails que passam em SPF, DKIM e DMARC. |
+| **Criptografia** | Porcentagem de e-mails entregues por conexões criptografadas. |
+| **Erros de entrega** | Detalhes dos problemas que impedem a entrega dos seus e-mails. |
+| **Ciclo de feedback** | Reclamações de spam feitas pelos usuários, para ajudar você a reduzi-las. |
+
+## Autenticar novamente para usar a versão 2 da API
+
+O Google lançou uma nova versão da API do Postmaster Tools. Para passar para ela, você não precisa desconectar e conectar de novo: basta autenticar novamente.
+
+<Steps>
+<Step title="Procure o aviso">
+Na aba do Google Postmaster você verá um aviso de que há novos dados disponíveis, com o botão **Autenticar novamente** (Re-Authenticate) ao lado de **Revogar** (Revoke).
+</Step>
+<Step title="Autentique-se novamente com o Google">
+Clique em **Autenticar novamente**. Você vai para sua conta do Google para confirmar o acesso, igual à conexão original.
+</Step>
+<Step title="Pronto">
+Sua conexão passa automaticamente para a versão 2. O aviso e o botão desaparecem, e cada domínio conectado mostra o status de conformidade, a taxa de erros de entrega e a proporção de spam.
+</Step>
+</Steps>
+
+Com a versão 2 você tem uma nova aba de **Status de conformidade** (Compliance Status), que indica se cada requisito do Gmail para remetentes é cumprido ou não, tanto no subdomínio quanto no domínio principal: SPF e DKIM, alinhamento do cabeçalho From, DMARC, criptografia, taxa de spam, registros DNS e cancelamento de inscrição com um clique. As outras abas (spam informado por usuários, feedback de spam, tráfego autenticado, tráfego criptografado e erros de entrega) continuam iguais.
+
+<Info>
+O Google anunciou que vai deixar de oferecer os painéis de reputação de IP e de domínio, sem data confirmada. Mais informações no [aviso do Google sobre o painel de reputação](https://support.google.com/mail/answer/16594218?hl=pt-BR).
+</Info>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="O Google Postmaster Tools é gratuito?">
+Sim, é totalmente gratuito para qualquer remetente que tenha um domínio de envio verificável e atinja o volume mínimo exigido pelo Google.
+</Accordion>
+<Accordion title="Por que não vejo dados?">
+O Postmaster Tools precisa de um volume de envio significativo para o Gmail. Se você envia apenas algumas centenas de e-mails, os painéis podem ficar incompletos ou vazios até seu volume crescer.
+</Accordion>
+<Accordion title="Preciso de um domínio de envio dedicado?">
+Sim. Os dados só são úteis se o domínio de envio for seu e você controlar os registros SPF, DKIM e DMARC. Com um domínio compartilhado, você não obtém informações específicas do seu negócio.
+</Accordion>
+<Accordion title="Qual taxa de spam é saudável?">
+O Google considera crítica uma taxa acima de 0,1%. O ideal é ficar muito abaixo: menos de 0,05% é uma boa faixa.
+</Accordion>
+<Accordion title="Com que frequência os dados são atualizados?">
+O Google atualiza a maioria dos painéis uma vez por dia. Os valores de reputação costumam ficar 1 ou 2 dias atrás da sua atividade real.
+</Accordion>
+<Accordion title="Conectar o Postmaster dá ao Google acesso aos meus contatos?">
+Não. A conexão pede apenas permissão de leitura sobre as métricas de tráfego dos seus domínios registrados no Postmaster Tools. Não compartilha listas de contatos, destinatários nem conteúdo de campanhas.
+</Accordion>
+<Accordion title="Posso desconectar depois?">
+Sim. Você pode revogar o acesso quando quiser pelas permissões da sua conta do Google ou em **Configurações → Serviços de e-mail → Ferramentas do Postmaster**.
+</Accordion>
+<Accordion title="Preciso autenticar novamente para continuar usando?">
+Sua conexão atual continua funcionando, mas sem autenticar novamente você não verá a aba de Status de conformidade nem os relatórios por intervalo de datas da versão 2.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Microsoft SNDS: monitoramento do seu IP dedicado" icon="chart-line" href="/pt/correo/microsoft-snds">
+Revise a saúde do seu IP no Outlook e no Hotmail.
+</Card>
+<Card title="Por que meus e-mails caem no spam?" icon="circle-question" href="/pt/correo/por-que-mis-correos-llegan-a-spam">
+Guia de diagnóstico passo a passo.
+</Card>
+<Card title="Aquecimento de domínio por etapas" icon="fire" href="/pt/correo/calentamiento-de-dominio-por-etapas">
+O Postmaster ajuda a definir sua etapa inicial.
+</Card>
+<Card title="DMARC: o que é e como configurar" icon="shield-check" href="/pt/correo/dmarc-autenticacion-de-correo">
+Melhore sua autenticação.
+</Card>
+</CardGroup>

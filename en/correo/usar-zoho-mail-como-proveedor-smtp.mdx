@@ -1,0 +1,82 @@
+---
+title: "Use Zoho Mail as your SMTP provider"
+description: "Zoho Mail outgoing server settings for personal and custom domain accounts, and how to avoid common errors."
+icon: "envelope"
+---
+
+If your work email is on Zoho Mail, you can use its SMTP server to send your Chateea account’s emails from your own address. Here are the exact outgoing server settings, for both personal Zoho accounts and custom domain accounts, and the details that usually cause errors.
+
+<Note>
+  Before switching providers, check how your own SMTP works and which features you lose in [Add your own SMTP service](/en/correo/agregar-tu-propio-servicio-smtp).
+</Note>
+
+## Which settings to use
+
+Go to **Settings → Email services**, click **+ Add service**, choose **Other** as the provider, and use the settings for your account type.
+
+### Personal accounts (usuario@zoho.com)
+
+| Field | Value |
+| --- | --- |
+| **SMTP server** | `smtp.zoho.com` |
+| **Port** | `465` with SSL, or `587` with TLS |
+| **Authentication** | Yes |
+| **Username** | Your full Zoho address |
+| **Password** | Your Zoho password, or an app password if you use two-step verification |
+
+<Tip>
+  A free address isn’t a good idea for sending marketing emails. We explain why in [Why not to use a free email as SMTP](/en/correo/por-que-no-usar-un-correo-gratuito-como-smtp).
+</Tip>
+
+### Custom domain accounts (tu@tunegocio.com)
+
+| Field | Value |
+| --- | --- |
+| **SMTP server** | `smtppro.zoho.com` |
+| **Port** | `465` with SSL, or `587` with TLS |
+| **Authentication** | Yes |
+| **Username** | Your Zoho username or your full address (`tu@tunegocio.com`) |
+| **Sender email** | Your Zoho Mail address (`tu@tunegocio.com`) |
+| **Password** | Your Zoho password, or an app password if you use two-step verification |
+
+<Warning>
+  If you have **two-step verification** turned on in Zoho, your regular password won’t work over SMTP. Generate an [application-specific password](https://www.zoho.com/mail/help/adminconsole/two-factor-authentication.html#alink5) and use it in the password field.
+</Warning>
+
+Save the service, click **Set as active**, and send a test email from **Conversations** with the sender set to your Zoho address.
+
+If you also need the incoming mail settings, see [Zoho Mail’s IMAP server settings](https://www.zoho.com/mail/help/imap-access.html).
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I use smtp.zoho.com or smtppro.zoho.com?">
+    `smtp.zoho.com` for a personal @zoho.com address. `smtppro.zoho.com` if your domain is hosted on Zoho and your address uses your own domain.
+  </Accordion>
+  <Accordion title="Do I use port 465 or 587?">
+    Both work: 465 uses SSL and 587 uses TLS. If one doesn’t connect, try the other. It’s almost always a network or firewall restriction, not a Zoho problem.
+  </Accordion>
+  <Accordion title="Do I need an app password?">
+    Only if you have two-step verification turned on in Zoho. In that case, your regular password doesn’t work for SMTP.
+  </Accordion>
+  <Accordion title="Can I use a free Zoho address as the sender?">
+    You can connect it, but sending high volumes or automated emails from a free address is more likely to hit provider limits and end up in spam than a custom domain account.
+  </Accordion>
+  <Accordion title="Does Zoho have a sending limit?">
+    Yes. Zoho applies daily limits that depend on your plan. Check them if you’re going to send volume.
+  </Accordion>
+  <Accordion title="Can I send from a Zoho alias?">
+    Generally yes, as long as the alias is verified in your Zoho account. Connect with your main credentials and use the alias as the sender address.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Add your own SMTP service" icon="server" href="/en/correo/agregar-tu-propio-servicio-smtp">
+    General steps and limitations of your own SMTP.
+  </Card>
+  <Card title="Troubleshoot SMTP delivery problems" icon="wrench" href="/en/correo/solucion-de-problemas">
+    What to check when your emails aren’t going out.
+  </Card>
+</CardGroup>

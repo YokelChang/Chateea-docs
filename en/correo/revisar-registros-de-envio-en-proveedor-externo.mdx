@@ -1,0 +1,78 @@
+---
+title: "Check the sending logs at your external provider"
+description: "Look up an email's delivery status at your external provider and fix bounces, unsubscribes, and authentication errors."
+icon: "magnifying-glass"
+---
+
+If you send with your own external sending provider connected by API and a contact says they didn't receive an email, your provider's sending logs tell you exactly what happened to that message: whether it was delivered, bounced, or blocked. Here's how to find a specific email, how to read the result, and how to fix the most frequent errors.
+
+<Note>
+  You need access to your external sending provider's panel, in the account that has your sending domain. If you use Chateea's email, the status of each send appears directly in the contact's conversation.
+</Note>
+
+## Find an email in the sending logs
+
+<Steps>
+  <Step title="Open your provider's panel">
+    Sign in to your external sending provider's panel.
+  </Step>
+  <Step title="Open the logs">
+    Go to **Sending → Logs** (or the equivalent sending log section).
+  </Step>
+  <Step title="Select the right domain">
+    Logs are filtered one domain at a time. Choose the domain or subdomain your Chateea account uses.
+  </Step>
+  <Step title="Filter by recipient">
+    Click **Add Filter**, choose **Recipient**, and paste the contact's email. Then click **Filter**.
+  </Step>
+  <Step title="Review the details">
+    When you find the email, open the message menu (gear icon) and choose **Quick view** to see a preview and its delivery status.
+  </Step>
+</Steps>
+
+<Tip>
+  If the status says **delivered** but the contact doesn't see it, ask them to check their spam folder. If it isn't there, contact your provider's support to confirm whether the recipient's server is silently blocking it.
+</Tip>
+
+## Common errors and how to fix them
+
+| Error | What it means | Solution |
+| --- | --- | --- |
+| Not delivered to an address that bounced before | The address is on the bounce suppression list | In **Sending → Suppressions**, choose the domain, find the email, and remove it from the **Bounces** tab |
+| The recipient unsubscribed by mistake | The address is on the unsubscribe list | In the same section, open the **Unsubscribes** tab and remove the email |
+| Unauthenticated email from your domain | Your DMARC policy is strict and the send isn't aligned with SPF or DKIM | Temporarily change your domain's DMARC policy to `p=none` while you fix authentication |
+| Unauthenticated email from yahoo.com, hotmail.com, aol.com, or outlook.com | Those providers don't let third parties send on their behalf | Change the sender to an address on your own domain |
+
+<Warning>
+  Remove an address from suppressions only if you're sure it's valid and the contact wants to receive your emails. Sending again to addresses that bounce or unsubscribed damages your sender reputation.
+</Warning>
+
+If your domain is on Google Workspace, Google explains how to adjust your DMARC record in its [official documentation](https://support.google.com/a/answer/10032169). To better understand the policies, see [DMARC and email authentication](/en/correo/dmarc-autenticacion-de-correo). To change the sender, see [Your email sender](/en/correo/remitente-de-tus-correos).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="I can't find the email in the logs">
+    Check that you have the right domain selected and that the date range includes the time of the send. Logs only show one domain at a time.
+  </Accordion>
+  <Accordion title="What's the difference between a bounce and an unsubscribe?">
+    A bounce means the recipient's server rejected the message (invalid address, full mailbox, etc.). An unsubscribe means the recipient asked not to receive more emails. Both block future sends, but they're removed from different tabs.
+  </Accordion>
+  <Accordion title="How long are logs kept?">
+    It depends on your plan with your provider. If you need an old send, check your plan's retention period or ask their support.
+  </Accordion>
+  <Accordion title="Why does DMARC cause an unauthenticated email error?">
+    If your domain has a strict policy (quarantine or reject) and the send isn't aligned with SPF or DKIM, email providers mark it as unauthenticated. Setting DMARC to `none` relaxes the policy while you fix authentication.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Send a test email from Conversations" icon="paper-plane" href="/en/correo/enviar-correo-de-prueba-desde-conversaciones">
+    Check sending and replies step by step.
+  </Card>
+  <Card title="Why not to use a free email as your sender" icon="triangle-exclamation" href="/en/correo/por-que-no-usar-un-correo-gratuito-como-smtp">
+    The risks of sending from Gmail, Yahoo, or Outlook.
+  </Card>
+</CardGroup>

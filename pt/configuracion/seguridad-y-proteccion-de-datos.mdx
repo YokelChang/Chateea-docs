@@ -1,0 +1,151 @@
+---
+title: "Segurança e proteção de dados na Chateea"
+description: "Como seus dados são protegidos na Chateea: certificações, criptografia, backups, controle de acesso, privacidade e o que cabe a você."
+icon: "shield-check"
+---
+
+Seus contatos, conversas e pagamentos são o ativo mais valioso do seu negócio. Esta página resume como as informações são protegidas na Chateea: onde ficam hospedadas, como são criptografadas, como é feito o backup e quais controles você tem para decidir quem acessa o quê. Também explica o que cabe a você para manter sua conta segura e cumprir as normas do seu setor.
+
+Serve quando um cliente, um parceiro ou um processo de compras perguntar como você protege os dados dele.
+
+## Objetivos de segurança
+
+A estrutura de segurança segue as boas práticas do setor de software na nuvem e persegue quatro objetivos:
+
+- **Confiança e proteção:** manter a privacidade e a confidencialidade dos dados.
+- **Disponibilidade e continuidade:** manter o serviço disponível e reduzir os riscos de interrupção.
+- **Integridade:** garantir que as informações nunca sejam corrompidas nem alteradas indevidamente.
+- **Conformidade com padrões:** cumprir ou superar as boas práticas reconhecidas do setor.
+
+## Certificações
+
+A infraestrutura e os controles de segurança usados pela Chateea são auditados de forma independente:
+
+| Certificação | O que significa |
+| --- | --- |
+| **SOC 2 Type II** | Relatório de auditoria do padrão do AICPA (American Institute of CPAs), nos critérios de **segurança**, **confidencialidade** e **disponibilidade**. |
+| **ISO/IEC 27001:2022** | Norma internacional para sistemas de gestão de segurança da informação. |
+
+A diferença entre um relatório SOC 2 **Type I** e um **Type II** é importante: o Type I avalia os controles em um momento específico, enquanto o Type II confirma que os controles são bem projetados **e que funcionaram de forma eficaz durante um período prolongado**. Muitas grandes empresas e setores regulados (financeiro, saúde) o exigem em seus processos de compra.
+
+<Tip>
+Se um cliente ou um processo de compras pedir documentação de segurança (o relatório SOC 2, o certificado ISO ou a descrição do programa de segurança da informação), escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+</Tip>
+
+## Infraestrutura
+
+**Hospedagem na nuvem.** Nenhum sistema ou dado é hospedado em escritórios físicos. A infraestrutura está em provedores de nuvem líderes, Google Cloud e Amazon Web Services (AWS), e fica nos Estados Unidos. Os dois provedores têm seus próprios programas auditados de segurança física, ambiental e de infraestrutura.
+
+**Rede e perímetro.** Todas as conexões passam por várias camadas de filtragem e inspeção: a aplicação web, firewalls lógicos e grupos de segurança. Por padrão, os firewalls rejeitam qualquer conexão que não esteja explicitamente autorizada, e suas regras são revisadas periodicamente.
+
+**Configuração controlada.** Os servidores são criados a partir de imagens com configurações reforçadas. Se um servidor se desviar da configuração base, ele é sobrescrito com a configuração correta em no máximo 30 minutos. Os patches são aplicados com ferramentas automáticas ou substituindo os servidores fora de conformidade.
+
+**Logs e monitoramento.** As ações e os eventos da aplicação são registrados de forma completa e centralizada, com acesso de escrita muito restrito. O monitoramento automático alerta a equipe técnica sobre taxas de erro anormais, abusos ou ataques, e alguns mecanismos reagem sozinhos, por exemplo, limitando o tráfego quando certos limites são ultrapassados.
+
+## Segurança da aplicação
+
+- **Defesas web:** todo o conteúdo hospedado (incluindo seus sites e funis) é protegido por firewalls de aplicação com regras alinhadas ao **OWASP Top 10** e com proteção contra ataques de negação de serviço (DDoS).
+- **Desenvolvimento e publicação:** o código passa por revisão, testes e análise estática antes de ser publicado. É testado primeiro em um ambiente separado e as implantações são automáticas, com possibilidade de reversão se algo falhar.
+- **Atualizações sem interrupções:** as melhorias são publicadas sem tempo de inatividade. Mudanças importantes são anunciadas dentro da plataforma.
+- **Gestão de vulnerabilidades:** são feitas varreduras periódicas com ferramentas reconhecidas e testes de intrusão anuais na aplicação e na infraestrutura.
+
+## Proteção dos seus dados
+
+**Separação entre contas.** A Chateea é uma plataforma em nuvem compartilhada, mas os dados de cada conta são separados logicamente por identificadores únicos. As regras de autorização fazem parte da arquitetura e são validadas continuamente.
+
+**Criptografia.**
+
+| Onde | Como é protegido |
+| --- | --- |
+| Em trânsito | TLS 1.2 ou 1.3, com chaves de 2048 bits ou mais. Seus sites hospedados na Chateea também usam TLS por padrão. |
+| Em repouso | Criptografia AES-256. |
+| Senhas | São armazenadas com hash, conforme as boas práticas do setor, e criptografadas em repouso. |
+
+**Gestão de chaves.** As chaves de criptografia ficam em um sistema de gestão de chaves (KMS) reforçado e são rotacionadas com uma frequência que depende da sensibilidade dos dados. Os certificados TLS são renovados todo ano. Por enquanto não é possível usar chaves de criptografia próprias do cliente.
+
+## Backups e recuperação
+
+- **Redundância:** os serviços são distribuídos em várias zonas de disponibilidade, e os bancos de dados permitem recuperação para um ponto no tempo.
+- **Cópias de segurança:** são feitas diariamente, mantêm-se sete dias de cópias de cada banco de dados e há monitoramento para detectar falhas.
+- **Proteção das cópias:** acesso restrito e proteção de gravação única (WORM), que impede modificá-las.
+- **Recuperação de desastres:** é gerenciada pela equipe técnica da plataforma. Os clientes não podem iniciar um failover por conta própria.
+
+O que **você** pode recuperar diretamente:
+
+- **Lixeira:** contatos, oportunidades, campos personalizados, valores personalizados, tags, notas e tarefas excluídos podem ser restaurados até **30 dias** depois da exclusão.
+- **Histórico de versões:** páginas, posts de blog e e-mails podem voltar a uma versão anterior. Veja [Salvamento automático e histórico de versões](/sitios/guardado-automatico-e-historial-de-versiones).
+- **Exportações e API:** muitas seções permitem exportar dados, e a API da Chateea permite sincronizá-los com outros sistemas se você quiser uma cópia própria.
+
+## Acesso e identidade
+
+**Usuários e permissões.** Você cria os usuários da sua conta, atribui as permissões adequadas e limita o acesso deles como preferir. Veja [Funções e permissões de usuários](/pt/configuracion/roles-y-permisos-de-usuarios).
+
+**Login protegido.** A política de senhas exige no mínimo 8 caracteres com maiúsculas, minúsculas, números e caracteres especiais, e não pode ser afrouxada. As contas são protegidas com autenticação em duas etapas, e como administrador você pode exigi-la de todos os usuários. Veja [Autenticação em duas etapas com app](/pt/configuracion/autenticacion-de-dos-pasos-con-app).
+
+**Registro de atividade.** São registrados os logins, a atividade de segurança e as mudanças de conteúdo. Veja quem fez o quê em [Registros de auditoria](/pt/configuracion/registros-de-auditoria).
+
+## O que cabe a você
+
+A segurança é compartilhada. A Chateea protege a plataforma, e você decide quais dados guarda e quem os acessa.
+
+<Warning>
+Não use a Chateea para guardar informações sensíveis como números de cartão de crédito ou débito, dados de contas bancárias, números de seguridade social ou documento de identidade, números de passaporte, nem informações financeiras ou de saúde, salvo nos casos permitidos. Se seu negócio lida com informações de saúde protegidas de pacientes nos Estados Unidos, veja [Conformidade com a HIPAA na Chateea](/pt/configuracion/cumplimiento-hipaa).
+</Warning>
+
+- **Pagamentos com cartão:** a Chateea não armazena os dados de cartão dos seus clientes nem tem certificação PCI-DSS própria. As cobranças são processadas por gateways de pagamento certificados PCI que você conecta à sua conta. Nunca peça nem guarde números de cartão em formulários, campos, notas ou mensagens.
+- **Usuários:** dê a cada pessoa apenas as permissões necessárias e exclua quem já não trabalha com você.
+- **Senhas e 2FA:** exija a autenticação em duas etapas de toda a equipe.
+
+## Privacidade e dados pessoais
+
+**Retenção e exclusão.** Seus dados são mantidos enquanto a conta estiver ativa. Se você é ou foi cliente, pode pedir por escrito a exclusão de certos dados, e a solicitação é atendida conforme exigem as normas de privacidade. Alguns dados, como logs técnicos e metadados, são mantidos por motivos de segurança, conformidade ou exigências legais. Por enquanto não é possível definir políticas de retenção personalizadas.
+
+**Incidentes.** Se for detectado um vazamento que afete seus dados pessoais, você será notificado conforme a lei exigir.
+
+**GDPR.** A plataforma oferece recursos que ajudam você a cumprir o Regulamento Geral de Proteção de Dados da União Europeia, mas usar a Chateea por si só não torna você aderente ao GDPR. Revise seus próprios processos, avisos de privacidade e consentimentos com seu assessor jurídico.
+
+Para pedidos de exclusão de dados ou dúvidas sobre privacidade, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+
+<Note>
+Esta página é informativa. Não cria obrigações contratuais nem modifica os acordos vigentes, e os controles descritos podem mudar à medida que as proteções são reforçadas.
+</Note>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Onde meus dados são guardados?">
+    Na infraestrutura de nuvem do Google Cloud e da AWS, localizada nos Estados Unidos.
+  </Accordion>
+  <Accordion title="Meus dados são criptografados?">
+    Sim. Em trânsito com TLS 1.2 ou 1.3 e em repouso com AES-256. As senhas são armazenadas com hash.
+  </Accordion>
+  <Accordion title="Posso recuperar um contato que excluí por engano?">
+    Sim, pela lixeira, até 30 dias depois de excluí-lo. O mesmo vale para oportunidades, campos e valores personalizados, tags, notas e tarefas.
+  </Accordion>
+  <Accordion title="A Chateea tem certificação SOC 2?">
+    A infraestrutura e os controles usados pela Chateea contam com um relatório SOC 2 Type II (segurança, confidencialidade e disponibilidade) e certificação ISO/IEC 27001:2022. Peça a documentação ao suporte se precisar.
+  </Accordion>
+  <Accordion title="Posso usar minhas próprias chaves de criptografia?">
+    Por enquanto não. As chaves são gerenciadas em um sistema de gestão de chaves reforçado.
+  </Accordion>
+  <Accordion title="Posso guardar dados de saúde de pacientes?">
+    Só se sua conta tiver a proteção HIPAA ativada e você tiver assinado o acordo correspondente. Veja [Conformidade com a HIPAA na Chateea](/pt/configuracion/cumplimiento-hipaa).
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Conformidade com a HIPAA na Chateea" icon="notes-medical" href="/pt/configuracion/cumplimiento-hipaa">
+    Proteção adicional para dados de saúde.
+  </Card>
+  <Card title="Autenticação em duas etapas com app" icon="shield-halved" href="/pt/configuracion/autenticacion-de-dos-pasos-con-app">
+    Proteja o acesso à sua conta.
+  </Card>
+  <Card title="Funções e permissões de usuários" icon="user-shield" href="/pt/configuracion/roles-y-permisos-de-usuarios">
+    Decida o que cada pessoa pode ver e fazer.
+  </Card>
+  <Card title="Registros de auditoria" icon="clipboard-list" href="/pt/configuracion/registros-de-auditoria">
+    Revise a atividade da sua conta.
+  </Card>
+</CardGroup>

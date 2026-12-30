@@ -1,0 +1,132 @@
+---
+title: "Google and Yahoo sender requirements"
+description: "The six steps to meet Gmail and Yahoo's requirements for authentication, easy unsubscribe, and spam rate."
+icon: "shield-check"
+---
+
+Since February 2024, [Google](https://blog.google/products/gmail/gmail-security-authentication-spam-protection/) and [Yahoo](https://blog.postmaster.yahooinc.com/post/730172167494483968/more-secure-less-spam) require email senders to authenticate their domain, make unsubscribing easy, and keep spam complaints low. If you don't comply, your emails to Gmail and Yahoo addresses may be delayed, sent to spam, or rejected. In practice, these are deliverability best practices that have been recommended for years; this list helps you get your Chateea account in order.
+
+## Requirements summary
+
+| Requirement | What to do |
+| --- | --- |
+| Your own sending domain | Set up a dedicated sending subdomain with your brand. |
+| DMARC | Publish a DMARC record in your domain's DNS. |
+| Brand consistency | Send from an address on the same root domain as your sending domain. |
+| Don't spoof Gmail or Yahoo | Never use an @gmail.com or @yahoo.com address as your sender. |
+| Easy unsubscribe | Include a visible unsubscribe link in all your marketing emails. |
+| Low spam rate | Keep complaints below 0.30%, ideally below 0.10%. |
+
+<Steps>
+  <Step title="Set up a dedicated sending subdomain">
+    A sending subdomain with your brand (for example, `correo.tunegocio.com`) gives you control over your own reputation and removes the generic “sent via” notice some email clients show. It's a deliverability best practice and a key part of these requirements.
+
+    After turning it on, plan a **gradual warm-up** of two to four weeks: start with small volumes and increase slowly.
+
+    To do it step by step, see [Add and verify your sending domain](/en/correo/agregar-y-verificar-dominio-de-envio) and [Email best practices and warm-up](/en/correo/buenas-practicas-y-calentamiento-de-correo).
+  </Step>
+  <Step title="Publish a DMARC record">
+    DMARC (Domain-based Message Authentication, Reporting and Conformance) builds on SPF and DKIM and tells providers what to do with emails that fail authentication. It protects your domain against spoofing and phishing.
+
+    Google requires it from senders of more than 5,000 emails a day to its users, but you should always have it.
+
+    1. **Check whether you already have one.** Use a free checker such as [Dmarcian](https://dmarcian.com/dmarc-inspector/): enter your root domain (for example, `tunegocio.com`) and click **Inspect**. If it says your DMARC record is valid, you already meet this point.
+    2. **Create a TXT record** in your domain provider's DNS panel (Cloudflare, GoDaddy, Namecheap, etc.) with these values:
+
+    | Field | Value |
+    | --- | --- |
+    | Type | `TXT` |
+    | Host or name | `_dmarc` |
+    | Value or content | `v=DMARC1; p=none;` |
+
+    3. **Save and verify.** Check it again in Dmarcian (it may take a few minutes to propagate). You can also send a test email to your Gmail, open the three-dot menu, and choose **Show original**: you should see `DMARC: PASS`.
+
+    <Tip>
+      Google recommends tightening your DMARC policy gradually, from `p=none` to `p=quarantine` and then to `p=reject`. See its [DMARC implementation guide](https://support.google.com/a/answer/10032473?hl=en). More details in [DMARC and email authentication](/en/correo/dmarc-autenticacion-de-correo).
+    </Tip>
+  </Step>
+  <Step title="Align your sender with your sending domain">
+    To comply with DMARC, the domain of your sender address must match the root domain of your sending domain.
+
+    For example, if your sending domain is `correo.tunegocio.com`, the root domain is `tunegocio.com`. Send from addresses such as `hola@tunegocio.com` or `ventas@tunegocio.com`.
+
+    <Warning>
+      Check the sender addresses of **all** your campaigns and your workflow emails. A single action with another domain can fail alignment.
+    </Warning>
+  </Step>
+  <Step title="Don't use Gmail or Yahoo addresses as your sender">
+    Gmail and Yahoo apply a quarantine DMARC policy on their own domains. If your sender claims to be `algo@gmail.com` or `algo@yahoo.com` but the email doesn't leave their servers, it will most likely be blocked or go to spam.
+
+    The fix is simple: always use an address on your own domain. If you don't have one yet, read [Why not to use a free email as SMTP](/en/correo/por-que-no-usar-un-correo-gratuito-como-smtp).
+  </Step>
+  <Step title="Make unsubscribing easy">
+    Google and Yahoo require unsubscribing to be obvious and frictionless.
+
+    **One-click unsubscribe in the header:** Chateea adds it automatically to every email you send, except one-to-one emails. How it shows depends on the recipient's email client; in Gmail it appears as **Unsubscribe** next to the sender. See [List-Unsubscribe header](/en/correo/encabezado-list-unsubscribe).
+
+    **Link in the email body:** review your campaign templates and workflow emails and confirm that they all include a visible unsubscribe link, usually in the footer. It doesn't have to be one-click, but it must be easy to find. With Chateea's email you can turn on automatic adding of the unsubscribe link to the footer of all your emails; see [Custom unsubscribe link](/en/correo/enlace-de-baja-personalizado).
+  </Step>
+  <Step title="Keep your spam rate below 0.30%">
+    Send only to people who gave you permission. Writing to purchased lists or contacts who never engage causes complaints, and too many complaints cause delays, spam placement, or rejections.
+
+    | Spam rate | Impact |
+    | --- | --- |
+    | Below 0.10% | Healthy: good primary inbox placement |
+    | Between 0.10% and 0.30% | Warning zone: take steps to reduce complaints |
+    | Above 0.30% | Your emails may be delayed, sent to spam, or blocked |
+  </Step>
+</Steps>
+
+## How to monitor spam complaints
+
+Yahoo and Gmail report complaints differently:
+
+- **Yahoo:** complaints appear in Chateea's spam reports.
+- **Gmail:** Google doesn't share complaint data with sending platforms, so you won't see it in your email statistics. To find out, use [Google Postmaster Tools](https://postmaster.google.com/), a free tool that shows how Gmail treats your emails.
+
+<Tip>
+  Set up Google Postmaster Tools before you have a problem, not after. It gives you early visibility into your Gmail reputation. See [Google Postmaster Tools](/en/correo/google-postmaster-tools).
+</Tip>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Do these requirements apply to everyone or only to high-volume senders?">
+    The DMARC requirement is aimed at senders of more than 5,000 emails a day. The rest (own sending domain, brand consistency, easy unsubscribe, and low spam rate) apply to all senders, regardless of volume.
+  </Accordion>
+  <Accordion title="What happens if I don't comply?">
+    Your emails to Gmail or Yahoo users may be delayed, sent to spam, or rejected. The impact grows over time as providers enforce these policies more strictly.
+  </Accordion>
+  <Accordion title="How long does the sending subdomain warm-up take?">
+    Plan for two to four weeks. Start with small volumes and increase them gradually to build a healthy reputation.
+  </Accordion>
+  <Accordion title="I already have SPF and DKIM. Do I still need DMARC?">
+    Yes. SPF and DKIM authenticate each message, but DMARC tells the provider what to do when those checks fail. Without DMARC, an email spoofing your domain has no policy to stop it. The three records work together.
+  </Accordion>
+  <Accordion title="Can I use my Gmail as the sender if the account is mine?">
+    No. Even though the inbox belongs to you, if you send from an external platform with an @gmail.com address, the email will fail DMARC alignment because it doesn't leave Google's servers. Always use an address on your domain.
+  </Accordion>
+  <Accordion title="Will one-click unsubscribe increase my unsubscribes?">
+    It may increase them a little, since it's more visible and convenient. But it's a good sign: each clean unsubscribe is one less possible spam complaint, and that protects your reputation.
+  </Accordion>
+  <Accordion title="Do only Gmail and Yahoo require this?">
+    The 2024 announcements were from Google and Yahoo, but authentication, sender alignment, easy unsubscribe, and low complaints are standards that all major providers require or value.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Domains and email" icon="globe" href="/en/configuracion/introduccion">
+    What SPF, DKIM, and DMARC are and how to protect your reputation.
+  </Card>
+  <Card title="Deliverability statistics" icon="chart-line" href="/en/correo/estadisticas-de-entregabilidad-de-correo">
+    Healthy and alert ranges for each metric.
+  </Card>
+  <Card title="List-Unsubscribe header" icon="envelope-open" href="/en/correo/encabezado-list-unsubscribe">
+    One-click unsubscribe from the inbox.
+  </Card>
+  <Card title="Email DNS records by provider" icon="server" href="/en/correo/registros-dns-de-correo-por-proveedor-de-dominio">
+    How to create TXT, MX, and CNAME records at your domain provider.
+  </Card>
+</CardGroup>

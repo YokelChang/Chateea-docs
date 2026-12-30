@@ -1,0 +1,87 @@
+---
+title: "SDK de Python e PHP para a API da Chateea"
+description: "Bibliotecas oficiais que cuidam de OAuth, tokens e webhooks para você integrar mais rápido com a API pública v2 da Chateea."
+icon: "code"
+---
+
+Se você vai desenvolver uma integração com a API da Chateea em Python ou PHP, pode usar os SDKs oficiais em vez de programar à mão o fluxo de OAuth e a renovação de tokens. Os SDKs cobrem toda a API pública v2, gerenciam os tokens automaticamente e oferecem métodos tipados para cada endpoint, para você se concentrar nas funções da sua integração e não na autenticação.
+
+<Note>
+  Este guia é técnico e foi pensado para desenvolvedores. Para obter o nome exato dos pacotes, a documentação dos SDKs, os projetos de exemplo e a URL base da API da Chateea, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+</Note>
+
+## O que os SDKs resolvem para você
+
+- **OAuth 2.0 em uma linha:** trocam, salvam e renovam os tokens por você.
+- **Armazenamento de tokens flexível:** adaptadores para memória, MongoDB, Redis, MySQL e outros.
+- **Ajudas para webhooks:** validam assinaturas e processam automaticamente os eventos de instalação e desinstalação (`INSTALL` e `UNINSTALL`).
+- **Métodos tipados** para cada endpoint público, com menos código repetitivo e menos erros em tempo de execução.
+- **Sempre atualizados:** são regenerados a cada versão da API, então seu cliente se mantém em dia sem mudanças manuais.
+
+## Fluxos de OAuth 2.0 que eles cobrem
+
+O motor de tokens dos SDKs contempla todos os caminhos de instalação habituais:
+
+- Instalações em uma conta pelo botão **Conectar** do Marketplace de aplicativos.
+- Renovação silenciosa diária antes que o token expire.
+- Limpeza ordenada dos tokens quando o app é desinstalado.
+
+## Onde salvar os tokens
+
+Os SDKs usam adaptadores de armazenamento intercambiáveis, para você salvar os tokens onde já salva seus dados:
+
+| Ambiente | Opção recomendada |
+| --- | --- |
+| Desenvolvimento local | Cache em memória |
+| Produção | MongoDB, Redis, MySQL ou PostgreSQL |
+| Casos especiais | Sua própria classe que implemente a interface de armazenamento |
+
+<Tip>
+  Nunca guarde tokens no código-fonte nem em arquivos do repositório. Use um gerenciador de segredos ou um banco de dados protegido.
+</Tip>
+
+## Atualizações dos SDKs
+
+Os dois SDKs são gerados automaticamente a partir da especificação OpenAPI sempre que novos endpoints ou campos são publicados. Para atualizar, basta `composer update` no PHP ou `pip install --upgrade` no Python.
+
+As versões seguem o versionamento semântico: mudanças que quebram a compatibilidade sobem a versão principal, então você pode fixar uma versão e atualizar quando estiver pronto.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Preciso renovar os tokens manualmente?">
+    Não. Depois de configurar o armazenamento de sessões, o SDK renova os tokens em segundo plano antes que expirem.
+  </Accordion>
+  <Accordion title="Posso salvar os tokens no MySQL em vez do MongoDB?">
+    Sim. Estenda a classe base de armazenamento com sua própria lógica para criar, ler e atualizar tokens.
+  </Accordion>
+  <Accordion title="Funcionam com os tokens de integração privada?">
+    Sim. Se você não precisa do fluxo de OAuth, passe seu token de integração privada no parâmetro `privateIntegrationToken`.
+  </Accordion>
+  <Accordion title="Como valido a assinatura dos webhooks?">
+    No Python use `client.webhooks.subscribe()` e no PHP use `getWebhookManager()->verifySignature()`.
+  </Accordion>
+  <Accordion title="São compatíveis com a API v1?">
+    Não. Os SDKs trabalham apenas com a API pública v2.
+  </Accordion>
+  <Accordion title="As atualizações podem quebrar meu código?">
+    Mudanças incompatíveis só chegam em versões principais. Fixe a versão no seu projeto e atualize de forma planejada.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Integrações privadas" icon="key" href="/pt/integraciones/integraciones-privadas">
+    Crie tokens com permissões controladas para seus sistemas.
+  </Card>
+  <Card title="Novas tentativas automáticas de webhooks" icon="rotate" href="/pt/integraciones/reintentos-automaticos-de-webhooks-del-marketplace">
+    Como a Chateea tenta entregar de novo os eventos ao seu servidor.
+  </Card>
+  <Card title="Permissões ao instalar apps do Marketplace" icon="shield-check" href="/pt/integraciones/permisos-al-instalar-apps-del-marketplace">
+    O que o usuário vê na tela de consentimento do OAuth.
+  </Card>
+  <Card title="Crie uma integração de pagamentos personalizada" icon="credit-card" href="/pagos/integracion-de-pagos-personalizada">
+    Conecte um gateway próprio como app do Marketplace.
+  </Card>
+</CardGroup>

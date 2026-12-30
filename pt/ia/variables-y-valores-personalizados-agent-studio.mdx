@@ -1,0 +1,114 @@
+---
+title: "Variáveis e valores personalizados no Agent Studio"
+description: "Use dados da sua conta, do contato, de formulários e a data atual nos seus agentes de IA."
+icon: "code"
+---
+
+As variáveis e os valores personalizados fazem com que seus agentes do Agent Studio usem dados reais automaticamente. Em vez de digitar à mão o telefone do seu negócio ou o nome do cliente em cada nó, você insere um marcador que é substituído pelo dado correto quando o agente é executado.
+
+## O que é uma variável
+
+Uma variável é um marcador entre chaves duplas, como `{{contact.first_name}}`. Por exemplo, se você escrever `Olá {{contact.first_name}}` e o contato se chamar Juan, o agente enviará "Olá Juan".
+
+Você pode usar variáveis em qualquer campo de texto do Agent Studio: prompts do nó de agente de IA, nós de geração de texto, entradas de ferramentas, mensagens e campos de condições. Clique na seta do campo para abrir o seletor de variáveis ou digite `{{` à mão.
+
+## Para que serve
+
+- **Você cria uma vez e reutiliza:** o mesmo agente funciona com os dados de cada contato sem mudanças.
+- **Sem atualizações manuais:** se você mudar seu telefone ou endereço, ele é atualizado em todos os lugares onde é usado.
+- **Personalização automática:** nomes e dados do CRM aparecem sozinhos nas conversas.
+- **Data e hora na hora:** o agente sabe que dia e hora são.
+- **Execução segura:** se uma variável não tiver valor, fica em branco e o agente continua funcionando.
+
+## Categorias de variáveis
+
+| Categoria | O que contém | Exemplo |
+| --- | --- | --- |
+| **Conta** | Dados do seu negócio nas configurações da conta: nome, telefone, endereço, site, URL do logo. | `{{account.name}}`, `{{account.primary_phone}}` |
+| **Valores personalizados** | Pares de chave e valor que você define em **Configurações → Valores personalizados**. | `{{custom_values.support_email}}` |
+| **Agora mesmo** | Data e hora atuais: data completa, hora, dia da semana, mês ou ano, conforme o fuso horário da sua conta. | `{{right_now.date}}` |
+| **Dados do formulário** | Cada campo do formulário que disparou o agente. | `{{form.service_type}}` |
+| **Contato** | Campos padrão e personalizados da ficha do contato no CRM. | `{{contact.first_name}}`, `{{contact.email}}` |
+
+### Valores personalizados
+
+Você cria uma vez e usa onde quiser. Por exemplo, com a chave `support_email` e o valor `soporte@tunegocio.com`, você pode escrever no agente: "Se precisar de ajuda, escreva para `{{custom_values.support_email}}`". Se mais tarde você mudar o e-mail, ele é atualizado em todos os lugares.
+
+Além disso, os fluxos de trabalho que usam a ação **Agente de IA** podem atualizar valores personalizados durante a execução com a ferramenta **Atualizar valor personalizado**.
+
+### Dados do formulário
+
+<Note>
+As variáveis de formulário só têm valor quando o agente começa com o gatilho **Formulário enviado**.
+</Note>
+
+### Contato
+
+Se a ficha do contato mudar, na próxima execução o agente usará os dados atualizados.
+
+## Variáveis de contato ou variáveis de execução
+
+- As **variáveis de contato** leem dados já salvos no CRM. Use-as se a informação existe antes de a conversa começar.
+- As **variáveis de execução** (runtime) guardam dados temporários coletados durante a conversa atual. Use-as se o dado é obtido na hora, por exemplo com um nó de captura.
+
+Alguns nós, como as chamadas de API, geram variáveis de execução com a resposta deles. Você pode reutilizá-las em passos posteriores escolhendo-as no seletor de variáveis.
+
+## Como usar variáveis no seu agente
+
+<Steps>
+  <Step title="Crie seus valores personalizados">
+    Vá em **Configurações → Valores personalizados**, clique em **Adicionar valor personalizado**, escreva o nome e o valor e clique em **Criar**.
+  </Step>
+  <Step title="Abra o agente">
+    Vá em **IA → Agent Studio** e abra o agente que você quer personalizar.
+  </Step>
+  <Step title="Insira a variável">
+    Clique em um campo de prompt ou mensagem, abra o seletor com a seta (ou digite `{{`), escolha a categoria (Conta, Valores personalizados, Agora mesmo, Dados do formulário ou Contato) e clique na variável.
+  </Step>
+  <Step title="Salve e teste">
+    Clique em **Salvar** e depois em **Testar**. Execute uma conversa de exemplo e confirme que as variáveis mostram os dados corretos. Se alguma sair em branco, verifique se o dado existe no CRM ou nas configurações da sua conta.
+  </Step>
+  <Step title="Publique">
+    Quando tudo funcionar, promova o agente para produção.
+  </Step>
+</Steps>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O que acontece se eu excluir um valor personalizado que o agente usa?">
+    A variável devolve um valor vazio. Não gera erro.
+  </Accordion>
+  <Accordion title="O que acontece se uma variável não tiver valor?">
+    Fica em branco e o agente continua funcionando normalmente.
+  </Accordion>
+  <Accordion title="Posso usar campos de oportunidades ou tarefas?">
+    Por enquanto, as fontes disponíveis são Conta, Valores personalizados, Agora mesmo, Dados do formulário e Contato.
+  </Accordion>
+  <Accordion title="As variáveis de data e hora respeitam meu fuso horário?">
+    Sim. Elas usam o fuso horário configurado na sua conta.
+  </Accordion>
+  <Accordion title="Posso usar variáveis de formulário em qualquer agente?">
+    Elas só têm valor quando o agente começa com o gatilho **Formulário enviado**.
+  </Accordion>
+  <Accordion title="Maiúsculas importam nos nomes das variáveis?">
+    Sim. Use exatamente as chaves que aparecem no seletor de variáveis.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Gatilhos para agentes de fluxo" icon="bolt" href="/pt/ia/disparadores-agentes-de-flujo">
+    Inicie seu agente com formulários, tags ou chats.
+  </Card>
+  <Card title="Nó roteador" icon="route" href="/pt/ia/nodo-enrutador-agent-studio">
+    Use variáveis para decidir o próximo passo.
+  </Card>
+  <Card title="Agentes de fluxo no Agent Studio" icon="diagram-project" href="/pt/ia/agentes-de-flujo-agent-studio">
+    Conheça o construtor e seus nós.
+  </Card>
+  <Card title="Teste e depure agentes" icon="bug" href="/pt/ia/probar-y-depurar-agentes-agent-studio">
+    Confira se suas variáveis são resolvidas corretamente.
+  </Card>
+</CardGroup>

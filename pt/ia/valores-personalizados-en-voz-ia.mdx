@@ -1,0 +1,136 @@
+---
+title: "Valores personalizados nas instruções da IA de voz"
+description: "Personalize as chamadas inserindo dados do contato, do agendamento ou do seu negócio no prompt do agente."
+icon: "brackets-curly"
+---
+
+Os valores personalizados permitem inserir informações dinâmicas da Chateea no prompt e nas mensagens do seu agente de IA de voz. Durante a chamada, o agente usa o dado salvo do contato, da empresa, do agendamento, do calendário ou da conta, e assim personaliza a conversa sem que você precise escrever um prompt diferente para cada caso.
+
+Por exemplo, se você incluir `{{location.name}}`, o agente dirá o nome do seu negócio durante a chamada.
+
+## Para que serve
+
+- **Chamadas personalizadas:** o agente menciona dados do contato, da empresa, do agendamento ou do seu negócio.
+- **Um prompt reutilizável:** o mesmo prompt se adapta a cada contato.
+- **Saudações mais naturais:** boas-vindas com o nome do negócio ou do cliente.
+- **Mais contexto:** o agente sabe com quem está falando e por quê.
+- **Menos edição manual:** você não precisa de um prompt por filial, contato ou cenário.
+
+## Valores personalizados, base de conhecimento ou ações personalizadas
+
+| Ferramenta | Use para | Exemplo |
+| --- | --- | --- |
+| **Valores personalizados** | Inserir dados salvos no prompt ou em uma mensagem | `{{location.name}}` para dizer o nome do negócio |
+| **Base de conhecimento** | Informações do negócio para responder perguntas | Serviços, preços, perguntas frequentes, políticas |
+| **Ações personalizadas** | Conectar o agente a sistemas externos durante a chamada | Consultar dados externos ou criar um registro |
+
+## Como inserir um valor personalizado
+
+<Steps>
+  <Step title="Abra o agente">
+    Vá em **IA → IA de voz → Lista de agentes** e abra o agente, ou crie um com **Criar agente**.
+  </Step>
+  <Step title="Entre em Construir">
+    Na aba **Construir**, você configura a voz, o modelo, o idioma, o prompt, a mensagem de boas-vindas e o comportamento da chamada.
+  </Step>
+  <Step title="Localize o campo">
+    Procure o prompt ou a mensagem onde quer inserir o valor. Isso só é possível nos campos que mostram o botão ou ícone de valor personalizado.
+  </Step>
+  <Step title="Escolha o valor">
+    Clique em **Valor personalizado**, busque o valor ou navegue pelas categorias: Contato, Empresa, Usuário, Agendamento, Calendário, Conta ou Agora. Ao selecioná-lo, ele é inserido no formato de campo de mesclagem.
+  </Step>
+  <Step title="Revise a frase">
+    Leia a frase em voz alta para confirmar que soa natural. Evite frases com muitos valores juntos.
+  </Step>
+  <Step title="Salve e teste">
+    Clique em **Salvar** e teste o resultado com uma chamada web ou telefônica.
+  </Step>
+</Steps>
+
+## Exemplos de prompt
+
+```text
+Você liga em nome de {{location.name}}. Fale com clareza, simpatia e profissionalismo.
+```
+
+```text
+Obrigado por ligar para {{location.name}}. Como posso ajudar você?
+```
+
+```text
+Se você souber o nome do contato, cumprimente-o pelo nome.
+Se não estiver disponível, use uma saudação geral.
+```
+
+```text
+Se houver dados do agendamento, use-os para confirmar a data e a hora.
+Se não houver, pergunte à pessoa o necessário para ajudá-la.
+```
+
+## Boas práticas
+
+- Use valores personalizados apenas quando melhorarem a conversa.
+- Não coloque muitos valores na mesma frase.
+- Não presuma que todos os valores terão dado: adicione instruções para quando faltarem.
+- Evite que o agente leia em voz alta IDs longos, códigos internos ou dados técnicos.
+- Coloque as informações do negócio na base de conhecimento, não no prompt.
+- Teste com contatos que tenham os dados completos e com outros que os tenham vazios.
+
+<Warning>
+  Um prompt como o seguinte é arriscado, porque, se faltar algum dado, a frase fica quebrada:
+
+  ```text
+  Olá {{contact.first_name}}, vejo que seu agendamento é em {{appointment.start_time}}
+  com {{user.name}} em {{location.name}}.
+  ```
+
+  Melhor assim:
+
+  ```text
+  Se o nome do contato e os dados do agendamento estiverem disponíveis, use-os
+  com naturalidade para confirmar o motivo da chamada. Se faltar algum dado,
+  continue com uma saudação geral.
+  ```
+</Warning>
+
+## Solução de problemas
+
+| Problema | O que verificar |
+| --- | --- |
+| **O valor não é preenchido** | Se o dado existe no contato, na conta, no agendamento ou no registro relacionado. |
+| **O agente lê o campo literalmente** | Se o valor foi inserido pelo menu de valores personalizados e salvo. |
+| **O valor fica vazio** | Adicione instruções para quando o dado não estiver disponível. |
+| **A opção de valor personalizado não aparece** | Se você está em um campo compatível e tem as permissões necessárias. |
+| **O agente usa o valor na hora errada** | Dê mais contexto sobre quando ele deve usá-lo. |
+| **O teste soa diferente do esperado** | Revise o prompt, os valores escolhidos e os registros de chamada e teste de novo. |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso usar valores personalizados na mensagem de boas-vindas?">
+    Sim, se o campo mostrar o ícone de valor personalizado.
+  </Accordion>
+  <Accordion title="Posso usar campos personalizados do contato?">
+    Depende do que o menu de valores personalizados mostra na sua conta. Busque-os pelo nome ou navegue pelas categorias.
+  </Accordion>
+  <Accordion title="Por que o agente leu a variável em voz alta?">
+    Pode ser que o valor não tenha sido preenchido, que tenha sido digitado à mão em um formato incorreto ou que o campo não o aceite. Insira-o pelo menu e teste de novo.
+  </Accordion>
+  <Accordion title="É o mesmo que uma ação personalizada?">
+    Não. Os valores personalizados inserem dados salvos no texto. As ações personalizadas conectam o agente a sistemas externos durante a chamada.
+  </Accordion>
+  <Accordion title="Uso valores personalizados para as perguntas frequentes do negócio?">
+    Não. Para isso, use a base de conhecimento.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Criar um agente de IA de voz" icon="phone" href="/pt/ia/crear-agente-de-voz-ia">
+    Configure o agente passo a passo.
+  </Card>
+  <Card title="Testar um agente de IA de voz" icon="headset" href="/pt/ia/probar-agente-de-voz-ia">
+    Confira como os valores soam em uma chamada.
+  </Card>
+</CardGroup>

@@ -1,0 +1,63 @@
+---
+title: "Error sending email from a campaign or workflow"
+description: "Check variables, custom values, and addresses when the Send Email action fails or shows an error."
+icon: "triangle-exclamation"
+---
+
+If you send a test email from the email step of a campaign or from the **Send Email** action in a workflow and see the message “An error occurred, please try again”, or if the action simply doesn't run, there's almost always a formatting problem in the content or the addresses. Check these four points.
+
+## Checklist
+
+<Steps>
+  <Step title="Variable syntax">
+    Variables (merge fields) use two opening braces and two closing braces, for example `{{contact.first_name}}`. Review the email content (and the SMS content, if any) and look for:
+
+    - A missing closing brace: `{{contact.first_name}`
+    - Extra braces: `{{{contact.first_name}}`
+
+    If a variable is written wrong, the system can't resolve it and the action fails.
+  </Step>
+  <Step title="Valid custom values">
+    Check that the custom values you use exist and are spelled correctly, especially the ones that contain links. See [Variables](/en/configuracion/introduccion-3) for the correct syntax.
+  </Step>
+  <Step title="Valid email addresses">
+    Check that the recipient, CC, and BCC addresses are formatted correctly. A typical mistake is typing a comma instead of a period: `prueba@gmail,com` makes the action fail.
+  </Step>
+  <Step title="Sender formatted as an email">
+    The **From Email** field must contain a real email address, not a name. For example, change `Mi Empresa` to `info@miempresa.com`. Your business name goes in the **From Name** field.
+  </Step>
+</Steps>
+
+<Warning>
+  A single misspelled variable or custom value can keep the **entire** email from being sent, not just the line it's on. Check every variable, not only the one you suspect.
+</Warning>
+
+## If the problem continues
+
+- Check the trigger conditions and the earlier steps in the workflow: the contact may never reach the email action. See [Execution logs and enrollment history](/en/automatizaciones/registros-de-ejecucion-e-historial-de-inscripcion).
+- If everything looks right, email Chateea support at **soporte@mail.chateea.com** with the name of the workflow or campaign and a screenshot of the error.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Does this check also apply to the Send SMS action?">
+    Yes, in part. Variable syntax and custom value validity (the first two points) apply to SMS too. The last two points are specific to email.
+  </Accordion>
+  <Accordion title="Does the sender name have to match the sender email?">
+    No. What matters is that the sender email field has a validly formatted address. A name alongside a valid email is fine; a name without an email is not.
+  </Accordion>
+  <Accordion title="Where do I see the available variables?">
+    In the email editor, use the variable picker to insert them without typos. You can also see [Variables](/en/configuracion/introduccion-3).
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Workflow troubleshooting" icon="diagram-project" href="/en/automatizaciones/solucion-de-problemas">
+    Other reasons a workflow doesn't move forward.
+  </Card>
+  <Card title="Send a test email from Conversations" icon="paper-plane" href="/en/correo/enviar-correo-de-prueba-desde-conversaciones">
+    Rule out sending problems in your account.
+  </Card>
+</CardGroup>

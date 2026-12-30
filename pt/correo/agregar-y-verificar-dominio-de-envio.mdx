@@ -1,0 +1,149 @@
+---
+title: "Adicionar e verificar seu domínio de envio"
+description: "Adicione seu domínio ou subdomínio de envio e verifique os registros SPF, DKIM e DMARC de forma automática ou manual."
+icon: "globe"
+---
+
+Adicionar e verificar seu próprio domínio de envio é o passo mais importante para que seus e-mails cheguem à caixa de entrada. Ao autenticá-lo com SPF, DKIM e DMARC, você mostra ao Gmail, ao Outlook e ao Yahoo que seus e-mails são legítimos, protege sua marca contra falsificação e constrói uma reputação que é só sua.
+
+## Antes de começar
+
+Você precisa de:
+
+- Acesso ao painel do seu provedor de DNS (Cloudflare, GoDaddy, AWS Route 53, Namecheap, Hostinger etc.), ou seja, onde seu domínio está hospedado.
+- Permissão para adicionar e editar registros DNS.
+- O domínio ou subdomínio que você vai usar para enviar.
+- Noções básicas dos tipos de registro DNS (TXT, CNAME, MX).
+
+<Tip>
+Use um **subdomínio**, como `mail.tunegocio.com`, em vez do seu domínio raiz. Se um dia houver problemas de entregabilidade, eles ficam isolados no subdomínio e não afetam seu domínio principal.
+</Tip>
+
+## Passo 1: adicione seu domínio
+
+<Steps>
+<Step title="Abra seus domínios dedicados">
+Vá em **Configurações → Serviços de e-mail → Domínio dedicado e IP** (Dedicated Domain & IP).
+</Step>
+<Step title="Adicione o domínio">
+Em **Domínios dedicados**, clique em **+ Adicionar domínio** (Add Domain), no canto superior direito.
+</Step>
+<Step title="Digite o domínio ou subdomínio">
+Informe o domínio ou subdomínio que você vai usar para enviar e clique em **Adicionar e verificar** (Add & Verify).
+</Step>
+</Steps>
+
+## Passo 2: verifique seu domínio
+
+A verificação consiste em publicar no seu DNS os registros que a Chateea indica. Estes são os que fazem a autenticação:
+
+| Registro | Para que serve |
+| --- | --- |
+| **SPF** | Autoriza quais servidores podem enviar e-mails em nome do seu domínio. |
+| **DKIM** | Adiciona uma assinatura digital que comprova que o e-mail não foi alterado no caminho. |
+| **DMARC** | Define o que fazer com os e-mails que não passam na autenticação e envia relatórios. |
+
+Além disso, a lista pode incluir registros **CNAME** e **MX** necessários para o rastreamento e os bounces.
+
+Para ver os registros, abra o **menu de três pontos** ao lado do domínio e clique em **Verificar domínio** (Verify domain). Você verá todos os registros que seu domínio precisa, com o status de verificação e um botão **Copiar** para colar cada valor no seu provedor de DNS.
+
+### Opção 1: configuração automática
+
+É o método mais simples se o seu provedor de DNS for compatível.
+
+<Steps>
+<Step title="Continue depois de adicionar o domínio">
+Clique em **Continuar**. A Chateea vai detectar seu provedor de DNS (por exemplo, Cloudflare, GoDaddy ou Namecheap).
+</Step>
+<Step title="Autorize a conexão">
+Faça login no seu provedor de DNS e autorize a Chateea a criar os registros por você.
+</Step>
+<Step title="Pronto">
+Ao terminar, seu domínio aparece como **Verificado**.
+</Step>
+</Steps>
+
+<Note>
+Se o seu provedor não for compatível com a configuração automática, você terá de adicionar os registros manualmente.
+</Note>
+
+### Opção 2: configuração manual
+
+Adicione no seu provedor de DNS cada registro que a Chateea mostrar, seguindo estas regras:
+
+- **Tipo:** TXT, CNAME ou MX, exatamente como indicado.
+- **Nome ou host:** para um domínio raiz, use `@`. Para um subdomínio como `mail.tunegocio.com`, digite apenas a parte do subdomínio (por exemplo, `mail`), pois a maioria dos provedores adiciona o domínio automaticamente.
+- **Valor:** copie e cole o valor como está, sem modificá-lo.
+- **TTL:** 5 minutos (300 segundos), se o seu provedor permitir.
+
+#### Instruções por provedor
+
+| Provedor | Onde adicionar os registros |
+| --- | --- |
+| **Cloudflare** | Entre nas configurações de **DNS** do seu domínio e adicione os registros. Deixe-os em **Somente DNS** (nuvem cinza), nunca em **Proxy** (nuvem laranja). |
+| **GoDaddy** | Vá em **Domínios → Gerenciar DNS** e clique em **Adicionar** para cada registro. |
+| **AWS Route 53** | Abra **Route 53 → Zonas hospedadas** e crie os conjuntos de registros. |
+| **Namecheap** | Vá em **Domain List → Manage → Advanced DNS** e adicione os registros. |
+
+Quando terminar, espere alguns minutos e clique novamente em **Verificar domínio** no menu de três pontos.
+
+## Depois da verificação
+
+- **Certificado SSL:** é emitido automaticamente, normalmente entre 1 e 10 minutos após a verificação. Veja [Certificado SSL do seu domínio dedicado](/pt/correo/certificado-ssl-dominio-dedicado).
+- **Status do domínio:** aparece como **Verificado** ou **Ativo**.
+- **Aquecimento:** domínios novos iniciam automaticamente o [aquecimento por etapas](/pt/correo/calentamiento-de-dominio-por-etapas).
+- **Teste de envio:** envie e-mails de teste e confira nos cabeçalhos se SPF e DKIM retornam **PASS**.
+- **Monitoramento:** acompanhe seus relatórios DMARC e conecte o [Google Postmaster Tools](/pt/correo/google-postmaster-tools) para monitorar sua reputação.
+
+## Solução de problemas
+
+Se a verificação falhar, confira:
+
+- Se cada registro coincide exatamente com o valor indicado. Um único caractere diferente faz falhar.
+- Se você escolheu o **tipo** correto (TXT, CNAME ou MX).
+- Se o campo **nome ou host** está correto: sem `@` sobrando e sem omitir a parte do subdomínio.
+- Se o **TTL** não está muito alto. Reduza para 300 segundos para acelerar a propagação.
+- Se já passou tempo suficiente: a propagação de DNS pode levar de 24 a 48 horas em alguns provedores.
+- Se você tem **um único registro DMARC** por domínio. Vários registros fazem a autenticação falhar.
+- Se você tem **um único registro SPF**. Se já existia um, combine os valores em um único registro TXT em vez de criar outro.
+- No Cloudflare, se os registros estão em **Somente DNS** e não em **Proxy**.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Uso meu domínio raiz ou um subdomínio?">
+Um subdomínio, como `mail.tunegocio.com`. Assim você protege a reputação do domínio principal caso surjam problemas de entregabilidade.
+</Accordion>
+<Accordion title="Quanto tempo leva a verificação?">
+Normalmente entre 1 e 10 minutos, mas em casos raros a propagação de DNS pode levar de 24 a 48 horas, dependendo do TTL do seu provedor.
+</Accordion>
+<Accordion title="Preciso de um registro DMARC no domínio raiz e no subdomínio?">
+Não. Se o domínio raiz já tem DMARC, a política dele se aplica por padrão aos subdomínios.
+</Accordion>
+<Accordion title="O que acontece se eu configurar SPF ou DKIM errado?">
+Seus e-mails podem falhar na autenticação ou ir para o spam, o que reduz muito sua entregabilidade. Sempre confira os valores antes de verificar.
+</Accordion>
+<Accordion title="Posso adicionar vários domínios?">
+Sim. Você pode adicionar e verificar vários domínios ou subdomínios em **Configurações → Serviços de e-mail → Domínio dedicado e IP**. Cada um passa pelo mesmo processo.
+</Accordion>
+<Accordion title="Por que a verificação falha no Cloudflare?">
+Porque o proxy do Cloudflare (nuvem laranja) não é compatível com os registros CNAME de autenticação de e-mail. Mude-os para **Somente DNS** (nuvem cinza) e verifique novamente.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="DMARC: o que é e como configurar" icon="shield-check" href="/pt/correo/dmarc-autenticacion-de-correo">
+Entenda e ajuste sua política DMARC.
+</Card>
+<Card title="Certificado SSL do seu domínio dedicado" icon="lock" href="/pt/correo/certificado-ssl-dominio-dedicado">
+Mantenha os links dos seus e-mails seguros.
+</Card>
+<Card title="Aquecimento de domínio por etapas" icon="fire" href="/pt/correo/calentamiento-de-dominio-por-etapas">
+Como cresce seu volume diário de envio.
+</Card>
+<Card title="Domínio de envio em campanhas" icon="paper-plane" href="/pt/correo/dominio-de-envio-en-campanas">
+Escolha qual domínio cada campanha usa.
+</Card>
+</CardGroup>

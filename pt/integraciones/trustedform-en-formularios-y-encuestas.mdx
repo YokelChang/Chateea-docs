@@ -1,0 +1,113 @@
+---
+title: "Registro de consentimento com TrustedForm em formulários e pesquisas"
+description: "Adicione o TrustedForm da ActiveProspect aos seus formulários e pesquisas para salvar o certificado de consentimento de cada lead."
+icon: "shield-check"
+---
+
+O TrustedForm, da ActiveProspect, gera um certificado que documenta o consentimento de cada pessoa que preenche seu formulário. É muito usado por negócios que compram ou vendem leads, ou que precisam demonstrar que o contato aceitou receber ligações ou mensagens.
+
+Neste guia você verá como adicionar o rastreamento do TrustedForm a um formulário ou pesquisa da Chateea para que a URL do certificado seja salva em um campo personalizado do contato.
+
+## Antes de começar
+
+- Você precisa de uma conta ativa da ActiveProspect com TrustedForm.
+- Tenha o formulário ou a pesquisa já montados em **Sites → Formulários** (ou **Pesquisas**).
+- Você vai usar o Google Chrome para inspecionar o formulário e copiar o ID de um campo.
+
+## Configure o TrustedForm no seu formulário
+
+<Steps>
+  <Step title="Crie o campo do certificado">
+    Crie um campo personalizado de **texto curto** chamado `xxTrustedFormCertUrl`. Arraste-o para o formulário, **acima do botão de enviar**.
+  </Step>
+  <Step title="Salve e abra o formulário em outra aba">
+    Salve o formulário, clique em **Integrar formulário**, abra a aba **Link** e copie a URL. Abra-a em outra aba do Chrome: você vai voltar a ela no passo 5.
+  </Step>
+  <Step title="Adicione um elemento HTML">
+    De volta ao construtor, arraste um elemento **HTML** para baixo do botão de enviar. Selecione-o, clique em **Editar script** e cole o script da próxima seção. Ainda não salve.
+  </Step>
+  <Step title="Copie o ID do campo">
+    Na aba onde você abriu o formulário, clique com o botão direito e escolha **Inspecionar**. Use o seletor de elementos (o ícone do ponteiro), clique no campo `xxTrustedFormCertUrl` e copie o ID dele.
+  </Step>
+  <Step title="Cole o ID no script">
+    Volte à janela **Editar script** e substitua `ID_DO_CAMPO` nos **dois lugares** em que aparece pelo ID que você copiou. Salve.
+  </Step>
+  <Step title="Oculte o campo com CSS">
+    Abra a aba **Estilos** e cole o CSS correspondente em **CSS personalizado**. Troque o número entre parênteses pela posição do campo `xxTrustedFormCertUrl` dentro do formulário.
+  </Step>
+  <Step title="Salve o formulário">
+    Salve as alterações e faça um envio de teste para confirmar que o campo do contato recebe a URL do certificado.
+  </Step>
+</Steps>
+
+## Script
+
+```html
+<script type="text/javascript">
+  (function() {
+      var field = 'xxTrustedFormCertUrl';
+      var provideReferrer = false;
+      var invertFieldSensitivity = false;
+      var tf = document.createElement('script');
+      tf.type = 'text/javascript'; tf.async = true;
+      tf.src = 'http' + ('https:' == document.location.protocol ? 's' : '') +
+        '://api.trustedform.com/trustedform.js?provide_referrer=' + escape(provideReferrer) + '&field=' + escape(field) + '&l='+new Date().getTime()+Math.random() + '&invert_field_sensitivity=' + invertFieldSensitivity;
+      var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(tf, s); }
+  )();
+function trustedFormCertUrlCallback(certificateUrl) {
+    document.getElementsByName('ID_DO_CAMPO')[0].value = certificateUrl;
+  document.getElementsByName('ID_DO_CAMPO')[0].dispatchEvent(new Event("input"));
+}
+</script>
+<noscript>
+    <img src="http://api.trustedform.com/ns.gif" />
+</noscript>
+```
+
+## CSS para ocultar o campo
+
+O campo `xxTrustedFormCertUrl` deve ser preenchido sozinho, sem o visitante vê-lo. Para isso, ele é ocultado com CSS.
+
+**Em formulários:**
+
+```css
+.form-field-wrapper:nth-child(n) {
+  display: none;
+}
+```
+
+**Em pesquisas:**
+
+```css
+.slide-no-SlideNumber .form-field-wrapper:nth-child(n) {
+  display: none;
+}
+```
+
+Substitua os valores de exemplo:
+
+- `n` é a posição do campo que você quer ocultar.
+- `SlideNumber` é o número do slide da pesquisa onde está o campo.
+
+Por exemplo, se `xxTrustedFormCertUrl` estiver no slide 2 e for o quarto elemento:
+
+```css
+.slide-no-2 .form-field-wrapper:nth-child(4) {
+  display: none;
+}
+```
+
+<Warning>
+  Coloque `xxTrustedFormCertUrl` **acima de qualquer outro campo oculto** do slide ou do formulário. Caso contrário, a posição que você indica no CSS não vai coincidir e você pode ocultar o campo errado.
+</Warning>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="CSS personalizado em formulários" icon="code" href="/sitios/css-personalizado-en-formularios">
+    Ajuste o design dos seus formulários com seu próprio CSS.
+  </Card>
+  <Card title="Formulários" icon="file-lines" href="/sitios/introduccion-2">
+    Crie formulários para captar leads.
+  </Card>
+</CardGroup>

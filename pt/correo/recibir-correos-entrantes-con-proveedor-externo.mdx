@@ -1,0 +1,94 @@
+---
+title: "Receber e-mails de entrada com um provedor externo"
+description: "Receba nas Conversas os e-mails que seus contatos escrevem para seu domínio e evite conflitos de registros MX."
+icon: "inbox"
+---
+
+Além de capturar as respostas aos seus e-mails, você pode fazer a Chateea receber os e-mails que um contato escreve **pela primeira vez** para um endereço do seu domínio (por exemplo, `ventas@envios.tunegocio.com`) e mostrá-los nas **Conversas**. Isso é útil em campanhas de prospecção fria, em que o contato às vezes escreve direto em vez de responder.
+
+Para funcionar com um provedor de envio externo, você precisa entender uma limitação importante dos registros MX e escolher bem entre domínio principal e subdomínio.
+
+## A limitação: um domínio, um único conjunto de registros MX
+
+Os registros MX indicam qual servidor recebe o e-mail de um domínio. Um domínio só pode ter **um** conjunto de registros MX, então não pode receber e-mails em dois provedores ao mesmo tempo.
+
+| Se os MX apontam para... | Resultado |
+| --- | --- |
+| Seu provedor de envio externo | O provedor processa os e-mails de entrada e os encaminha para a Chateea. Você não tem uma caixa de entrada tradicional. |
+| Google Workspace, Outlook ou outra caixa | Os e-mails chegam à sua caixa habitual e o provedor de envio não os recebe. |
+
+<Note>
+  Os provedores de envio por API não oferecem caixa de entrada. Eles só roteiam, encaminham ou processam os e-mails de entrada por meio de rotas e webhooks.
+</Note>
+
+Se você adicionar os MX do provedor de envio junto aos que já tem do Google Workspace no domínio principal, a entrega fica imprevisível e e-mails podem se perder.
+
+## Configuração recomendada: use um subdomínio
+
+Mantenha seu domínio principal com sua caixa de sempre e use um subdomínio só para envio e recebimento na Chateea.
+
+- Domínio principal `tunegocio.com`: continua no Google Workspace ou Outlook.
+- Subdomínio `envios.tunegocio.com`: configurado no seu provedor de envio externo.
+
+Assim você envia pela Chateea, recebe nas Conversas e não perde sua caixa habitual.
+
+| Objetivo | Configuração recomendada |
+| --- | --- |
+| Só enviar | Subdomínio no provedor de envio |
+| Enviar e continuar recebendo na sua caixa | Domínio principal na sua caixa, subdomínio no provedor de envio |
+| Receber tudo por rotas do provedor | MX do domínio apontando para o provedor (sem caixa) |
+
+<Warning>
+  Se você decidir usar seu domínio principal com o provedor de envio, terá que apontar os MX dele para o provedor. Sua caixa atual (Gmail, Outlook) deixará de receber e-mails desse domínio.
+</Warning>
+
+## Passos para receber e-mails de entrada
+
+<Steps>
+  <Step title="Configure o domínio no seu provedor de envio">
+    Crie o domínio ou subdomínio no seu provedor, adicione todos os registros DNS (incluindo os dois MX) e verifique-o. Depois, conecte-o à Chateea com sua chave de API. Veja [Conectar um provedor de envio externo com chave de API](/pt/correo/conectar-proveedor-de-envio-externo-con-clave-api).
+  </Step>
+  <Step title="Use esse domínio em uma única conta da Chateea">
+    Para que a Chateea saiba em qual conta entregar um e-mail novo, o domínio ou subdomínio deve estar configurado em **uma única** conta. Se você tem várias contas da Chateea, use um subdomínio diferente em cada uma, por exemplo `sucursal-norte.tunegocio.com` e `sucursal-sur.tunegocio.com`.
+
+    Se o domínio está em uma única conta e mesmo assim não funciona, veja se ele também não está configurado como domínio de outro serviço dentro da Chateea. Se você acha que uma conta excluída usava o mesmo domínio, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+  </Step>
+  <Step title="Teste o recebimento">
+    De outro e-mail, escreva para qualquer endereço do domínio configurado. Por exemplo, se você configurou `envios.tunegocio.com`, escreva para `hola@envios.tunegocio.com`. A mensagem deve aparecer nas **Conversas**.
+  </Step>
+</Steps>
+
+## Erros comuns
+
+- Adicionar os MX do provedor sem remover os que já existiam no domínio.
+- Tentar receber no Gmail e no provedor de envio com o mesmo domínio.
+- Esperar que o provedor de envio funcione como caixa de e-mail.
+- Usar o mesmo domínio de recebimento em várias contas da Chateea.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso usar o Gmail e o provedor de envio no mesmo domínio?">
+    Para receber, não. Um domínio só tem um conjunto de registros MX. Se apontam para o Gmail, o provedor de envio não recebe esses e-mails, e vice-versa.
+  </Accordion>
+  <Accordion title="Posso enviar do meu domínio principal mesmo que ele esteja no Google Workspace?">
+    Sim. Os registros MX só afetam o recebimento. Você pode enviar pelo provedor externo mesmo que seu domínio receba em outro serviço, desde que SPF e DKIM estejam configurados.
+  </Accordion>
+  <Accordion title="Por que se recomenda um subdomínio?">
+    Evita conflitos com sua caixa principal, protege a reputação do seu domínio e torna a entrega mais estável.
+  </Accordion>
+  <Accordion title="Isso é a mesma coisa que receber respostas?">
+    Não. As respostas a e-mails que você enviou são capturadas pelo endereço técnico de resposta. Essa configuração é para e-mails novos que o contato escreve direto para seu domínio. Se as respostas não chegam, veja [As respostas de e-mail não chegam às Conversas](/pt/correo/respuestas-no-llegan-a-conversaciones).
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Encaminhamento e endereços de resposta" icon="reply" href="/pt/correo/reenvio-y-direcciones-de-respuesta">
+    Decida para onde vão as respostas dos seus contatos.
+  </Card>
+  <Card title="Registros DNS de e-mail na SiteGround" icon="globe" href="/pt/correo/registros-dns-de-correo-en-siteground">
+    Exemplo completo de configuração de registros.
+  </Card>
+</CardGroup>

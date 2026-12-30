@@ -1,0 +1,103 @@
+---
+title: "Usar o SendGrid como provedor SMTP"
+description: "Conecte sua conta do SendGrid com uma chave de API, verifique seu remetente e resolva o erro 550 de identidade."
+icon: "paper-plane"
+---
+
+Se você já usa o SendGrid para enviar e-mails, pode conectá-lo à sua conta da Chateea como provedor SMTP. Seus e-mails sairão pelo SendGrid com a sua própria reputação de envio. Siga os passos em ordem, da chave de API até a verificação do remetente, para evitar os erros de conexão mais comuns.
+
+<Note>
+  Antes de trocar de provedor, veja quais recursos de entregabilidade você deixa de ter ao usar um SMTP próprio em [Adicionar seu próprio serviço SMTP](/pt/correo/agregar-tu-propio-servicio-smtp).
+</Note>
+
+## Antes de começar
+
+- Uma conta do SendGrid. Se você não tem, crie em [signup.sendgrid.com](https://signup.sendgrid.com/). O plano gratuito inclui tudo o que esta integração precisa.
+- A **autenticação em duas etapas** ativada no SendGrid. O SendGrid a exige para criar e usar chaves de API com acesso total.
+
+## Conectar o SendGrid
+
+<Steps>
+  <Step title="Abra os serviços de e-mail na Chateea">
+    Acesse **Configurações → Serviços de e-mail** (Email Services), clique em **+ Adicionar serviço** e escolha **SendGrid** no menu de provedores. Deixe esta janela aberta.
+  </Step>
+  <Step title="Crie uma chave de API no SendGrid">
+    No SendGrid, vá em **Settings → API Keys → Create API Key**. Dê um nome que você reconheça (por exemplo, `Chateea`), deixe as permissões em **Full Access** e clique em **Create & View**.
+  </Step>
+  <Step title="Copie a chave">
+    O SendGrid mostra a chave completa **uma única vez**. Copie-a nesse momento.
+  </Step>
+  <Step title="Cole os dados na Chateea">
+    Preencha o formulário com estes valores e clique em **Salvar**:
+
+    | Campo | Valor |
+    | --- | --- |
+    | **Usuário** | `apikey` (literal, sempre igual) |
+    | **E-mail** | O e-mail com o qual você faz login no SendGrid |
+    | **Senha** | A chave de API que você copiou |
+  </Step>
+  <Step title="Ative a autenticação em duas etapas no SendGrid">
+    Se ainda não tiver, ative-a nas configurações da sua conta do SendGrid. Sem ela, o SendGrid não dá acesso total à API.
+  </Step>
+  <Step title="Verifique seu remetente no SendGrid">
+    No SendGrid, crie um remetente único (**Single Sender**) com o **mesmo e-mail com o qual você faz login no SendGrid** e confirme a verificação pelo e-mail que enviam a você.
+  </Step>
+  <Step title="Salve novamente na Chateea">
+    Volte à Chateea e clique em **Salvar** outra vez para concluir a integração. O SendGrid vai aparecer como seu provedor SMTP ativo. Se não estiver, clique em **Definir como ativo**.
+  </Step>
+</Steps>
+
+<Tip>
+  Envie um e-mail de teste em **Conversas** para um endereço seu, com o remetente igual ao e-mail que você conectou. Se chegar, a integração está pronta.
+</Tip>
+
+## Erro de identidade do remetente
+
+Se, ao enviar um e-mail de teste em **Conversas**, aparecer um erro, clique no **triângulo vermelho** ao lado da mensagem para ver o detalhe. O erro mais comum é este:
+
+```text
+550 The from address does not match a verified Sender Identity. Mail cannot be sent until this error is resolved.
+```
+
+Significa que o SendGrid recusou o e-mail porque o endereço do remetente não está verificado na sua conta do SendGrid. Para resolver:
+
+- Envie do **mesmo endereço que você conectou** na Chateea, ou
+- Verifique no SendGrid o endereço que deseja usar como remetente adicional. Consulte os [requisitos de identidade do remetente do SendGrid](https://sendgrid.com/docs/for-developers/sending-email/sender-identity/) e como [verificar remetentes](https://docs.sendgrid.com/ui/sending-email/senders).
+
+<Warning>
+  Se você personalizar o nome e o endereço do remetente em campanhas, fluxos ou calendários, o endereço deve coincidir com o conectado por SMTP ou estar verificado no SendGrid. Caso contrário, você verá esse mesmo erro.
+</Warning>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Preciso de um plano pago do SendGrid?">
+    Não. O plano gratuito inclui chaves de API e verificação de remetentes, que é tudo o que a integração precisa. Se você enviar muito volume, com o tempo talvez precise de um plano pago.
+  </Accordion>
+  <Accordion title="Por que preciso verificar um remetente no SendGrid?">
+    O SendGrid bloqueia qualquer e-mail cujo remetente não esteja verificado na sua conta. Assim, evita a falsificação de identidade e protege a entregabilidade de todos os clientes.
+  </Accordion>
+  <Accordion title="O que coloco no campo de senha?">
+    Sua chave de API completa do SendGrid, não a senha com a qual você faz login. O usuário é sempre `apikey`.
+  </Accordion>
+  <Accordion title="Posso usar um remetente diferente do conectado?">
+    Sim, desde que esse endereço coincida com o conectado por SMTP ou esteja verificado como remetente no SendGrid. Caso contrário, aparece o erro de identidade do remetente.
+  </Accordion>
+  <Accordion title="A autenticação em duas etapas é obrigatória?">
+    Sim. O SendGrid exige que ela esteja ativa para criar e usar chaves de API com acesso total.
+  </Accordion>
+  <Accordion title="O que acontece se eu gerar uma nova chave de API?">
+    A chave anterior deixa de funcionar na hora. Atualize o campo de senha em **Configurações → Serviços de e-mail** com a nova chave para continuar enviando.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Adicionar seu próprio serviço SMTP" icon="server" href="/pt/correo/agregar-tu-propio-servicio-smtp">
+    Como funciona o SMTP próprio e quais são as limitações.
+  </Card>
+  <Card title="Resolver problemas de entrega SMTP" icon="wrench" href="/pt/correo/solucion-de-problemas">
+    O que verificar quando seus e-mails não saem.
+  </Card>
+</CardGroup>

@@ -1,0 +1,131 @@
+---
+title: "Qual remetente seus contatos veem em cada e-mail"
+description: "Ordem de prioridade do nome e e-mail do remetente em e-mails manuais e automáticos, e onde configurar."
+icon: "envelope"
+---
+
+O remetente (nome e endereço “De”) é a primeira coisa que um contato vê antes de decidir se abre seu e-mail. Na Chateea, o endereço que aparece depende de duas coisas: se o e-mail é **manual** ou **automático**, e se o contato tem ou não um **usuário atribuído**. Aqui estão a ordem de prioridade que a plataforma segue e todos os lugares onde você pode definir o remetente.
+
+## Qual remetente é usado em cada caso
+
+A Chateea verifica as fontes em ordem e usa a primeira que tiver um valor.
+
+| Tipo de e-mail | Fonte do remetente | Contato sem atribuição | Contato atribuído |
+| --- | --- | --- | --- |
+| **Manual** (pelas Conversas) | E-mail do usuário com a sessão iniciada | 1ª prioridade | 1ª prioridade |
+| **Automático** (modelos, envios em massa, campanhas, fluxos) | Remetente configurado na campanha ou no fluxo de trabalho | 1ª prioridade | 1ª prioridade |
+| | E-mail do usuário atribuído | Não se aplica | 2ª prioridade |
+| | E-mail do negócio (**Configurações → Perfil do negócio**) | 2ª prioridade | 3ª prioridade |
+
+Há dois tipos de e-mail com regras próprias:
+
+- **Pedidos de avaliação:** sempre saem com o e-mail do usuário com a sessão iniciada.
+- **Confirmações de agendamento** (**Configurações → Calendários**, aba de confirmação): saem de um endereço do sistema do tipo `do-not-reply@` no seu subdomínio de envio. Se você tiver um provedor SMTP conectado, é usado esse e-mail.
+
+<Tip>
+  Se você quer que seus contatos sempre vejam o mesmo remetente, defina o nome e o e-mail “De” em cada fluxo de trabalho ou campanha. Assim você não depende de o contato estar atribuído ou não.
+</Tip>
+
+## Como saber se um contato está atribuído
+
+<Steps>
+  <Step title="Procure o contato">
+    Vá em **Contatos → Listas inteligentes** e localize o contato.
+  </Step>
+  <Step title="Abra o painel de detalhes">
+    Abra a conversa do contato nas **Conversas** e clique no ícone do painel direito para ver os dados.
+  </Step>
+  <Step title="Veja o usuário atribuído">
+    Olhe o campo **Usuário atribuído**. Se tiver um nome, o contato está atribuído. Se estiver vazio, não está.
+  </Step>
+</Steps>
+
+## Onde configurar o remetente
+
+### E-mails manuais pelas Conversas
+
+Quando você escreve um e-mail individual pelas **Conversas**, o campo “De” usa por padrão o e-mail do usuário com a sessão iniciada.
+
+<Note>
+  Se você conectou seu Gmail ou Outlook com sincronização bidirecional, o remetente será esse e-mail conectado.
+</Note>
+
+### Modelos de e-mail
+
+Vá em **Marketing → E-mails → Modelos** e crie um modelo novo. Nas configurações dele você pode definir o nome e o e-mail do remetente.
+
+### Envio em massa pelos Contatos
+
+<Steps>
+  <Step title="Selecione os contatos">
+    Vá em **Contatos → Listas inteligentes**, marque os contatos para quem quer escrever e clique em **Enviar e-mail**.
+  </Step>
+  <Step title="Preencha o remetente">
+    Na janela de envio, preencha **Nome do remetente** e **E-mail do remetente**. Esses dados substituem o remetente padrão apenas neste envio.
+  </Step>
+</Steps>
+
+### Configuração geral do fluxo de trabalho
+
+<Steps>
+  <Step title="Abra ou crie um fluxo">
+    Vá em **Automação → Fluxos de trabalho** e abra um fluxo ou crie um do zero.
+  </Step>
+  <Step title="Configure o endereço do remetente">
+    No editor, entre em **Configurações → Configurar endereço do remetente** (Configure Sender Address). Os dados que você colocar aqui se aplicam a todos os e-mails enviados por esse fluxo.
+  </Step>
+</Steps>
+
+### Ação Enviar e-mail dentro do fluxo
+
+<Steps>
+  <Step title="Adicione a ação">
+    Clique em **+** dentro do fluxo e escolha **Enviar e-mail**.
+  </Step>
+  <Step title="Defina o remetente dessa ação">
+    Preencha **Nome do remetente** e **E-mail do remetente**. Esses dados têm prioridade sobre o endereço configurado no nível do fluxo.
+  </Step>
+</Steps>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que no Outlook o remetente aparece longo e estranho?">
+    O Outlook mostra informações adicionais quando o remetente técnico do envio não coincide com o endereço “De” visível. Se você enviar o mesmo e-mail para uma conta do Gmail, o remetente aparece normal. Para evitar isso, use um e-mail remetente do mesmo domínio com que você envia.
+  </Accordion>
+  <Accordion title="Como tiro o aviso 'por meio de' (via) que o Gmail mostra?">
+    Use um e-mail remetente cujo domínio coincida com seu domínio de envio verificado. O Gmail mostra esse aviso quando o domínio do remetente não está alinhado com a autenticação SPF e DKIM do envio. Mais detalhes na [ajuda do Gmail](https://support.google.com/mail/answer/1311182).
+  </Accordion>
+  <Accordion title="Se o fluxo tem remetente geral e a ação Enviar e-mail tem o dela, qual vence?">
+    Vence o da ação **Enviar e-mail**. O remetente geral do fluxo funciona como reserva para as ações que não têm um próprio.
+  </Accordion>
+  <Accordion title="Meu contato não está atribuído e envio uma campanha automática para ele. Que e-mail ele vê?">
+    Primeiro o remetente configurado na campanha ou no fluxo. Se estiver vazio, o e-mail do negócio do seu **Perfil do negócio**.
+  </Accordion>
+  <Accordion title="Posso usar o e-mail do usuário atribuído em um e-mail manual?">
+    Não. Os e-mails manuais sempre saem com o e-mail de quem escreve. Se quiser que o remetente seja o usuário atribuído, peça que ele envie o e-mail pela sessão dele ou use um fluxo de trabalho automático, em que o usuário atribuído sobe na prioridade.
+  </Accordion>
+  <Accordion title="Por que os pedidos de avaliação sempre saem com o usuário que está com a sessão iniciada?">
+    Porque um pedido de avaliação funciona melhor quando chega de uma pessoa conhecida da equipe, e não de um alias genérico. Se quiser que saia do usuário atribuído ao contato, use a ação **Enviar pedido de avaliação** em um fluxo de trabalho.
+  </Accordion>
+  <Accordion title="Posso mudar o remetente das confirmações de agendamento?">
+    Elas saem do endereço do sistema do seu subdomínio de envio. Se precisar de outro remetente, conecte um provedor SMTP próprio e esse e-mail passará a ser usado.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Configure e-mail, telefone e SMS" icon="gear" href="/pt/primeros-pasos/configura-correo-telefono-y-sms">
+    Verifique seu domínio de envio e defina o remetente.
+  </Card>
+  <Card title="Conecte seu e-mail do Gmail ou Outlook" icon="envelope" href="/pt/primeros-pasos/conecta-tu-correo-personal">
+    Sincronize sua caixa pessoal com as Conversas.
+  </Card>
+  <Card title="Verificar o e-mail do remetente" icon="shield-check" href="/pt/correo/verificar-correo-del-remitente">
+    Confirme que o e-mail “De” é seu antes de enviar campanhas.
+  </Card>
+  <Card title="Solucionar problemas de entrega SMTP" icon="circle-question" href="/pt/correo/solucion-de-problemas">
+    O que revisar se seus e-mails não saem.
+  </Card>
+</CardGroup>

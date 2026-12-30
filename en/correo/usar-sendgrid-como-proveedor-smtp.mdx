@@ -1,0 +1,103 @@
+---
+title: "Use SendGrid as your SMTP provider"
+description: "Connect your SendGrid account with an API key, verify your sender, and fix the 550 identity error."
+icon: "paper-plane"
+---
+
+If you already use SendGrid to send email, you can connect it to your Chateea account as an SMTP provider. Your emails will go out through SendGrid with your own sending reputation. Follow the steps in order, from the API key to sender verification, to avoid the most common connection errors.
+
+<Note>
+  Before switching providers, check which deliverability features you lose with your own SMTP in [Add your own SMTP service](/en/correo/agregar-tu-propio-servicio-smtp).
+</Note>
+
+## Before you start
+
+- A SendGrid account. If you don’t have one, create it at [signup.sendgrid.com](https://signup.sendgrid.com/). The free plan includes everything this integration needs.
+- **Two-factor authentication** turned on in SendGrid. SendGrid requires it to create and use full-access API keys.
+
+## Connect SendGrid
+
+<Steps>
+  <Step title="Open email services in Chateea">
+    Go to **Settings → Email services**, click **+ Add service**, and choose **SendGrid** from the provider menu. Keep this window open.
+  </Step>
+  <Step title="Create an API key in SendGrid">
+    In SendGrid, go to **Settings → API Keys → Create API Key**. Give it a name you’ll recognize (for example, `Chateea`), leave permissions at **Full Access**, and click **Create & View**.
+  </Step>
+  <Step title="Copy the key">
+    SendGrid shows the full key **only once**. Copy it right then.
+  </Step>
+  <Step title="Paste the details into Chateea">
+    Fill in the form with these values and click **Save**:
+
+    | Field | Value |
+    | --- | --- |
+    | **Username** | `apikey` (literal, always the same) |
+    | **Email** | The email you use to log in to SendGrid |
+    | **Password** | The API key you copied |
+  </Step>
+  <Step title="Turn on two-factor authentication in SendGrid">
+    If you don’t have it yet, turn it on in your SendGrid account settings. Without it, SendGrid doesn’t grant full API access.
+  </Step>
+  <Step title="Verify your sender in SendGrid">
+    In SendGrid, create a **Single Sender** with the **same email you use to log in to SendGrid**, and confirm verification from the email they send you.
+  </Step>
+  <Step title="Save again in Chateea">
+    Go back to Chateea and click **Save** again to finish the integration. SendGrid will appear as your active SMTP provider. If it doesn’t, click **Set as active**.
+  </Step>
+</Steps>
+
+<Tip>
+  Send a test email from **Conversations** to one of your own addresses, with the sender set to the email you connected. If it arrives, the integration is ready.
+</Tip>
+
+## Sender identity error
+
+If an error appears when you send a test email from **Conversations**, click the **red triangle** next to the message to see the details. The most common error is this one:
+
+```text
+550 The from address does not match a verified Sender Identity. Mail cannot be sent until this error is resolved.
+```
+
+It means SendGrid rejected the email because the sender address isn’t verified in your SendGrid account. To fix it:
+
+- Send from the **same address you connected** in Chateea, or
+- Verify the address you want to use as an additional sender in SendGrid. See [SendGrid’s sender identity requirements](https://sendgrid.com/docs/for-developers/sending-email/sender-identity/) and how to [verify senders](https://docs.sendgrid.com/ui/sending-email/senders).
+
+<Warning>
+  If you customize the sender name and address in your campaigns, workflows, or calendars, the address must match the one connected over SMTP or be verified in SendGrid. Otherwise, you’ll see this same error.
+</Warning>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do I need a paid SendGrid plan?">
+    No. The free plan includes API keys and sender verification, which is all the integration needs. If you send high volume, you may eventually need a paid plan.
+  </Accordion>
+  <Accordion title="Why do I have to verify a sender in SendGrid?">
+    SendGrid blocks any email whose sender isn’t verified in your account. That prevents impersonation and protects deliverability for all its customers.
+  </Accordion>
+  <Accordion title="What do I enter in the password field?">
+    Your full SendGrid API key, not the password you log in with. The username is always `apikey`.
+  </Accordion>
+  <Accordion title="Can I use a sender other than the connected one?">
+    Yes, as long as that address matches the one connected over SMTP or is verified as a sender in SendGrid. Otherwise, the sender identity error appears.
+  </Accordion>
+  <Accordion title="Is two-factor authentication required?">
+    Yes. SendGrid requires it to be on to create and use full-access API keys.
+  </Accordion>
+  <Accordion title="What happens if I regenerate the API key?">
+    The old key stops working instantly. Update the password field in **Settings → Email services** with the new key to keep sending.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Add your own SMTP service" icon="server" href="/en/correo/agregar-tu-propio-servicio-smtp">
+    How your own SMTP works and what limitations it has.
+  </Card>
+  <Card title="Troubleshoot SMTP delivery problems" icon="wrench" href="/en/correo/solucion-de-problemas">
+    What to check when your emails aren’t going out.
+  </Card>
+</CardGroup>

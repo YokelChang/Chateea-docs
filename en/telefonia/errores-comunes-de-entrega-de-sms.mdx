@@ -1,0 +1,165 @@
+---
+title: "Common SMS delivery errors"
+description: "What each SMS and MMS error code means, what to check and what to do, plus how to monitor them with workflows."
+icon: "triangle-exclamation"
+---
+
+When an SMS or MMS fails, it usually carries an error code that shows where delivery stopped: the recipient's number, their consent, carrier filtering, messaging registration, sender setup, your account status, or an unsupported file. This quick reference guide helps you find the code, understand the cause, fix it and, when appropriate, try again.
+
+If the code doesn't explain the problem, follow the complete guide to troubleshooting SMS delivery.
+
+<Warning>
+**Don't resend a failed message without knowing why it failed.** Insisting with unsubscribed recipients, invalid numbers, filtered messages, or unregistered senders creates more failures and harms your messaging health. A failed SMS isn't retried on its own either: fix the cause first and resend only when it makes sense.
+</Warning>
+
+## Why it's worth understanding the codes
+
+- **Quick diagnosis:** you know where the problem is without guessing.
+- **Safe retries:** you know when to retry and when to stop messaging.
+- **Better deliverability:** you fix invalid numbers, filtering, and incomplete registrations before they repeat.
+- **Compliance:** you respect opt-outs, Do Not Disturb, and registration requirements.
+- **Automatic monitoring:** you can react to specific errors with workflows.
+
+## How to find the error code
+
+<Steps>
+  <Step title="Open the conversation">
+    Go to **Conversations**, find the contact, and open the conversation. Locate the message marked as **Not sent**.
+  </Step>
+  <Step title="Open the error detail">
+    Hover over or click the red indicator next to the message. You'll see the numeric code and a short description.
+  </Step>
+  <Step title="Note the code">
+    For example **30034**, **30007**, or **21610**, and look it up in the table below.
+  </Step>
+</Steps>
+
+## Frequent error codes
+
+| Code | What it means | What to check | What to do |
+| --- | --- | --- | --- |
+| **21211** | Invalid destination number | Wrong or mistyped number, or not a valid destination. | Correct the number and use the international E.164 format: `+[country code][number]`. |
+| **21408** | Sending to that region isn't allowed | The destination country isn't enabled or isn't supported. | Confirm the destination is enabled. If it should be, write to support. |
+| **21606** | Sender number invalid or unavailable | Capability, ownership, format, porting status, or country restrictions. | Use an active number with SMS that belongs to your account. |
+| **21610** | The recipient unsubscribed or has Do Not Disturb on | Whether they replied STOP or another opt-out word, or have Do Not Disturb active. | Don't keep messaging. They must resubscribe, for example by sending START. |
+| **21612** | The sender and destination combination isn't valid | E.164 format, country restrictions, sender type, and available routes. | Fix the format or use a local sender compatible with the destination. |
+| **21614** | The destination isn't a valid mobile | Invalid, mistyped, or landline number. | Verify it's a valid mobile. |
+| **21635** | The destination is a landline | The number was identified as a landline and doesn't receive SMS. | Use another number for the contact that supports SMS. If you know it's a mobile, write to support. |
+| **21661** | Your sender number doesn't support SMS | Capabilities of your Chateea number. | Choose or buy a number with SMS. |
+| **30002** | Account suspended | Suspension for balance or policy. | Write to Chateea support at **soporte@mail.chateea.com**. |
+| **30003** | Unreachable or out-of-service number | Phone off or without signal, mobile capability, carrier, or recurring filtering. | Verify the number and retry later. If it repeats, gather at least 3 examples and write to support. |
+| **30004** | Destination blocked or unavailable | Do Not Disturb, opt-out, signal, landline, carrier, or regional “Do Not Call” lists. | Check the contact's Do Not Disturb status. If it happens with several valid recipients, gather 3 examples for support. |
+| **30005** | The number doesn't exist or is inactive | Correct number, E.164 format, active service, and mobile capability. | Correct or remove invalid numbers. |
+| **30006** | Landline or unreachable carrier | Whether the destination can receive SMS with your number type. | Use a valid mobile or another supported route. |
+| **30007** | Filtered message | Content, sender identification, consent, links, prohibited content, and carrier rules. | Fix the content or compliance problem before resending. If compliant messages keep failing, gather 3 or more examples for support. |
+| **30008** | Unknown error | Length, character encoding, content, and whether it affects several recipients. | Try a short, simple message. If it still fails, send 3 or more examples to support. |
+| **30011** | The destination doesn't support MMS | Phone MMS capability and availability in the region. | Send text only or use another channel. |
+| **30023** | Daily limit reached | Daily volume of your A2P brand and carrier limit. | Pause sends. If the limit surprises you, write to support. |
+| **30024** | Numeric sender ID not enabled | Whether the country requires registering the sender and whether it's been completed. | If it should be registered, gather at least 3 examples and write to support. |
+| **30032** | Unverified toll-free number | Toll-free number verification status. | Complete verification and wait for the **Verified (approved)** status before sending. |
+| **30033** | A2P 10DLC campaign suspended | Campaign status and compliance or registration problems. | Write to support to learn the reason and the steps to recover it. |
+| **30034** | Number without complete A2P registration | Approved campaign, number linked to the campaign, activation time, and sole proprietor limits. | Link the number to the approved campaign and wait up to 24 hours after approval. Sole proprietor campaigns allow only one local number. |
+| **30037** | Outbound messaging disabled | Whether outbound messaging is turned off on your account. | Write to support if it should be on. |
+
+If your code doesn't appear here, look it up in the error code dictionary.
+
+## File and attachment errors
+
+MMS failures can be due to size, file type, destination capability, or a problem downloading the file. Diagnose them separately from regular SMS failures.
+
+| Code | What it means | What to do |
+| --- | --- | --- |
+| **11751** | The file exceeds the allowed size | Compress the file or send it as a link. For maximum compatibility, keep MMS attachments below about **500 KB**, although some carriers accept more. |
+| **11200** | The resource couldn't be downloaded | It's a problem fetching an image or other hosted file, not a carrier failure. If you use your own domain for system links, check its settings in the business profile. |
+
+## Monitor errors automatically
+
+The **Messaging error: SMS** trigger lets you react when an SMS isn't delivered with a specific code: notify your team, tag the contact, or change an automation's path.
+
+<Steps>
+  <Step title="Create or open a workflow">
+    Go to **Automation → Workflows**.
+  </Step>
+  <Step title="Add the trigger">
+    Choose **Messaging error: SMS**.
+  </Step>
+  <Step title="Filter by code">
+    Add an **Error code** filter and choose the one you care about, such as 30007, 30034, 30032, or 21610.
+  </Step>
+  <Step title="Add the actions">
+    For example, an internal notification, a tag, an opportunity update, or a branch.
+  </Step>
+  <Step title="Save and publish">
+    Turn on the workflow.
+  </Step>
+</Steps>
+
+<Note>
+An error-handling workflow should detect and react, not blindly resend every failed SMS. Design the recovery according to the error and whether the contact can still receive messages.
+</Note>
+
+## Where to start based on what you see
+
+| What you see | Start with |
+| --- | --- |
+| **Fails with a single contact** | Their number, opt-out or Do Not Disturb status, number type, and the exact code. |
+| **Several contacts on the same carrier fail** | Filtering, problems with that carrier, and repeated patterns of 30003 or 30007. |
+| **Suddenly all SMS from local numbers fail** | A2P campaign status, number linking, account restrictions, and errors 30033, 30034, or 30037. |
+| **All SMS from toll-free numbers fail** | Toll-free number verification and error 30032. |
+| **Only MMS fail** | Attachment size and type, destination MMS capability, and errors 11751 or 30011. |
+| **A workflow's SMS fail, but manual ones work** | The workflow execution, sender number, the contact's Do Not Disturb status, and the content at the time the action ran. |
+
+### Best practices
+
+- **Use properly registered senders:** your US local numbers must be linked to the approved A2P campaign, and your toll-free numbers must have approved verification before messaging the US and Canada.
+- **Protect consent and your list:** message only those who gave you permission, respect opt-outs, fix invalid numbers, and stop sending to destinations that always fail.
+- **Escalate with evidence:** when you write to support, include the error code, sender and recipient numbers, date and time, message IDs, and several recent examples.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why does it fail with one contact and not the others?">
+    It's usually a recipient problem: their number, opt-out or Do Not Disturb status, mobile capability, or carrier. Check the exact code in that conversation.
+  </Accordion>
+  <Accordion title="What do I check if all SMS suddenly stop going out?">
+    See whether all failures share the same code. General problems are usually due to account restrictions, suspension, outbound messaging turned off, or the A2P registration status.
+  </Accordion>
+  <Accordion title="Should I retry a message with error 30007 right away?">
+    No. First check the content, sender identification, consent, and links. If compliant messages keep failing, gather at least three examples and write to support.
+  </Accordion>
+  <Accordion title="My A2P campaign is approved, why do I see error 30034?">
+    The number may not yet be linked to the campaign, or activation with carriers hasn't finished. Wait up to 24 hours and confirm the link. Sole proprietor campaigns allow only one local number.
+  </Accordion>
+  <Accordion title="Is the SMS resent automatically once the problem is solved?">
+    No. Review the failure and resend only when the cause is solved and the contact can receive messages.
+  </Accordion>
+  <Accordion title="Can Chateea notify my team when an SMS fails?">
+    Yes. Use the **Messaging error: SMS** trigger, filter by code, and add an internal notification or other actions.
+  </Accordion>
+  <Accordion title="What details do I send to support?">
+    The error code, sender and recipient numbers, date and time, message IDs, screenshots, and several recent examples when requested. Write to **soporte@mail.chateea.com**.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Troubleshoot SMS delivery" icon="screwdriver-wrench" href="/en/telefonia/solucionar-problemas-de-entrega-de-sms">
+    Complete step-by-step guide.
+  </Card>
+  <Card title="SMS messaging error trigger" icon="bolt" href="/en/automatizaciones/disparador-error-de-mensajeria-sms">
+    React to failures automatically.
+  </Card>
+  <Card title="Error 30007: carrier filtering" icon="filter" href="/en/telefonia/error-30007-como-evitar-el-filtrado-de-sms-por-los-operadores">
+    How to keep your messages from being filtered.
+  </Card>
+  <Card title="Error 30034: number without A2P registration" icon="link" href="/en/telefonia/error-30034-numero-no-cumple-requisitos-a2p-registrese-en-a2p">
+    Link your number to the approved campaign.
+  </Card>
+  <Card title="Error 30032: unverified toll-free number" icon="circle-check" href="/en/telefonia/error-30032-numero-gratuito-no-verificado">
+    Complete your toll-free number verification.
+  </Card>
+  <Card title="Attachments in Conversations" icon="paperclip" href="/en/conversaciones/archivos-adjuntos">
+    Supported sizes and formats.
+  </Card>
+</CardGroup>

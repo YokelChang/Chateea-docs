@@ -1,0 +1,165 @@
+---
+title: "Zoom nas reservas dos seus calendários"
+description: "Conecte o Zoom ao seu usuário para gerar um link único por agendamento e envie lembretes com esse link pelos seus fluxos."
+icon: "video"
+---
+
+Ao conectar o Zoom ao seu usuário da Chateea, cada agendamento reservado nos seus calendários gera automaticamente seu próprio link de reunião do Zoom. Você não precisa criar a reunião à mão nem copiar links: o cliente recebe o link na confirmação e o agendamento fica registrado no seu calendário.
+
+<Note>
+  Os links dinâmicos do Zoom funcionam em calendários **pessoais**, **round robin** e **coletivos**.
+</Note>
+
+## O que você ganha
+
+- **Reuniões automáticas:** cada agendamento cria uma reunião nova com um link único.
+- **Mais segurança:** como cada reunião tem um link diferente, é mais difícil entrarem pessoas não convidadas.
+- **Tudo em um só lugar:** agende, remarque e cancele pela Chateea.
+- **Sem reservas duplicadas:** as reuniões ficam no seu calendário da Chateea.
+- **Mudanças refletidas:** se você remarcar ou cancelar na Chateea, a reunião do Zoom é atualizada.
+- **Lembretes com o link:** seus fluxos de trabalho enviam o link certo em cada mensagem.
+
+Serve para consultas com clientes, sessões de coaching, reuniões de equipe, aulas online, telemedicina, visitas virtuais a imóveis e qualquer serviço que você atenda por vídeo.
+
+## Como funciona a conexão
+
+- Qualquer usuário pode usar a integração.
+- **Cada usuário conecta o Zoom no próprio perfil.** Depois, um link único é gerado em cada reserva dos calendários em que esse usuário está atribuído.
+- A conexão é ligada ao **ID interno do usuário**, não ao e-mail.
+
+### Usar a mesma conta do Zoom em vários usuários ou contas
+
+- Você pode conectar a mesma conta do Zoom em várias contas da Chateea.
+- Vários usuários podem conectar e usar a mesma conta do Zoom.
+- Limite: cada usuário pode conectar **uma conta do Zoom por conta da Chateea**.
+
+Essas conexões são gerenciadas em **Calendários → Configurações → Conexões → Videoconferências**.
+
+<Tip>
+  Mesmo podendo compartilhar, o mais fácil de manter é cada pessoa conectar sua própria conta do Zoom. Assim cada um controla suas reuniões e você evita conflitos de horário na mesma conta.
+</Tip>
+
+<Warning>
+  Se um usuário for excluído e depois restaurado, ele recebe um novo ID interno, mesmo mantendo o mesmo e-mail. Nesse caso, a conta do Zoom continua ligada ao ID anterior e pode não permitir a reconexão. Se isso acontecer, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+</Warning>
+
+## Passo 1: conecte o Zoom
+
+Há três caminhos. Todos terminam no mesmo login do Zoom.
+
+<Tabs>
+  <Tab title="Integrações do perfil">
+    1. Vá em **Perfil → Integrações → Zoom** e clique em **Conectar**.
+    2. Na janela, clique em **Conectar com o Zoom**.
+    3. Entre no Zoom e clique em **Permitir** para dar acesso.
+    4. Você volta para a Chateea e o Zoom aparece nas integrações do seu perfil.
+  </Tab>
+  <Tab title="Local padrão">
+    1. Vá em **Perfil → Local padrão da reunião → Zoom** e clique em **Conectar**.
+    2. Conecte sua conta do Zoom como na outra opção.
+    3. Escolha **Zoom** na lista e clique em **Salvar**. Você será perguntado se quer que os locais de reunião dos outros calendários mudem para o Zoom.
+  </Tab>
+  <Tab title="Configurações do calendário">
+    1. Vá em **Configurações → Calendários**, abra o usuário e procure **Local da reunião**.
+    2. Conecte sua conta do Zoom se ainda não fez isso.
+    3. Escolha **Zoom** na lista para que cada reserva inclua o link.
+  </Tab>
+</Tabs>
+
+<Note>
+  Você precisa estar logado **como o próprio usuário** para conectar o Zoom no perfil dele. Se não vir a opção de perfil, veja as perguntas frequentes.
+</Note>
+
+### Configure o Zoom para outros usuários como administrador
+
+Se um usuário já conectou o Zoom dele, um administrador pode escolher o Zoom como **local padrão da reunião** desse usuário em **Configurações → Minha equipe**, editando-o. Já a conexão com o Zoom precisa ser feita por cada usuário com a própria sessão.
+
+### Troque ou remova a conta do Zoom conectada
+
+1. Vá em **Calendários → Configurações → Conexões → Videoconferências**.
+2. Remova a conexão atual ou conecte outra conta do Zoom.
+3. Confira o local da reunião nos calendários que devem gerar links dinâmicos.
+
+<Note>
+  Os links dinâmicos só são criados quando a conta do Zoom conectada está escolhida como local da reunião no calendário.
+</Note>
+
+## Passo 2: envie lembretes com o link do Zoom
+
+Com um fluxo de trabalho, seus clientes recebem a confirmação e os lembretes com o link único.
+
+<Steps>
+  <Step title="Adicione o gatilho">
+    Crie um fluxo de trabalho com o gatilho **Status do agendamento** e estes filtros:
+
+    - **Tipo de evento:** agendamento único, recorrente ou qualquer um.
+    - **Status do agendamento:** por exemplo, confirmado. Se seu calendário confirma os agendamentos automaticamente, todos passam neste filtro.
+    - **No calendário:** opcional, para limitar a certos calendários ou usuários.
+  </Step>
+  <Step title="Espere um minuto">
+    Adicione uma ação **Esperar** de **1 minuto**. Isso dá tempo para o link do Zoom ser salvo no agendamento.
+  </Step>
+  <Step title="Envie a confirmação">
+    Adicione **Enviar e-mail** ou **Enviar SMS** e inclua o valor personalizado `{{appointment.meeting_location}}`, que contém o link dinâmico do Zoom.
+  </Step>
+  <Step title="Avise sua equipe (opcional)">
+    Com a ação **Notificação interna**, envie um e-mail, SMS ou aviso no aplicativo ao usuário atribuído.
+
+    <Tip>
+      Se você envia e-mails internos, use um remetente como `naoresponda@seunegocio.com` ou `notificacoes@seunegocio.com` para não confundi-los com conversas de clientes.
+    </Tip>
+  </Step>
+  <Step title="Programe os lembretes">
+    Adicione uma espera do tipo **Horário do evento ou agendamento** e, depois, mais ações de envio. Por exemplo, espere até 24 horas antes do agendamento e envie um lembrete com o link.
+
+    Se o horário já tiver passado quando o contato chegar a essa espera, você pode escolher:
+
+    - **Ir para o próximo passo** e seguir o fluxo na ordem.
+    - **Ir para um passo específico** do fluxo.
+    - **Pular as comunicações até a próxima espera**, sem enviar e-mails nem SMS nesse trecho.
+  </Step>
+</Steps>
+
+## O que acontece com o link quando o agendamento muda
+
+| Situação | O que acontece com o link |
+| --- | --- |
+| Você edita o agendamento sem mudar data nem horário | O link continua funcionando |
+| Você cancela ou exclui o agendamento | O link é excluído, a menos que outro agendamento no mesmo horário use o mesmo link |
+| Você remarca para outro horário | Um link novo é gerado, a menos que já exista outro agendamento nesse horário; nesse caso, o link dele é reutilizado |
+| Vários agendamentos no mesmo horário | Se o calendário permite vários agendamentos por horário, todos compartilham o mesmo link |
+
+<Warning>
+  O Zoom permite a cada usuário até **100 solicitações por dia** para criar, atualizar ou excluir reuniões. A contagem reinicia às 00:00 UTC, não à meia-noite do seu fuso horário.
+</Warning>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Não vejo a opção Perfil">
+    Você não é usuário dessa conta. Peça a um administrador que adicione você em **Configurações → Minha equipe → Adicionar funcionário** e tente de novo com a sua própria sessão.
+  </Accordion>
+  <Accordion title="Os eventos que criei no Zoom não aparecem no calendário">
+    A integração não importa eventos do Zoom nem usa links de reuniões criadas direto no Zoom. Ela só gera links para os agendamentos reservados na Chateea.
+  </Accordion>
+  <Accordion title="Quais calendários aceitam links dinâmicos?">
+    Os calendários pessoais, round robin e coletivos.
+  </Accordion>
+  <Accordion title="Como uso o Zoom em um calendário sem usuário atribuído?">
+    Calendários sem atribuição não geram links dinâmicos. Use um link fixo do Zoom: cole-o manualmente como local da reunião nas configurações do calendário.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Integrar o Zoom aos seus calendários" icon="video" href="/pt/calendarios/integrar-zoom-con-calendarios">
+    Tipos de calendário compatíveis e como conferir a conexão.
+  </Card>
+  <Card title="Lembretes de agendamento" icon="bell" href="/pt/calendarios/recordatorios">
+    Reduza as faltas com lembretes automáticos.
+  </Card>
+  <Card title="Valores personalizados em calendários" icon="calendar" href="/pt/calendarios/valores-personalizados-en-calendarios">
+    Insira dados do agendamento nas suas mensagens.
+  </Card>
+</CardGroup>

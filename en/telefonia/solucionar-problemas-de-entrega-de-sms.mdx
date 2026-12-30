@@ -1,0 +1,129 @@
+---
+title: "Troubleshoot SMS delivery problems"
+description: "A step-by-step method to find why an SMS doesn't arrive and fix it: recipient, sender, registration, limits, and content."
+icon: "screwdriver-wrench"
+---
+
+When an SMS doesn't arrive, there's almost always a specific reason: the contact opted out, the number doesn't support SMS, your A2P registration isn't complete, the carrier filtered the message, or your account hit a limit. This guide gives you an orderly method to find the cause and fix it without sending the same message over and over.
+
+Use it as a starting point. For the meaning of each error code, see the common SMS errors article and the error code dictionary.
+
+## How an SMS travels
+
+Before reaching the recipient, every message goes through three layers. Knowing which one it failed at helps you find the fix.
+
+| Layer | What it does | Failure examples |
+| --- | --- | --- |
+| **1. Chateea** | Validates the message format, checks whether the contact opted out, applies workflow rules and account limits (daily limit, warm-up period). | Contact opted out, daily limit reached. |
+| **2. Phone system** | Validates the sender number, checks A2P registration or toll-free verification, applies geographic permissions, and may filter by content or policy. | Number without A2P registration, unverified toll-free number. |
+| **3. Mobile carrier** | Delivers the message to the recipient's phone. It can filter messages, block invalid or inactive numbers, or reject them due to device problems. | Spam filtering, inactive number. |
+
+Most failures return an **error code** that indicates the layer and reason.
+
+## Where to see the error
+
+- **Conversations:** open the contact's conversation. Failed messages show a red indicator with the error code or description.
+- **Contact activity:** on the contact record, check the communication history.
+- **Workflow history:** if the SMS came from an automation, check the execution history to see the failure and its code.
+
+<Tip>
+Always write down the exact code. It tells you the cause and the fix.
+</Tip>
+
+## Checklist
+
+<Steps>
+  <Step title="Define the scope">
+    Does it fail with just one contact, one sender number, or all outbound messages? That narrows down the possible causes a lot.
+  </Step>
+  <Step title="Check the failed message">
+    Open the message in **Conversations** and note its status (failed, undelivered) and error code.
+  </Step>
+  <Step title="Check the recipient">
+    Confirm it's a valid mobile number, in the right format, that supports SMS, and isn't opted out or on Do Not Disturb.
+  </Step>
+  <Step title="Check the sender">
+    Confirm your number supports SMS, is active, belongs to your account, and has A2P registration or toll-free verification approved, if applicable.
+  </Step>
+  <Step title="Check your account restrictions">
+    See whether you hit the daily limit, are in the warm-up period, the account is suspended, or geographic permissions are missing for the destination country.
+  </Step>
+  <Step title="Check the content">
+    Verify the message length, that MMS attachments are under 5 MB, that links work, and that the content complies with the messaging policy.
+  </Step>
+  <Step title="Look up the code in the dictionary">
+    Check the exact meaning and recommended fix for the code.
+  </Step>
+  <Step title="Test once after fixing">
+    Send a test message. Don't retry over and over without having fixed the cause.
+  </Step>
+  <Step title="Escalate with examples if it keeps failing">
+    Email Chateea support at **soporte@mail.chateea.com** with the sender number, recipient number, date and time, and error code.
+  </Step>
+</Steps>
+
+## Most common failures
+
+<AccordionGroup>
+  <Accordion title="The contact opted out">
+    If they replied STOP or another opt-out word, you won't be able to text them until they opt back in by sending START (or another opt-in word) to the same number. Review how you get consent to avoid future opt-outs. Usual code: 21610.
+  </Accordion>
+  <Accordion title="The recipient's number isn't valid or doesn't support SMS">
+    The message fails if the number is a landline, doesn't exist, is disconnected, or is formatted incorrectly. Use a valid mobile number in international format. Usual codes: 21211, 21614, 21635, 30005, 30006.
+  </Accordion>
+  <Accordion title="A2P registration or toll-free verification isn't complete">
+    U.S. local and toll-free numbers need registration or verification to send messages. Confirm your number is linked to the approved campaign or verification. Usual codes: 30032 (unverified toll-free number), 30033 (A2P campaign suspended), and 30034 (number without complete A2P registration).
+  </Accordion>
+  <Accordion title="The message was filtered">
+    Chateea or the carrier may block messages that look like spam, violate the messaging policy, or use prohibited content. Check consent, content, and links before resending. Usual code: 30007.
+  </Accordion>
+  <Accordion title="Sending limits or suspended account">
+    Chateea applies daily limits and warm-up periods, especially on new numbers or campaigns. Check your current limit. If your account is suspended, email **soporte@mail.chateea.com**. Usual codes: 30023, 30002, 30037.
+  </Accordion>
+  <Accordion title="Missing geographic permissions">
+    To send to other countries, the destination country must be enabled. Turn it on in your account settings or ask support. Usual code: 21408.
+  </Accordion>
+  <Accordion title="Problems with MMS or file size">
+    MMS fail if the attachment exceeds the carrier limit (usually 5 MB) or the recipient doesn't support MMS. Reduce the file or send it as a link. Usual code: 30011.
+  </Accordion>
+  <Accordion title="Your sender number doesn't support SMS">
+    The number may not have messaging enabled, be inactive, or be misconfigured. If it's new, confirm it finished activating. Usual code: 21661.
+  </Accordion>
+</AccordionGroup>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Where do I look up an SMS error code?">
+    Open the failed message in Conversations, note the code, and look it up in the error code dictionary.
+  </Accordion>
+  <Accordion title="The contact says they didn't get the message, but no error appears. What do I do?">
+    If the message shows as sent with no final error, the carrier may still have filtered it, the phone may have been off, or delivery may have been delayed. Check the content and your consent practices. If it keeps happening, email support with examples.
+  </Accordion>
+  <Accordion title="What does it mean that the carrier filtered a message?">
+    That the recipient's carrier blocked it on suspicion of spam, prohibited content, or policy violation.
+  </Accordion>
+  <Accordion title="How do I know if my A2P or toll-free registration is complete?">
+    Check in your number settings that they're linked to an approved A2P campaign or verification. Errors 30032, 30033, or 30034 indicate something is missing or there's a suspension.
+  </Accordion>
+  <Accordion title="Can I retry a failed message right away?">
+    Yes, but only after fixing the cause. Retrying without fixing can cause more failures, account restrictions, or more filtering.
+  </Accordion>
+  <Accordion title="How do I avoid delivery problems in the future?">
+    Get consent before texting, avoid content that looks like spam, follow carrier policies, complete your A2P or toll-free registration, and watch your sending limits.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Common SMS delivery errors" icon="triangle-exclamation" href="/en/telefonia/errores-comunes-de-entrega-de-sms">
+    What each code means and what to do.
+  </Card>
+  <Card title="Error 30007: carrier filtering" icon="filter" href="/en/telefonia/error-30007-como-evitar-el-filtrado-de-sms-por-los-operadores">
+    How to keep your messages from being filtered.
+  </Card>
+  <Card title="Error 21661: the number doesn't support SMS" icon="comment-slash" href="/en/telefonia/error-21661-el-numero-de-origen-no-admite-sms">
+    When your sender number can't send SMS.
+  </Card>
+</CardGroup>

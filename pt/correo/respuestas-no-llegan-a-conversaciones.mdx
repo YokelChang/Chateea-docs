@@ -1,0 +1,78 @@
+---
+title: "As respostas de e-mail não chegam às Conversas"
+description: "Revise registros MX, conflitos de domínio e a rota de recebimento quando as respostas não aparecem nas Conversas."
+icon: "reply"
+---
+
+Quando um contato responde a um e-mail que você enviou pela Chateea, a resposta deveria aparecer nas **Conversas**. Se não chegar, a causa costuma estar nos registros MX do domínio de envio, em um conflito com o Google Workspace ou Outlook, ou (se você usa um provedor de envio externo) na rota de recebimento desse provedor. Faça estas verificações em ordem.
+
+<Tip>
+  Antes de começar, confirme que o problema é real: envie um e-mail de teste para você e responda. Veja [Enviar um e-mail de teste pelas Conversas](/pt/correo/enviar-correo-de-prueba-desde-conversaciones).
+</Tip>
+
+## Verificações passo a passo
+
+<Steps>
+  <Step title="Revise a configuração de resposta">
+    Em **Configurações → Serviços de e-mail**, veja se há um **endereço de resposta** configurado. Se houver, as respostas vão para esse endereço em vez de chegar às Conversas. Veja [Encaminhamento e endereços de resposta](/pt/correo/reenvio-y-direcciones-de-respuesta).
+  </Step>
+  <Step title="Revise os registros MX do domínio de envio">
+    Os registros MX são os que permitem capturar as respostas.
+
+    1. Em **Configurações → Serviços de e-mail**, copie o domínio ou subdomínio que sua conta usa para enviar.
+    2. Consulte os registros MX dele no [MXToolbox](https://mxtoolbox.com/). Se você configurou `replies.tunegocio.com`, consulte `replies.tunegocio.com`; se configurou o domínio principal, consulte `tunegocio.com`.
+    3. Confira se aparecem os **dois registros MX** indicados na tela de verificação do seu domínio de envio, ambos com prioridade `10`.
+    4. Se faltarem, adicione-os no seu provedor de domínio.
+  </Step>
+  <Step title="Descarte um conflito com sua caixa no domínio principal">
+    Um domínio só pode receber e-mails em um servidor. Se ao consultar os MX do domínio você vir registros do seu provedor de envio **e** de outro servidor (por exemplo, Google Workspace), há um conflito. Você precisa escolher: use um subdomínio para o envio ou deixe de usar esse domínio na outra caixa. Veja [Receber e-mails de entrada com um provedor externo](/pt/correo/recibir-correos-entrantes-con-proveedor-externo).
+  </Step>
+  <Step title="Verifique novamente todos os registros DNS">
+    Abra a tela de verificação do seu domínio de envio e clique em **Verificar**. Todos os registros (principalmente os MX) devem aparecer em verde. Às vezes o status aparece em verde mesmo que um registro tenha mudado; verifique de novo para atualizar.
+  </Step>
+  <Step title="Se você usa um provedor de envio externo, revise a rota de recebimento">
+    Seu provedor precisa de uma **rota de recebimento** que encaminhe os e-mails de entrada para a Chateea. Essa rota é criada automaticamente quando você conecta sua chave de API.
+
+    1. No painel do seu provedor, abra a seção **Receiving → Routes**.
+    2. Deve existir uma rota do tipo **Catch All**, com encaminhamento (Forward) para a Chateea e prioridade `99`.
+    3. Se houver outras rotas que não são da Chateea, tente excluí-las: elas podem interceptar os e-mails antes.
+    4. Se a rota da Chateea não existir, exclua a integração em **Configurações → Serviços de e-mail** e conecte-a novamente com sua chave de API. Depois recarregue a página de rotas do seu provedor para confirmar que foi criada.
+
+    Se mesmo assim a rota não aparecer, escreva para o suporte da Chateea em **soporte@mail.chateea.com** para saber como criá-la manualmente.
+  </Step>
+  <Step title="Se você usa um provedor SMTP">
+    Com um provedor SMTP, as respostas dependem da configuração desse provedor e da caixa do remetente. Veja [Solucionar problemas de entrega SMTP](/pt/correo/solucion-de-problemas).
+  </Step>
+</Steps>
+
+<Note>
+  Se nada disso funcionar, tire uma captura de todos os registros DNS do seu domínio (no GoDaddy, Namecheap, Wix ou no provedor que você usa) e escreva para o suporte da Chateea em **soporte@mail.chateea.com**. Você também pode pedir ao seu provedor de domínio que veja o que está faltando.
+</Note>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Quanto tempo levam as mudanças nos MX para valer?">
+    A propagação do DNS pode levar até 24 ou 48 horas. Consulte de novo no MXToolbox: se os registros novos ainda não aparecerem, espere um pouco mais.
+  </Accordion>
+  <Accordion title="Preciso repetir isso em cada conta da Chateea?">
+    Sim. Os registros MX e as rotas de recebimento são configurados por domínio ou subdomínio, então cada conta com domínio de envio próprio precisa de uma revisão própria.
+  </Accordion>
+  <Accordion title="Posso escolher para qual endereço as respostas vão?">
+    Sim, com o endereço de resposta ou o endereço de encaminhamento. Lembre que o endereço de resposta faz com que as respostas deixem de aparecer nas Conversas.
+  </Accordion>
+  <Accordion title="Tenho regras de resposta automática no meu provedor externo. Elas interferem?">
+    Podem interferir. Qualquer rota ou regra adicional no seu provedor pode capturar os e-mails antes da rota da Chateea. Se tiver dúvida, desative-as temporariamente e teste de novo.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Conectar um provedor de envio externo com chave de API" icon="key" href="/pt/correo/conectar-proveedor-de-envio-externo-con-clave-api">
+    Como se conecta e qual provedor sua conta usa.
+  </Card>
+  <Card title="Encaminhamento e endereços de resposta" icon="reply" href="/pt/correo/reenvio-y-direcciones-de-respuesta">
+    Controle para onde vão as respostas.
+  </Card>
+</CardGroup>

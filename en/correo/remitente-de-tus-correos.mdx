@@ -1,0 +1,131 @@
+---
+title: "Which sender your contacts see on each email"
+description: "Priority order of the sender name and email in manual and automated emails, and where to set it."
+icon: "envelope"
+---
+
+The sender (name and “From” address) is the first thing a contact sees before deciding whether to open your email. In Chateea, the address that appears depends on two things: whether the email is **manual** or **automated**, and whether the contact has an **assigned user**. Here's the priority order the platform follows and all the places where you can set the sender.
+
+## Which sender is used in each case
+
+Chateea checks the sources in order and uses the first one that has a value.
+
+| Email type | Sender source | Unassigned contact | Assigned contact |
+| --- | --- | --- | --- |
+| **Manual** (from Conversations) | Email of the signed-in user | 1st priority | 1st priority |
+| **Automated** (templates, bulk sends, campaigns, workflows) | Sender set in the campaign or workflow | 1st priority | 1st priority |
+| | Assigned user's email | Not applicable | 2nd priority |
+| | Business email (**Settings → Business Profile**) | 2nd priority | 3rd priority |
+
+There are two types of email with their own rules:
+
+- **Review requests:** always go out from the email of the signed-in user.
+- **Appointment confirmations** (**Settings → Calendars**, confirmation tab): go out from a system address like `do-not-reply@` on your sending subdomain. If you have an SMTP provider connected, that email is used.
+
+<Tip>
+  If you want your contacts to always see the same sender, set the “From” name and email in each workflow or campaign. That way you don't depend on whether the contact is assigned.
+</Tip>
+
+## How to know whether a contact is assigned
+
+<Steps>
+  <Step title="Find the contact">
+    Go to **Contacts → Smart Lists** and locate the contact.
+  </Step>
+  <Step title="Open their details panel">
+    Open the contact's conversation in **Conversations** and click the right panel icon to see their data.
+  </Step>
+  <Step title="Check the assigned user">
+    Look at the **Assigned user** field. If it has a name, the contact is assigned. If it's empty, they aren't.
+  </Step>
+</Steps>
+
+## Where to set the sender
+
+### Manual emails from Conversations
+
+When you write an individual email from **Conversations**, the “From” field uses the signed-in user's email by default.
+
+<Note>
+  If you connected your Gmail or Outlook with two-way sync, the sender will be that connected email.
+</Note>
+
+### Email templates
+
+Go to **Marketing → Emails → Templates** and create a new template. In its settings you can set the sender name and email.
+
+### Bulk send from Contacts
+
+<Steps>
+  <Step title="Select the contacts">
+    Go to **Contacts → Smart Lists**, check the contacts you want to write to, and click **Send Email**.
+  </Step>
+  <Step title="Fill in the sender">
+    In the send window, fill in **From Name** and **From Email**. These replace the default sender for this send only.
+  </Step>
+</Steps>
+
+### General workflow settings
+
+<Steps>
+  <Step title="Open or create a workflow">
+    Go to **Automation → Workflows** and open a workflow or create a new one from scratch.
+  </Step>
+  <Step title="Set the sender address">
+    In the editor, go to **Settings → Configure Sender Address**. What you enter here applies to every email that workflow sends.
+  </Step>
+</Steps>
+
+### Send Email action inside the workflow
+
+<Steps>
+  <Step title="Add the action">
+    Click **+** inside the workflow and choose **Send Email**.
+  </Step>
+  <Step title="Set that action's sender">
+    Fill in **From Name** and **From Email**. These take priority over the address set at the workflow level.
+  </Step>
+</Steps>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why does the sender look long and odd in Outlook?">
+    Outlook shows extra information when the technical sending address doesn't match the visible “From” address. If you send the same email to a Gmail account, the sender looks normal. To avoid it, use a sender email on the same domain you send with.
+  </Accordion>
+  <Accordion title="How do I remove the 'via' notice that Gmail shows?">
+    Use a sender email whose domain matches your verified sending domain. Gmail shows that notice when the sender domain isn't aligned with the send's SPF and DKIM authentication. More details in [Gmail help](https://support.google.com/mail/answer/1311182).
+  </Accordion>
+  <Accordion title="If the workflow has a general sender and the Send Email action has its own, which wins?">
+    The **Send Email** action's sender wins. The workflow's general sender works as a fallback for actions that don't have their own.
+  </Accordion>
+  <Accordion title="My contact is unassigned and I send them an automated campaign. Which email will they see?">
+    First, the sender set in the campaign or workflow. If it's empty, the business email from your **Business Profile**.
+  </Accordion>
+  <Accordion title="Can I use the assigned user's email in a manual email?">
+    No. Manual emails always go out from the email of whoever writes them. If you want the sender to be the assigned user, ask them to send the email from their own session or use an automated workflow, where the assigned user moves up in priority.
+  </Accordion>
+  <Accordion title="Why do review requests always go out from the signed-in user?">
+    Because a review request works better when it comes from a familiar person on the team rather than a generic alias. If you want it to come from the contact's assigned user, use the **Send Review Request** action in a workflow.
+  </Accordion>
+  <Accordion title="Can I change the sender of appointment confirmations?">
+    They go out from the system address on your sending subdomain. If you need a different sender, connect your own SMTP provider and that email will be used.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Set up email, phone, and SMS" icon="gear" href="/en/primeros-pasos/configura-correo-telefono-y-sms">
+    Verify your sending domain and set the sender.
+  </Card>
+  <Card title="Connect your Gmail or Outlook email" icon="envelope" href="/en/primeros-pasos/conecta-tu-correo-personal">
+    Sync your personal inbox with Conversations.
+  </Card>
+  <Card title="Verify the sender email" icon="shield-check" href="/en/correo/verificar-correo-del-remitente">
+    Confirm you own the “From” email before sending campaigns.
+  </Card>
+  <Card title="Troubleshoot SMTP delivery problems" icon="circle-question" href="/en/correo/solucion-de-problemas">
+    What to check if your emails aren't going out.
+  </Card>
+</CardGroup>

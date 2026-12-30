@@ -1,0 +1,176 @@
+---
+title: "Bloqueios de provedores de e-mail: avisos e restrições"
+description: "Entenda os avisos e bloqueios por rejeições do Gmail, Yahoo e Outlook, e o que fazer para recuperar seus envios."
+icon: "ban"
+---
+
+Quando o Gmail, o Yahoo, o Outlook ou outros provedores rejeitam seus e-mails por problemas de reputação, autenticação ou conteúdo, ocorre um **bloqueio de provedor** (ESP block). Se a proporção dessas rejeições subir demais, a Chateea restringe temporariamente os envios de e-mail da sua conta para proteger sua reputação e a dos demais remetentes. Este guia explica como funciona o sistema de avisos e bloqueios, o que você verá se for afetado e o que fazer para recuperar seus envios.
+
+<Warning>
+Se você recebeu um aviso ou sua conta já está com os envios restritos, aja nas próximas 24 a 48 horas. Quanto antes corrigir a causa, menor o risco de chegar a uma suspensão permanente.
+</Warning>
+
+## O que são os bloqueios de provedor
+
+São rejeições feitas pelos grandes provedores de e-mail por motivos como:
+
+- Falhas de autenticação (DMARC, SPF ou DKIM).
+- Má reputação do remetente.
+- Conteúdo que parece spam.
+- Violações de políticas.
+- Problemas de configuração técnica.
+
+Diferentemente dos bounces comuns (endereços inválidos, caixas cheias), os bloqueios de provedor são calculados separadamente e têm seu próprio sistema de restrições, porque prejudicam sua reputação de forma muito mais séria.
+
+## Como funciona o sistema de bloqueios
+
+O sistema escala em três níveis, com um aviso por e-mail antes de cada bloqueio:
+
+| Taxa de bloqueios de provedor | Ação | Duração | Nível |
+| --- | --- | --- | --- |
+| 3 % | E-mail de aviso | Notificação imediata | Aviso prévio |
+| 5 % | Envio de e-mails suspenso | 12 horas | Primeiro bloqueio |
+| 3 % (depois do primeiro bloqueio) | E-mail de aviso crítico | Notificação imediata | Aviso antes do segundo bloqueio |
+| 5 % (depois do primeiro bloqueio) | Envio de e-mails suspenso | 24 horas | Segundo bloqueio |
+| 3 % (depois do segundo bloqueio) | E-mail de aviso final | Notificação imediata | Aviso final |
+| 5 % (depois do segundo bloqueio) | Suspensão permanente | Permanente | Terceiro bloqueio |
+
+<Info>
+Todos os bloqueios são zerados se você mantiver a taxa de bloqueios de provedor abaixo de 1 % por **7 dias seguidos**. Se você acumular 3 bloqueios dentro do mesmo período de 7 dias, a suspensão se torna permanente.
+</Info>
+
+### Quando um bloqueio é avaliado
+
+Para evitar que um pico pontual de envio dispare um bloqueio por engano, o sistema só age quando há evidência suficiente:
+
+| Parâmetro | Limite |
+| --- | --- |
+| Envios mínimos antes de avaliar | Escalonado, até 500 envios conforme a taxa de bloqueios |
+| Mínimo de bloqueios de provedor | 25 |
+
+Assim, um envio em massa legítimo que gere um pico isolado tem muito menos chance de provocar um bloqueio. Já as contas com um padrão contínuo de bloqueios são restringidas.
+
+## O que você verá se sua conta for bloqueada
+
+Na parte superior da sua conta aparecerá um aviso como este:
+
+```text
+O envio de e-mails está bloqueado devido a um número elevado de bloqueios por spam dos provedores de e-mail.
+```
+
+O bloqueio protege sua entregabilidade e evita mais danos à sua reputação junto aos provedores. Além disso, os e-mails de aviso têm assuntos diferentes conforme a sua situação, para que você saiba na hora se é um bloqueio de 12 horas, um de 24 horas ou uma suspensão permanente pendente de análise.
+
+## O que fazer agora
+
+<Steps>
+<Step title="Revise a classificação de bounces">
+Vá em **Configurações → Serviços de e-mail → Classificação de bounces** (Bounce Classification). Ali você verá:
+
+- As categorias de bloqueio de provedor (falhas de DMARC, problemas de reputação etc.).
+- O volume de erros por provedor (Gmail, Yahoo, Outlook).
+- As mensagens de erro detalhadas, com o motivo exato de cada bloqueio.
+- Ações recomendadas para cada tipo de bloqueio.
+</Step>
+<Step title="Identifique seus principais problemas">
+Localize as 3 categorias de bloqueio com mais volume. São as que vale a pena corrigir primeiro.
+</Step>
+<Step title="Corrija a causa">
+De acordo com o que encontrar, trabalhe na autenticação (SPF, DKIM, DMARC), no conteúdo e nos modelos, na limpeza da lista e em qualquer problema de configuração técnica. Mais abaixo há uma lista de verificação.
+</Step>
+<Step title="Monitore e confirme">
+Acompanhe sua evolução na classificação de bounces e confirme que as mudanças funcionam antes de voltar ao ritmo normal de envio.
+</Step>
+</Steps>
+
+### Prazos recomendados
+
+| Momento | O que fazer |
+| --- | --- |
+| **Nas 24 horas seguintes a um aviso** | Revise a classificação de bounces, identifique suas 3 categorias principais e comece pelas correções críticas (autenticação e problemas graves de conteúdo). |
+| **Nas 48 horas seguintes a um bloqueio** | Conclua as correções técnicas, limpe suas listas, remova o conteúdo problemático e faça envios de teste para os principais provedores. |
+| **Continuamente** | Revise a classificação de bounces diariamente, mantenha as boas práticas e acompanhe o engajamento da sua lista. |
+
+## Lista de verificação para corrigir a causa
+
+### Autenticação
+
+- Configure SPF, DKIM e DMARC no seu domínio de envio. Veja [Adicionar e verificar seu domínio de envio](/pt/correo/agregar-y-verificar-dominio-de-envio).
+- Se você está começando com DMARC, use `p=none` para monitorar. Veja [DMARC: o que é e como configurar](/pt/correo/dmarc-autenticacion-de-correo).
+- Verifique se todos os seus registros DNS estão configurados corretamente.
+
+### Qualidade da lista
+
+- Exclua todos os endereços que deram bounce ou são inválidos.
+- Use confirmação dupla (double opt-in) para os novos assinantes.
+- Segmente suas listas conforme o engajamento.
+- Pare de enviar para quem não interage há 6 meses ou mais.
+- Ative a [verificação de e-mails](/pt/correo/verificacion-de-correos).
+
+### Conteúdo
+
+- Evite palavras que acionam filtros de spam e linguagem promocional demais.
+- Mantenha uma proporção de texto e imagens de aproximadamente 60:40.
+- Inclua sempre um link visível para cancelar a inscrição.
+- Use modelos profissionais e com a sua marca.
+- Teste seu conteúdo com ferramentas de detecção de spam antes de enviar.
+
+### Testes e monitoramento
+
+- Envie e-mails de teste para Gmail, Yahoo e Outlook.
+- Acompanhe suas taxas de entrega, aberturas, cliques e cancelamentos.
+- Confirme nos cabeçalhos dos e-mails de teste que a autenticação funciona.
+
+## Como pedir o desbloqueio de uma suspensão permanente
+
+Uma suspensão permanente **não pode ser removida automaticamente**. Escreva para o suporte da Chateea em **soporte@mail.chateea.com** e inclua:
+
+- Os dados da sua conta.
+- Capturas de tela da classificação de bounces.
+- As mensagens de erro que você está vendo.
+- As mudanças que você fez para corrigir a causa.
+
+A equipe analisa cada pedido manualmente. O desbloqueio não é garantido: depende de você ter corrigido os problemas de fundo e seguir as boas práticas de envio.
+
+## Por que isso é importante
+
+- Os bloqueios de provedor prejudicam sua reputação de forma duradoura, e uma reputação ruim leva seus e-mails para o spam.
+- Menor entregabilidade afeta diretamente suas vendas.
+- Sem as ações certas, a recuperação pode levar semanas ou meses.
+- Os provedores estão cada vez mais rigorosos: a autenticação já é obrigatória e os filtros de conteúdo são mais sofisticados.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Como os bloqueios são zerados?">
+Eles são zerados após **7 dias seguidos** com taxa de bloqueios de provedor abaixo de 1 %. Se você acumular 3 bloqueios dentro de um período de 7 dias, a suspensão é permanente.
+</Accordion>
+<Accordion title="Vou receber um aviso antes de cada bloqueio?">
+Sim. Você recebe um e-mail de aviso quando sua taxa chega a 3 %, para ter tempo de corrigir antes que os 5 % ativem o bloqueio.
+</Accordion>
+<Accordion title="É possível reverter uma suspensão permanente?">
+Somente por meio de uma análise manual da equipe de suporte. Escreva para **soporte@mail.chateea.com**. O desbloqueio não é garantido e depende de você seguir as boas práticas de envio.
+</Accordion>
+<Accordion title="Qual é a diferença para a gestão normal de bounces?">
+Os bounces comuns se devem a endereços inválidos ou caixas cheias. Os bloqueios de provedor se devem a reputação, autenticação ou políticas, são calculados separadamente e têm seu próprio sistema de restrições.
+</Accordion>
+<Accordion title="Um envio em massa grande pode bloquear minha conta?">
+É pouco provável se for um pico isolado. O sistema exige um mínimo de envios (escalonado até 500) e pelo menos 25 bloqueios de provedor antes de agir. Já as contas com um padrão contínuo de bloqueios são restringidas.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Por que meus e-mails caem no spam?" icon="circle-question" href="/pt/correo/por-que-mis-correos-llegan-a-spam">
+Guia de diagnóstico passo a passo.
+</Card>
+<Card title="Boas práticas e aquecimento de e-mail" icon="envelope" href="/pt/correo/buenas-practicas-y-calentamiento-de-correo">
+Evite chegar a um bloqueio.
+</Card>
+<Card title="Limite de envio diário no domínio compartilhado" icon="gauge" href="/pt/correo/limite-de-envio-dominio-compartido">
+Como funcionam as etapas e os limites.
+</Card>
+<Card title="Verificação de e-mails" icon="envelope-circle-check" href="/pt/correo/verificacion-de-correos">
+Reduza bounces enviando só para endereços válidos.
+</Card>
+</CardGroup>

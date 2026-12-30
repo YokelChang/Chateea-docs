@@ -1,0 +1,78 @@
+---
+title: "Email replies don't arrive in Conversations"
+description: "Check MX records, domain conflicts, and the receiving route when replies don't show up in Conversations."
+icon: "reply"
+---
+
+When a contact replies to an email you sent from Chateea, the reply should show up in **Conversations**. If it doesn't, the cause is usually in the sending domain's MX records, a conflict with Google Workspace or Outlook, or (if you use an external sending provider) that provider's receiving route. Follow these checks in order.
+
+<Tip>
+  Before you start, confirm the problem is real: send yourself a test email and reply to it. See [Send a test email from Conversations](/en/correo/enviar-correo-de-prueba-desde-conversaciones).
+</Tip>
+
+## Step-by-step checks
+
+<Steps>
+  <Step title="Check the reply settings">
+    In **Settings → Email services**, check whether you have a **reply-to address** set. If you do, replies go to that address instead of arriving in Conversations. See [Forwarding and reply addresses](/en/correo/reenvio-y-direcciones-de-respuesta).
+  </Step>
+  <Step title="Check the sending domain's MX records">
+    MX records are what make it possible to capture replies.
+
+    1. In **Settings → Email services**, copy the domain or subdomain your account uses to send.
+    2. Look up its MX records in [MXToolbox](https://mxtoolbox.com/). If you set up `replies.tunegocio.com`, look up `replies.tunegocio.com`; if you set up the root domain, look up `tunegocio.com`.
+    3. Check that the **two MX records** shown on your sending domain's verification screen appear, both with priority `10`.
+    4. If they're missing, add them at your domain provider.
+  </Step>
+  <Step title="Rule out a conflict with your mailbox on the main domain">
+    A domain can only receive email on one server. If, when looking up the domain's MX records, you see your sending provider's records **and** another server's (for example, Google Workspace), you have a conflict. You have to choose: use a subdomain for sending or stop using that domain in your other mailbox. See [Receive inbound email with an external provider](/en/correo/recibir-correos-entrantes-con-proveedor-externo).
+  </Step>
+  <Step title="Verify all DNS records again">
+    Open your sending domain's verification screen and click **Verify**. All records (especially MX) should show in green. Sometimes the status shows green even though a record changed; verify again to refresh it.
+  </Step>
+  <Step title="If you use an external sending provider, check the receiving route">
+    Your provider needs a **receiving route** that forwards inbound emails to Chateea. That route is created automatically when you connect your API key.
+
+    1. In your provider's panel, open the **Receiving → Routes** section.
+    2. There should be a **Catch All** route that forwards (Forward) to Chateea with priority `99`.
+    3. If there are other routes that don't belong to Chateea, try removing them: they may be intercepting the emails first.
+    4. If Chateea's route doesn't exist, remove the integration in **Settings → Email services** and reconnect it with your API key. Then reload your provider's routes page to confirm it was created.
+
+    If the route still doesn't appear, email Chateea support at **soporte@mail.chateea.com** so they can tell you how to create it manually.
+  </Step>
+  <Step title="If you use an SMTP provider">
+    With an SMTP provider, replies depend on that provider's configuration and the sender's mailbox. See [Troubleshoot SMTP delivery problems](/en/correo/solucion-de-problemas).
+  </Step>
+</Steps>
+
+<Note>
+  If none of the above works, take a screenshot of all your domain's DNS records (in GoDaddy, Namecheap, Wix, or whichever provider you use) and email Chateea support at **soporte@mail.chateea.com**. You can also ask your domain provider to check what's missing.
+</Note>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How long do MX changes take to apply?">
+    DNS propagation can take up to 24 or 48 hours. Check again in MXToolbox: if the new records still don't appear, wait a bit longer.
+  </Accordion>
+  <Accordion title="Do I have to repeat this in every Chateea account?">
+    Yes. MX records and receiving routes are set up per domain or subdomain, so each account with its own sending domain needs its own check.
+  </Accordion>
+  <Accordion title="Can I choose which address replies go to?">
+    Yes, with the reply-to address or the forwarding address. Keep in mind that the reply-to address makes replies stop appearing in Conversations.
+  </Accordion>
+  <Accordion title="I have auto-reply rules at my external provider. Do they matter?">
+    They can. Any additional route or rule at your provider may capture emails before Chateea's route does. If in doubt, turn them off temporarily and test again.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Connect an external sending provider with an API key" icon="key" href="/en/correo/conectar-proveedor-de-envio-externo-con-clave-api">
+    How to connect it and which provider your account uses.
+  </Card>
+  <Card title="Forwarding and reply addresses" icon="reply" href="/en/correo/reenvio-y-direcciones-de-respuesta">
+    Control where replies go.
+  </Card>
+</CardGroup>

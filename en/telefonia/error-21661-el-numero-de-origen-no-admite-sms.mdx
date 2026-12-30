@@ -1,0 +1,107 @@
+---
+title: "21661: The origin number doesn't support SMS"
+description: "What it means when your sender number doesn't support SMS, how to check it, and how to fix it depending on the cause."
+icon: "comment-slash"
+---
+
+Error **21661** (or the notice “The origin number doesn't support SMS”) appears when you try to send an SMS from a number that can't be used for text messages. The rejection happens **before** the message goes out to the carrier, so it isn't a delivery or filtering problem: it's a configuration or capability problem with the sender number.
+
+It can appear in Conversations, in workflow send actions, in campaign logs, or in API responses.
+
+<Note>
+If the message did go out and failed later with another code (for example, filtering or unreachable number), see the SMS delivery troubleshooting guide.
+</Note>
+
+## Quick check
+
+- **Confirm the number supports SMS.** A number can work for calls but not messages: being able to call doesn't guarantee you can send SMS.
+- **Confirm the number belongs to your account** and is correctly assigned for messaging.
+- **US local numbers (10DLC):** confirm the number is linked to your approved A2P brand and campaign.
+- **Check the format** if you type the number by hand in a workflow, integration, or API call: use E.164 format, with `+` and country code (for example, `+15551234567`).
+- **Check destination compatibility:** the sender type (local number, toll-free, short code, or alphanumeric sender) must be valid for the recipient's country.
+
+## Causes and solutions
+
+<AccordionGroup>
+  <Accordion title="1. The number doesn't have SMS">
+    Some numbers are voice only. This is common with old numbers, some ports, or numbers bought without messaging.
+
+    **How to check:** go to **Settings → Phone System → Phone Numbers**, open the number, and confirm messaging is active. When buying a new number, look for the **SMS** icon in its capabilities.
+
+    **Solution:** use another number with SMS or buy a new one from **Settings → Phone System → Phone Numbers → Add number**. If the number was recently bought or ported, wait **24 to 48 hours** for activation to finish.
+  </Accordion>
+  <Accordion title="2. The number isn't valid for your account or destination">
+    The sender must be active in your Chateea account and valid for the country you're messaging. Common cases:
+
+    - The number was moved to another account and is no longer available in yours.
+    - The sender type isn't compatible with the destination country (for example, a country that requires an alphanumeric sender).
+    - You're trying to use a short code to message another country. Short codes are single-country.
+
+    **Solution:** confirm the number is in your phone system and, for international messages, check which sender type the destination country accepts.
+  </Accordion>
+  <Accordion title="3. The A2P registration or number assignment is incomplete (US)">
+    In the US, local numbers sending application-to-person business messages must be linked to an approved A2P brand and campaign.
+
+    **How to check:** in **Settings → Phone System → Phone Numbers**, confirm the number is linked to an approved campaign. If the campaign is pending or rejected, the number can't send A2P messages.
+
+    **Solution:** complete brand and campaign registration or assign the number to the approved campaign. A2P problems can show other codes; if this check is fine and the error persists, check the exact code.
+  </Accordion>
+  <Accordion title="4. The number was recently moved or ported">
+    If the number was ported or moved between accounts, some parts of your setup may still point to the previous configuration.
+
+    **Solution:** reselect the active number as the sender in Conversations, in your campaigns and workflows, in the default messaging settings, in numbers assigned to users, and in any external integration that stores the sender. Then send a test message.
+  </Accordion>
+  <Accordion title="5. The number is typed incorrectly">
+    If you type the sender by hand in a workflow, integration, or API call, it must be in E.164 format: `+`, country code, and full number, without spaces or symbols.
+
+    **Solution:** fix the format. It isn't needed in Conversations and campaigns, because the sender selector already applies the correct format.
+  </Accordion>
+</AccordionGroup>
+
+## Special cases
+
+| Sender type | What to keep in mind |
+| --- | --- |
+| **Toll-free numbers (US and Canada)** | Even if they have SMS, carriers increasingly filter or block traffic from unverified toll-free numbers. If the number passes checks but messages fail, check the verification status and the error code. |
+| **Short codes** | They're single-country. A US short code can't message Canada or other countries. |
+| **International messages** | Each country has its own rules: some require registered senders, certain number types, or alphanumeric senders. Review them before changing the sender. |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does this error mean my number is suspended?">
+    Not necessarily. It indicates a configuration or capability problem. A number can be active for calls but not SMS, or be assigned to another account.
+  </Accordion>
+  <Accordion title="I don't see my number in the sender list. What should I do?">
+    If it doesn't appear, it isn't assigned to your account. Check it in **Settings → Phone System → Phone Numbers**. If you added it recently, refresh the page and try again.
+  </Accordion>
+  <Accordion title="Does the error also affect MMS?">
+    Yes. If the number doesn't support SMS, it doesn't support MMS either. Fix SMS capability first and then confirm it has MMS.
+  </Accordion>
+  <Accordion title="My number is new or recently ported and still gives the error. Why?">
+    Messaging activation can take 24 to 48 hours. Wait that long and confirm that messaging is active.
+  </Accordion>
+  <Accordion title="Can I use a landline as the sender?">
+    No. Landlines don't send or receive SMS. Only mobile numbers, toll-free numbers, short codes, or VoIP numbers with messaging work. If you want to message from your usual number, see the option to host your number for SMS or use a dedicated Chateea number.
+  </Accordion>
+  <Accordion title="My number has SMS and the error persists. What else should I check?">
+    That it belongs to your account, that it's assigned to messaging, that it's valid for the destination country and, in the US, that it's linked to an approved A2P campaign. If everything is fine, write to Chateea support at **soporte@mail.chateea.com** with the number and an example of the failed message.
+  </Accordion>
+  <Accordion title="Can I use an alphanumeric sender instead of a number?">
+    In some countries yes, but not all. In the US and Canada they aren't supported for regular SMS. Also, recipients can't reply to an alphanumeric sender.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Common SMS delivery errors" icon="triangle-exclamation" href="/en/telefonia/errores-comunes-de-entrega-de-sms">
+    What each error code means.
+  </Card>
+  <Card title="Troubleshoot SMS delivery" icon="screwdriver-wrench" href="/en/telefonia/solucionar-problemas-de-entrega-de-sms">
+    Complete step-by-step guide.
+  </Card>
+  <Card title="Host your number for SMS" icon="phone" href="/en/telefonia/alojar-numero-para-sms">
+    Send SMS from your current number.
+  </Card>
+</CardGroup>

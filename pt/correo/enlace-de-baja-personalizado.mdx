@@ -1,0 +1,112 @@
+---
+title: "Criar um link de cancelamento personalizado"
+description: "Substitua o link de cancelamento padrão por uma página com a sua marca que ative o Não perturbe automaticamente."
+icon: "link"
+---
+
+Você pode substituir o link de cancelamento padrão dos seus e-mails por um personalizado que leva os contatos a uma página com a sua marca e, ao mesmo tempo, ativa o **Não perturbe** (DND) no canal de e-mail automaticamente. É útil se você quer se despedir com sua própria mensagem, oferecer opções de preferências ou registrar o cancelamento com tags no seu CRM.
+
+O processo tem cinco partes: criar a página de cancelamento, criar um link de gatilho, montar o fluxo de trabalho que ativa o Não perturbe, publicá-lo e colocar o link no rodapé dos seus e-mails.
+
+## Passo 1: crie a página de cancelamento
+
+Nos seus funis ou sites, crie uma página simples que confirme o cancelamento, agradeça ao contato ou ofereça gerenciar as preferências. É a página aonde chega quem clica no seu link de cancelamento.
+
+<Note>
+Publique a página e copie a URL: você vai precisar dela no próximo passo. A página deve estar publicada em um domínio conectado e acessível pela internet. Se ainda não tiver um domínio, configure primeiro em **Configurações → Domínios**.
+</Note>
+
+## Passo 2: crie o link de gatilho
+
+Um [link de gatilho](/marketing/enlaces-de-disparo-casos-de-uso) (Trigger Link) é um link rastreado que registra cada clique e pode ativar um fluxo de trabalho. Assim a Chateea sabe exatamente quando alguém clica no seu link de cancelamento.
+
+<Steps>
+<Step title="Abra os links de gatilho">
+Vá em **Marketing → Links de gatilho** e clique em **Adicionar link** (Add Link).
+</Step>
+<Step title="Preencha os dados">
+Em **Nome**, escreva `Link de cancelamento`. Em **URL do link**, cole a URL da sua página de cancelamento.
+</Step>
+<Step title="Salve">
+Clique em **Salvar**.
+</Step>
+</Steps>
+
+## Passo 3: crie o fluxo de trabalho que ativa o Não perturbe
+
+Este fluxo monitora os cliques no seu link de cancelamento e ativa o Não perturbe no canal de e-mail do contato.
+
+<Steps>
+<Step title="Crie um fluxo do zero">
+Vá em **Automação**, clique em **Criar fluxo de trabalho** e escolha **Começar do zero**.
+</Step>
+<Step title="Nomeie o fluxo e adicione o gatilho">
+Dê um nome como `Cancelamento por link de gatilho`. Clique em **Adicionar gatilho** (Add Trigger), procure e selecione **Clique em link de gatilho** (Trigger Link Clicked).
+</Step>
+<Step title="Filtre pelo seu link de cancelamento">
+Clique em **Adicionar filtros** e, em **Link de gatilho**, escolha **Link de cancelamento**, o que você criou no passo 2.
+</Step>
+<Step title="Adicione a ação de Não perturbe">
+Clique em **+** para adicionar a primeira ação. Procure a ação para ativar o **Não perturbe** (Set Contact DND), escolha **Ativar Não perturbe para canais específicos**, selecione **E-mail** e clique em **Salvar ação**.
+</Step>
+<Step title="Salve e publique">
+Clique em **Salvar** e mude o fluxo para **Publicado**. O fluxo não é executado até ser publicado.
+</Step>
+</Steps>
+
+<Tip>
+Você pode adicionar mais ações depois do Não perturbe, por exemplo **Adicionar tag** com o valor `dado-de-baja`, para segmentar esses contatos nos relatórios ou nas listas de supressão.
+</Tip>
+
+## Passo 4: coloque o link no rodapé dos seus e-mails
+
+<Steps>
+<Step title="Abra seu modelo de e-mail">
+Encontre o texto de cancelamento no rodapé.
+</Step>
+<Step title="Selecione o texto do link">
+Destaque a palavra que vai funcionar como link, por exemplo **aqui**.
+</Step>
+<Step title="Insira o link de gatilho">
+Clique no ícone de **link** na barra do editor, escolha **Link de cancelamento** na lista de links e clique em **Salvar**.
+</Step>
+</Steps>
+
+Pronto: quem clicar no link de cancelamento dos seus e-mails chegará à sua página personalizada e ficará com o Não perturbe ativado para e-mail, sem você precisar fazer nada manualmente.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Ainda preciso do link de cancelamento padrão?">
+O link de gatilho cumpre a função do link de cancelamento no rodapé dos seus e-mails. Mas as normas antispam, como a CAN-SPAM, exigem um mecanismo de cancelamento que funcione em todo e-mail comercial, então sempre confirme que o link funciona e que o fluxo está publicado antes de enviar.
+</Accordion>
+<Accordion title="O que acontece se um contato clicar e o fluxo não estiver publicado?">
+O contato chega à página de cancelamento, mas a ação de Não perturbe não é executada e o status dele não muda. Confira se o fluxo está **Publicado** antes de enviar campanhas.
+</Accordion>
+<Accordion title="Posso ativar o Não perturbe em outros canais?">
+Sim. Na ação, escolha **Ativar Não perturbe para canais específicos** e selecione qualquer combinação de canais: SMS, chamadas, e-mail e outros. Veja [Não perturbe (DND)](/pt/contactos/no-molestar-dnd).
+</Accordion>
+<Accordion title="Afeta os contatos que já cancelaram pelo link padrão?">
+Não. O fluxo só age sobre cliques futuros no seu link de gatilho. Quem cancelou antes mantém o status atual.
+</Accordion>
+<Accordion title="Posso usar links de cancelamento diferentes para cada campanha?">
+Sim. Crie vários links de gatilho, um por campanha ou lista, cada um com sua própria página se quiser. No filtro do fluxo, indique o link exato para que a ação se aplique só a quem clicou nele.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Links de gatilho: o que são e como usar" icon="link" href="/marketing/enlaces-de-disparo-casos-de-uso">
+Registre cliques e ative automações.
+</Card>
+<Card title="Não perturbe (DND)" icon="bell-slash" href="/pt/contactos/no-molestar-dnd">
+Bloqueie canais por contato.
+</Card>
+<Card title="Boas práticas e aquecimento de e-mail" icon="envelope" href="/pt/correo/buenas-practicas-y-calentamiento-de-correo">
+O link de cancelamento é essencial para sua entregabilidade.
+</Card>
+<Card title="Lista de gatilhos" icon="bolt" href="/pt/automatizaciones/lista-de-disparadores">
+Todos os gatilhos disponíveis.
+</Card>
+</CardGroup>

@@ -1,0 +1,110 @@
+---
+title: "Automatic retries for Marketplace webhooks"
+description: "How Chateea retries webhook delivery to Marketplace apps based on your server's response, and how to prepare."
+icon: "rotate"
+---
+
+If you develop an app for the **App Marketplace**, Chateea sends events to your server through webhooks. When your server can't receive them at that moment, Chateea retries delivery automatically so you don't lose important events. This article explains when it retries, how often and how to prepare your endpoint to take advantage of it.
+
+<Note>
+  This guide is technical and meant for Marketplace app developers. To get access to the developer dashboard and the Chateea API webhook documentation, write to Chateea support at **soporte@mail.chateea.com**.
+</Note>
+
+## Why it helps you
+
+- **Reliability:** temporary traffic spikes or brief server outages no longer make you lose events.
+- **Predictability:** the intervals and number of attempts are fixed, so you can calculate the maximum latency.
+- **Protection for your server:** retries are spread over time with a random variation (jitter), so they don't all arrive at once.
+- **Control:** your HTTP response decides whether Chateea keeps retrying or not.
+
+## How it retries based on the response
+
+The behavior depends on the type of failure your endpoint returns:
+
+| Your endpoint's response | What Chateea does |
+| --- | --- |
+| **2xx** (200, 202, 204) | Treats the event as delivered. No retries |
+| **429** (too many requests) | Retries every 10 minutes with jitter, up to 6 times (about 1 hour and 10 minutes in total) |
+| **Other temporary failures** (server down, server errors, timeouts, network problems) | Retries with exponential backoff for up to 3 days |
+
+### Schedule for 429 responses
+
+| Parameter | Value |
+| --- | --- |
+| Interval | 10 minutes between attempts, with a small random variation |
+| Maximum retries | 6 |
+| Total window | About 1 hour and 10 minutes |
+
+The cycle ends when the 6 retries are used up or when your endpoint returns a response other than 429, whichever happens first.
+
+### What jitter is
+
+A small random number of seconds is added to or subtracted from each 10-minute interval. If many events were held back at the same time, their retries don't all arrive at the same instant, which keeps your server from getting overloaded again in a chain.
+
+## Which codes to return
+
+| Code | When to use it |
+| --- | --- |
+| **200 OK** | Whenever you receive the event. If you process it later in a queue, still respond 200 to confirm receipt |
+| **429 Too Many Requests** | Only when you really need Chateea to slow down. It activates the 10-minute retry schedule |
+| **408 Request Timeout** | Optional, to indicate your server couldn't process the call in time |
+| **5xx** | When your server has a real failure |
+
+<Tip>
+  Respond 200 as soon as you receive the event and process it in the background. Even if internal processing fails later, confirming receipt avoids unnecessary retries and duplicates. Save error codes for when you truly can't receive the event.
+</Tip>
+
+## What changes for your app
+
+You don't have to set anything up. If your app already receives Marketplace webhooks:
+
+- The behavior for 429 responses stays the same.
+- Other temporary failures are now also retried with exponential backoff.
+- Those retries can continue for up to 3 days, which gives you more room to recover if your endpoint is unstable or down.
+
+## Design your endpoint for retries
+
+- **Make it idempotent.** The same event can arrive more than once. Use the `deliveryId` header, which is the same across all attempts for an event, to discard duplicates.
+- **Account for the extra load.** Each event can generate up to 6 additional calls if you respond 429.
+- **Watch the size.** Marketplace webhooks have a 256 KB maximum. If an event is larger, it arrives truncated with the `payloadTooLarge` flag.
+- **Log every attempt** in your own logs so you can audit deliveries.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does Chateea remove duplicates between retries?">
+    Every attempt for the same event carries the same `deliveryId` header, so you can safely identify and discard duplicates on your server.
+  </Accordion>
+  <Accordion title="Can I change the interval or number of attempts?">
+    No. The schedule is global for all apps.
+  </Accordion>
+  <Accordion title="Can I turn off retries?">
+    No. Retries are built in and can't be turned off per app. Design your endpoint to tolerate repeated events.
+  </Accordion>
+  <Accordion title="How do I test it in a test environment?">
+    Have your test endpoint return a 429 and check that you receive the same event 6 times over about 70 minutes.
+  </Accordion>
+  <Accordion title="Does it affect the Inbound Webhook workflow trigger?">
+    No. Retries only apply to webhooks that Chateea sends from Marketplace apps to your external server.
+  </Accordion>
+  <Accordion title="Where do I see the delivery history?">
+    For now, use your own server's logs to review each attempt.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Private integrations" icon="key" href="/en/integraciones/integraciones-privadas">
+    Connect your systems to Chateea with tokens that have controlled permissions.
+  </Card>
+  <Card title="Python and PHP SDKs for the API" icon="code" href="/en/integraciones/sdk-de-python-y-php-para-la-api">
+    Official libraries that simplify OAuth and webhooks.
+  </Card>
+  <Card title="Create a custom payment integration" icon="credit-card" href="/pagos/integracion-de-pagos-personalizada">
+    Technical guide to connect your own gateway as a Marketplace app.
+  </Card>
+  <Card title="Create custom Marketplace actions" icon="bolt" href="/en/automatizaciones/crear-acciones-personalizadas-del-marketplace">
+    Add your app's own actions to workflows.
+  </Card>
+</CardGroup>

@@ -1,0 +1,85 @@
+---
+title: "As estatísticas de e-mail não aparecem"
+description: "Descubra por que faltam aberturas, cliques, entregues ou bounces e como corrigir conforme seu provedor de envio."
+icon: "chart-line"
+---
+
+Se você não vê as estatísticas dos seus e-mails (aberturas, cliques, entregues ou bounces), normalmente é por um destes três motivos: você está procurando no lugar errado conforme a forma como enviou o e-mail, seu provedor de envio não informa todos os eventos, ou falta alguma configuração técnica, como o CNAME de rastreamento. Revise estes pontos em ordem.
+
+## 1. Veja como você enviou o e-mail
+
+Cada forma de envio guarda as estatísticas na própria seção:
+
+| Forma de envio | Onde ver as estatísticas |
+| --- | --- |
+| Campanha pelo construtor de e-mails (envio em massa) | Na campanha, dentro de **Marketing → E-mails** |
+| Ação em massa a partir de uma lista inteligente | No histórico de ações em massa de **Contatos** |
+| Ação **Enviar e-mail** em um fluxo de trabalho | Nas estatísticas dessa ação dentro do fluxo |
+
+<Note>
+  Se você abrir um modelo de e-mail no construtor, só verá estatísticas se esse modelo tiver sido enviado como campanha em massa a partir dali. Os e-mails enviados por um fluxo de trabalho mostram os dados no fluxo, não no modelo.
+</Note>
+
+## 2. Veja qual provedor envia o e-mail
+
+Nem todos os provedores informam os mesmos eventos:
+
+| Provedor | Estatísticas disponíveis |
+| --- | --- |
+| O e-mail da Chateea | Aberturas, cliques, entregues, bounces e cancelamentos de inscrição |
+| Provedor de envio externo conectado por API | Aberturas, cliques, entregues, bounces e cancelamentos de inscrição, se o CNAME e os webhooks estiverem bem configurados |
+| Provedor SMTP | Apenas aberturas e cliques. Entregues e bounces não podem ser obtidos |
+
+<Tip>
+  Para ter estatísticas completas e confiáveis, envie com o e-mail da Chateea. Veja [O que é o e-mail da Chateea?](/pt/correo/que-es-el-correo-de-chateea).
+</Tip>
+
+Se sua conta usava antes um provedor SMTP e o fluxo de trabalho mantém estatísticas daquela época, elas podem não aparecer corretamente. Duplique o fluxo e continue enviando pela cópia para que as novas estatísticas sejam registradas corretamente.
+
+## 3. Se você usa um provedor de envio externo
+
+### Reconecte a chave de API
+
+Em **Configurações → Serviços de e-mail**, exclua a integração do seu provedor e conecte-a novamente com sua chave de API. Isso recria a conexão e os webhooks. Veja [Conectar um provedor de envio externo com chave de API](/pt/correo/conectar-proveedor-de-envio-externo-con-clave-api).
+
+### Revise o registro CNAME
+
+O CNAME de rastreamento é o que permite registrar aberturas, cliques e cancelamentos. A revisão é a mesma de quando os links não abrem: veja [Os links dos meus e-mails não abrem](/pt/correo/enlaces-del-correo-no-abren).
+
+### Revise os webhooks
+
+1. No painel do seu provedor, abra **Sending → Webhooks**.
+2. Selecione o domínio ou subdomínio que sua conta da Chateea usa.
+3. Confirme que há um webhook configurado para **cada tipo de evento** (entregue, aberto, clique, bounce, cancelamento, reclamação etc.).
+4. Se faltar algum, adicione-o com **Add Webhook**. Se não souber qual URL usar, reconecte a chave de API ou escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que não vejo entregues nem bounces com meu provedor SMTP?">
+    A conexão SMTP só permite registrar aberturas e cliques. Os eventos de entrega e bounce exigem acesso às informações do provedor no momento do envio, o que só está disponível com o e-mail da Chateea ou com um provedor conectado por API.
+  </Accordion>
+  <Accordion title="Se eu trocar o SMTP por outro provedor, as estatísticas anteriores são completadas?">
+    Não. Os e-mails que já saíram por SMTP não ganham dados de entrega depois. Só os novos envios terão estatísticas completas.
+  </Accordion>
+  <Accordion title="O que acontece se faltar só um webhook?">
+    Vão faltar apenas os dados desse evento (por exemplo, bounces). Os outros eventos continuam sendo registrados normalmente.
+  </Accordion>
+  <Accordion title="Como sei se meu CNAME está bem configurado?">
+    Consulte o nome `email.` seguido do seu domínio de envio na ferramenta de CNAME do MXToolbox. Se ele não resolver, aberturas, cliques e cancelamentos não serão registrados.
+  </Accordion>
+  <Accordion title="Com o e-mail da Chateea preciso configurar webhooks?">
+    Não. O e-mail da Chateea registra todas as estatísticas sem que você precise administrar webhooks. Basta que seu domínio de envio esteja verificado.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Estatísticas de entregabilidade" icon="chart-line" href="/pt/correo/estadisticas-de-entregabilidad-de-correo">
+    Quais métricas acompanhar e como interpretá-las.
+  </Card>
+  <Card title="Detecção de bots em aberturas e cliques" icon="robot" href="/pt/correo/deteccion-de-bots-en-aperturas-y-clics">
+    Por que algumas aberturas e cliques não são contados.
+  </Card>
+</CardGroup>

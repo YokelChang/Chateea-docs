@@ -1,0 +1,168 @@
+---
+title: "Call tracking with number pools"
+description: "Show a different number based on each visitor's source and find out which campaign, page, and keyword generated each call."
+icon: "chart-line"
+---
+
+With a **number pool**, each visitor to your site sees a different phone number depending on where they came from. When they call, Chateea knows which campaign, page, and even keyword generated that call. It's how you measure how many calls each ad brings and decide where to invest based on data.
+
+## How it works
+
+1. You create a pool with several tracking numbers.
+2. You paste a code snippet on your site or funnel.
+3. When a visitor arrives, the code swaps the number visible on your page for one from the pool.
+4. If the visitor calls that number, Chateea matches the call with their visit data and attributes the source, page, and keyword.
+5. The call is forwarded to the business number you choose.
+
+## Create a number pool
+
+<Steps>
+  <Step title="Open your numbers">
+    Go to **Settings → Phone System → Phone Numbers**.
+  </Step>
+  <Step title="Add a pool">
+    In the **+ Add Number** menu, choose **Add Number Pool**.
+  </Step>
+  <Step title="Choose Visitors Activity">
+    Select **Visitors Activity** and then which visitors you want to track. We recommend **All visitors**. Click **Next: create pool**.
+
+    If you choose **Paid search** (PPC), the number will only change when the visitor arrives from a paid ad.
+  </Step>
+  <Step title="Name the pool and set its size">
+    - **Name:** a name to identify the pool, for example "Google Ads March."
+    - **Pool size:** each pool has at least **4 numbers**. The more simultaneous calls and visits you expect, the more numbers you'll need.
+  </Step>
+  <Step title="Set the forwarding number and the number to replace">
+    - **Forwarding number:** the business number where you want to receive calls coming through the tracking numbers.
+    - **Number to replace:** the number currently shown on your site that the code will substitute. It can be the same as the forwarding number, or uncheck the box to enter a different one.
+
+    By checking the confirmation box, you accept the purchase of the pool numbers. Click **Next: choose numbers**.
+
+    <Warning>
+      Don't use a Chateea number as the forwarding number. It would create a call loop. Use a different external number.
+    </Warning>
+  </Step>
+  <Step title="Choose the tracking numbers">
+    You have three options:
+
+    - **Local number:** numbers with the same area code as your forwarding number.
+    - **Toll-free numbers:** useful when there are no numbers available in your area code. Choose the prefix in the drop-down.
+    - **Numbers from any area code:** enter the area code and click **Check availability**.
+
+    Then click **Next: number features**.
+  </Step>
+  <Step title="Set up whisper message and recording">
+    - **Whisper message:** you hear it when you answer; the customer doesn't. For example, if you set it to "Call from [Source]," you'll hear something like "Call from ad campaign."
+    - **Call recording:** check the box to record and customize the notice the caller hears, for example "This call will be recorded for quality purposes."
+  </Step>
+  <Step title="Activate the pool">
+    Click **Activate number**.
+  </Step>
+</Steps>
+
+## Install the code on your site or funnel
+
+<Steps>
+  <Step title="Copy the code">
+    Go to **Number Pools**, click the pool's three dots, and choose **Number pool information**. Copy the **Normal Snippet Code**.
+  </Step>
+  <Step title="Paste it across the whole funnel or site">
+    Go to **Sites**, open the funnel or website, go to the **Settings** tab, and paste the code at the end of the **Body tracking code** field. Click **Save**. The number will change on every page.
+  </Step>
+  <Step title="Or paste it on just one page">
+    If you only want it to change on one page, open it in the editor, click the **tracking code** icon, choose **Footer tracking code**, and paste the code. Click **Save**.
+  </Step>
+  <Step title="Change the number to replace if needed">
+    From the pool's three dots, choose **Edit settings**, uncheck **Number to replace same as forwarding number**, enter the number shown on your site, and click **Add**.
+  </Step>
+</Steps>
+
+## See attribution in your reports
+
+With the pool running, go to the **Call report** under **Reports**. In the **Keyword** column you'll see which search led the visitor to call. If you scroll the table to the right and open the details, you'll also see the page they were visiting. Click the contact's name to see all their activity.
+
+## Test that the number changes
+
+1. Open an incognito window in your browser.
+2. Enter your page address, for example `tusitio.com/pagina-de-destino`.
+3. Check that a number from the pool appears instead of your usual number.
+
+If you chose **All except direct**, visiting by typing the address doesn't count. Link to the page from another website and visit by clicking that link.
+
+<Note>
+  To simulate Google Ads traffic, manually adding the `gclid` parameter to the address doesn't work. It has to come from a real ad.
+</Note>
+
+## Keyword tracking
+
+To see the keyword the visitor searched, add this parameter to the destination URL of your Google Ads:
+
+```text
+?keyword={keyword}
+```
+
+For example, if your ad leads to `tusitio.com/pagina`, the URL would be:
+
+```text
+tusitio.com/pagina/?keyword={keyword}
+```
+
+## Change the number on a button
+
+So the number also changes on a call button or link, use a `tel:` link with the number in the same format as the visible number:
+
+```html
+<a href="tel:(972) 421-5139" class="btn btn-blue">Call us</a>
+```
+
+<Warning>
+  The number inside `href="tel:..."` must have **exactly the same format** as the visible number and the number to replace. The system doesn't treat local and international formats as equal: for example, `(02) 6193 4089` and `+61261934089` are treated as different numbers. Choose a format and use it the same everywhere.
+</Warning>
+
+## Pool ID
+
+The **Pool ID** is useful when you have several pools on the same page and want only one number to change, the one from the pool that best matches the visitor's source.
+
+Example: you have two ads. Whoever arrives from the first sees one number, and whoever arrives from the second sees another. To do this, adjust each pool's source according to the ad and assign them a pool ID:
+
+1. Edit the number pool.
+2. Click **Add or edit pool ID**.
+3. Enter the ID name and click **Update**.
+4. With the information icon, copy the pool code and paste it in your site footer.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why use number pools to track calls?">
+    Because it's the only way to know which source a call came from. The code detects the visitor's source (for example, the parameter Google Ads adds to its ads), swaps the number, and when they call, matches the call with the visit data.
+  </Accordion>
+  <Accordion title="How much does a number pool cost?">
+    Each number in the pool is charged the same as a regular number in your account, and the minimum is 4 numbers per pool. Charges are deducted from your wallet. See rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios). Choose the pool size based on your traffic volume.
+  </Accordion>
+  <Accordion title="Can I receive pool calls in the web or mobile app?">
+    Not for now. Calls to a number pool are only forwarded to the forwarding number you set.
+  </Accordion>
+  <Accordion title="Do the visible number and the tel: link need the same format?">
+    Yes. If they use different formats, the visible number may change but not the link. For example, if you show `(02) 6193 4089`, the link must be `tel:(02) 6193 4089`.
+  </Accordion>
+  <Accordion title="Can I use international format (E.164)?">
+    Yes, as long as you use it the same in the number to replace, the visible number, and the `tel:` link. If you set `+61261934089`, your page must show `+61261934089` and the link must be `tel:+61261934089`.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Manage the numbers in a pool" icon="list" href="/en/telefonia/gestionar-numeros-de-un-grupo-de-numeros">
+    Move, add, or delete numbers in your pools.
+  </Card>
+  <Card title="Call Details trigger" icon="bolt" href="/en/telefonia/disparador-detalles-de-llamada">
+    Automate actions for calls from a specific pool.
+  </Card>
+  <Card title="Tracking codes and pixels" icon="code" href="/sitios/codigos-de-seguimiento-y-pixeles">
+    Where to paste codes on your sites and funnels.
+  </Card>
+  <Card title="Call, SMS, and email links" icon="link" href="/sitios/enlaces-de-llamada-sms-y-correo">
+    Create buttons that open a call.
+  </Card>
+</CardGroup>

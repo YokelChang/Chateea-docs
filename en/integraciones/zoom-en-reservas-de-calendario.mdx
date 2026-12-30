@@ -1,0 +1,165 @@
+---
+title: "Zoom in your calendar bookings"
+description: "Connect Zoom to your user to generate a unique link per appointment and send reminders with that link from your workflows."
+icon: "video"
+---
+
+When you connect Zoom to your Chateea user, every appointment booked on your calendars automatically generates its own Zoom meeting link. You don't have to create the meeting manually or copy links: the customer gets the link in their confirmation and the appointment is saved on your calendar.
+
+<Note>
+  Dynamic Zoom links work on **personal**, **round robin** and **collective** calendars.
+</Note>
+
+## What you gain
+
+- **Automatic meetings:** each appointment creates a new meeting with a unique link.
+- **More security:** with a different link per meeting, it's harder for uninvited people to get in.
+- **Everything in one place:** schedule, reschedule and cancel from Chateea.
+- **No double bookings:** meetings stay on your Chateea calendar.
+- **Changes reflected:** if you reschedule or cancel in Chateea, the Zoom meeting is updated.
+- **Reminders with the link:** your workflows send the right link in every message.
+
+It works for client consultations, coaching sessions, team meetings, online classes, telehealth, virtual property tours and any service you provide by video.
+
+## How the connection works
+
+- Any user can use the integration.
+- **Each user connects Zoom in their own profile.** Then a unique link is generated for every booking on the calendars that user is assigned to.
+- The connection is tied to the user's **internal ID**, not their email.
+
+### Use the same Zoom account across several users or accounts
+
+- You can connect the same Zoom account in several Chateea accounts.
+- Several users can connect and use the same Zoom account.
+- Limit: each user can connect **one Zoom account per Chateea account**.
+
+These connections are managed in **Calendars → Settings → Connections → Video conferencing**.
+
+<Tip>
+  Although sharing is possible, the easiest to maintain is for each person to connect their own Zoom account. That way everyone controls their own meetings and you avoid scheduling conflicts on the same account.
+</Tip>
+
+<Warning>
+  If a user is deleted and then restored, they get a new internal ID even if they keep the same email. In that case, their Zoom account is still tied to the old ID and may not let them reconnect. If this happens to you, write to Chateea support at **soporte@mail.chateea.com**.
+</Warning>
+
+## Step 1: Connect Zoom
+
+You have three paths. All of them end in the same Zoom sign-in.
+
+<Tabs>
+  <Tab title="Profile integrations">
+    1. Go to **Profile → Integrations → Zoom** and click **Connect**.
+    2. In the window, click **Connect with Zoom**.
+    3. Sign in to Zoom and click **Allow** to grant access.
+    4. You return to Chateea and Zoom appears in your profile integrations.
+  </Tab>
+  <Tab title="Default location">
+    1. Go to **Profile → Default meeting location → Zoom** and click **Connect**.
+    2. Connect your Zoom account as in the other option.
+    3. Choose **Zoom** from the list and click **Save**. You'll be asked whether you want the meeting locations of your other calendars to switch to Zoom.
+  </Tab>
+  <Tab title="Calendar settings">
+    1. Go to **Settings → Calendars**, open the user and find **Meeting location**.
+    2. Connect your Zoom account if you haven't yet.
+    3. Choose **Zoom** from the list so every booking includes its link.
+  </Tab>
+</Tabs>
+
+<Note>
+  You must be signed in **as the user themselves** to connect Zoom in their profile. If you don't see the profile option, check the frequently asked questions.
+</Note>
+
+### Set up Zoom for other users as an administrator
+
+If a user has already connected their Zoom, an administrator can choose Zoom as their **default meeting location** from **Settings → My Staff**, by editing that user. The Zoom connection, however, has to be made by each user from their own session.
+
+### Change or remove the connected Zoom account
+
+1. Go to **Calendars → Settings → Connections → Video conferencing**.
+2. Remove the current connection or connect another Zoom account.
+3. Check the meeting location on the calendars that should generate dynamic links.
+
+<Note>
+  Dynamic links are only created when the connected Zoom account is chosen as the meeting location on the calendar.
+</Note>
+
+## Step 2: Send reminders with the Zoom link
+
+With a workflow, your customers get the confirmation and reminders with their unique link.
+
+<Steps>
+  <Step title="Add the trigger">
+    Create a workflow with the **Appointment Status** trigger and these filters:
+
+    - **Event type:** one-time, recurring or any.
+    - **Appointment status:** for example, confirmed. If your calendar confirms appointments automatically, they'll all pass this filter.
+    - **In calendar:** optional, to limit it to certain calendars or users.
+  </Step>
+  <Step title="Wait one minute">
+    Add a **Wait** action of **1 minute**. It gives time for the Zoom link to be saved on the appointment.
+  </Step>
+  <Step title="Send the confirmation">
+    Add **Send email** or **Send SMS** and include the custom value `{{appointment.meeting_location}}`, which contains the dynamic Zoom link.
+  </Step>
+  <Step title="Notify your team (optional)">
+    With the **Internal Notification** action, send an email, SMS or in-app alert to the assigned user.
+
+    <Tip>
+      If you send internal emails, use a sender like `noreply@yourbusiness.com` or `notifications@yourbusiness.com` so they aren't confused with customer conversations.
+    </Tip>
+  </Step>
+  <Step title="Schedule the reminders">
+    Add an **Event or appointment time** wait and, after it, more send actions. For example, wait until 24 hours before the appointment and send a reminder with the link.
+
+    If the time has already passed when the contact reaches that wait, you can choose:
+
+    - **Move to the next step** and follow the workflow in order.
+    - **Go to a specific step** in the workflow.
+    - **Skip communications until the next wait**, without sending emails or SMS in that segment.
+  </Step>
+</Steps>
+
+## What happens to the link when the appointment changes
+
+| Situation | What happens to the link |
+| --- | --- |
+| You edit the appointment without changing date or time | The link keeps working |
+| You cancel or delete the appointment | The link is deleted, unless another appointment at the same time uses that same link |
+| You reschedule to another time | A new link is generated, unless there's already another appointment at that time, in which case its link is reused |
+| Several appointments at the same time | If the calendar allows several appointments per time slot, they all share the same link |
+
+<Warning>
+  Zoom allows each user up to **100 requests per day** to create, update or delete meetings. The count resets at 00:00 UTC, not at midnight in your time zone.
+</Warning>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="I don't see the Profile option">
+    You aren't a user of that account. Ask an administrator to add you from **Settings → My Staff → Add employee** and try again from your own session.
+  </Accordion>
+  <Accordion title="My events created in Zoom don't appear on the calendar">
+    The integration doesn't import Zoom events or use links from meetings created directly in Zoom. It only generates links for appointments booked in Chateea.
+  </Accordion>
+  <Accordion title="Which calendars support dynamic links?">
+    Personal, round robin and collective calendars.
+  </Accordion>
+  <Accordion title="How do I use Zoom on a calendar with no assigned user?">
+    Unassigned calendars don't generate dynamic links. Use a fixed Zoom link: paste it manually as the meeting location in the calendar settings.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Integrate Zoom with your calendars" icon="video" href="/en/calendarios/integrar-zoom-con-calendarios">
+    Supported calendar types and how to check the connection.
+  </Card>
+  <Card title="Appointment reminders" icon="bell" href="/en/calendarios/recordatorios">
+    Reduce no-shows with automatic reminders.
+  </Card>
+  <Card title="Custom values in calendars" icon="calendar" href="/en/calendarios/valores-personalizados-en-calendarios">
+    Insert appointment details into your messages.
+  </Card>
+</CardGroup>

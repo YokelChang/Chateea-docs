@@ -1,0 +1,150 @@
+---
+title: "AI conversation summaries and transcripts"
+description: "Generate a summary and transcript of every AI conversation and send them to a workflow, a contact field or email."
+icon: "file-lines"
+---
+
+Conversation AI can generate a **summary** and a **transcript** of each conversation when it goes inactive. Instead of opening a forty-message conversation to understand what happened, you read three lines. And you can send that summary to a workflow, save it on the contact record or get it by email.
+
+- **Summary:** a short version with the key points of the conversation.
+- **Transcript:** the complete message history, useful for records, internal follow-up or automations.
+
+<Warning>
+  Summaries are **turned off** by default. And even if you turn them on, a summary **isn’t saved on its own** in the CRM: you have to send it somewhere (a workflow, a custom field or an email).
+</Warning>
+
+## What it’s good for
+
+- **Quick review:** you understand the outcome of the conversation without reading every message.
+- **Internal visibility:** admins, the assigned user or others learn what matters.
+- **Better records:** you save summaries or transcripts as notes for follow-up.
+- **More efficient follow-up:** your team knows the next step.
+- **Flexible automation:** you use the summary or transcript inside your workflows.
+
+## How to turn on the summary
+
+<Steps>
+  <Step title="Open the bot">
+    Go to **AI Agents → Conversation AI** and open an existing bot or create a new one.
+  </Step>
+  <Step title="Go to goals">
+    Open the **Bot goals** tab.
+  </Step>
+  <Step title="Turn on the summary">
+    Turn on **Enable conversation summary**.
+  </Step>
+  <Step title="Set the options">
+    Define the inactivity time, the minimum number of messages and where to send the summary (see the table below).
+  </Step>
+  <Step title="Save">
+    Save the bot settings.
+  </Step>
+</Steps>
+
+## Available options
+
+| Option | What it does |
+| --- | --- |
+| **Inactivity time** | How long without messages (from the contact or the bot) must pass before the summary is generated. For example, 15 minutes. It’s also another way to put the bot to sleep, besides the message maximum, the per-contact status or the stop bot action |
+| **Minimum messages to generate the summary** | If the conversation has fewer messages than this number, no summary is generated even if the inactivity time passes. Avoids summarizing trivial exchanges |
+| **Trigger a workflow when the summary or transcript is generated** | Sends the result to a workflow. This is how you save it in the CRM, for example as a note |
+| **Save to a custom field** | Saves the summary to a contact field. Each new summary replaces the previous one |
+| **Receive the summary by email** | Sends the summary to: all admins, all users, the user assigned to the contact, specific users or a custom email |
+
+## When a summary is generated
+
+| Moment | Details |
+| --- | --- |
+| **Due to inactivity** | When the time without messages you set has passed and the conversation meets the message minimum |
+| **Instantly** | When the conversation ends because the bot goes to sleep: the message limit was reached, there was a manual or automated intervention, a stop condition was met or there was a transfer |
+
+## Send the summary or transcript to a workflow
+
+To keep the summary or transcript in the CRM, send it to a workflow:
+
+<Steps>
+  <Step title="Create the workflow">
+    Go to **Automation → Workflows** and create a new workflow **with no trigger**. Conversation AI will activate it directly.
+  </Step>
+  <Step title="Add an action">
+    For example, **Add note**.
+  </Step>
+  <Step title="Insert the merge fields">
+    In the action content, insert **Conversation AI → Summary** and, if you want the full history, **Conversation AI → Transcript**.
+  </Step>
+  <Step title="Publish the workflow">
+    Save and publish the workflow.
+  </Step>
+  <Step title="Connect it to the bot">
+    Go back to the bot’s summary settings, turn on **Trigger a workflow when the summary or transcript is generated** and choose your workflow from the drop-down.
+  </Step>
+</Steps>
+
+<Tip>
+  If you save the summary to a custom field, each new summary replaces the previous one. To keep the full history, use a workflow with the **Add note** action: each conversation is stored as a separate note on the contact record.
+</Tip>
+
+## Receive the summary by email
+
+<Steps>
+  <Step title="Turn on the notification">
+    In the bot’s summary settings, turn on **Receive the conversation summary by email**.
+  </Step>
+  <Step title="Choose the recipients">
+    All admins, all users, the user assigned to the contact, specific users or a custom email. You can choose several.
+  </Step>
+  <Step title="Save">
+    Save the bot settings.
+  </Step>
+</Steps>
+
+## How it works
+
+- Each summary covers one conversation session and spans from the last summary generated, without repeating what was already summarized.
+- Only messages sent after the feature was turned on are included.
+- Messages sent while the feature was off aren’t included.
+- Both inbound and outbound messages are included.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| The summary doesn’t appear | That the feature is on, the inactivity time has passed and the message minimum is met |
+| Messages are missing | Only messages sent after turning on the feature are included |
+| The workflow doesn’t start | That the workflow is published and selected in the bot settings |
+| It isn’t saved on the contact | That the option to save to a custom field is on and the field is selected |
+| Emails don’t arrive | That you selected at least one recipient |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What’s the difference between the summary and the transcript?">
+    The summary is a short version with the key points. The transcript is the complete record of the conversation.
+  </Accordion>
+  <Accordion title="Are summaries on by default?">
+    No. You have to turn on **Enable conversation summary** on the **Bot goals** tab.
+  </Accordion>
+  <Accordion title="Is the summary saved in the CRM on its own?">
+    No. It’s only kept if you send it to a workflow, a custom field, an email or another configured destination.
+  </Accordion>
+  <Accordion title="Is a summary generated for every conversation?">
+    Not always. The conversation must stay inactive for the set time and meet the message minimum, or end due to a condition that puts the bot to sleep.
+  </Accordion>
+  <Accordion title="Can I use the summary and transcript in the same workflow?">
+    Yes. Insert both merge fields into the workflow actions.
+  </Accordion>
+  <Accordion title="Does the email include the transcript?">
+    No. The email notice only sends the summary. To keep the transcript, use a workflow with the transcript merge field.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Inactive (sleeping) bot" icon="moon" href="/en/ia/bot-inactivo">
+    The conditions that put the bot to sleep.
+  </Card>
+  <Card title="Conversation AI dashboard" icon="chart-column" href="/en/ia/panel-ia-conversacional">
+    Check summaries and transcripts from the dashboard.
+  </Card>
+</CardGroup>

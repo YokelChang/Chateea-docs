@@ -1,0 +1,195 @@
+---
+title: "Email DNS records in GoDaddy, HostGator, Namecheap, and Cloudflare"
+description: "How to create your sending domain's TXT, MX, and CNAME records in GoDaddy, HostGator, Namecheap, and Cloudflare."
+icon: "sitemap"
+---
+
+To send email with your domain, you have to create DNS records in the panel of the provider where you manage that domain. It doesn't matter whether you're setting up a sending domain with Chateea's email or preparing your domain in an external sending service: the record types are the same (TXT, MX, and CNAME) and what changes is each provider's screen. Here are the common rules and the exact steps in GoDaddy, HostGator, Namecheap, and Cloudflare.
+
+## The records you'll create
+
+A sending domain usually has five records. The sending service gives you the exact values: **copy and paste them, never type them by hand**.
+
+| # | Type | Record | What it's for |
+| --- | --- | --- | --- |
+| 1 | `TXT` | SPF | Authorizes the service to send on behalf of your domain. Starts with `v=spf1` |
+| 2 | `TXT` | DKIM | Signs your emails. It's a very long value, unique to your domain |
+| 3 | `MX` | First mail server | Receives bounces and replies for the sending domain. Priority `10` |
+| 4 | `MX` | Second mail server | Backup for the first. Priority `10` |
+| 5 | `CNAME` | Tracking | Records opens and clicks |
+
+## The golden rule of the Host field
+
+With almost every provider, the **Host** (or **Name**) field **doesn't include the root domain**: the provider adds it for you. If you type it in full, the record gets duplicated (for example, `mg.tunegocio.com.tunegocio.com`) and verification fails.
+
+| If you're setting up | In Host you enter |
+| --- | --- |
+| `mg.tunegocio.com` | `mg` |
+| `respuestas.tunegocio.com` | `respuestas` |
+| The root domain `tunegocio.com` | `@` |
+
+For the DKIM and CNAME records, copy from the name the service gives you **everything before the root domain**:
+
+| Full name the service gives you | In Host you enter |
+| --- | --- |
+| `mx._domainkey.mg.tunegocio.com` | `mx._domainkey.mg` |
+| `email.mg.tunegocio.com` | `email.mg` |
+| `email.tunegocio.com` (root domain) | `email` |
+
+<Warning>
+  If your main domain already receives email in Google Workspace, Microsoft 365, or another provider, use a **subdomain** for sending. Creating new MX records on the root domain can cut off your work email.
+</Warning>
+
+## Steps by provider
+
+<Tabs>
+  <Tab title="GoDaddy">
+    <Steps>
+      <Step title="Open the DNS settings">
+        Sign in to your [GoDaddy domain portfolio](https://dcc.godaddy.com/control/portfolio). Click the three dots next to your domain and choose **Edit DNS**. You may have to scroll to see the option.
+      </Step>
+      <Step title="Add the SPF record">
+        Click **Add**. In **Type** choose `TXT`, in **Host** enter the subdomain (for example, `mg`) or `@` if it's the root domain, and in **TXT Value** paste the SPF record. Save.
+      </Step>
+      <Step title="Add the DKIM record">
+        Click **Add** again. Type `TXT`, Host with the DKIM name without the root domain (for example, `mx._domainkey.mg`), and in Value paste the long record. Save.
+      </Step>
+      <Step title="Add the two MX records">
+        For each one: Type `MX`, Host the same as the SPF (`mg` or `@`), **Points to** with the mail server the service gives you, and **Priority** `10`. Save each record.
+      </Step>
+      <Step title="Add the CNAME record">
+        Type `CNAME`, Host with the tracking name without the root domain (for example, `email.mg`), and **Points to** with the destination the service gives you. Save.
+      </Step>
+    </Steps>
+
+    <Tip>
+      If you don't see **Edit DNS**, confirm that you're in the domain portfolio and on the right domain. If your domain's DNS is managed elsewhere (for example, your hosting provider), you'll have to create the records there. GoDaddy explains the process in its guide to [adding a TXT record](https://www.godaddy.com/help/add-a-txt-record-19232).
+    </Tip>
+  </Tab>
+  <Tab title="HostGator (cPanel)">
+    <Steps>
+      <Step title="Open the zone editor">
+        Sign in to **cPanel**. In the **Domains** section, click **Zone Editor**. Find your domain and click **Manage** to see all its records.
+      </Step>
+      <Step title="Add the SPF record">
+        Click **+ Add Record** and choose **Add “TXT” Record**. In **Name** enter the subdomain (for example, `mg`) or `@`, and in **Record** paste the SPF. Click **Add Record**.
+      </Step>
+      <Step title="Add the DKIM record">
+        Again, **Add “TXT” Record**. In Name, the DKIM name without the root domain (for example, `mx._domainkey.mg`), and in Record, the long value.
+      </Step>
+      <Step title="Add the two MX records">
+        Choose **Add “MX” Record**. Name the same as the SPF, **Priority** `10`, and in **Destination** the first mail server. Click **Save Record** and repeat with the second server.
+      </Step>
+      <Step title="Add the CNAME record">
+        Choose **Add “CNAME” Record**. In Name, the tracking name without the root domain (for example, `email.mg`), and in Record, the destination the service gives you. Click **Save Record**.
+      </Step>
+    </Steps>
+
+    <Note>
+      In the cPanel Zone Editor, the Name field only needs the subdomain part: the root domain is added automatically.
+    </Note>
+  </Tab>
+  <Tab title="Namecheap">
+    <Steps>
+      <Step title="Open advanced DNS settings">
+        Sign in to Namecheap, go to **Domain List**, click **Manage** next to your domain, and open the **Advanced DNS** tab.
+      </Step>
+      <Step title="Add the SPF record">
+        Under **Host Records**, click **Add New Record** and choose **TXT Record**. In **Host** enter the subdomain (for example, `mg`) or `@`, in **Value** paste the SPF, and click the green check mark to save.
+      </Step>
+      <Step title="Add the DKIM record">
+        Another **TXT Record**. In Host, the DKIM name without the root domain, and in Value, the long record. Save with the green check mark.
+      </Step>
+      <Step title="Turn on custom MX records">
+        Scroll down to **Mail Settings** and change the menu to **Custom MX**.
+
+        <Warning>
+          If you had Gmail selected in that menu, switching to Custom MX removes the Google Workspace MX records from the root domain and your email stops arriving. Before continuing, add the five Google MX records again:
+
+          | Host | TTL | Priority | Value |
+          | --- | --- | --- | --- |
+          | `@` | 3600 | 1 | `ASPMX.L.GOOGLE.COM` |
+          | `@` | 3600 | 5 | `ALT1.ASPMX.L.GOOGLE.COM` |
+          | `@` | 3600 | 5 | `ALT2.ASPMX.L.GOOGLE.COM` |
+          | `@` | 3600 | 10 | `ALT3.ASPMX.L.GOOGLE.COM` |
+          | `@` | 3600 | 10 | `ALT4.ASPMX.L.GOOGLE.COM` |
+
+          Check the current values in [Google's MX records guide](https://support.google.com/a/answer/140034?hl=en).
+        </Warning>
+      </Step>
+      <Step title="Add the two sending MX records">
+        Click **Add New Record**. In Host, the subdomain (for example, `mg`) or `@`; in **Value**, the first mail server; in **Priority**, `10`. Save and repeat with the second server.
+      </Step>
+      <Step title="Add the CNAME record">
+        Go back to **Host Records**, click **Add New Record**, and choose **CNAME Record**. In Host, the tracking name without the root domain (for example, `email.mg`), and in Value, the destination the service gives you. Save.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Cloudflare">
+    <Steps>
+      <Step title="Open the DNS records">
+        Sign in to the [Cloudflare dashboard](https://dash.cloudflare.com/login), choose your account and your domain, and go to **DNS → Records**.
+      </Step>
+      <Step title="Add the SPF record">
+        Click **+ Add record**. In **Type** choose `TXT`, in **Name** enter the subdomain (for example, `mg`) or `@`, and in **Content** paste the SPF. Save.
+      </Step>
+      <Step title="Add the DKIM record">
+        Another `TXT` record. In Name, the DKIM name without the root domain, and in Content, the long value. Save.
+      </Step>
+      <Step title="Add the two MX records">
+        Type `MX`, Name the same as the SPF, **Mail server** with the first mail server, and **Priority** `10`. Save and repeat with the second server.
+      </Step>
+      <Step title="Add the CNAME record in DNS only mode">
+        Type `CNAME`, Name with the tracking name without the root domain (for example, `email.mg`), and **Target** with the destination the service gives you.
+
+        Before saving, click the **orange cloud** to change the status from **Proxied** to **DNS only** (gray cloud). Save.
+      </Step>
+    </Steps>
+
+    <Warning>
+      If the CNAME record stays **Proxied**, the sending service can't verify it and tracking fails. Only the CNAME needs this setting: TXT and MX records can't be proxied.
+    </Warning>
+
+    <Tip>
+      Cloudflare explains the process in its guide to [creating DNS records](https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/).
+    </Tip>
+  </Tab>
+</Tabs>
+
+## Verify the records
+
+Once you've created all five records, go back to your sending service's screen and click the verify button. If any record doesn't show in green, wait a few minutes and try again: DNS propagation is usually fast, but sometimes takes a few hours.
+
+## Common problems
+
+<AccordionGroup>
+  <Accordion title="The record doesn't verify">
+    Check, in this order: that the Host doesn't include the root domain, that there are no spaces at the start or end of the value, that the record isn't duplicated, and that you created it at the provider that actually manages your DNS. For more cases, see [Fix domain connection errors](/en/configuracion/errores-de-conexion).
+  </Accordion>
+  <Accordion title="I stopped receiving email on my domain">
+    You changed the root domain's MX records. Restore your email provider's records (for example, Google Workspace's) and use a subdomain for sending.
+  </Accordion>
+  <Accordion title="Do the values change if I use a subdomain or the root domain?">
+    Only the Host changes (`mg`, `respuestas`, or `@`). The SPF, MX, and CNAME values are usually the same; the DKIM value is unique to each domain. Always copy the ones your service shows you.
+  </Accordion>
+  <Accordion title="My domain provider isn't listed here">
+    The five records are the same with any provider; only the field names change. Use any of these tabs as a reference, or search “[provider name] add DNS record”.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Set up your domain in an external service" icon="server" href="/en/correo/preparar-dominio-en-proveedor-de-envio-externo">
+    The whole process before connecting your sending service.
+  </Card>
+  <Card title="Domains and email" icon="globe" href="/en/configuracion/introduccion">
+    What each record does and how to protect your reputation.
+  </Card>
+  <Card title="Google and Yahoo requirements" icon="shield-check" href="/en/correo/requisitos-de-google-y-yahoo-para-remitentes">
+    How to create your DMARC record.
+  </Card>
+  <Card title="Domain connection errors" icon="triangle-exclamation" href="/en/configuracion/errores-de-conexion">
+    Diagnosis when a record doesn't verify.
+  </Card>
+</CardGroup>

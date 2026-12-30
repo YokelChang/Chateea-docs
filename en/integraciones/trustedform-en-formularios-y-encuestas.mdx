@@ -1,0 +1,113 @@
+---
+title: "Consent tracking with TrustedForm in forms and surveys"
+description: "Add ActiveProspect's TrustedForm to your forms and surveys to save each lead's consent certificate."
+icon: "shield-check"
+---
+
+TrustedForm, by ActiveProspect, generates a certificate that documents the consent of each person who fills out your form. It's widely used by businesses that buy or sell leads, or that need to prove the contact agreed to be called or to receive messages.
+
+In this guide you'll see how to add TrustedForm tracking to a Chateea form or survey so the certificate URL is saved in a contact custom field.
+
+## Before you begin
+
+- You need an active ActiveProspect account with TrustedForm.
+- Have the form or survey already built in **Sites → Forms** (or **Surveys**).
+- You'll use Google Chrome to inspect the form and copy a field's ID.
+
+## Set up TrustedForm on your form
+
+<Steps>
+  <Step title="Create the certificate field">
+    Create a **short text** custom field called `xxTrustedFormCertUrl`. Drag it into the form, **above the submit button**.
+  </Step>
+  <Step title="Save and open the form in another tab">
+    Save the form, click **Integrate form**, open the **Link** tab and copy the URL. Open it in another Chrome tab: you'll come back to it in step 5.
+  </Step>
+  <Step title="Add an HTML element">
+    Back in the builder, drag an **HTML** element below the submit button. Select it, click **Edit script** and paste the script from the next section. Don't save yet.
+  </Step>
+  <Step title="Copy the field ID">
+    In the tab where you opened the form, right-click and choose **Inspect**. Use the element picker (the pointer icon), click the `xxTrustedFormCertUrl` field and copy its ID.
+  </Step>
+  <Step title="Paste the ID into the script">
+    Go back to the **Edit script** window and replace `FIELD_ID` in **both places** where it appears with the ID you copied. Save.
+  </Step>
+  <Step title="Hide the field with CSS">
+    Open the **Styles** tab and paste the corresponding CSS into **Custom CSS**. Change the number in parentheses to the position of the `xxTrustedFormCertUrl` field within the form.
+  </Step>
+  <Step title="Save the form">
+    Save your changes and make a test submission to confirm that the contact's field receives the certificate URL.
+  </Step>
+</Steps>
+
+## Script
+
+```html
+<script type="text/javascript">
+  (function() {
+      var field = 'xxTrustedFormCertUrl';
+      var provideReferrer = false;
+      var invertFieldSensitivity = false;
+      var tf = document.createElement('script');
+      tf.type = 'text/javascript'; tf.async = true;
+      tf.src = 'http' + ('https:' == document.location.protocol ? 's' : '') +
+        '://api.trustedform.com/trustedform.js?provide_referrer=' + escape(provideReferrer) + '&field=' + escape(field) + '&l='+new Date().getTime()+Math.random() + '&invert_field_sensitivity=' + invertFieldSensitivity;
+      var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(tf, s); }
+  )();
+function trustedFormCertUrlCallback(certificateUrl) {
+    document.getElementsByName('FIELD_ID')[0].value = certificateUrl;
+  document.getElementsByName('FIELD_ID')[0].dispatchEvent(new Event("input"));
+}
+</script>
+<noscript>
+    <img src="http://api.trustedform.com/ns.gif" />
+</noscript>
+```
+
+## CSS to hide the field
+
+The `xxTrustedFormCertUrl` field should fill in on its own, without the visitor seeing it. That's why it's hidden with CSS.
+
+**In forms:**
+
+```css
+.form-field-wrapper:nth-child(n) {
+  display: none;
+}
+```
+
+**In surveys:**
+
+```css
+.slide-no-SlideNumber .form-field-wrapper:nth-child(n) {
+  display: none;
+}
+```
+
+Replace the sample values:
+
+- `n` is the position of the field you want to hide.
+- `SlideNumber` is the number of the survey slide where the field is.
+
+For example, if `xxTrustedFormCertUrl` is on slide 2 and is the fourth element:
+
+```css
+.slide-no-2 .form-field-wrapper:nth-child(4) {
+  display: none;
+}
+```
+
+<Warning>
+  Place `xxTrustedFormCertUrl` **above any other hidden field** on the slide or form. Otherwise, the position you set in the CSS won't match and you could hide the wrong field.
+</Warning>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Custom CSS in forms" icon="code" href="/sitios/css-personalizado-en-formularios">
+    Adjust the design of your forms with your own CSS.
+  </Card>
+  <Card title="Forms" icon="file-lines" href="/sitios/introduccion-2">
+    Create forms to capture leads.
+  </Card>
+</CardGroup>

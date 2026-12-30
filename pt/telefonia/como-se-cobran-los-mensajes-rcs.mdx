@@ -1,0 +1,180 @@
+---
+title: "Como as mensagens RCS são cobradas"
+description: "Tipos de mensagem RCS, cálculo de segmentos por bytes, país de faturamento e diferenças de cobrança entre os Estados Unidos e outros países."
+icon: "file-invoice"
+---
+
+O custo de uma mensagem RCS depende de três coisas: seu **tipo** (RCS básico ou RCS enriquecido), sua **direção** (enviada ou recebida) e o **país** tomado como referência. Além disso, as regras mudam entre os Estados Unidos e os demais países. Entender como cada mensagem é classificada ajuda você a prever o gasto e a criar campanhas mais rentáveis. As cobranças são descontadas da **carteira** da sua conta.
+
+<Info>
+  As tarifas vigentes por país estão em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios). Elas podem mudar com o tempo.
+</Info>
+
+## Tipos de mensagem RCS
+
+Cada mensagem é classificada como **RCS básico** ou **RCS enriquecido** (também chamado de RCS individual ou Single). A classificação decide se a cobrança é **por segmento** ou **por mensagem** e qual tarifa se aplica.
+
+### RCS básico
+
+Mensagens só de texto. A classificação depende do país:
+
+- **Estados Unidos:** uma mensagem só de texto é **sempre básica**, independentemente do tamanho. Se for longa, continua sendo básica e só aumenta o número de segmentos cobrados.
+- **Demais países:** uma mensagem só de texto é básica se ocupar **160 bytes UTF-8 ou menos**. Se passar disso, é cobrada como **RCS enriquecido**, como uma única mensagem e não como vários segmentos.
+
+### RCS enriquecido
+
+Uma mensagem é enriquecida quando:
+
+- Inclui um **arquivo anexo ou um cartão com multimídia**, em qualquer país e com qualquer tamanho de texto.
+- Fora dos Estados Unidos, é só de texto, mas passa de **160 bytes UTF-8**.
+
+<Note>
+  Nos Estados Unidos, uma mensagem de texto longa não vira enriquecida. Continua sendo básica e é cobrada conforme os segmentos.
+</Note>
+
+## O que é um segmento RCS
+
+Nas mensagens RCS básicas dos Estados Unidos, a cobrança é calculada por segmentos. Um segmento equivale a **160 bytes UTF-8** do texto da mensagem:
+
+```text
+Segmentos = o maior entre 1 e (bytes UTF-8 do texto ÷ 160, arredondado para cima)
+```
+
+| Tamanho do texto | Segmentos cobrados |
+| --- | --- |
+| Mensagem vazia | 1 |
+| 1 a 160 bytes | 1 |
+| 161 a 320 bytes | 2 |
+| 321 a 480 bytes | 3 |
+| 481 a 640 bytes | 4 |
+
+**Exemplos:**
+
+- "Olá, este é um exemplo." ocupa 25 bytes: **1 segmento**.
+- Um texto de 200 caracteres em inglês ocupa 200 bytes: **2 segmentos**.
+- 80 emojis, com 4 bytes cada, ocupam 320 bytes: **2 segmentos**.
+
+### Bytes, não caracteres
+
+O cálculo se baseia em **bytes UTF-8**, não em caracteres visíveis:
+
+- A maioria das letras sem acento usa 1 byte.
+- As letras acentuadas, o ç e muitos caracteres não latinos usam 2 bytes ou mais.
+- Os emojis costumam usar 4 bytes.
+
+Por isso, duas mensagens com o mesmo número de caracteres podem ter números diferentes de segmentos. A Chateea recalcula os segmentos diretamente a partir do texto da mensagem, e uma mensagem vazia conta como 1 segmento.
+
+## Qual país é usado na cobrança
+
+| Direção | País de referência | Exemplo |
+| --- | --- | --- |
+| **Enviada** | O país do número de destino | Você envia a um cliente no Reino Unido: aplica-se a tarifa do Reino Unido |
+| **Recebida** | O país do telefone que envia | Um cliente dos Estados Unidos escreve para você: aplica-se a tarifa dos Estados Unidos |
+
+O país é determinado antes de aplicar as regras de básico ou enriquecido.
+
+## Cobrança nos Estados Unidos
+
+| Tipo | Direção | Unidade de cobrança |
+| --- | --- | --- |
+| RCS básico | Enviada | Por segmento (160 bytes UTF-8) |
+| RCS básico | Recebida | Por segmento (160 bytes UTF-8) |
+| RCS enriquecido | Enviada | Por mensagem |
+| RCS enriquecido | Recebida | Por mensagem |
+
+**Exemplos:**
+
+- Mensagem enviada de 120 bytes sem imagem: básica, **1 segmento**.
+- Mensagem enviada de 350 bytes sem imagem: continua básica, **3 segmentos**.
+- Mensagem enviada com texto e imagem: enriquecida, é cobrada **uma vez por mensagem**, independentemente do tamanho do texto.
+
+## Cobrança fora dos Estados Unidos
+
+- **Básico** (texto de 160 bytes ou menos): é cobrado uma vez, na tarifa básica do país.
+- **Enriquecido** (com multimídia ou texto com mais de 160 bytes): é cobrado uma vez, na tarifa enriquecida do país.
+- **Recebidas:** são cobradas por mensagem.
+
+**Exemplos:**
+
+- Texto de 100 bytes sem multimídia: **básico**, uma cobrança na tarifa básica.
+- Texto de 250 bytes sem multimídia: passa do limite, então é **enriquecido**, uma cobrança na tarifa enriquecida (não dois segmentos básicos).
+- Texto de 50 bytes com uma imagem: **enriquecido** por causa da imagem.
+
+<Tip>
+  Fora dos Estados Unidos, manter suas mensagens de texto em 160 bytes ou menos faz uma diferença real de preço. Lembre que os acentos, o ç e os emojis ocupam mais de um byte.
+</Tip>
+
+## Estados Unidos e os demais países
+
+| Situação | Estados Unidos | Demais países |
+| --- | --- | --- |
+| Só texto, 160 bytes ou menos | Básico | Básico |
+| Só texto, mais de 160 bytes | Básico, com vários segmentos | Enriquecido |
+| Com arquivo anexo | Enriquecido | Enriquecido |
+| Com cartão multimídia | Enriquecido | Enriquecido |
+| Unidade de cobrança do básico | Por segmento | Por mensagem |
+| Unidade de cobrança do enriquecido | Por mensagem | Por mensagem |
+
+## Tarifas de operadora
+
+Além da cobrança da mensagem, podem ser aplicadas **tarifas de operadora**, que variam conforme a operadora, o tipo de mensagem e a direção. São cobradas à parte da cobrança base da mensagem.
+
+## Mensagens com falha e reserva por SMS
+
+| Situação | O que é cobrado |
+| --- | --- |
+| O RCS falha e o SMS de reserva é entregue | O RCS não é cobrado. Você paga só o SMS entregue |
+| O RCS falha e o SMS de reserva também falha | Pode ser aplicada uma pequena taxa fixa de processamento, exceto em certos erros (como 30036, 30002, 30450 ou 21408), que não são cobrados |
+
+As primeiras tentativas de RCS que acionam a reserva não são cobradas. Só pode haver cobrança se o SMS de reserva final também falhar.
+
+## Como calcular a cobrança passo a passo
+
+<Steps>
+  <Step title="Determine o país">
+    Enviada: país do destino. Recebida: país do telefone que envia.
+  </Step>
+  <Step title="Veja se há multimídia">
+    Se a mensagem tem anexo ou cartão multimídia, é enriquecida: é cobrada uma vez na tarifa enriquecida do país. Caso contrário, vá para o passo 3.
+  </Step>
+  <Step title="Aplique a regra do país">
+    **Estados Unidos:** é básica. Calcule os segmentos e multiplique pela tarifa básica. **Outro país:** se o texto ocupar 160 bytes ou menos, é básica (uma cobrança); se ocupar mais, é enriquecida (uma cobrança).
+  </Step>
+  <Step title="Some as tarifas de operadora">
+    Adicione as tarifas de operadora correspondentes.
+  </Step>
+</Steps>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que o número de segmentos não é o que eu esperava?">
+    Porque é calculado em bytes UTF-8, não em caracteres. Os acentos, o ç, os caracteres não latinos e os emojis ocupam vários bytes.
+  </Accordion>
+  <Accordion title="Um texto longo nos Estados Unidos é cobrado como várias mensagens?">
+    Não. Continua sendo RCS básico e só aumenta o número de segmentos cobrados. Não é reclassificado como enriquecido.
+  </Accordion>
+  <Accordion title="Adicionar uma imagem muda a cobrança?">
+    Sim. Qualquer anexo ou cartão multimídia torna a mensagem enriquecida, cobrada uma vez por mensagem.
+  </Accordion>
+  <Accordion title="Qual país é usado se o cliente e eu estamos em países diferentes?">
+    Depende da direção: nas enviadas, o país do destino; nas recebidas, o país do telefone que escreve para você.
+  </Accordion>
+  <Accordion title="As tarifas de operadora estão incluídas no preço da mensagem?">
+    Não. São cobradas à parte, além da cobrança base da mensagem.
+  </Accordion>
+  <Accordion title="Os preços são definitivos?">
+    Variam conforme o país e podem mudar. Consulte sempre as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios).
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="RCS: mensagens enriquecidas com a sua marca" icon="comment-dots" href="/telefonia/rcs-mensajes-enriquecidos">
+    O que é RCS e como ativá-lo.
+  </Card>
+  <Card title="Criar trechos RCS e enviar mensagens" icon="layer-group" href="/pt/telefonia/fragmentos-rcs-y-envio-de-mensajes-rcs">
+    Modelos, envios em massa e fluxos.
+  </Card>
+</CardGroup>

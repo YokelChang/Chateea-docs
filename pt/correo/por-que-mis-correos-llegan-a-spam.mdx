@@ -1,0 +1,189 @@
+---
+title: "Por que meus e-mails caem no spam?"
+description: "Causas mais comuns de seus e-mails irem para o spam, como corrigi-las e um diagnóstico passo a passo."
+icon: "circle-question"
+---
+
+Gmail, Outlook e Yahoo analisam dezenas de sinais antes de decidir se um e-mail chega à caixa de entrada. Se seus e-mails estão indo para o spam, quase sempre a causa está em um destes pontos: o domínio de onde você envia, a autenticação, a qualidade da sua lista, seu ritmo de envio, o conteúdo ou sua reputação.
+
+Este guia percorre as causas mais comuns com a solução de cada uma e termina com um diagnóstico passo a passo: como ler os cabeçalhos de um e-mail para revisar SPF, DKIM e DMARC, e como conferir sua reputação com o Google Postmaster Tools.
+
+## Causas comuns e como resolvê-las
+
+### 1. Você envia de um domínio público
+
+Se seu remetente é um endereço **gmail.com**, **yahoo.com** ou **outlook.com**, a maioria dos provedores vai mandar seus e-mails para o spam, porque as políticas DMARC deles proíbem que outros enviem em nome desses domínios.
+
+**Solução:** envie de um domínio próprio que combine com sua marca, como `hola@tunegocio.com`. Veja [Adicionar e verificar seu domínio de envio](/pt/correo/agregar-y-verificar-dominio-de-envio).
+
+### 2. Falta autenticação SPF, DKIM ou DMARC
+
+Se seu domínio tem uma política DMARC, mas você não o autenticou para enviar pela Chateea, seus e-mails não vão se alinhar e vão parar no spam.
+
+| Registro | O que faz |
+| --- | --- |
+| **SPF** | Indica quais servidores podem enviar e-mails com seu domínio. |
+| **DKIM** | Assina seus e-mails para provar que não foram alterados no caminho. |
+| **DMARC** | Diz aos destinatários o que fazer se o SPF ou o DKIM falharem (`none`, `quarantine` ou `reject`). |
+
+**Solução:** verifique seu domínio em **Configurações → Serviços de e-mail**, adicione os registros SPF e DKIM no seu DNS e confirme que o DMARC está alinhado. Veja [DMARC: o que é e como configurar](/pt/correo/dmarc-autenticacion-de-correo).
+
+### 3. Sua lista não está saudável
+
+Com a parte técnica resolvida, a **qualidade da sua lista** passa a ser o fator mais importante. Uma lista suja ou sem consentimento afunda até um remetente perfeitamente autenticado. Confira se:
+
+- Todos da sua lista deram **consentimento direto** para receber e-mails de marketing.
+- Você limpa os inscritos inativos com regularidade.
+- Seus formulários usam **confirmação dupla** ou reCAPTCHA para evitar bots.
+
+**Solução:** nunca compre listas. Exclua os hard bounces imediatamente. Suprima quem não interage há mais de 90 dias e tente antes uma campanha de reativação. Veja [Introdução à entregabilidade de e-mail](/pt/correo/introduccion-a-la-entregabilidad).
+
+### 4. Você envia e-mails internos
+
+Enviar de e para o mesmo domínio (por exemplo, de `info@tunegocio.com` para `ana@tunegocio.com`) costuma acabar no spam. Seu servidor vê uma mensagem “dele mesmo” que na verdade foi enviada pela Chateea, e a trata como **falsificação**.
+
+**Solução:** para testes, use uma caixa gratuita como o Gmail. Se você precisa enviar e-mails internos legítimos, peça ao administrador do seu e-mail que adicione à lista de permitidos os servidores de envio que você usa.
+
+### 5. Problemas de volume ou frequência
+
+Os provedores observam quanto e com que frequência você envia. Picos repentinos, principalmente de um domínio novo ou inativo, parecem spam.
+
+**Solução:**
+
+- Aqueça seu domínio de forma **gradual**. Veja [Aquecimento de domínio por etapas](/pt/correo/calentamiento-de-dominio-por-etapas).
+- Mantenha um **calendário de envio constante**, sem períodos de silêncio seguidos de envios em massa.
+- Divida listas grandes e envie em lotes.
+
+### 6. O conteúdo ativa os filtros
+
+Mesmo com a autenticação perfeita, o **conteúdo** pode ativar filtros, principalmente em domínios novos ou com pouca reputação. O que mais causa problemas:
+
+- Excesso de palavras promocionais (“Grátis”, “Aja agora”, “Tempo limitado”, “Garantido”).
+- Muitas imagens e pouco texto.
+- Encurtadores de links como bit.ly ou tinyurl.
+- Anexos pesados ou formatos incomuns.
+- HTML quebrado, tags sem fechar ou estilos copiados do Word.
+- Assuntos em MAIÚSCULAS, excesso de sinais (!!!) ou de emojis.
+
+**Solução:** escreva em um tom **claro e próximo**, equilibre imagens e texto (sua mensagem precisa ser entendida mesmo que as imagens não carreguem), coloque o link direto para seu site e teste seu e-mail com um verificador de spam antes de enviar.
+
+### 7. Má reputação e muitas reclamações
+
+Cada domínio e IP tem uma reputação que os provedores calculam com base no seu histórico. Se sua **taxa de reclamações de spam** passar de cerca de **0,3%** ou sua **taxa de bounce** passar de 5%, os provedores começam a filtrar com força.
+
+**Solução:**
+
+- Monitore sua reputação com o [Google Postmaster Tools](/pt/correo/google-postmaster-tools) e, se tiver IP dedicado, com o [Microsoft SNDS](/pt/correo/microsoft-snds).
+- Suprima imediatamente quem marca você como spam.
+- Envie apenas para contatos que interagem e reduza o público se as reclamações subirem.
+- Veja se seu domínio está em listas negras com o [MXToolbox](https://mxtoolbox.com/blacklists.aspx).
+
+### 8. Assuntos enganosos ou remetente pouco claro
+
+Assuntos apelativos como “Re: Seu pedido #2095642” podem aumentar as aberturas por um momento, mas destroem a confiança e geram reclamações. Um nome de remetente genérico ou vazio tem o mesmo efeito.
+
+**Solução:** use assuntos claros e honestos que reflitam o conteúdo, um nome de remetente reconhecível (por exemplo, “Sara da Sua Empresa” em vez de “noreply”) e assuntos com menos de uns 50 caracteres para que sejam bem lidos no celular.
+
+### 9. Falta o link de cancelamento
+
+O Gmail e o Yahoo **exigem** dos remetentes em massa um cabeçalho de cancelamento com um clique (List-Unsubscribe). Sem ele, ou sem um link de cancelamento visível, suas mensagens são limitadas ou vão para o spam.
+
+**Solução:** inclua sempre um link de cancelamento visível no rodapé dos seus e-mails de marketing. O e-mail da Chateea adiciona automaticamente o cabeçalho de cancelamento com um clique. Se quiser uma página de cancelamento com sua marca, veja [Criar um link de cancelamento personalizado](/pt/correo/enlace-de-baja-personalizado).
+
+### 10. Você envia para endereços genéricos ou spam traps
+
+Endereços genéricos como `info@`, `admin@`, `ventas@` ou `soporte@` costumam ser listas de distribuição que nunca se inscreveram. As **spam traps** (armadilhas de spam), endereços abandonados que os provedores reativam para detectar listas antigas, causam ainda mais danos.
+
+**Solução:** filtre os endereços genéricos ou peça um consentimento explícito, verifique sua lista antes de grandes envios com a [verificação de e-mails](/pt/correo/verificacion-de-correos) e nunca importe listas que você não montou.
+
+## Diagnóstico passo a passo
+
+Se seus e-mails continuam indo para o spam, revise primeiro a autenticação nos cabeçalhos e depois sua reputação no Google Postmaster Tools.
+
+### Revise os cabeçalhos do e-mail
+
+<Steps>
+<Step title="Envie um e-mail de teste para o Gmail">
+Envie um e-mail do seu domínio de envio para uma conta do Gmail que você controle.
+</Step>
+<Step title="Abra a mensagem original">
+No Gmail, clique nos três pontos ao lado do botão **Responder** e escolha **Mostrar original**. Uma janela será aberta com os cabeçalhos completos.
+</Step>
+<Step title="Confira os resultados">
+Verifique se SPF, DKIM e DMARC mostram **PASS**.
+</Step>
+</Steps>
+
+- Se aparecer `SPF: FAIL`, o servidor que enviou não está autorizado no registro SPF do domínio.
+- Se aparecer `DMARC: FAIL`, mesmo que SPF ou DKIM passem separadamente, o alinhamento com o domínio do remetente está quebrado.
+
+Se os três mostrarem PASS, a autenticação está certa: vá direto revisar sua reputação.
+
+### Corrija as falhas de autenticação
+
+**Se SPF ou DKIM falharem:** adicione no seu DNS os registros indicados pela Chateea e verifique o domínio novamente em **Configurações → Serviços de e-mail**. Aguarde até 24 horas de propagação antes de testar de novo.
+
+**Se o DMARC falhar porque o domínio de envio e o do remetente são diferentes:** quando não coincidem e algum tem uma política `reject` ou `quarantine`, a autenticação falha. Envie do mesmo domínio do remetente ou, como medida temporária, mude a política DMARC para `v=DMARC1; p=none;`.
+
+**Se o DMARC falhar mesmo com os domínios iguais:** costuma ser um erro no próprio registro DMARC. Analise-o com o [dmarcian](https://dmarcian.com/domain-checker/) para obter um diagnóstico completo e, se necessário, deixe temporariamente o registro do domínio raiz e do subdomínio de envio em `v=DMARC1; p=none;`.
+
+### Revise sua reputação com o Google Postmaster Tools
+
+Se a autenticação está certa e mesmo assim você cai no spam, o problema provavelmente é sua reputação: uma reputação baixa ou ruim manda os e-mails para o spam, não importa a autenticação.
+
+<Steps>
+<Step title="Abra o Google Postmaster Tools na Chateea">
+Vá em **Configurações → Serviços de e-mail → Ferramentas do Postmaster → Google Postmaster Tool**. Se ainda não conectou, siga [Google Postmaster Tools](/pt/correo/google-postmaster-tools).
+</Step>
+<Step title="Revise os dados">
+Explore a reputação de domínio e IP, a taxa de spam, a autenticação e os erros de entrega. Procure qualquer valor nas categorias **Ruim** ou **Baixa**.
+</Step>
+</Steps>
+
+<Warning>
+A causa mais frequente de uma reputação **ruim** é os destinatários marcarem seus e-mails como spam. É o sinal que mais prejudica. Para se recuperar:
+
+- Pare imediatamente qualquer envio frio.
+- Aqueça seu domínio de novo seguindo [Boas práticas e aquecimento de e-mail](/pt/correo/buenas-practicas-y-calentamiento-de-correo).
+- Durante várias semanas, envie apenas para destinatários que interagem.
+- Revise seu conteúdo: assuntos enganosos, falta de link de cancelamento ou frequência alta demais.
+</Warning>
+
+Se depois de tudo isso o problema continuar, escreva para o suporte da Chateea em **soporte@mail.chateea.com**. Tenha o Google Postmaster Tools conectado antes de escrever: sem esses dados, a equipe não consegue revisar sua reputação nem sua taxa de spam no Gmail.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Como sei se meu e-mail vai cair no spam antes de enviar para minha lista?">
+Use ferramentas como Mail-Tester, GlockApps ou Litmus para analisar seu conteúdo e sua reputação. Envie também testes para Gmail, Yahoo e Outlook para ver onde chega em cada um.
+</Accordion>
+<Accordion title="Meu domínio tem má reputação. O que faço?">
+Aumente seu volume de forma gradual, exclua os inscritos inativos e concentre-se em gerar interação (aberturas, cliques e respostas). Acompanhe a evolução com o Google Postmaster Tools e conte com várias semanas para se recuperar.
+</Accordion>
+<Accordion title="Com que frequência devo limpar minha lista?">
+No mínimo a cada 6 a 12 meses. Exclua quem não abre nem clica há mais de 90 dias e todos os hard bounces.
+</Accordion>
+<Accordion title="Minha autenticação está certa. Por que continuo no spam?">
+Porque a autenticação é necessária, mas não suficiente. Revise a interação, a qualidade do conteúdo, a limpeza da lista e a constância dos envios. Confira também se seu domínio está em uma lista negra com o [MXToolbox](https://mxtoolbox.com/blacklists.aspx).
+</Accordion>
+<Accordion title="Quanto tempo leva para recuperar a reputação?">
+Normalmente de **4 a 8 semanas** de boas práticas constantes. Reduza o volume, envie apenas para quem interage e crie conteúdo que convide a responder e clicar. Não há atalhos.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Boas práticas e aquecimento de e-mail" icon="envelope" href="/pt/correo/buenas-practicas-y-calentamiento-de-correo">
+Tudo o que você precisa para chegar à caixa de entrada.
+</Card>
+<Card title="Introdução à entregabilidade de e-mail" icon="envelope-open-text" href="/pt/correo/introduccion-a-la-entregabilidad">
+Os fatores que decidem para onde vai seu e-mail.
+</Card>
+<Card title="Avaliação de risco de listas de e-mail" icon="shield-check" href="/pt/correo/evaluacion-de-riesgo-de-listas">
+Analise a qualidade das suas importações.
+</Card>
+<Card title="Bloqueios de provedores de e-mail" icon="ban" href="/pt/correo/bloqueos-de-proveedores-de-correo">
+O que fazer se seus envios forem restringidos.
+</Card>
+</CardGroup>

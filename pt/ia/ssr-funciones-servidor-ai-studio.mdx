@@ -1,0 +1,160 @@
+---
+title: "AI Studio: SSR, funções de servidor, APIs REST e segredos"
+description: "Crie aplicações completas no AI Studio com renderização no servidor, lógica privada e credenciais seguras."
+icon: "server"
+---
+
+Os projetos novos do AI Studio são aplicações web completas (full-stack): além da parte visual, eles podem renderizar páginas no servidor, executar lógica privada, expor endpoints de API e guardar credenciais com segurança. Tudo no mesmo projeto e com o mesmo fluxo de publicação.
+
+Isso permite criar, por exemplo, um portal de clientes que consulta dados privados, recebe webhooks de outro sistema e se conecta a serviços externos sem expor suas chaves.
+
+<Info>
+  Todos os projetos **novos** usam essa arquitetura (baseada no TanStack Start). Os projetos existentes criados com a arquitetura anterior (Vite/React) continuam funcionando do mesmo jeito e **não são migrados automaticamente**.
+</Info>
+
+## As quatro peças
+
+| Recurso | Para que serve | Uso típico |
+| --- | --- | --- |
+| **SSR** (renderização no servidor) | Gera o HTML da página no servidor antes de enviá-lo | SEO, páginas públicas, prévias ao compartilhar |
+| **Funções de servidor** | Executam lógica privada que o frontend pode chamar | Operações internas e integrações protegidas |
+| **APIs REST** | Criam endpoints HTTP como `/api/...` | Webhooks, integrações e aplicações externas |
+| **Segredos** | Guardam valores sensíveis fora do código do navegador | Chaves de API, tokens e credenciais |
+
+## Vantagens
+
+- **Conteúdo renderizado no servidor** para visitantes, buscadores e redes sociais.
+- **Lógica privada** fora do código do navegador.
+- **Credenciais seguras** guardadas como segredos.
+- **Integrações externas** por meio de endpoints REST.
+- **Um só projeto** para frontend e backend.
+- **Publicação integrada** do app e das funções de servidor.
+- **Compatibilidade:** seus projetos anteriores continuam funcionando sem mudanças.
+
+## Cada peça em detalhes
+
+### Renderização no servidor (SSR)
+
+O servidor gera o HTML da página, então buscadores, redes e navegadores recebem o conteúdo sem depender do JavaScript do navegador. É especialmente útil para sites de marketing, landing pages, sites de várias páginas, páginas públicas com URL e metadados próprios, conteúdo voltado a buscadores e páginas compartilhadas em redes.
+
+### Funções de servidor
+
+Permitem que o frontend peça operações ao servidor sem que o código fique exposto no navegador. Use-as para:
+
+- Chamar serviços externos com credenciais privadas.
+- Carregar dados protegidos.
+- Validar informações enviadas.
+- Fazer cálculos no lado do servidor.
+- Transformar dados antes de devolvê-los ao frontend.
+
+<Tip>
+  Mesmo que a lógica rode no servidor, guarde sempre as credenciais como **segredos** e devolva ao navegador apenas a informação de que ele realmente precisa.
+</Tip>
+
+### APIs REST
+
+Criam endpoints HTTP que outros sistemas podem chamar, com rotas como `/api/...` e métodos como GET ou POST. Servem para receber webhooks, conectar aplicações de terceiros, criar APIs públicas ou autenticadas, aceitar dados de outro serviço e devolver dados estruturados em JSON.
+
+### Segredos
+
+Armazenamento no lado do servidor para o que nunca deve estar no código do navegador: chaves de API, tokens de autenticação, segredos de assinatura de webhooks, credenciais de integrações e configuração privada.
+
+## Função de servidor ou API REST
+
+| Necessidade | Use |
+| --- | --- |
+| O frontend chama a própria lógica de backend com segurança | **Função de servidor** |
+| Um serviço externo envia dados para sua aplicação | **API REST** |
+| Um sistema de terceiros precisa de um endpoint HTTP | **API REST** |
+| Uma operação interna exige uma chave de API privada | **Função de servidor + segredo** |
+| Um provedor de webhooks precisa de um URL de retorno | **API REST** |
+| Um valor sensível deve ficar fora do navegador | **Segredo** |
+
+## Projetos novos e existentes
+
+| Tipo de projeto | Comportamento |
+| --- | --- |
+| **Projeto novo** | Usa a arquitetura full-stack atual |
+| **Projeto existente (Vite/React)** | Continua com a arquitetura atual |
+| **Projeto existente que precisa da nova arquitetura** | Exige um processo de migração à parte |
+
+Não refaça um projeto só porque existe a nova arquitetura. Primeiro, avalie se você realmente precisa de SSR, lógica privada, endpoints REST ou segredos.
+
+## Como criar uma aplicação full-stack
+
+<Steps>
+  <Step title="Crie um projeto novo">
+    Abra o **AI Studio** no menu lateral, crie um projeto e descreva o site ou a aplicação.
+  </Step>
+  <Step title="Descreva o comportamento completo">
+    Não se limite ao design: mencione serviços externos, credenciais privadas, webhooks de entrada, processos protegidos e APIs públicas. Exemplo: "Crie um portal de status de pedidos com uma página pública, uma consulta de conta privada que rode no servidor e um endpoint para receber webhooks de status de pedidos".
+  </Step>
+  <Step title="Adicione os segredos">
+    Identifique cada credencial privada, adicione-a quando o AI Studio pedir, dê um nome claro, use-a apenas nas funções de servidor que precisam dela e teste se ela nunca é devolvida ao navegador.
+  </Step>
+  <Step title="Revise as funções de servidor">
+    Verifique se o processamento sensível roda no servidor, se as credenciais vêm dos segredos e se só é devolvido o necessário. Teste solicitações corretas e com erros.
+  </Step>
+  <Step title="Crie as APIs REST">
+    Defina a rota, o método HTTP e o formato da solicitação; adicione autenticação ou validação de assinatura, se necessário; processe no servidor e devolva a resposta adequada.
+  </Step>
+  <Step title="Teste tudo">
+    Confirme que as páginas públicas carregam, teste funções e endpoints com dados esperados e inesperados, verifique se nenhum segredo aparece no que o navegador vê e se os erros são tratados com segurança. Revise também títulos, cabeçalhos e metadados.
+  </Step>
+  <Step title="Publique">
+    Clique em **Publicar**, revise o endereço do site, confirme e teste a aplicação no ar.
+  </Step>
+  <Step title="Conecte seu domínio">
+    Em **Publicar → Adicionar domínio personalizado**, digite o domínio, adicione os registros DNS no seu provedor, se forem solicitados, clique em **Verificar DNS**, espere a emissão do certificado e teste a aplicação no seu domínio.
+  </Step>
+</Steps>
+
+<Warning>
+  Se você recebe webhooks, valide a autenticação ou a assinatura que o provedor oferece antes de processar operações protegidas.
+</Warning>
+
+## Considerações de SEO
+
+Os projetos novos usam renderização no servidor. Os anteriores continuam com a arquitetura deles e com as ferramentas de [SEO avançado](/pt/ia/seo-avanzado-ai-studio). Nos dois casos, antes de publicar páginas importantes, revise títulos, meta descrições, estrutura de cabeçalhos, URLs canônicos, prévia em redes, o mapa do site e o conteúdo renderizado na página no ar.
+
+## Solução de problemas
+
+| Problema | O que verificar |
+| --- | --- |
+| **Uma função de servidor falha** | Entradas da função, segredos exigidos, erros do servidor e dados devolvidos ao frontend |
+| **Não é possível chamar um endpoint REST** | Rota, método HTTP, se a aplicação está publicada, formato da solicitação e autenticação |
+| **A autenticação com uma API externa falha** | Se existe o segredo correto e se o código do servidor usa esse valor |
+| **Os webhooks não passam na verificação** | Segredo de assinatura, cabeçalhos, lógica de validação e URL de retorno |
+| **O domínio próprio não carrega** | Se os registros DNS coincidem exatamente e repetir **Verificar DNS** após a propagação |
+| **Um projeto anterior não mostra os novos recursos** | Se foi criado com a arquitetura Vite/React; esses projetos não são migrados automaticamente |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Meus projetos existentes passam sozinhos para a nova arquitetura?">
+    Não. Eles continuam com a arquitetura atual e exigem uma migração à parte.
+  </Accordion>
+  <Accordion title="Uma função de servidor pode usar um segredo?">
+    Sim, é o uso mais comum quando a lógica precisa de uma chave de API ou de um token privado.
+  </Accordion>
+  <Accordion title="Posso criar endpoints para webhooks?">
+    Sim. As rotas de API REST servem como URL de retorno para provedores de webhooks.
+  </Accordion>
+  <Accordion title="Posso colocar um segredo direto no código do frontend?">
+    Não. As credenciais devem ficar em segredos e ser usadas apenas pelo servidor.
+  </Accordion>
+  <Accordion title="Posso editar o código de backend gerado?">
+    Sim, com o [editor de código](/pt/ia/editor-de-codigo-ai-studio). Você também pode [baixar o código](/pt/ia/descargar-codigo-ai-studio) em ZIP.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="AI Studio" icon="robot" href="/pt/ia/ai-studio">
+    Guia completo do construtor com IA.
+  </Card>
+  <Card title="SEO avançado" icon="magnifying-glass-chart" href="/pt/ia/seo-avanzado-ai-studio">
+    SEO para projetos com a arquitetura anterior.
+  </Card>
+</CardGroup>

@@ -1,0 +1,225 @@
+---
+title: "Migrar do Zoho para a Chateea"
+description: "Exporte contatos, usuários, agendamentos, negócios, formulários, contratos, site e automações do Zoho e leve-os para a Chateea."
+icon: "right-left"
+---
+
+Se você trabalha com os aplicativos do Zoho (CRM, Bookings, Forms, Contracts, Sites, Analytics), pode concentrar tudo na Chateea: contatos, equipe, calendários, oportunidades, formulários, contratos, site, automações e relatórios. Este guia explica como exportar cada parte do Zoho e como reconstruí-la na Chateea.
+
+<Info>
+  Migre estes nove componentes: contatos, usuários, calendários, oportunidades, formulários, contratos, sites, automações e análise de dados.
+</Info>
+
+## Como exportar dados do Zoho CRM
+
+Vários passos deste guia usam o mesmo processo de exportação do Zoho CRM:
+
+<Steps>
+  <Step title="Abra a exportação">
+    Clique em **Setup** (ícone de engrenagem, no canto superior direito), entre em **Data Administration** e escolha **Export**.
+  </Step>
+  <Step title="Escolha o módulo">
+    Clique em **Start an Export** e selecione o módulo: **Contacts**, **Users**, **Appointments** ou **Deals**.
+  </Step>
+  <Step title="Escolha os campos">
+    Exporte os campos de uma visualização personalizada, todos os campos ou apenas os que você escolher. Para contatos, usuários e negócios, inclua sempre o e-mail ou o telefone: a Chateea precisa deles para identificar cada registro.
+  </Step>
+  <Step title="Baixe o arquivo">
+    Clique em **Export**. A exportação aparece no histórico com o status "In progress". Quando mudar para "Completed", passe o cursor sobre a linha e clique no link de download.
+  </Step>
+</Steps>
+
+<Note>
+  O Zoho exporta no máximo 200.000 registros por vez (os mais antigos), em um CSV compactado em ZIP. O link de download dura 7 dias.
+</Note>
+
+## 1. Migre seus contatos
+
+<Steps>
+  <Step title="Prepare os dados no Zoho">
+    Converta suas listas de e-mail e segmentos em tags antes de exportar. Elas serão suas tags de migração.
+  </Step>
+  <Step title="Exporte o módulo Contacts">
+    Siga o processo de exportação descrito acima.
+  </Step>
+  <Step title="Prepare o CSV">
+    - Datas no formato `AAAA-MM-DD`.
+    - Codificação UTF-8 para acentos e caracteres especiais.
+    - Sem quebras de linha, emojis nem caracteres desnecessários.
+    - Em **Configurações → Campos personalizados**, crie os campos necessários.
+  </Step>
+  <Step title="Importe na Chateea">
+    Vá em **Contatos → Importar contatos**, envie o arquivo, associe cada coluna ao seu campo e aplique uma tag de origem como `importado-zoho`. Clique em **Importar**.
+  </Step>
+  <Step title="Revise e segmente">
+    Compare os dados com o Zoho e recrie suas listas e segmentos como listas inteligentes a partir das tags de migração. Veja [Listas inteligentes](/pt/contactos/listas-inteligentes).
+  </Step>
+</Steps>
+
+## 2. Migre seus usuários
+
+O Zoho também exporta até 200.000 usuários em CSV, mas na Chateea os usuários são adicionados manualmente com suas permissões.
+
+<Steps>
+  <Step title="Exporte o módulo Users">
+    Siga o processo de exportação do Zoho CRM.
+  </Step>
+  <Step title="Organize o arquivo">
+    Abra o CSV como planilha, confirme que cada usuário tem um e-mail único e agrupe-os por equipe com as permissões de que cada um precisa.
+  </Step>
+  <Step title="Adicione os usuários na Chateea">
+    Vá em **Configurações → Minha equipe** e clique em **+ Adicionar funcionário**. Escolha se é administrador ou usuário e configure as permissões por recurso. Veja [Convide sua equipe](/pt/primeros-pasos/invita-a-tu-equipo).
+  </Step>
+</Steps>
+
+<Tip>
+  Configure primeiro um usuário de cada equipe e use as permissões dele como referência para os demais. Você economiza tempo e mantém a consistência.
+</Tip>
+
+## 3. Migre seus calendários (Zoho Bookings)
+
+Os agendamentos são exportados como backup e os calendários são recriados manualmente.
+
+<Steps>
+  <Step title="Exporte os agendamentos">
+    Exporte o módulo **Appointments** com o processo do Zoho CRM e guarde o arquivo.
+  </Step>
+  <Step title="Documente seus serviços">
+    No Zoho Bookings, clique no ícone **Manage Business** (no canto superior direito) e depois em **Workspaces**. Entre em cada espaço de trabalho e anote as configurações, as integrações e os usuários de cada serviço.
+  </Step>
+  <Step title="Crie os calendários na Chateea">
+    Vá em **Configurações → Calendários** e recrie cada serviço com seus lembretes, ajustes, usuários e locais. Para agendamentos recorrentes, defina as regras de repetição manualmente.
+  </Step>
+  <Step title="Conecte seus calendários externos">
+    Em **Calendários → Configurações de calendários → Conexões**, adicione a sincronização com Google ou Outlook.
+  </Step>
+  <Step title="Teste">
+    Verifique se cada calendário funciona como no Zoho Bookings.
+  </Step>
+</Steps>
+
+## 4. Migre oportunidades e pipelines
+
+Os Deals do Zoho seguem o ciclo de venda: etapas, valores, probabilidade e previsão.
+
+<Steps>
+  <Step title="Exporte o módulo Deals">
+    Siga o processo de exportação do Zoho CRM.
+  </Step>
+  <Step title="Crie os pipelines">
+    Vá em **Oportunidades → Pipelines → + Adicionar pipeline** e crie pipelines e etapas equivalentes. Adicione os campos personalizados de oportunidade necessários. Veja [Campos personalizados de oportunidades](/pt/oportunidades/campos-personalizados-de-oportunidades).
+  </Step>
+  <Step title="Importe as oportunidades">
+    Prepare o CSV conforme os requisitos da Chateea, abra o pipeline de destino e use o menu de três pontos (no canto superior direito) para importar. Associe cada coluna ao seu campo. Veja [Importar oportunidades de um CSV](/pt/oportunidades/importar-oportunidades-desde-csv).
+  </Step>
+  <Step title="Verifique">
+    Confira se não faltam dados nem há campos associados de forma errada.
+  </Step>
+</Steps>
+
+## 5. Migre seus formulários (Zoho Forms)
+
+<Steps>
+  <Step title="Exporte as respostas">
+    No Zoho Forms, entre em cada formulário, exporte as respostas em CSV e salve a estrutura do formulário, se disponível.
+  </Step>
+  <Step title="Recrie os formulários">
+    Vá em **Sites → Formulários**, crie um formulário novo e adicione os mesmos campos e rótulos.
+  </Step>
+  <Step title="Configure as ações">
+    Reproduza as notificações e a lógica condicional que você tinha no Zoho.
+  </Step>
+</Steps>
+
+## 6. Migre contratos e documentos (Zoho Contracts)
+
+<Steps>
+  <Step title="Baixe seus contratos">
+    No Zoho, abra a aba **Contracts** e baixe uma cópia de cada modelo ou estrutura de contrato.
+  </Step>
+  <Step title="Recrie-os na Chateea">
+    Vá em **Pagamentos → Documentos e contratos** e crie um documento novo com o texto, os campos personalizados e as assinaturas. Veja [Como usar documentos e contratos](/documentos/como-usar-documentos-y-contratos).
+  </Step>
+  <Step title="Configure as ações">
+    Configure o envio, as notificações e a ordem de assinatura. Veja [Ordem de assinatura](/documentos/orden-de-firma).
+  </Step>
+</Steps>
+
+## 7. Migre seu site (Zoho Sites)
+
+O Zoho Sites não permite exportar a estrutura do site. Copie o conteúdo manualmente e reconstrua.
+
+<Steps>
+  <Step title="Reúna o conteúdo">
+    Salve o HTML e o CSS de que precisar, baixe as mídias e documente o SEO (títulos, descrições) e o nome de cada página.
+  </Step>
+  <Step title="Reconstrua o site">
+    Vá em **Sites → Sites** ou **Sites → Funis** e recrie cada página com seu conteúdo e seu SEO.
+  </Step>
+  <Step title="Desconecte o domínio do Zoho">
+    Acesse o Zoho Directory, abra **Admin Panel** no menu à esquerda, vá na aba **Custom Domain** e clique em **Delete** ao lado do domínio.
+  </Step>
+  <Step title="Conecte-o à Chateea">
+    Vá em **Configurações → Domínios → Adicionar domínio** e digite seu domínio. Veja [Conectar um domínio raiz ou subdomínio](/sitios/conectar-dominio-raiz-o-subdominio).
+  </Step>
+</Steps>
+
+## 8. Migre suas automações
+
+As automações do Zoho (regras, respostas automáticas, pontuação de leads) são documentadas e reconstruídas.
+
+<Steps>
+  <Step title="Documente tudo no Zoho">
+    - **Regras de fluxo:** **Setup → Automation → Workflow Rules**.
+    - **Respostas automáticas:** na aba Leads ou Contacts, **More Actions** (três pontos) **→ Autoresponders**.
+    - **Pontuação:** **Setup → Automation → Scoring Rules**.
+  </Step>
+  <Step title="Recrie a pontuação">
+    Vá em **Configurações → Gerenciar pontuação** e adicione regras com o mesmo cálculo do Zoho. Veja [Pontuação de engajamento](/pt/conversaciones/puntuacion-de-interaccion).
+  </Step>
+  <Step title="Recrie gatilhos e ações">
+    Vá em **Automação → Fluxos de trabalho** e reconstrua respostas automáticas, sequências de e-mail e atribuição de tarefas. Use a ação de editar a pontuação de engajamento para reproduzir as regras de pontuação que faltarem.
+  </Step>
+</Steps>
+
+## 9. Migre sua análise de dados
+
+<Steps>
+  <Step title="Exporte o Zoho Analytics">
+    Exporte ou copie os dados e relatórios que quiser manter.
+  </Step>
+  <Step title="Recrie seus relatórios na Chateea">
+    Crie painéis com widgets personalizados que mostrem as métricas que você acompanhava no Zoho. Veja [Criar um painel personalizado](/informes/crear-panel-personalizado).
+  </Step>
+</Steps>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Quantos registros posso exportar do Zoho de uma vez?">
+    Até 200.000 registros por exportação, começando pelos mais antigos. Se tiver mais, faça várias exportações.
+  </Accordion>
+  <Accordion title="Por que preciso de e-mail ou telefone em cada registro?">
+    A Chateea identifica cada contato pelo e-mail ou telefone. Registros sem nenhum dos dois não podem ser importados como contato.
+  </Accordion>
+  <Accordion title="Os usuários são migrados automaticamente?">
+    Não. Você exporta a lista para organizá-la, mas cada usuário é adicionado manualmente em **Configurações → Minha equipe** com suas permissões.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Importar contatos de um CSV" icon="file-csv" href="/pt/contactos/importar-contactos-desde-csv">
+    Envie sua lista e associe os campos.
+  </Card>
+  <Card title="Importar oportunidades de um CSV" icon="filter" href="/pt/oportunidades/importar-oportunidades-desde-csv">
+    Carregue seus negócios em um pipeline.
+  </Card>
+  <Card title="Documentos e contratos" icon="file-signature" href="/documentos/como-usar-documentos-y-contratos">
+    Recrie seus contratos com assinatura.
+  </Card>
+  <Card title="Migrar do Salesforce" icon="right-left" href="/pt/guias/migrar-desde-salesforce">
+    Outro guia de migração de CRM.
+  </Card>
+</CardGroup>

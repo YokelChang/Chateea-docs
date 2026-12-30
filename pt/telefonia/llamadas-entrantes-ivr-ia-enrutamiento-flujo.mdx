@@ -1,0 +1,275 @@
+---
+title: "Chamadas recebidas: URA, IA de voz, roteamento e fluxo completo"
+description: "Entenda em que ordem cada chamada recebida é atendida: URA, IA de voz, responsáveis, equipe, desvio, tempo de espera e reserva."
+icon: "phone-arrow-down-left"
+---
+
+Quando alguém liga para o número do seu negócio, a Chateea decide quem atende seguindo uma ordem: um menu de URA (IVR) ou um agente de IA de voz, o usuário responsável pelo contato ou pelo número, sua equipe, um número de desvio e, se ninguém atender, uma reserva, como o correio de voz. Entender essa ordem ajuda a criar um fluxo previsível e a descobrir rápido por que uma chamada chegou a quem você não esperava.
+
+<Warning>
+Um número de desvio configurado **não** recebe todas as chamadas primeiro. Se quem liga é um contato atribuído a um usuário, ou se o número chamado tem um usuário atribuído, essa atribuição pode ter prioridade sobre o número de desvio geral.
+</Warning>
+
+## O fluxo em resumo
+
+1. **URA ou IA de voz no modo principal:** se o número tem uma URA ou um agente de IA de voz configurado para atender diretamente, eles atendem a chamada.
+2. **Roteamento por responsável:** a Chateea verifica se há um responsável pelo número ou pelo contato que deva receber a chamada.
+3. **Toque simultâneo na equipe:** tocam ao mesmo tempo os dispositivos do usuário, os usuários adicionais e um número de desvio.
+4. **Tempo de espera:** se ninguém atender no tempo configurado, a chamada vai para a reserva.
+5. **Reserva:** a IA de voz no modo de reserva ou o correio de voz atendem a chamada.
+
+A Chateea para de avançar no fluxo assim que alguém atende.
+
+## Benefícios de entender o fluxo
+
+- **Roteamento previsível:** você sabe qual usuário ou destino recebe a chamada primeiro.
+- **Menos chamadas perdidas:** combina usuários, desvios e reservas para cobrir todos os casos.
+- **Diagnóstico mais rápido:** identifica por que uma chamada chegou a um usuário atribuído e não ao número de desvio.
+- **Melhor experiência para quem liga:** a pessoa chega a quem deve atender, sem transferências desnecessárias.
+
+## Onde se configura
+
+| O quê | Onde |
+| --- | --- |
+| Desvio por número (URA, membro da equipe, número externo, IA de voz, número comercial, mais membros da equipe, tempo de espera e reserva) | **Configurações → Sistema telefônico → Números de telefone → Editar configuração**, aba de desvio de chamadas |
+| Ajustes avançados por número (conexão de chamada, mensagem sussurrada, identificador, preferência de responsável, gravação) | A mesma janela, aba **Configurações avançadas** |
+| Ajustes gerais de chamadas recebidas para toda a conta | **Configurações → Sistema telefônico → Voz → Outros ajustes → Chamadas recebidas** |
+| Modo da IA de voz | **IA → IA de voz → seu agente → Implantar** (Deploy) |
+| Menus de URA | **Automação → Fluxos de trabalho** |
+
+## Ordem de prioridade
+
+| Camada | O que acontece |
+| --- | --- |
+| **URA ou fluxo de trabalho** | Se uma URA controla o número, a lógica dela atende a chamada. |
+| **IA de voz: atender diretamente** | O agente atende antes do roteamento para pessoas. |
+| **Roteamento por responsável** | O responsável pelo número ou pelo contato pode receber a chamada antes do desvio geral. |
+| **Equipe e dispositivos** | Tocam os dispositivos do usuário e dos membros adicionais. |
+| **Número de desvio** | Usa-se o número externo ou comercial se nenhuma camada anterior atendeu. |
+| **Reserva** | Depois do tempo de espera, a chamada vai para a IA de voz ou para o correio de voz. |
+
+A prioridade define qual regra se aplica. O toque simultâneo descreve como os dispositivos tocam depois que esse caminho é escolhido.
+
+## URA e IA de voz
+
+### URA (IVR)
+
+A URA (unidade de resposta audível, ou IVR) é um menu em que quem liga escolhe uma opção pelo teclado, por exemplo: “Digite 1 para Vendas, 2 para Suporte”. Ela pode reproduzir mensagens, coletar opções e enviar a chamada para diferentes usuários, departamentos ou destinos.
+
+É criada em **Automação → Fluxos de trabalho** e depois conectada ao número na configuração de desvio. Quando há uma URA ativa, ela controla a chamada antes do restante do fluxo.
+
+### IA de voz: atender diretamente ou como reserva
+
+| Modo | Comportamento |
+| --- | --- |
+| **Atender chamadas diretamente** | O agente atende na hora. O toque para a sua equipe não é executado. |
+| **Usar como reserva** | O agente atende só se ninguém da equipe atender antes do tempo de espera. |
+
+Mude em **IA → IA de voz → seu agente → Implantar**. Você também pode definir um **horário de atendimento** para que o agente atenda só em determinadas horas.
+
+## Roteamento por responsável
+
+Serve para que a chamada chegue à pessoa que já é responsável pelo contato ou pelo número. Em **Configurações avançadas → Preferir desviar chamadas para** você escolhe:
+
+- **Responsável pelo contato:** se quem liga é um contato atribuído a um usuário, a Chateea pode priorizar esse usuário antes do desvio geral.
+- **Responsável pelo número:** a Chateea pode priorizar o usuário atribuído ao número discado.
+
+Além disso, em **Configurações → Sistema telefônico → Voz → Outros ajustes → Chamadas recebidas** há dois botões de ativação para toda a conta:
+
+| Botão de ativação | Ativado | Desativado |
+| --- | --- | --- |
+| **Tocar para o usuário atribuído ao número chamado** | Tenta primeiro o usuário atribuído ao número discado. | Usa o responsável pelo contato ou o desvio geral. |
+| **Desviar chamadas para o número comercial** | O número comercial do seu negócio fica como último recurso de desvio. Vem ativado por padrão. | As chamadas não caem na sua linha comercial. |
+
+<Note>
+Nenhum desses ajustes vale quando o número tem uma URA ou uma IA de voz no modo principal: elas sempre vêm primeiro.
+</Note>
+
+## Equipe, dispositivos e toque simultâneo
+
+Quando a chamada chega à sua equipe, a Chateea faz **uma única discagem para todos os destinos ao mesmo tempo**. Não é sequencial: tudo toca ao mesmo tempo, e **quem atender primeiro fica com a chamada**. Os demais param de tocar.
+
+### Dispositivos de cada usuário
+
+| Dispositivo | Como recebe a chamada | Requisito |
+| --- | --- | --- |
+| **Aplicativo web** | Aparece um alerta no navegador. | Estar com a sessão aberta. |
+| **Aplicativo móvel** | Chega uma notificação no app da Chateea. | Permissões de chamadas e notificações ativadas. |
+| **Número de telefone** | A Chateea liga para o número pessoal do usuário. | Ter um número pessoal configurado. |
+| **Telefone de mesa VoIP** | Toca o telefone SIP do usuário. | Configurar antes na linha do usuário. |
+
+### Tocar para mais membros da equipe
+
+Ative **Tocar para mais membros da equipe** (Ring More Team Members) para que usuários adicionais toquem na mesma discagem:
+
+- Até **6 usuários adicionais**.
+- Cada um toca nos dispositivos preferidos.
+- Quem atender primeiro fica com a chamada.
+- Se um usuário recusar a chamada, os demais continuam tocando.
+- Não vale quando a URA ou a IA de voz no modo principal estão ativas.
+
+### Qual número de telefone é incluído
+
+No toque simultâneo entra apenas **um** número de telefone, escolhido nesta ordem:
+
+| Prioridade | Número | Quando é usado |
+| --- | --- | --- |
+| **1ª** | Telefone pessoal do membro da equipe | Se o dispositivo **Número de telefone** dele estiver marcado. Nesse caso, não se usam nem o externo nem o comercial. |
+| **2ª** | Número externo | Se o telefone do membro não estiver marcado e houver um número externo configurado. |
+| **3ª** | Número comercial | Como último recurso, se estiver ativado. |
+
+Se não houver nenhum, só tocam os dispositivos digitais (web e celular). Os rótulos de prioridade na tela de desvio indicam qual número entra na discagem, não uma ordem de toque.
+
+## Tempo de espera e reserva
+
+### Tempo de espera de chamadas recebidas
+
+Define quanto tempo sua equipe toca antes de passar para a reserva. O valor padrão é de **20 segundos**, e você pode mudá-lo em **Tempo de espera de chamadas recebidas** (Incoming Call Timeout).
+
+- Se for muito curto, sua equipe não consegue atender.
+- Se for muito longo, o correio de voz da operadora de um telefone externo pode atender antes da reserva da Chateea.
+
+### Opções de reserva
+
+Se ninguém atender, a chamada vai para:
+
+1. **IA de voz no modo de reserva**, se você a tiver configurada.
+2. A seção **Reserva**: **correio de voz** (quem liga deixa um recado, que fica em Conversas) ou **IA de voz**.
+
+### Saudação do correio de voz
+
+A Chateea usa a primeira saudação que encontrar nesta ordem:
+
+| Ordem | Saudação | Onde se configura |
+| --- | --- | --- |
+| 1 | Correio de voz pessoal do usuário | Perfil do usuário, ajustes de chamadas e correio de voz |
+| 2 | Correio de voz da conta | **Configurações → Sistema telefônico**, ajustes de chamadas e correio de voz |
+| 3 | Saudação padrão do sistema | Automático |
+
+Para que o áudio seja reproduzido corretamente, envie um arquivo **MP3 ou WAV**, de preferência a 64 kbps.
+
+## Configurações avançadas
+
+| Ajuste | O que faz | Quando usar |
+| --- | --- | --- |
+| **Conexão de chamada** (Call Connect) | Quem recebe precisa apertar uma tecla para confirmar que é uma pessoa. Se não apertar, a chamada vai para a reserva. | Números externos ou comerciais, em que uma secretária eletrônica poderia “atender” por você. |
+| **Mensagem sussurrada** (Whisper Message) | Reproduz uma mensagem só para quem recebe (por exemplo, o nome do contato ou a origem) antes de conectar. Quem liga ouve a música de espera. | Para dar contexto ao atendente antes de falar. |
+| **Identificador exibido** | Define qual número o usuário vê ao receber uma chamada desviada. | Para saber num relance de qual linha ou de quem é a ligação. |
+| **Preferir desviar chamadas para** | Prioriza o responsável pelo contato ou pelo número. | Revise se uma chamada parecer pular o desvio geral. |
+| **Gravação de chamadas** | Grava os dois lados da chamada. As gravações ficam em Conversas. | Revisão e qualidade. Cumpra as leis de consentimento e aviso de gravação da sua região. |
+
+## Como configurar o roteamento de chamadas recebidas
+
+<Steps>
+  <Step title="Abra a configuração do número">
+    Vá em **Configurações → Sistema telefônico → Números de telefone** e clique em **Editar configuração** no número.
+  </Step>
+  <Step title="Revise os responsáveis">
+    Verifique se o número está atribuído a um usuário e se seus contatos habituais têm um usuário atribuído.
+  </Step>
+  <Step title="Configure a URA se precisar">
+    Se quem liga deve passar por um menu, crie a URA (IVR) em um fluxo de trabalho e conecte-a ao número.
+  </Step>
+  <Step title="Configure o membro da equipe">
+    Escolha o usuário principal e os dispositivos em que deve tocar.
+  </Step>
+  <Step title="Adicione mais usuários se for preciso">
+    Ative **Tocar para mais membros da equipe** e escolha até seis usuários adicionais.
+  </Step>
+  <Step title="Defina o número de desvio">
+    Adicione um número externo ou use o número comercial se as chamadas precisarem sair da equipe principal.
+  </Step>
+  <Step title="Ajuste o tempo de espera">
+    Comece com uns 20 segundos e ajuste conforme a sua equipe atende.
+  </Step>
+  <Step title="Escolha a reserva">
+    Selecione IA de voz ou correio de voz para as chamadas não atendidas.
+  </Step>
+  <Step title="Revise as configurações avançadas">
+    Confirme a conexão de chamada, a mensagem sussurrada, o identificador e **Preferir desviar chamadas para**.
+  </Step>
+  <Step title="Configure a IA de voz à parte">
+    Se for usá-la, entre em **IA → IA de voz → seu agente → Implantar** e escolha **Atender diretamente** ou **Usar como reserva**.
+  </Step>
+  <Step title="Salve e teste">
+    Faça uma chamada de teste a partir de um contato com usuário atribuído e outra a partir de um número desconhecido, e confirme que cada uma segue o caminho esperado.
+  </Step>
+</Steps>
+
+## Cenários comuns
+
+| Objetivo | Como configurar |
+| --- | --- |
+| **Que cada contato fale com seu consultor** | Atribua o contato ao usuário, escolha **Responsável pelo contato** em **Preferir desviar chamadas para** e defina um desvio ou uma reserva caso o consultor não atenda. |
+| **Que um número dedicado toque para o dono** | Atribua o número ao usuário, escolha **Responsável pelo número** e adicione usuários adicionais ou uma reserva. |
+| **Que toque para várias pessoas ao mesmo tempo** | Configure o membro principal, ative **Tocar para mais membros da equipe**, revise os dispositivos deles e ajuste o tempo de espera e a reserva. |
+| **Que a IA de voz atenda todas as chamadas** | No agente, aba **Implantar**, escolha **Atender diretamente**, atribua o número e defina o horário. |
+| **Primeiro pessoas, depois IA de voz** | Configure usuários e desvios, defina o tempo de espera e coloque a IA de voz em **Usar como reserva**. Teste para confirmar que ela só atende quando ninguém atende. |
+| **Menu de opções** | Crie a URA (IVR) em **Automação → Fluxos de trabalho** e conecte-a ao número. |
+
+## Solução de problemas
+
+<AccordionGroup>
+  <Accordion title="A chamada vai para outro usuário ou não chega ao número de desvio">
+    - Verifique se quem liga é um contato existente e se tem usuário atribuído.
+    - Verifique se o número chamado tem um usuário atribuído.
+    - Revise **Preferir desviar chamadas para** e o botão **Tocar para o usuário atribuído ao número chamado**.
+    - Revise **Tocar para mais membros da equipe**.
+    - Confirme o número externo ou comercial configurado. Se você marcou o dispositivo **Número de telefone** de um usuário, ele ocupa o lugar do número externo.
+  </Accordion>
+  <Accordion title="Um membro da equipe não recebe chamadas">
+    - Confirme que ele está atribuído ao número, ao contato ou aos membros adicionais.
+    - Revise os dispositivos ativos dele.
+    - Se usa o app, confirme as permissões de chamadas e notificações.
+    - Verifique se uma URA ou a IA de voz não estão atendendo primeiro.
+  </Accordion>
+  <Accordion title="As chamadas vão para o correio de voz rápido demais">
+    - Revise o tempo de espera.
+    - Confirme que o usuário ou o número de desvio estão disponíveis.
+    - Se você usa conexão de chamada com um número externo, lembre que, sem apertar uma tecla, a chamada vai para a reserva.
+    - Revise a reserva escolhida.
+  </Accordion>
+  <Accordion title="Quem atende é o correio de voz da operadora, e não o da Chateea">
+    O telefone externo tocou tanto que o correio de voz dele atendeu. Reduza o tempo de espera (comece com 20 segundos), meça quanto tempo leva para o correio de voz desse telefone atender e ative a conexão de chamada.
+  </Accordion>
+  <Accordion title="A IA de voz não atende">
+    - Em **IA → IA de voz → seu agente → Implantar**, verifique se está em **Atender diretamente** ou **Usar como reserva**.
+    - Confirme que o número ou grupo de números correto está atribuído.
+    - Revise o horário de atendimento do agente.
+    - No modo de reserva, verifique se o fluxo anterior realmente chega ao tempo de espera sem resposta.
+  </Accordion>
+</AccordionGroup>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O que acontece se quem liga não está salvo como contato?">
+    O roteamento por responsável pelo contato não se aplica, e a chamada segue para as próximas regras do fluxo.
+  </Accordion>
+  <Accordion title="O número externo sempre recebe a chamada antes dos outros destinos?">
+    Não. O roteamento por responsável e outras regras de prioridade maior são avaliados antes.
+  </Accordion>
+  <Accordion title="O tempo de espera precisa ser de 20 segundos?">
+    Não. É o valor padrão e um bom ponto de partida, mas você pode mudar.
+  </Accordion>
+  <Accordion title="A IA de voz pode atender só em certas horas?">
+    Sim. Defina o horário de atendimento na configuração do agente.
+  </Accordion>
+  <Accordion title="As chamadas têm duração máxima?">
+    Sim. As chamadas são encerradas automaticamente após **2 horas**. Se precisar continuar falando, inicie uma nova chamada.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Fluxo de chamadas recebidas com IA de voz" icon="robot" href="/pt/ia/flujo-de-llamadas-entrantes-voz-ia">
+    Configure o agente para atender ou servir de reserva.
+  </Card>
+  <Card title="Guia de URA (IVR)" icon="diagram-project" href="/pt/automatizaciones/guia-de-ivr-disparadores-y-acciones">
+    Gatilhos e ações para criar menus telefônicos.
+  </Card>
+  <Card title="Limites de chamadas recebidas" icon="gauge-high" href="/pt/telefonia/limites-de-llamadas-entrantes">
+    Quantas chamadas por minuto cada tipo de número aceita.
+  </Card>
+</CardGroup>

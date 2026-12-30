@@ -1,0 +1,166 @@
+---
+title: "Sending suspension due to a high bounce rate"
+description: "What triggers a sending suspension for bounces, how long it lasts, how to unblock your account, and how to avoid it."
+icon: "triangle-exclamation"
+---
+
+Email providers and anti-spam networks watch how many of your emails bounce. A high bounce rate signals that you’re sending to addresses that don’t exist or that filters are rejecting your messages, and that hurts your deliverability. To protect your reputation and the platform’s, Chateea temporarily suspends email sending for an account when its bounce rate exceeds the limits. Here you’ll see what triggers it, how long it lasts, what to do now, and how to keep it from happening again.
+
+## What is a bounce
+
+A bounce happens when the recipient’s provider doesn’t deliver or rejects your email.
+
+| Type | What it means | What to do |
+| --- | --- | --- |
+| **Hard bounce** | The address doesn’t exist or the domain isn’t valid. It’s permanent. | Don’t send to that address again. |
+| **Soft bounce** | Temporary failure: the server is down, the inbox is full, or the message is too large. | It may resolve on its own, but if it keeps happening it becomes a problem. |
+
+A healthy bounce rate is between **0% and 3%**.
+
+<Info>
+  During a suspension, only email sending stops. SMS, calls, workflows, calendars, and all other features keep working normally.
+</Info>
+
+## How blocks escalate
+
+Blocks progress through three levels. The first two last 12 hours. The third is permanent and only the support team can lift it.
+
+| Bounce rate | What happens | Duration | Level |
+| --- | --- | --- | --- |
+| 3% | You get a warning email | Immediate notice | Early warning |
+| 5% | Email sending is suspended | 12 hours | 1st block |
+| 3% (after the 1st block) | Critical warning | Immediate notice | Warning before the 2nd block |
+| 5% (after the 1st block) | Email sending is suspended | 12 hours | 2nd block |
+| 3% (after the 2nd block) | Final warning | Immediate notice | Last warning |
+| 5% (after the 2nd block) | **Permanent suspension** | Permanent | 3rd block |
+
+If the permanent block is applied, you’ll see this error:
+
+```text
+Email sending is blocked due to a high bounce rate. Unblock email sending by enabling the Email Verification Service.
+```
+
+It means sending is blocked because of the high bounce rate and you need to turn on the email verification service.
+
+### How many sends it takes to block
+
+So that low-volume senders aren’t penalized, a block is only evaluated with a large enough sample:
+
+- **Tiered minimum of sends:** the number of sent emails needed before a block can happen depends on the bounce rate. Very high rates are detected sooner, and those right at the limit need up to 500 sends to be confirmed.
+- **Minimum bounces:** at least 25 bounces must occur before a block is considered.
+
+So an account that sends 60 emails and has 3 bounces is no longer blocked over such a small sample, but a truly bad list still gets blocked. The 3% and 5% thresholds don’t change.
+
+## What to do if your sending is suspended
+
+When sending is suspended, your business email receives an alert. From there:
+
+<Steps>
+  <Step title="Clean your list with email verification">
+    Turn on the email verification service to detect and discard invalid or nonexistent addresses that would bounce again. You can also use the [Email verification action](/en/automatizaciones/accion-verificacion-de-correo) in your workflows.
+  </Step>
+  <Step title="Pause bulk sends">
+    Don’t send bulk campaigns or cold emails until the problem is resolved.
+  </Step>
+  <Step title="Wait or reactivate sooner">
+    The temporary block lifts after 12 hours. You can send again sooner if you turn on email verification. After that, raise your volume gradually and start with your most active contacts.
+  </Step>
+</Steps>
+
+<Warning>
+  If you don’t apply these measures and your complaint, unsubscribe, or hard bounce rates keep getting worse, your account may be blocked.
+</Warning>
+
+### Resend to people who didn’t get the email
+
+There’s no direct way to see which contacts didn’t receive a send when the block was applied. You can solve it like this:
+
+1. [Export the email stats](/marketing/exportar-estadisticas-de-correo).
+2. Import that file again to add a tag to the contacts who did receive it.
+3. Create a [smart list](/en/contactos/listas-inteligentes) with the contacts who **don’t** have that tag and resend.
+
+## Request a permanent unblock
+
+Lifting a permanent block **isn’t automatic**: it requires a manual review.
+
+<Steps>
+  <Step title="Write to support">
+    Email Chateea support at **soporte@mail.chateea.com** asking for a review.
+  </Step>
+  <Step title="Include the required details">
+    - The name of your Chateea account.
+    - A screenshot or the exact text of the error message.
+  </Step>
+  <Step title="Wait for the review">
+    The team will review your sending history, your bounce and complaint rates, and how you get your contacts and send your emails.
+  </Step>
+</Steps>
+
+The result may be an unblock or a list of additional measures before sending is reactivated. Approval **isn’t guaranteed** and depends on following email best practices.
+
+## How to avoid future suspensions
+
+<AccordionGroup>
+  <Accordion title="1. Verify your contacts">
+    If you imported contacts a while ago, verify them all before sending. Emails that bounce are marked invalid and excluded from campaigns, bulk sends, and workflows.
+  </Accordion>
+  <Accordion title="2. Set up a dedicated domain">
+    Sending from your own domain separates you from shared infrastructure and gives you control over your reputation. See how in [Set up email, phone, and SMS](/en/primeros-pasos/configura-correo-telefono-y-sms).
+  </Accordion>
+  <Accordion title="3. Use a sender that matches your domain">
+    If you set up `envios.tunegocio.com`, send from an address like `hola@tunegocio.com`. That keeps authentication aligned between the sending domain and the reply domain. Check [which sender your contacts see](/en/correo/remitente-de-tus-correos).
+  </Accordion>
+  <Accordion title="4. Send in small batches">
+    Avoid high-volume sending spikes: they drive up bounces and trigger spam filters. Use [bulk actions](/en/contactos/acciones-masivas) with drip sending.
+  </Accordion>
+  <Accordion title="5. Use double opt-in">
+    Add a consent checkbox to your signup forms. For example:
+
+    ```text
+    By submitting your information, you agree to receive communications from BUSINESS_NAME by email, SMS, or phone call. Your consent is not a condition of purchase. You can unsubscribe at any time by writing to BUSINESS_EMAIL.
+    ```
+  </Accordion>
+  <Accordion title="6. Include a visible unsubscribe link">
+    A clear unsubscribe link reduces spam complaints, which also count toward suspension. See how to set up the [default unsubscribe link](/en/correo/enlace-de-baja-predeterminado).
+  </Accordion>
+</AccordionGroup>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What is a healthy bounce rate?">
+    Between 0% and 3%. At 3% you get a warning, and at 5% sending is suspended.
+  </Accordion>
+  <Accordion title="How long does a temporary block last?">
+    The first and second last 12 hours each. You can resume sooner by turning on email verification. A third block is permanent and requires a support review.
+  </Accordion>
+  <Accordion title="Does the suspension affect other features?">
+    No. Only email sending stops.
+  </Accordion>
+  <Accordion title="What does the email verification service do?">
+    It checks each address (syntax, domain, mailbox existence, and detection of catch-all domains) and marks invalid ones so they’re excluded from campaigns, bulk sends, and workflows. That keeps your bounce rate far from the threshold.
+  </Accordion>
+  <Accordion title="Can I appeal a permanent block?">
+    Yes. Write to **soporte@mail.chateea.com** with your account name and a screenshot of the error. The review is manual, and approval depends on your account following best practices.
+  </Accordion>
+  <Accordion title="My rate is fine now. Can I send again right away?">
+    Wait for the 12-hour block to end, or turn on email verification to resume sooner. After that, raise your volume gradually.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Turn on automatic DND when an email bounces" icon="ban" href="/en/correo/dnd-automatico-por-rebote">
+    Stop sending to addresses that bounce.
+  </Card>
+  <Card title="Sending domain health" icon="heart-pulse" href="/en/correo/salud-del-dominio-de-envio">
+    Your domain’s metrics and statuses.
+  </Card>
+  <Card title="Blocked recipient domains" icon="shield-check" href="/en/correo/dominios-de-destinatario-bloqueados">
+    Sends that are stopped before they go out.
+  </Card>
+  <Card title="What is Chateea email" icon="envelope" href="/en/correo/que-es-el-correo-de-chateea">
+    Sending limits and warm-up.
+  </Card>
+</CardGroup>

@@ -1,0 +1,160 @@
+---
+title: "AI Studio: SSR, server functions, REST APIs and secrets"
+description: "Build complete apps in AI Studio with server-side rendering, private logic and secure credentials."
+icon: "server"
+---
+
+New AI Studio projects are full-stack web applications: besides the visual side, they can render pages on the server, run private logic, expose API endpoints and store credentials securely. All in the same project and with the same publishing flow.
+
+This lets you build, for example, a client portal that queries private data, receives webhooks from another system and connects to external services without exposing your keys.
+
+<Info>
+  All **new** projects use this architecture (based on TanStack Start). Existing projects created with the previous architecture (Vite/React) keep working the same and **aren’t migrated automatically**.
+</Info>
+
+## The four pieces
+
+| Capability | What it’s for | Typical use |
+| --- | --- | --- |
+| **SSR** (server-side rendering) | Generates the page HTML on the server before sending it | SEO, public pages, previews when sharing |
+| **Server functions** | Run private logic the frontend can call | Internal operations and protected integrations |
+| **REST APIs** | Create HTTP endpoints such as `/api/...` | Webhooks, integrations and external apps |
+| **Secrets** | Store sensitive values outside browser code | API keys, tokens and credentials |
+
+## Advantages
+
+- **Server-rendered content** for visitors, search engines and social networks.
+- **Private logic** outside browser code.
+- **Secure credentials** stored as secrets.
+- **External integrations** through REST endpoints.
+- **A single project** for frontend and backend.
+- **Built-in publishing** of the app and its server functions.
+- **Compatibility:** your earlier projects keep working unchanged.
+
+## Each piece in detail
+
+### Server-side rendering (SSR)
+
+The server generates the page HTML, so search engines, social networks and browsers receive the content without depending on browser JavaScript. It’s especially useful for marketing sites, landing pages, multi-page sites, public pages with their own URL and metadata, search-oriented content and pages shared on social media.
+
+### Server functions
+
+They let the frontend request operations from the server without the code being exposed in the browser. Use them to:
+
+- Call external services with private credentials.
+- Load protected data.
+- Validate submitted information.
+- Run server-side calculations.
+- Transform data before returning it to the frontend.
+
+<Tip>
+  Even though the logic runs on the server, always store credentials as **secrets** and return to the browser only the information it really needs.
+</Tip>
+
+### REST APIs
+
+They create HTTP endpoints other systems can call, with paths such as `/api/...` and methods such as GET or POST. Use them to receive webhooks, connect third-party apps, create public or authenticated APIs, accept data from another service and return structured data in JSON.
+
+### Secrets
+
+Server-side storage for anything that must never be in browser code: API keys, authentication tokens, webhook signing secrets, integration credentials and private configuration.
+
+## Server function or REST API
+
+| Need | Use |
+| --- | --- |
+| The frontend calls its own backend logic securely | **Server function** |
+| An external service sends data to your app | **REST API** |
+| A third-party system needs an HTTP endpoint | **REST API** |
+| An internal operation requires a private API key | **Server function + secret** |
+| A webhook provider needs a callback URL | **REST API** |
+| A sensitive value must stay out of the browser | **Secret** |
+
+## New and existing projects
+
+| Project type | Behavior |
+| --- | --- |
+| **New project** | Uses the current full-stack architecture |
+| **Existing project (Vite/React)** | Keeps its current architecture |
+| **Existing project that needs the new architecture** | Requires a separate migration process |
+
+Don’t rebuild a project just because the new architecture exists. First assess whether you really need SSR, private logic, REST endpoints or secrets.
+
+## How to build a full-stack app
+
+<Steps>
+  <Step title="Create a new project">
+    Open **AI Studio** in the side menu, create a project and describe the site or app.
+  </Step>
+  <Step title="Describe the full behavior">
+    Don’t stop at the design: mention external services, private credentials, incoming webhooks, protected processes and public APIs. Example: “Create an order status portal with a public page, a private account lookup that runs on the server and an endpoint to receive order status webhooks”.
+  </Step>
+  <Step title="Add secrets">
+    Identify each private credential, add it when AI Studio asks you to, give it a clear name, use it only from the server functions that need it and test that it’s never returned to the browser.
+  </Step>
+  <Step title="Review server functions">
+    Verify that sensitive processing runs on the server, that credentials come from secrets and that only what’s necessary is returned. Test successful requests and ones with errors.
+  </Step>
+  <Step title="Create the REST APIs">
+    Define the path, HTTP method and request format; add authentication or signature validation if needed; process on the server and return the appropriate response.
+  </Step>
+  <Step title="Test everything">
+    Confirm public pages load, test functions and endpoints with expected and unexpected data, check that no secret appears in what the browser sees and that errors are handled safely. Also review titles, headings and metadata.
+  </Step>
+  <Step title="Publish">
+    Click **Publish**, review the site address, confirm and test the live app.
+  </Step>
+  <Step title="Connect your domain">
+    Under **Publish → Add custom domain**, enter the domain, add the DNS records at your provider if asked, click **Verify DNS**, wait for the certificate to be issued and test the app on your domain.
+  </Step>
+</Steps>
+
+<Warning>
+  If you receive webhooks, validate the authentication or signature the provider offers before processing protected operations.
+</Warning>
+
+## SEO considerations
+
+New projects use server-side rendering. Earlier ones keep their architecture and the [advanced SEO](/en/ia/seo-avanzado-ai-studio) tools. In both cases, before publishing important pages review titles, meta descriptions, heading structure, canonical URLs, social previews, the sitemap and the rendered content on the live page.
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| **A server function fails** | Function inputs, required secrets, server errors and data returned to the frontend |
+| **A REST endpoint can’t be called** | Path, HTTP method, that the app is published, request format and authentication |
+| **Authentication with an external API fails** | That the right secret exists and the server code uses that value |
+| **Webhooks don’t pass verification** | Signing secret, headers, validation logic and callback URL |
+| **The custom domain doesn’t load** | That DNS records match exactly, and run **Verify DNS** again after propagation |
+| **An older project doesn’t show the new features** | Whether it was created with the Vite/React architecture; those projects aren’t migrated automatically |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Do my existing projects move to the new architecture on their own?">
+    No. They keep their current architecture and require a separate migration.
+  </Accordion>
+  <Accordion title="Can a server function use a secret?">
+    Yes, it’s the most common use when the logic needs an API key or a private token.
+  </Accordion>
+  <Accordion title="Can I create endpoints for webhooks?">
+    Yes. REST API paths work as callback URLs for webhook providers.
+  </Accordion>
+  <Accordion title="Can I put a secret directly in the frontend code?">
+    No. Credentials must stay in secrets and be used only from the server.
+  </Accordion>
+  <Accordion title="Can I edit the generated backend code?">
+    Yes, with the [code editor](/en/ia/editor-de-codigo-ai-studio). You can also [download the code](/en/ia/descargar-codigo-ai-studio) as a ZIP.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="AI Studio" icon="robot" href="/en/ia/ai-studio">
+    Complete guide to the AI builder.
+  </Card>
+  <Card title="Advanced SEO" icon="magnifying-glass-chart" href="/en/ia/seo-avanzado-ai-studio">
+    SEO for projects on the previous architecture.
+  </Card>
+</CardGroup>

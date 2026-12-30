@@ -1,0 +1,129 @@
+---
+title: "Credenciais SMTP do seu domínio dedicado"
+description: "Crie, redefina e exclua credenciais SMTP, escolha a porta correta e conheça os limites de envio por SMTP."
+icon: "key"
+---
+
+As credenciais SMTP permitem enviar e-mails com seu domínio dedicado a partir de ferramentas externas, como um plugin SMTP do WordPress, seu site ou seu cliente de e-mail. Cada domínio dedicado tem suas próprias credenciais: elas não são compartilhadas entre domínios.
+
+Neste guia você vê como criar, redefinir e excluir credenciais, quais portas usar, os limites de envio e por que não é possível usá-las para receber e-mail (IMAP).
+
+## Criar credenciais SMTP
+
+<Note>
+Você só pode criar credenciais SMTP para um **domínio dedicado** que tenha adicionado e verificado na sua conta. Se ainda não tiver um, siga [Adicionar e verificar seu domínio de envio](/pt/correo/agregar-y-verificar-dominio-de-envio).
+</Note>
+
+<Steps>
+<Step title="Abra as configurações SMTP do seu domínio">
+Vá em **Configurações → Serviços de e-mail → Serviço SMTP → Domínio dedicado e IP** e, no seu domínio dedicado, abra **Configurações SMTP** (SMTP Settings).
+</Step>
+<Step title="Crie um usuário SMTP">
+Clique em **Criar novo usuário SMTP** (Create New SMTP User) e informe um nome de usuário e uma senha.
+</Step>
+<Step title="Copie os dados de conexão">
+Use os dados exibidos na tela para configurar sua ferramenta externa.
+</Step>
+</Steps>
+
+| Dado | Valor |
+| --- | --- |
+| Servidor SMTP | O que aparece na tela de configurações SMTP do seu domínio |
+| Conexão segura | TLS ou SSL, conforme seu cliente de e-mail ou plugin |
+| Usuário SMTP | O usuário que você criou, no formato `usuario@tudominio.com` |
+| Senha SMTP | A senha que você definiu |
+| Portas | 25, 465 (SSL/TLS), 587 (STARTTLS) ou 2525 |
+
+<Info>
+O acesso SMTP passa por um sistema de aprovação automática. As contas que cumprem os requisitos podem criar credenciais imediatamente. Se o botão **Criar novo usuário SMTP** aparecer desativado ou você vir um aviso, confira a seção de solução de problemas mais abaixo.
+</Info>
+
+## Qual porta usar
+
+| Porta | Protocolo | Quando usar |
+| --- | --- | --- |
+| **587** | STARTTLS | Recomendada para a maioria dos clientes de e-mail e plugins SMTP. |
+| **465** | SSL/TLS | Se seu cliente exigir TLS implícito desde o início da conexão. |
+| **2525** | SMTP alternativo | Se sua hospedagem ou provedor de internet bloquear as outras portas. |
+| **25** | SMTP padrão | Retransmissão entre servidores. Muitos provedores de internet a bloqueiam para uso de clientes. |
+
+## Redefinir a senha
+
+Nas configurações SMTP do seu domínio, localize a credencial e clique na opção de redefinição. Confirme na janela pop-up com **Redefinir senha** (Reset Password). Lembre-se de atualizar a nova senha em todas as ferramentas que usavam a anterior.
+
+## Excluir uma credencial
+
+Nas configurações SMTP do seu domínio, localize a credencial, clique em **Excluir** (Delete) e confirme na janela pop-up. As ferramentas que usavam essa credencial deixam de conseguir enviar.
+
+## Limites
+
+| Limite | Valor |
+| --- | --- |
+| Credenciais por domínio dedicado | Até 5 |
+| E-mails por dia por conta | 1.500 |
+
+<Warning>
+Se você ultrapassar o limite diário de 1.500 e-mails, **todas as credenciais SMTP são excluídas automaticamente** de todos os domínios dedicados da sua conta, e você terá de criá-las novamente quando a conta voltar a ficar dentro do limite.
+</Warning>
+
+## Custo dos envios
+
+Cada e-mail enviado ou recebido é cobrado individualmente e descontado da **carteira** da sua conta. Cada destinatário conta separadamente: um e-mail com um destinatário em Para, um em CC e um em CCO conta como 3 e-mails, tanto na cobrança quanto no limite diário. Consulte as tarifas vigentes em **Configurações → Faturamento** ou em [chateea.com/precios](https://chateea.com/pt/precios).
+
+## E a configuração IMAP?
+
+O e-mail da Chateea não hospeda caixas postais, portanto **não aceita IMAP nem POP**, e as credenciais SMTP não servem para receber e-mail. SMTP é para enviar; IMAP é para ler as mensagens da sua caixa. Se você precisa de IMAP, peça os dados ao seu provedor de e-mail (o que hospeda sua caixa).
+
+Por exemplo, com Google Workspace ou Gmail, gere uma senha de app na sua conta do Google e use:
+
+| Dado | Valor |
+| --- | --- |
+| Usuário | Seu endereço de e-mail completo |
+| Senha | Sua senha de app do Google |
+| Servidor IMAP | `imap.gmail.com` |
+| Porta IMAP | 993 |
+
+Para outros provedores, consulte a documentação oficial. Alguns links úteis: [Amazon WorkMail](https://docs.aws.amazon.com/workmail/latest/userguide/using_IMAP.html), [HostGator](https://www.hostgator.com/help/article/email-connection-settings), [IONOS](https://www.ionos.com/help/email/general-topics/settings-for-your-email-programs-imap-pop3/), [Rackspace](https://docs.rackspace.com/support/how-to/rackspace-email-and-hosted-exchange-settings/), [Bluehost](https://www.bluehost.com/help/article/email-application-setup), [Titan](https://support.titan.email/hc/en-us/articles/900000215446-Configure-Titan-on-other-apps-using-IMAP-POP), [DreamHost](https://help.dreamhost.com/hc/en-us/articles/215612887-Email-client-protocols-and-port-numbers), [InMotion](https://www.inmotionhosting.com/support/email/getting-started-guide-email/).
+
+## Solução de problemas
+
+### Não consigo criar um usuário SMTP
+
+Se o botão **Criar novo usuário SMTP** estiver desativado ou aparecer um aviso, o sistema de aprovação automática ainda não liberou o acesso SMTP para esse domínio. Escreva para o suporte da Chateea em **soporte@mail.chateea.com** e inclua:
+
+- O domínio ou subdomínio de envio.
+- Uma captura de tela do aviso.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Por que vejo a mensagem “A criação de credenciais SMTP está bloqueada”?">
+Ela aparece quando sua conta atingiu certos limites de uso ou foi sinalizada pelos controles internos contra abusos, normalmente por ultrapassar o limite de 1.500 e-mails por dia. Escreva para o suporte da Chateea em **soporte@mail.chateea.com** para analisar o bloqueio.
+</Accordion>
+<Accordion title="O que acontece com minhas credenciais se eu ultrapassar o limite diário?">
+Elas são excluídas automaticamente de todos os domínios dedicados da sua conta. Você terá de criá-las novamente quando a conta estiver dentro dos limites.
+</Accordion>
+<Accordion title="Qual porta uso no meu plugin SMTP do WordPress?">
+A **587 com STARTTLS** é a opção recomendada. Use a **465** se o plugin exigir TLS implícito e a **2525** se sua hospedagem bloquear as demais.
+</Accordion>
+<Accordion title="Posso receber e-mail com essas credenciais?">
+Não. Elas servem só para enviar. Para receber, use a configuração IMAP do seu provedor de e-mail, como Google Workspace ou Outlook.
+</Accordion>
+<Accordion title="Quantas credenciais posso criar por domínio?">
+Até cinco para cada domínio dedicado.
+</Accordion>
+<Accordion title="Os destinatários em CCO contam para o limite?">
+Sim. Cada destinatário em Para, CC e CCO conta e é cobrado separadamente.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Adicionar e verificar seu domínio de envio" icon="globe" href="/pt/correo/agregar-y-verificar-dominio-de-envio">
+Você precisa de um domínio dedicado para criar credenciais.
+</Card>
+<Card title="Solucionar problemas de entrega SMTP" icon="circle-question" href="/pt/correo/solucion-de-problemas">
+O que verificar se seus envios SMTP falharem.
+</Card>
+</CardGroup>

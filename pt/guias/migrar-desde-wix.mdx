@@ -1,0 +1,183 @@
+---
+title: "Migrar do Wix para a Chateea"
+description: "Passe contatos, produtos, formulários, site, domínio, automações e publicações sociais do Wix para a Chateea."
+icon: "right-left"
+---
+
+Se seu site e seu negócio estão no Wix, você pode passá-los para a Chateea e reunir em um só lugar seu site, sua loja, seus contatos, seus formulários, suas automações e suas redes sociais. O Wix não permite exportar o site completo nem as automações, então parte da migração é exportar dados e outra parte é reconstruir. Este guia diz o que fazer em cada caso.
+
+<Info>
+  Revise estes sete componentes na sua migração: contatos, pipelines, produtos, formulários, sites e páginas, publicações em redes sociais e ferramentas de IA ou integrações personalizadas.
+</Info>
+
+## O que se exporta e o que se reconstrói
+
+| Componente | O Wix permite exportar? | Na Chateea |
+| --- | --- | --- |
+| Contatos | Sim, em CSV | Importação de contatos |
+| Workflows (quadros) | Não | Pipelines e oportunidades |
+| Produtos da Wix Stores | Sim, em CSV (até 5.000 produtos físicos) | **Pagamentos → Produtos** |
+| Envios de formulários | Sim, em CSV | Formulários reconstruídos |
+| Site e páginas | Não | Funis e sites |
+| Automações | Não | Fluxos de trabalho |
+| Publicações sociais | Não | Planejador social |
+
+## 1. Migre seus contatos
+
+O Wix adiciona automaticamente à lista de contatos quem envia um formulário, se inscreve, compra ou interage com seu site.
+
+<Steps>
+  <Step title="Exporte os contatos do Wix">
+    No painel de **Contatos** do Wix, clique no ícone **Mais ações** e escolha **Exportar contatos**. Escolha **Por etiqueta** para exportar um grupo ou **Todos os contatos** e salve o CSV.
+  </Step>
+  <Step title="Prepare o arquivo">
+    - Coloque todas as datas no formato `AAAA-MM-DD`.
+    - Salve o arquivo com codificação UTF-8 para preservar acentos e caracteres especiais.
+    - Remova quebras de linha, emojis e caracteres desnecessários.
+    - Em **Configurações → Campos personalizados**, crie os campos necessários para guardar dados que não têm um campo padrão.
+  </Step>
+  <Step title="Importe na Chateea">
+    Vá em **Contatos → Importar contatos**, envie o arquivo e associe cada coluna ao seu campo (por exemplo, "First Name" a **Nome**). Aplique uma tag de origem, como `importado-wix`, e clique em **Importar**.
+  </Step>
+</Steps>
+
+<Tip>
+  Todos os campos obrigatórios precisam ser associados. Se uma coluna do CSV não tiver um campo equivalente, crie primeiro o campo personalizado. Veja [Importar contatos de um arquivo CSV](/pt/contactos/importar-contactos-desde-csv).
+</Tip>
+
+## 2. Recrie seus pipelines (Workflows do Wix)
+
+Um Workflow do Wix é um quadro com colunas pelas quais você move cartões de contato. Não dá para exportar, por isso ele é recriado como pipeline.
+
+| No Wix | Na Chateea |
+| --- | --- |
+| Workflow | Pipeline |
+| Coluna | Etapa do pipeline |
+| Cartão | Oportunidade |
+
+<Steps>
+  <Step title="Revise seus Workflows no Wix">
+    No painel do seu site no Wix, abra **Workflows** e anote cada quadro com suas colunas.
+  </Step>
+  <Step title="Crie os pipelines na Chateea">
+    Vá em **Oportunidades → Pipelines**, clique em **Adicionar pipeline** e crie as mesmas etapas. Veja [Criar um pipeline](/pt/oportunidades/crear-un-pipeline).
+  </Step>
+</Steps>
+
+## 3. Migre seus produtos (Wix Stores)
+
+<Steps>
+  <Step title="Exporte os produtos">
+    Na Wix Stores, vá em **Produtos**, abra **Mais ações** e escolha **Exportar**. Você pode exportar tudo (caixa de seleção superior), uma categoria ou seleção filtrada, ou apenas os produtos marcados. Salve o CSV.
+  </Step>
+  <Step title="Baixe as imagens">
+    No gerenciador de mídia do Wix, mantenha pressionada a tecla **Command** ou **Control**, selecione os arquivos e clique em **Baixar**.
+  </Step>
+  <Step title="Adapte o CSV">
+    Ajuste os cabeçalhos e a ordem das colunas ao formato de importação de produtos da Chateea. Veja [Importar produtos de um CSV](/pagos/importar-productos-csv).
+  </Step>
+  <Step title="Conecte seu provedor de pagamento">
+    Em **Pagamentos → Integrações**, conecte seu provedor (por exemplo, Stripe) e configure preços, impostos e entregas como você tinha no Wix.
+  </Step>
+  <Step title="Importe os produtos">
+    Em **Pagamentos → Produtos**, use a importação por CSV (ou crie os produtos manualmente) e envie novamente as imagens de cada um.
+  </Step>
+</Steps>
+
+## 4. Migre formulários e envios
+
+<Steps>
+  <Step title="Exporte os envios">
+    No Wix, acesse **Formulários e envios**, abra **Mais ações** e escolha **Exportar** para salvar os envios em CSV.
+  </Step>
+  <Step title="Recrie os formulários">
+    Na Chateea, vá em **Sites → Formulários**, crie um formulário novo e adicione os mesmos campos. Veja [Criar um formulário de contato](/sitios/crear-formulario-de-contacto).
+  </Step>
+  <Step title="Configure as ações">
+    Configure notificações, lógica condicional e fluxos de trabalho para reproduzir o que o Wix fazia ao receber um envio (por exemplo, avisar você por e-mail).
+  </Step>
+</Steps>
+
+## 5. Reconstrua seu site e conecte seu domínio
+
+Os sites do Wix só funcionam nos servidores do Wix e não podem ser exportados. Você vai precisar copiar o texto, as imagens e os arquivos para reconstruir as páginas.
+
+<Steps>
+  <Step title="Reúna o conteúdo">
+    Baixe imagens, vídeos e documentos pelo gerenciador de mídia do Wix. Se você usou código personalizado, copie o HTML, o CSS e os scripts.
+  </Step>
+  <Step title="Reconstrua as páginas">
+    Vá em **Sites → Sites** ou **Sites → Funis**, recrie cada página com o editor de arrastar e soltar, cole o conteúdo, envie as mídias e adicione seus formulários. Se você tinha código personalizado, adicione-o na seção correspondente.
+  </Step>
+  <Step title="Desvincule o domínio no Wix">
+    No Wix, abra a página **Domínios**, clique no ícone **Mostrar mais** ao lado do domínio e escolha **Desatribuir deste site**.
+  </Step>
+  <Step title="Conecte o domínio à Chateea">
+    Vá em **Configurações → Domínios → Adicionar domínio** e digite seu domínio. A Chateea vai mostrar os registros DNS necessários.
+  </Step>
+  <Step title="Adicione os registros DNS no Wix">
+    Se seu domínio continua sendo gerenciado no Wix, vá em **Domínios**, clique em **Ações do domínio → Gerenciar registros DNS**, encontre o tipo de registro (por exemplo, CNAME ou TXT) e clique em **+ Adicionar registro**. Veja [Conectar um domínio raiz ou subdomínio](/sitios/conectar-dominio-raiz-o-subdominio).
+  </Step>
+</Steps>
+
+## 6. Recrie suas automações
+
+O Wix não permite exportar automações, então você as documenta e reconstrói.
+
+<Steps>
+  <Step title="Revise suas automações no Wix">
+    No painel do seu site, vá em **Automações** e, em **Suas automações**, filtre as ativas nas duas abas: **Criadas por você** (as que você criou ou que vieram de um app) e **Instaladas para você** (as criadas ao instalar apps do Wix).
+  </Step>
+  <Step title="Reconstrua-as na Chateea">
+    Vá em **Automação → Fluxos de trabalho** e configure gatilhos e ações equivalentes: sequências de e-mail, lembretes, atribuição de tarefas. Veja [Primeiros passos com fluxos de trabalho](/pt/automatizaciones/primeros-pasos-con-flujos-de-trabajo).
+  </Step>
+</Steps>
+
+## 7. Recrie suas publicações em redes sociais
+
+O Wix não exporta publicações sociais. Conecte suas contas ao Planejador social e recrie as publicações.
+
+<Steps>
+  <Step title="Salve suas publicações do Wix">
+    No painel de marketing em redes sociais do Wix, abra **Suas publicações** e salve o texto, as imagens, os links e a data e hora agendadas de cada uma.
+  </Step>
+  <Step title="Recrie-as na Chateea">
+    Vá em **Marketing → Planejador social**, conecte suas contas e crie as publicações. Agende ou publique imediatamente conforme seu calendário. Veja [Configure o Planejador social](/pt/primeros-pasos/configura-el-planificador-social).
+  </Step>
+</Steps>
+
+## 8. Conteúdo com IA e outros dados
+
+- **Conteúdo gerado com IA:** identifique os textos, imagens e tags de SEO que você criou com a IA do Wix. Copie-os ou gere-os novamente com as ferramentas de IA da Chateea.
+- **Outros dados:** exporte ou copie manualmente tudo o que as seções anteriores não cobrem, como posts do blog ou dados de análise, e carregue na seção correspondente da Chateea.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso importar meu site do Wix automaticamente?">
+    Não. O Wix não permite exportar a estrutura do site. Você precisa reconstruir as páginas na Chateea com o conteúdo e as mídias que baixou.
+  </Accordion>
+  <Accordion title="Meu site fica fora do ar durante a troca de domínio?">
+    Para reduzir o tempo fora do ar, conclua e teste seu site na Chateea antes de desvincular o domínio no Wix, e faça a mudança de DNS em um horário de pouco tráfego.
+  </Accordion>
+  <Accordion title="Quantos produtos posso exportar da Wix Stores?">
+    O Wix permite exportar até 5.000 produtos físicos em um CSV. As imagens são baixadas à parte pelo gerenciador de mídia.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Importar produtos de um CSV" icon="box" href="/pagos/importar-productos-csv">
+    Carregue seu catálogo em lote.
+  </Card>
+  <Card title="Conectar um domínio" icon="globe" href="/sitios/conectar-dominio-raiz-o-subdominio">
+    Aponte seu domínio para a Chateea.
+  </Card>
+  <Card title="Criar uma loja online" icon="store" href="/tienda/crear-tienda-en-linea">
+    Configure sua loja na Chateea.
+  </Card>
+  <Card title="Migrar do Squarespace" icon="right-left" href="/pt/guias/migrar-desde-squarespace">
+    Outro guia para migrar um site.
+  </Card>
+</CardGroup>

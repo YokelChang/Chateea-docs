@@ -1,0 +1,137 @@
+---
+title: "Inbound call settings for a number"
+description: "Decide who each number rings, on which devices, for how long, and where the call goes if nobody answers, and understand the priority order."
+icon: "phone-arrow-down-left"
+---
+
+Each number's **Edit configuration** screen brings together everything that decides what happens with an inbound call: who it rings, on which devices, for how long, where it's forwarded, and what happens if nobody answers. If a call doesn't ring where you expect, this is the first place to check.
+
+## What it's useful for
+
+- **Full transparency:** you see which rule runs first, which second, and which third.
+- **Inline editing:** you change almost everything without leaving the page.
+- **Clear priority order:** you understand how the system evaluates each destination.
+- **Quick diagnosis:** you spot misconfigured timeouts or missing users.
+- **Fewer missed calls:** the customer reaches a person, Voice AI, or your voicemail, and not a carrier voicemail.
+
+## How to open the settings
+
+<Steps>
+  <Step title="Go to your numbers">
+    Go to **Settings → Phone System** and open the **Phone Numbers** tab.
+  </Step>
+  <Step title="Edit the number">
+    Click the **three-dot** menu next to the number and select **Edit configuration**.
+  </Step>
+</Steps>
+
+Any user with permission to manage phone numbers can view and edit this screen.
+
+## Basic details tab
+
+| Option | What it does |
+| --- | --- |
+| **Friendly name** | Changes the name you use to identify the number, for example “Sales” or “Downtown branch”. |
+| **Calls go to** | The main team member who receives the calls. |
+| **Ringing options** | Where it rings at the same time for that user: **web app** (if it's open), **mobile app** (if signed in), external **phone number**, or **VoIP desk phone**. |
+| **Call recording** | Turns recording on or off and, if you want, a notice message at the start, for example “This call will be recorded for quality purposes”. |
+
+<Warning>
+  Recording calls has legal requirements that vary by country. Before removing the recording notice, confirm what your jurisdiction requires.
+</Warning>
+
+## Call forwarding tab
+
+### Calls go to (priority order)
+
+| Destination | Priority |
+| --- | --- |
+| **IVR** | If an IVR controls the number, the other options are disabled and managed from the IVR. |
+| **Team member** | First priority. |
+| **External phone number** | Second priority. |
+| **Voice AI** | Third priority. |
+
+Only one destination rings at a time, according to its priority.
+
+### Ring more team members
+
+Turn on **Ring more team members** so the call rings at the same time on **up to 6 additional users**. Next to each name you'll see the icon of the device that user has set up to receive calls (computer, mobile, etc.).
+
+### Inbound call timeout
+
+Defines how many seconds a call rings before moving to the fallback destination (Voice AI or voicemail).
+
+| Value | What can happen |
+| --- | --- |
+| **More than about 20 seconds** | The call may land in the **carrier's voicemail** instead of Chateea voicemail, and its status may show as **Completed** instead of **Voicemail**. |
+| **Less than about 15 seconds** | The call rings very briefly or doesn't connect, and the recipient doesn't have time to answer. |
+| **Recommended: about 20 seconds** | Enough time to answer and for the fallback to work properly. |
+
+If you enter a value outside that range, you'll see a warning. It's only a recommendation: you can save it anyway, but it can affect voicemail and the accuracy of call statuses.
+
+The **outbound call timeout** is set separately, in the same tab, and isn't affected by this warning. For outbound calls, a minimum of 20 seconds is recommended.
+
+### Fallback
+
+When the timeout is reached, the call goes to:
+
+- **Voice AI:** an AI agent handles the call.
+- **Voicemail:** the person leaves a message in your account's voicemail.
+
+## Order in which an inbound call is evaluated
+
+The system checks destinations in this fixed order and only rings the highest-priority one available:
+
+| Order | What it evaluates |
+| --- | --- |
+| 1 | Workflow, IVR, or other automation connected to the number |
+| 2 | User assigned directly to the number |
+| 3 | User assigned to the calling contact |
+| 4 | Ring several users at once |
+| 5 | Forwarding number |
+
+For example, if the number has an active IVR, the call goes into the IVR even if a user is also assigned.
+
+<Tip>
+  To receive calls from private or hidden numbers, go to **Settings → Phone System → Voice → Other settings → Inbound calls** and turn on **Allow private calls**.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Who can view and edit these settings?">
+    Any user with permission to manage phone numbers.
+  </Accordion>
+  <Accordion title="Does the timeout warning change my settings automatically?">
+    No. It only shows a recommendation. Your settings aren't modified or blocked.
+  </Accordion>
+  <Accordion title="Why did some calls appear as Completed instead of Voicemail?">
+    If the timeout was too high, the call reached the carrier's voicemail instead of Chateea voicemail, so the status was recorded incorrectly.
+  </Accordion>
+  <Accordion title="Does this affect outbound calls?">
+    No. The outbound call timeout is a separate setting.
+  </Accordion>
+  <Accordion title="What happens if several rules are active at once?">
+    The fixed priority order is followed. Lower-priority rules are ignored as soon as a higher-priority one handles the call.
+  </Accordion>
+  <Accordion title="Can I use very high or very low timeouts?">
+    Yes, but it isn't recommended because of the voicemail and call status problems that can occur.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Ring calls to multiple users" icon="users" href="/en/telefonia/sonar-llamadas-en-varios-usuarios">
+    Make a number ring your whole team at once.
+  </Card>
+  <Card title="Call Connect" icon="phone" href="/en/telefonia/conexion-de-llamada-estado-preciso">
+    Confirm that a person answered before connecting the call.
+  </Card>
+  <Card title="Receive calls in the mobile app" icon="mobile" href="/en/telefonia/recibir-llamadas-en-la-app-movil">
+    Set up your team to answer from their cell phones.
+  </Card>
+  <Card title="IVR guide" icon="diagram-project" href="/en/automatizaciones/guia-de-ivr-disparadores-y-acciones">
+    Phone menus with triggers and actions.
+  </Card>
+</CardGroup>

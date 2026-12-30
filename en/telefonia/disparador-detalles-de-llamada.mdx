@@ -1,0 +1,152 @@
+---
+title: "Workflow trigger: Call Details"
+description: "Start workflows based on the direction, status, number, number pool, or disposition of each call."
+icon: "bolt"
+---
+
+The **Call Details** trigger enrolls a contact in a workflow when a call meets the conditions you define: direction, status, phone number, number pool, or disposition. This way you automate what happens after each call, such as returning a missed call, notifying the team, or creating a task, without reviewing the call log by hand.
+
+## What it is
+
+It's an event trigger. Every time a call is logged, Chateea compares its data with the trigger filters and, if they match, the contact enters the workflow.
+
+**Example:** enroll the contact only when an **inbound** call ends as **busy**, **voicemail**, or **no answer**. The workflow can notify the team, create a task to return the call, add a tag, or send a follow-up message.
+
+## What it's useful for
+
+- **Automatic follow-up:** callbacks, alerts, tasks, tags, or messages when a call that meets the conditions happens.
+- **Precision:** filter by direction, status, number, number pool, and disposition.
+- **Consistent response:** every missed call or voicemail always gets the same treatment.
+- **Less manual monitoring:** workflows react on their own, without anyone checking the call log all day.
+- **Tailored sales and support:** different workflows for inbound leads, sales calls, missed calls, or callback requests.
+
+## How it works
+
+1. **A call happens:** Chateea logs the call and its data.
+2. **Filters are evaluated:** the call is compared against direction, status, number pool, disposition, number, and any other condition.
+3. **The contact qualifies:** if it meets the conditions and the workflow's enrollment settings allow it, it enters the workflow.
+4. **Actions run:** messages, tasks, alerts, record changes, tags, or whatever you've set up.
+
+Each type of filter you add **narrows** the calls that qualify.
+
+### Call status or disposition
+
+| Filter | What it represents | Examples |
+| --- | --- | --- |
+| **Call status** | The result the system records automatically. | Busy, voicemail, no answer, completed |
+| **Custom disposition** | The classification your team chooses after the call. | Follow Up, Qualified, No Answer, Voicemail, Requested Callback |
+
+<Note>
+  Custom dispositions are independent of system statuses. If your automation should react to the result your salesperson chooses, use the **Custom disposition** filter.
+</Note>
+
+## Available filters
+
+| Filter | What it does | Example |
+| --- | --- | --- |
+| **Call direction** | Separates inbound and outbound calls. | Inbound |
+| **Call status** | Matches the system results you choose. | Busy, voicemail, no answer |
+| **In number pool** | Limits the trigger to calls from a specific tracking pool. | Paid search pool |
+| **Custom disposition** | Matches the classification recorded after the call. | No Answer, Voicemail |
+| **In phone number** | Limits the trigger to one or more specific numbers. | Main sales number |
+
+For example, with **Direction = Inbound** and a **Status** that includes busy, voicemail, and no answer, the call has to be inbound **and** have one of those statuses for the contact to enter.
+
+## How to set it up
+
+<Steps>
+  <Step title="Open or create a workflow">
+    Go to **Automation → Workflows**. Open a workflow or click **Create workflow** and choose **Start from scratch**.
+  </Step>
+  <Step title="Add the trigger">
+    Click **Add trigger** and, in the events category, choose **Call Details**.
+  </Step>
+  <Step title="Name it">
+    Enter a clear name, such as “Missed inbound call” or “Voicemail follow-up”. It doesn't change how it works, but it makes your workflows easier to maintain.
+  </Step>
+  <Step title="Filter by direction">
+    Add **Call direction** if the workflow should apply only to inbound or only to outbound calls.
+  </Step>
+  <Step title="Filter by status">
+    Add **Call status** and choose the results that should qualify, for example busy, voicemail, or no answer. You can choose several.
+  </Step>
+  <Step title="Filter by number pool (if needed)">
+    Use **In number pool** so the workflow applies only to calls attributed to a specific tracking pool. It lets you separate automations by campaign or traffic source.
+  </Step>
+  <Step title="Filter by disposition (if needed)">
+    Use **Custom disposition** to react to the classification your team records, such as Follow Up or Requested Callback.
+  </Step>
+  <Step title="Filter by number (if needed)">
+    Use **In phone number** when each business line needs its own automation.
+  </Step>
+  <Step title="Save, test, and publish">
+    Save the trigger, add the workflow actions, and test it with a representative call. When it works as you expect, change the workflow from **Draft** to **Published**.
+  </Step>
+</Steps>
+
+## Usage examples
+
+| Situation | Trigger settings | Possible actions |
+| --- | --- | --- |
+| Missed inbound call | Direction = Inbound; Status = busy or no answer | Notify the team, create a callback task, send a message |
+| Voicemail follow-up | Status = voicemail | Notify the assigned user or create a task |
+| Sales follow-up by disposition | Disposition = Follow Up or Requested Callback | Create a task, move the opportunity, send a message |
+| Calls from a campaign | In number pool = campaign pool | Campaign tags or internal distribution |
+| A department's line | In phone number = chosen line | A workflow exclusive to that department |
+
+## Testing and troubleshooting
+
+1. **Confirm the workflow is published.** Draft workflows don't process real calls.
+2. **Compare the call with each filter.** Check direction, status, pool, number, and disposition.
+3. **Check the disposition.** A disposition trigger needs that disposition to have actually been recorded on the call.
+4. **Check Allow re-entry.** Another qualifying call doesn't mean the contact can enter again. It depends on the workflow settings.
+5. **Check whether the contact is still active in the workflow.** Normally they can't re-enter while they're still inside.
+6. **Review the enrollment history and execution logs** to see whether the contact entered and whether any action was skipped or failed.
+7. **Temporarily simplify the trigger.** Remove filters to find which one is preventing enrollment, then add them back.
+
+<Tip>
+  If your automation depends on **Completed** meaning a person actually answered, turn on **Call Connect** on the number. It greatly improves status accuracy.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does it fire on every call?">
+    No. The call has to meet the trigger conditions. The more filters you add, the fewer calls qualify.
+  </Accordion>
+  <Accordion title="Can the same contact enter several times?">
+    Each qualifying call generates an event, but re-entering depends on **Allow re-entry** in the workflow settings. With re-entry turned on, the contact can enter again after finishing the workflow or being removed manually. They can't re-enter while still active in the same workflow.
+  </Accordion>
+  <Accordion title="What's the difference between call status and custom disposition?">
+    The system records the status (busy, voicemail, no answer, completed). Your team chooses the disposition after the call (Follow Up, Qualified, Requested Callback).
+  </Accordion>
+  <Accordion title="Can I choose several statuses?">
+    Yes. You can select several values within the status filter. The other filters still narrow the result.
+  </Accordion>
+  <Accordion title="Why doesn't my disposition workflow fire?">
+    Confirm that the disposition was recorded on the call and still exists in your account. If it was deleted, update the filter with a valid disposition.
+  </Accordion>
+  <Accordion title="Can one call activate several workflows?">
+    Yes. Each workflow evaluates its own trigger. A call can qualify for several if it meets each one's conditions and their enrollment rules allow it.
+  </Accordion>
+  <Accordion title="What's the difference between In number pool and In phone number?">
+    **In number pool** targets calls from a tracking pool. **In phone number** targets one or more specific numbers. Choose based on how you organize your call sources.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Call Connect" icon="phone" href="/en/telefonia/conexion-de-llamada-estado-preciso">
+    More accurate call statuses for your automations.
+  </Card>
+  <Card title="Manage the numbers in a pool" icon="list" href="/en/telefonia/gestionar-numeros-de-un-grupo-de-numeros">
+    Organize your call tracking pools.
+  </Card>
+  <Card title="Workflow settings" icon="gear" href="/en/automatizaciones/configuracion-del-flujo-de-trabajo-descripcion-general">
+    Re-entry and other workflow options.
+  </Card>
+  <Card title="Manual call and SMS actions" icon="phone-volume" href="/en/conversaciones/acciones-manuales-llamada-y-sms">
+    Create call tasks for your team from a workflow.
+  </Card>
+</CardGroup>

@@ -1,0 +1,114 @@
+---
+title: "Avoid call loops when forwarding to your Chateea numbers"
+description: "Why a call can end up going in circles in your routing, where the warning appears, and how to set up safe forwarding."
+icon: "arrows-spin"
+---
+
+In Chateea you can use your phone numbers in many places: as your business number, in your users' profiles, in number pools, and in forwarding rules. That flexibility is useful, but if a call ends up redirected to the same number it came in through, a **call loop** is created: the call goes in circles instead of reaching someone, and ends up failing or dropping.
+
+This guide explains how a loop happens, where you'll see the warning, and how to set up your routing to avoid it.
+
+## What a call loop is
+
+A loop happens when an inbound call is sent back to the same number or route it came in through. Instead of moving toward a final destination, the call repeats the same instructions over and over.
+
+```text
+Customer → Business number → Another Chateea number → Business number (starts again)
+```
+
+### What the consequences are
+
+| Consequence | How you notice it |
+| --- | --- |
+| Failed inbound calls | The customer can't get through. |
+| Unexpected drops | The call cuts off for no apparent reason. |
+| Calls that don't arrive | Your team never sees the call. |
+| Repeated attempts | The log shows several attempts for a single call. |
+| Inaccurate reports | Call metrics get inflated or distorted. |
+
+## Using your Chateea number as the business number is allowed
+
+Setting your Chateea number as the **business phone number** in your profile **doesn't create a loop** by itself. The warning appears because that same number also takes part in your inbound call routing. A loop only exists if, after going through several steps, the call returns to that number.
+
+For example:
+
+1. A customer calls your business number.
+2. The call follows the configured route.
+3. A step in the route forwards it to another Chateea number.
+4. That number forwards it back to the business number.
+5. The system receives it as a new call and everything starts again.
+
+<Warning>
+  The problem isn't the number itself, but **the full route** the call follows.
+</Warning>
+
+## The loop warning
+
+When Chateea detects that a number could create a loop, it shows this notice:
+
+> Using your CRM phone number here may cause some calls to fail because it can create a call loop.
+
+It's **informational only**: you can save the setting anyway. Use it as a reminder to check the route before saving.
+
+### Where it appears
+
+| Place | Why it warns |
+| --- | --- |
+| **Number configuration** (call forwarding) | If you forward calls to a Chateea number that sends them back to the origin, a loop forms. |
+| **Business profile** (business phone number) | That number can be part of your inbound routing. |
+| **User profile** (user phone) | A user's phone must be an external mobile, landline, or VoIP. Using a Chateea inbound number here creates an immediate loop, so it can be blocked with the message “You can't use your inbound number here because it would create a call loop”. |
+| **Number pool** (forwarding) | If the forwarding destination returns calls to the pool or one of its numbers, a loop occurs. |
+| **Number routing priorities** | When ordering team members, external numbers, Voice AI, or the business number, the system checks whether any destination could return the call to the entry number. |
+
+## How to avoid loops
+
+Before saving any routing change:
+
+1. Identify which number receives the call first.
+2. Review each destination: users, forwarding numbers, IVR, workflows, Voice AI, ring groups, and fallback routes.
+3. Confirm that no step returns the call to the entry number.
+4. Use **external** numbers (mobile, landline, or VoIP from another provider) as the forwarding destination whenever you can.
+5. Make a test call from an external phone after each change.
+
+<Tip>
+  A good call flow always ends at its final destination and never returns to its starting point.
+</Tip>
+
+## Best practices
+
+- Never forward a number to itself.
+- Check the business profile and user phones every time you change routing.
+- Review IVR, forwarding rules, workflows, and fallback destinations.
+- Check the call log after each change to spot failed or dropped calls.
+- Document complex routes so problems are easier to solve later.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I use a Chateea number as a forwarding destination?">
+    Yes, as long as the route doesn't return the call to the entry number. Review the full route and test it.
+  </Accordion>
+  <Accordion title="Why can't I save my inbound number in a user's profile?">
+    That field indicates where the user receives calls. If you enter a Chateea inbound number, the call would return to the system immediately and create a loop, so it's blocked.
+  </Accordion>
+  <Accordion title="What's the safest forwarding destination?">
+    A mobile, a landline, or an external VoIP number, because it takes the call out of the original route.
+  </Accordion>
+  <Accordion title="Can a loop happen indirectly?">
+    Yes. The call can go through several steps before returning to the origin. That's why you have to review the whole route, not just the next destination.
+  </Accordion>
+  <Accordion title="My calls keep failing. What do I send support?">
+    Write to Chateea support at **soporte@mail.chateea.com** with screenshots of your routing and forwarding settings, the business and user profiles, and call log examples of affected calls.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Ring calls to multiple users" icon="users" href="/en/telefonia/sonar-llamadas-en-varios-usuarios">
+    Distribute inbound calls among your team.
+  </Card>
+  <Card title="Manage the numbers in a pool" icon="list" href="/en/telefonia/gestionar-numeros-de-un-grupo-de-numeros">
+    Manage the numbers in your tracking pools.
+  </Card>
+</CardGroup>

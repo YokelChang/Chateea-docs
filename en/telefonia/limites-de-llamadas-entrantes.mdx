@@ -1,0 +1,118 @@
+---
+title: "Inbound call limits"
+description: "How many calls per minute each number accepts depending on whether it uses IVR, voice AI, or normal routing, and what happens if they’re exceeded."
+icon: "gauge-high"
+---
+
+Chateea applies rate limits to inbound calls to protect the phone system from abusive, automated, or abnormally high patterns, without affecting legitimate calls. The limit that applies depends on how each number handles calls: with an IVR, with voice AI, or with normal routing to your team.
+
+Knowing these limits helps you plan campaigns or events with high call volume and understand why, in extreme cases, a call may be blocked.
+
+<Note>
+These limits apply only to **inbound phone calls**. Don’t confuse them with the limits for voice AI outbound calls or with the concurrent session limit of the in-browser voice AI widget.
+</Note>
+
+## Rate limit vs. concurrent calls
+
+A **rate limit** measures how many calls come in during a period of time (for example, per minute). **Concurrent calls** are the ones active at the same instant. They’re different things: ten people calling at once don’t exceed a limit of 200 calls per minute.
+
+## How they’re measured
+
+| Measure | What it represents | Example |
+| --- | --- | --- |
+| **From a number** | Calls coming from the same caller’s number. | An external number that calls your numbers over and over. |
+| **To a number** | Calls arriving at the same Chateea number. | Many people calling the same business line. |
+| **Violation limit** | Number of violations recorded in one hour. | More than five violations can block all inbound calls to your account. |
+
+A limit written as “more than 200 calls per minute” means it’s violated only when 200 is exceeded.
+
+## Limits table
+
+| Number type | From one number | To one number | What happens if exceeded |
+| --- | --- | --- | --- |
+| **Connected to an IVR** | Not applicable | Not applicable | These limits don’t apply. |
+| **Connected to voice AI** | More than 200 calls/minute | More than 200 calls/minute | The call that exceeds the limit is blocked and a violation is recorded. |
+| **Normal number** | More than 10 calls/minute | More than 15 calls/minute | The call that exceeds the limit is blocked and a violation is recorded. |
+
+A **normal number** is one that receives calls without going through an IVR or voice AI.
+
+## What happens when a limit is exceeded
+
+- **One violation:** only the call that exceeded the limit is blocked, and the violation is recorded.
+- **More than five violations in one hour:** **all inbound calls** to your account may be blocked. Contact Chateea support at **soporte@mail.chateea.com** to review the traffic and restore inbound calls.
+
+## Voice AI and concurrent calls
+
+If ten people call your voice AI number at once, they’re well below the limit of more than 200 calls per minute. Even so, that rate limit doesn’t guarantee unlimited concurrent sessions: the agent will only answer if the number is correctly assigned, the routing mode is correct, and it’s within its business hours.
+
+| Voice experience | Published limit | Applies to inbound calls? |
+| --- | --- | --- |
+| **Voice AI by phone number** | More than 200 calls/minute from or to a number | Yes |
+| **In-browser voice AI widget** | 20 concurrent calls per account | No. It’s a different experience, from the browser. |
+| **Voice AI outbound calls** | Their own rate and daily limits | No. These are outbound rules. |
+
+## How to prepare your routing for high volume
+
+<Steps>
+  <Step title="Define how each number should be handled">
+    Decide whether the number will use an IVR, voice AI, or normal routing to your team. The applicable limit depends on that choice.
+  </Step>
+  <Step title="Set up voice AI if it should answer calls">
+    Go to **AI → Voice AI**, open the agent, and go to the **Deploy** tab. Assign the number or number group and choose **Answer calls directly** so it answers immediately, or **Use as backup** if your team should try first. Check the agent’s **business hours**.
+  </Step>
+  <Step title="Prepare your team’s capacity separately">
+    The rate limit is not the same as your team’s capacity to answer. If calls go to people, confirm that the right devices are active (web app, mobile app, phone, or VoIP phone). You can ring up to **six additional members** at once: the first to answer gets the call.
+  </Step>
+  <Step title="Use an IVR if it fits your flow">
+    If callers should choose between options before talking to someone, create the IVR in **Automation → Workflows** and assign it in the number’s forwarding settings. Numbers with IVR aren’t subject to these limits.
+  </Step>
+  <Step title="Test before the event">
+    Make test calls to confirm the right destination answers. If you expect a campaign, event, or broadcast that could approach the limits, write to **soporte@mail.chateea.com** before launch to review the expected volume.
+  </Step>
+</Steps>
+
+## Best practices
+
+- **Choose the right routing type** for the experience you want to give.
+- **Spread out concentrated traffic:** a normal number reaches its destination limit much sooner than one with voice AI.
+- **Watch repeat callers:** the “from a number” limit can trigger even if the calls go to different numbers of yours.
+- **Protect voice AI from spam** with its detection and blocking controls.
+- **Don’t mix inbound and outbound limits:** voice AI outbound calls have their own rules.
+- **Give support advance notice** if you expect traffic spikes.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="If 10 people call my voice AI number at once, can it handle them?">
+    Ten calls in the same minute are well below the limit of more than 200 per minute. There’s no published concurrent session limit for voice AI by phone, but that doesn’t mean unlimited capacity. Check the number assignment, routing mode, and agent hours before a traffic spike.
+  </Accordion>
+  <Accordion title="Does the 20 concurrent call limit apply to my phone numbers?">
+    No. That limit is for the in-browser voice AI widget, not inbound phone calls.
+  </Accordion>
+  <Accordion title="Do numbers with IVR have no restrictions at all?">
+    They aren’t subject to these rate limits, but other routing, platform, carrier, or account rules may apply.
+  </Accordion>
+  <Accordion title="If I spread calls across several numbers, do I avoid violations?">
+    You reduce concentration on a single destination number, but repeated calls from the same external number can still trigger the “from a number” limit.
+  </Accordion>
+  <Accordion title="Is the inbound limit the same as my team’s capacity to answer?">
+    No. The limit controls traffic entering Chateea. Whether a person answers depends on your users, their devices, simultaneous ringing, the timeout, and their availability.
+  </Accordion>
+  <Accordion title="Do these limits apply to voice AI outbound calls?">
+    No. Outbound calls have their own rate, daily, number, and time limits.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Inbound call flow with voice AI" icon="robot" href="/en/ia/flujo-de-llamadas-entrantes-voz-ia">
+    Answer directly or as backup.
+  </Card>
+  <Card title="Smart call ending and anti-spam" icon="shield-halved" href="/en/ia/fin-de-llamada-inteligente-y-antispam">
+    Protect your agent from unwanted calls.
+  </Card>
+  <Card title="Voice AI outbound calls" icon="phone-arrow-up-right" href="/en/ia/llamadas-salientes-ia-de-voz">
+    Limits and rules for outbound calls.
+  </Card>
+</CardGroup>

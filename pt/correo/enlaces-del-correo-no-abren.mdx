@@ -1,0 +1,93 @@
+---
+title: "Os links dos meus e-mails não abrem"
+description: "Corrija o CNAME, o DNS ou o HTTPS do domínio de rastreamento quando os links dos seus e-mails não abrem."
+icon: "link"
+---
+
+Se seus contatos clicam em um link dos seus e-mails e ele não abre, quase sempre o problema está no **domínio de rastreamento**: falta o registro CNAME, ele não resolve no DNS ou não tem HTTPS ativo. Aqui você vê por que isso acontece e como corrigir passo a passo.
+
+## Por que os links param de abrir
+
+Para medir os cliques, o link original do seu e-mail é substituído por um link de rastreamento. Esse link passa primeiro por um subdomínio seu e depois redireciona o contato para a página final.
+
+1. Seu link original é substituído por um link de rastreamento.
+2. O link de rastreamento passa por um subdomínio, por exemplo `email.envios.tunegocio.com`.
+3. Esse subdomínio depende de um **registro CNAME** no seu DNS.
+4. Se o CNAME estiver faltando, apontar para outro lugar ou o SSL não estiver ativo, o redirecionamento falha e o link não abre.
+
+<Note>
+  Quase todos os provedores de envio usam esse sistema de redirecionamento, então o problema pode aparecer com qualquer provedor. Os relatórios de aberturas e cliques dentro da Chateea ficam disponíveis quando você envia com o e-mail da Chateea.
+</Note>
+
+## Como corrigir
+
+<Steps>
+  <Step title="Identifique seu domínio de envio">
+    Em **Configurações → Serviços de e-mail**, veja qual domínio ou subdomínio sua conta usa para enviar (por exemplo, `envios.tunegocio.com`).
+  </Step>
+  <Step title="Consulte o CNAME de rastreamento">
+    Adicione `email.` antes do seu domínio de envio e consulte esse nome em uma ferramenta como [MXToolbox](https://mxtoolbox.com/CnameLookup.aspx) ou [WhatsMyDNS](https://www.whatsmydns.net/).
+
+    | Domínio de envio | CNAME que você deve consultar |
+    | --- | --- |
+    | `mg.tunegocio.com` | `email.mg.tunegocio.com` |
+    | `replies.tunegocio.com` | `email.replies.tunegocio.com` |
+    | `support.tunegocio.com` | `email.support.tunegocio.com` |
+
+    O resultado deve mostrar um CNAME válido. Se aparecer **DNS record not found**, o registro está faltando ou foi escrito errado.
+  </Step>
+  <Step title="Revise o registro no seu provedor de domínio">
+    Entre no painel de DNS do seu domínio e procure o CNAME de rastreamento. Confira se:
+
+    - O **host** tem apenas a parte do subdomínio (por exemplo, `email.mg`), e não o domínio completo.
+    - O **valor** aponta para o destino de rastreamento indicado na tela de verificação do seu domínio de envio.
+  </Step>
+  <Step title="Confirme que o HTTPS está ativo">
+    Os domínios de rastreamento precisam funcionar com HTTPS. Se você usa um provedor de envio externo, veja no painel dele se o protocolo de rastreamento está em **HTTPS**. Se você acabou de mudar, aguarde a emissão do certificado SSL.
+  </Step>
+  <Step title="Teste os links">
+    Envie um e-mail de teste para você pela Chateea, clique no link e confirme que chega à página certa.
+  </Step>
+  <Step title="Peça ajuda se continuar falhando">
+    Fale com seu provedor de domínio (GoDaddy, Cloudflare, Namecheap etc.) e peça que confirme que o CNAME de rastreamento está bem configurado e resolvendo. Envie uma captura dos seus registros DNS. Se ele confirmar que está tudo certo e o problema continuar, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+  </Step>
+</Steps>
+
+## Problemas frequentes
+
+| Problema | Solução |
+| --- | --- |
+| O CNAME não aparece (**DNS record not found**) | Crie o registro novamente no seu provedor de domínio. |
+| O CNAME aponta para outro destino | Corrija o valor com o destino de rastreamento correto. |
+| Você escreveu o domínio completo no host | Na maioria dos provedores (GoDaddy, Namecheap), o host deve ser apenas `email` ou `email.mg`, e não `email.tunegocio.com`. |
+| Você usa Cloudflare com proxy | O registro precisa estar em **DNS only** (nuvem cinza), sem proxy. |
+| O HTTPS não está ativo | Ative o rastreamento por HTTPS no seu provedor e aguarde o certificado SSL. |
+| Alterações recentes | A propagação do DNS pode levar até 24 ou 48 horas. |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Por que os links funcionam em alguns clientes de e-mail e em outros não?">
+    Alguns clientes guardam o DNS ou os certificados em cache, ou analisam os links por segurança. Se o CNAME ou o SSL ainda estiverem propagando, você pode ver resultados diferentes até terminar.
+  </Accordion>
+  <Accordion title="Uso o domínio principal ou um subdomínio para o rastreamento?">
+    Um subdomínio. Ele isola o tráfego de rastreamento do seu domínio principal e evita conflitos com os registros que você já tem.
+  </Accordion>
+  <Accordion title="Na Cloudflare tudo parece certo, mas os links continuam falhando">
+    Veja se o registro está com a nuvem laranja (proxy ativo). Os CNAME de rastreamento precisam estar em **DNS only** (nuvem cinza).
+  </Accordion>
+  <Accordion title="Como confirmo que o rastreamento por HTTPS está ativo?">
+    Envie um e-mail de teste para você, passe o cursor sobre um link ou clique nele e confira se o endereço começa com `https://`, e não com `http://`.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Certificado SSL do domínio dedicado" icon="lock" href="/pt/correo/certificado-ssl-dominio-dedicado">
+    Como funciona o SSL do seu domínio de envio.
+  </Card>
+  <Card title="As estatísticas de e-mail não aparecem" icon="chart-line" href="/pt/correo/estadisticas-de-correo-no-aparecen">
+    O mesmo CNAME afeta aberturas, cliques e cancelamentos de inscrição.
+  </Card>
+</CardGroup>

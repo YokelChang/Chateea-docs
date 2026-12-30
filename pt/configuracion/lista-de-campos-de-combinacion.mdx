@@ -1,0 +1,407 @@
+---
+title: "Lista de campos de mesclagem"
+description: "Referência completa dos campos de mesclagem por categoria: contato, usuário, agendamentos, faturas, atribuição, reservas e IA."
+icon: "list"
+---
+
+Os campos de mesclagem inserem dados salvos nas suas mensagens e documentos: o nome do contato, o e-mail do usuário atribuído, o horário de um agendamento ou o total de uma fatura. Quando a mensagem é enviada ou o documento é gerado, cada campo é substituído pelo valor correspondente àquele destinatário ou registro.
+
+Esta página é a referência completa, organizada por categoria. Para aprender a inserir os campos e a configurar textos alternativos, consulte [Campos de mesclagem e valores alternativos](/pt/configuracion/campos-de-combinacion-y-valores-de-reemplazo).
+
+<Tip>
+Insira os campos sempre pelo seletor de campos do editor (o ícone de **Campos de mesclagem**, **Valores personalizados** ou `{ }`). Assim você usa o nome exato aceito por aquele editor e evita erros de digitação. Os campos diferenciam maiúsculas de minúsculas.
+</Tip>
+
+## Formato de telefone sem formatação (raw)
+
+Os campos que terminam em `_raw` mostram o telefone sem espaços, parênteses nem hífens, com o código do país. Use-os em links (por exemplo, `tel:` ou `https://wa.me/`), em parâmetros de rastreamento e em números internacionais.
+
+| Campo | Exemplo |
+| --- | --- |
+| `{{contact.phone}}` | (809) 555-2345 |
+| `{{contact.phone_raw}}` | +18095552345 |
+
+## Contato
+
+Usam os dados salvos na ficha do contato. São os mais usados em saudações, confirmações e acompanhamentos.
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Nome completo | `{{contact.name}}` | Ana Pérez |
+| Nome | `{{contact.first_name}}` | Ana |
+| Sobrenome | `{{contact.last_name}}` | Pérez |
+| E-mail | `{{contact.email}}` | ana@ejemplo.com |
+| Telefone | `{{contact.phone}}` | (809) 555-2345 |
+| Telefone sem formatação | `{{contact.phone_raw}}` | +18095552345 |
+| Empresa | `{{contact.company_name}}` | Pérez Plomería |
+| Endereço completo | `{{contact.full_address}}` | Av. Principal 123, Santo Domingo |
+| Endereço (linha 1) | `{{contact.address1}}` | Av. Principal 123 |
+| Cidade | `{{contact.city}}` | Santo Domingo |
+| Estado ou região | `{{contact.state}}` | Distrito Nacional |
+| CEP | `{{contact.postal_code}}` | 10101 |
+| Fuso horário | `{{contact.timezone}}` | GMT-04:00 America/Santo_Domingo |
+| Data de nascimento | `{{contact.date_of_birth}}` | 3 de janeiro de 1980 |
+| Origem | `{{contact.source}}` | Indicação |
+| Site | `{{contact.website}}` | www.ejemplo.com |
+| ID do contato | `{{contact.id}}` | FZDn5mYlkZuCCQe5Bep8 |
+
+## Usuário
+
+Usam os dados do usuário atribuído ou do remetente vinculado à atividade, à conversa ou ao agendamento.
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Nome completo | `{{user.name}}` | Juan Gómez |
+| Nome | `{{user.first_name}}` | Juan |
+| Sobrenome | `{{user.last_name}}` | Gómez |
+| E-mail | `{{user.email}}` | juan@ejemplo.com |
+| Telefone | `{{user.phone}}` | (809) 555-9876 |
+| Telefone sem formatação | `{{user.phone_raw}}` | +18095559876 |
+| Assinatura de e-mail | `{{user.email_signature}}` | Juan Gómez, juan@ejemplo.com |
+| Link de agendamento | `{{user.calendar_link}}` | Link para a página de agendamento do usuário |
+| Número de ligações externo | `{{user.call_provider_phone_number}}` | (809) 555-4321 |
+| Número de ligações externo sem formatação | `{{user.call_provider_phone_number_raw}}` | +18095554321 |
+
+Os campos de usuário também funcionam depois de um agendamento: na **mensagem de agradecimento** da página de confirmação do calendário e na próxima etapa do funil quando o elemento de calendário redireciona com **Ir para a próxima etapa**.
+
+<Note>
+O nome do campo do número de ligações externo pode variar conforme a configuração da sua conta. Insira-o pelo seletor para usar o nome exato disponível.
+</Note>
+
+## Agendamento
+
+Usam os dados de um agendamento. Aparecem em confirmações, lembretes e mensagens de reagendamento.
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Título | `{{appointment.title}}` | Agendamento com Roberto |
+| Data e hora de início | `{{appointment.start_time}}` | Qua, 5 nov 2025 3:30 PM |
+| Somente data de início | `{{appointment.only_start_date}}` | 5 nov 2025 |
+| Somente hora de início | `{{appointment.only_start_time}}` | 3:30 PM |
+| Data e hora de término | `{{appointment.end_time}}` | Qua, 5 nov 2025 4:00 PM |
+| Somente data de término | `{{appointment.only_end_date}}` | 5 nov 2025 |
+| Somente hora de término | `{{appointment.only_end_time}}` | 4:00 PM |
+| Dia da semana | `{{appointment.day_of_week}}` | Segunda-feira |
+| Número do mês | `{{appointment.month}}` | 11 |
+| Fuso horário | `{{appointment.timezone}}` | AST |
+| Link para cancelar | `{{appointment.cancellation_link}}` | Link de cancelamento do agendamento |
+| Link para reagendar | `{{appointment.reschedule_link}}` | Link de reagendamento |
+| Local da reunião | `{{appointment.meeting_location}}` | Av. Principal 123, Santo Domingo |
+| Observações | `{{appointment.notes}}` | É a nossa segunda reunião. |
+| Link para adicionar ao calendário | `{{appointment.add_to_calendar}}` | Link para adicionar o agendamento |
+| Link para o Google Calendar | `{{appointment.add_to_google_calendar}}` | Link para adicionar o agendamento ao Google Calendar |
+| Link iCal (ICS) | `{{appointment.add_to_ical}}` | Link para baixar o arquivo ICS |
+| Repetições do agendamento recorrente | `{{appointment.recurring.repeats}}` | 0 |
+| Quantas vezes se repete | `{{appointment.recurring.times_to_repeat}}` | 1 |
+| Nome do usuário atribuído | `{{appointment.user.name}}` | Juan Gómez |
+| E-mail do usuário atribuído | `{{appointment.user.email}}` | juan@ejemplo.com |
+| Telefone do usuário atribuído | `{{appointment.user.phone}}` | (809) 555-9876 |
+| Telefone sem formatação do usuário atribuído | `{{appointment.user.phone_raw}}` | +18095559876 |
+| Assinatura do usuário atribuído | `{{appointment.user.email_signature}}` | Juan Gómez, juan@ejemplo.com |
+
+## Calendário
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Nome do calendário | `{{calendar.name}}` | Calendário de jardinagem |
+
+## Campanha
+
+Para eventos programados de campanhas e variáveis de tempo.
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Data e hora do evento | `{{campaign.event_date_time}}` | 5 nov 2025 3:30 PM |
+| Data do evento | `{{campaign.event_date}}` | 5 nov 2025 |
+| Hora do evento | `{{campaign.event_time}}` | 3:30 PM |
+
+## Mensagem
+
+Úteis em automações que precisam reutilizar o conteúdo de uma mensagem.
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Corpo da mensagem | `{{message.body}}` | Lembrando da nossa ligação de amanhã. |
+| Assunto da mensagem | `{{message.subject}}` | Lembrete de reunião |
+
+## Sua conta (dados da empresa)
+
+Usam os dados da sua empresa salvos no perfil da conta. Servem para rodapés de e-mail, recibos e a identidade da sua marca.
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Nome da empresa | `{{location.name}}` | Estética Brillo |
+| Endereço completo | `{{location.full_address}}` | Calle 5 #20, Santiago |
+| Endereço (linha 1) | `{{location.address}}` | Calle 5 #20 |
+| Cidade | `{{location.city}}` | Santiago |
+| Estado ou região | `{{location.state}}` | Santiago |
+| País | `{{location.country}}` | DO |
+| CEP | `{{location.postal_code}}` | 51000 |
+| E-mail | `{{location.email}}` | hola@ejemplo.com |
+| Telefone | `{{location.phone}}` | (809) 555-3344 |
+| Telefone sem formatação | `{{location.phone_raw}}` | +18095553344 |
+| Site | `{{location.website}}` | www.ejemplo.com |
+| URL do logo | `{{location.logo_url}}` | Link para a imagem do seu logo |
+| Nome do proprietário | `{{location_owner.first_name}}` | Lucía |
+| Sobrenome do proprietário | `{{location_owner.last_name}}` | Blanco |
+| E-mail do proprietário | `{{location_owner.email}}` | lucia@ejemplo.com |
+| ID da conta | `{{location.id}}` | DP4mTqaz7L9XpweFvRjC |
+
+## Data e hora atuais
+
+Inserem a data e a hora do momento em que a mensagem é gerada.
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Segundo | `{{right_now.second}}` | 9 |
+| Minuto | `{{right_now.minute}}` | 10 |
+| Hora (24 h) | `{{right_now.hour}}` | 14 |
+| Hora (12 h) | `{{right_now.hour_ampm}}` | 2 |
+| AM ou PM | `{{right_now.ampm}}` | PM |
+| Dia da semana | `{{right_now.day_of_week}}` | Terça-feira |
+| Nome do mês | `{{right_now.month_name}}` | Novembro |
+| Dia | `{{right_now.day}}` | 4 |
+| Mês (número) | `{{right_now.month}}` | 11 |
+| Ano | `{{right_now.year}}` | 2025 |
+| Data MM/DD/AAAA | `{{right_now.middle_endian_date}}` | 11/4/2025 |
+| Data DD/MM/AAAA | `{{right_now.little_endian_date}}` | 4/11/2025 |
+
+<Tip>
+No Brasil e na América Latina, a data é lida como dia, mês e ano. Use `{{right_now.little_endian_date}}` para que seus clientes não confundam 4 de novembro com 11 de abril.
+</Tip>
+
+## Atribuição
+
+Guardam de onde o contato veio. Os valores costumam vir dos parâmetros de rastreamento (UTM) dos links. Há dois grupos: a **primeira atribuição** (como chegou pela primeira vez) e a **última atribuição** (a interação mais recente).
+
+### Primeira atribuição
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Origem da sessão | `{{contact.attributionSource.sessionSource}}` | Indicação |
+| URL de chegada | `{{contact.attributionSource.url}}` | https://ejemplo.com/formulario?utm_source=ads |
+| Campanha | `{{contact.attributionSource.campaign}}` | oferta_outono |
+| UTM source | `{{contact.attributionSource.utmSource}}` | ads |
+| UTM medium | `{{contact.attributionSource.utmMedium}}` | banner |
+| UTM content | `{{contact.attributionSource.utmContent}}` | anuncio12 |
+| Referência | `{{contact.attributionSource.referrer}}` | https://referente.ejemplo.com |
+| ID da campanha | `{{contact.attributionSource.campaignId}}` | 23849260571384729 |
+| ID de clique do anúncio | `{{contact.attributionSource.clickId}}` | ABC123XYZ |
+| UTM keyword | `{{contact.attributionSource.utmKeyword}}` | tenis_esportivos |
+| UTM match type | `{{contact.attributionSource.utmMatchType}}` | exact |
+| ID do grupo de anúncios | `{{contact.attributionSource.adGroupId}}` | 123456 |
+| ID do anúncio | `{{contact.attributionSource.adId}}` | 78910 |
+
+### Última atribuição
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Origem da sessão | `{{contact.lastAttributionSource.sessionSource}}` | Indicação |
+| URL de chegada | `{{contact.lastAttributionSource.url}}` | https://ejemplo.com/formulario?utm_source=ads |
+| Campanha | `{{contact.lastAttributionSource.campaign}}` | oferta_natal |
+| UTM source | `{{contact.lastAttributionSource.utmSource}}` | ads |
+| UTM medium | `{{contact.lastAttributionSource.utmMedium}}` | banner |
+| UTM content | `{{contact.lastAttributionSource.utmContent}}` | anuncio18 |
+| Referência | `{{contact.lastAttributionSource.referrer}}` | https://referente.ejemplo.com |
+| ID da campanha | `{{contact.lastAttributionSource.campaignId}}` | 23850176293047583 |
+| ID de clique do anúncio | `{{contact.lastAttributionSource.clickId}}` | XYZ789ABC |
+| UTM campaign | `{{contact.lastAttributionSource.utmCampaign}}` | grande_liquidacao |
+| UTM keyword | `{{contact.lastAttributionSource.utmKeyword}}` | conserto_ar_condicionado |
+| UTM match type | `{{contact.lastAttributionSource.utmMatchType}}` | broad |
+| ID do grupo de anúncios | `{{contact.lastAttributionSource.adGroupId}}` | 654321 |
+| ID do anúncio | `{{contact.lastAttributionSource.adId}}` | 10987 |
+
+<Note>
+Algumas contas mostram campos de atribuição específicos de cada plataforma de anúncios (por exemplo, o ID de clique do Facebook ou do Google). Insira-os pelo seletor para usar o nome exato disponível na sua conta.
+</Note>
+
+## Fatura
+
+Usam os valores da fatura. Aparecem em faturas, recibos, confirmações de pagamento e lembretes de cobrança.
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Nome da fatura | `{{invoice.name}}` | Contrato de consultoria |
+| Número | `{{invoice.number}}` | 43255 |
+| Data de emissão | `{{invoice.issue_date}}` | 2025-04-05 |
+| Data de vencimento | `{{invoice.due_date}}` | 2025-10-05 |
+| Subtotal | `{{invoice.sub_total}}` | 500.00 |
+| Desconto | `{{invoice.discount_amount}}` | 50.00 |
+| Impostos | `{{invoice.tax_amount}}` | 25.00 |
+| Total | `{{invoice.total_amount}}` | 475.00 |
+| Título | `{{invoice.title}}` | Fatura de consultoria |
+| Link da fatura | `{{invoice.url}}` | Link para ver e pagar a fatura |
+
+### Dados da sua empresa na fatura
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Nome | `{{invoice.company.name}}` | Soluciones Test |
+| Telefone | `{{invoice.company.phone}}` | (809) 555-9876 |
+| Endereço | `{{invoice.company.address}}` | Calle Arce 1234 |
+| Cidade | `{{invoice.company.city}}` | La Romana |
+| Estado ou região | `{{invoice.company.state}}` | La Romana |
+| País | `{{invoice.company.country}}` | DO |
+| Site | `{{invoice.company.website}}` | www.ejemplo.com |
+| URL do logo | `{{invoice.company.logo}}` | Link para a imagem do seu logo |
+
+### Dados do cliente na fatura
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Nome completo | `{{invoice.customer.name}}` | Tomás Toledo |
+| Nome | `{{invoice.customer.first_name}}` | Tomás |
+| Sobrenome | `{{invoice.customer.last_name}}` | Toledo |
+| Telefone | `{{invoice.customer.phone}}` | (809) 555-3456 |
+| E-mail | `{{invoice.customer.email}}` | tomas@ejemplo.com |
+| Empresa | `{{invoice.customer.company}}` | Toledo Construcciones |
+| Endereço | `{{invoice.customer.address}}` | Calle Norte 3333 |
+| Cidade | `{{invoice.customer.city}}` | Santiago |
+| Estado ou região | `{{invoice.customer.state}}` | Santiago |
+| CEP | `{{invoice.customer.postal_code}}` | 51000 |
+
+### Remetente e cartão
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Nome do remetente | `{{invoice.sender.name}}` | Bruno Brito |
+| E-mail do remetente | `{{invoice.sender.email}}` | bruno@ejemplo.com |
+| Bandeira do cartão | `{{invoice.card.brand}}` | Visa |
+| Últimos 4 dígitos | `{{invoice.card.last4}}` | 7654 |
+
+## Cursos
+
+Para mensagens de inscrição ou de conteúdo dos seus cursos.
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Título da categoria | `{{courses.categoryTitle}}` | Primeiros passos no tricô |
+| Título do produto | `{{courses.productTitle}}` | Tricô básico |
+| Título da aula | `{{courses.postTitle}}` | Os melhores tipos de lã |
+
+## Reservas de serviços
+
+Usam os dados de uma reserva de serviços: horário, preço e usuário atribuído.
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Título | `{{servicebooking.title}}` | Corte masculino |
+| Hora de início | `{{servicebooking.start_time}}` | 3:30 PM |
+| Hora de término | `{{servicebooking.end_time}}` | 4:30 PM |
+| Data de início | `{{servicebooking.start_date}}` | 6 de março de 2026 |
+| Data de término | `{{servicebooking.only_end_date}}` | 7 de março de 2026 |
+| Somente hora de término | `{{servicebooking.only_end_time}}` | 4:30 PM |
+| Dia da semana | `{{servicebooking.day_of_week}}` | Segunda-feira |
+| Mês (número) | `{{servicebooking.month}}` | 3 |
+| Nome do mês | `{{servicebooking.month_name}}` | Março |
+| Fuso horário | `{{servicebooking.timezone}}` | AST |
+| Preço total | `{{servicebooking.total_price}}` | 55 |
+| Local | `{{servicebooking.meeting_location}}` | Av. Principal 123, Santo Domingo |
+| Nome do local | `{{servicebooking.meeting_location_name}}` | Cadeira 4 |
+| Link para reagendar | `{{servicebooking.reschedule_link}}` | Link de reagendamento da reserva |
+| Link para cancelar | `{{servicebooking.cancellation_link}}` | Link de cancelamento da reserva |
+
+### Serviços, adicionais e usuário atribuído
+
+Estes campos descrevem cada serviço incluído na reserva.
+
+| Dado | Campo | Exemplo |
+| --- | --- | --- |
+| Nome do serviço | `{{this.name}}` | Corte simples |
+| Preço do serviço | `{{this.price}}` | 125 |
+| Duração do serviço | `{{this.duration}}` | 45 min |
+| Data de início | `{{this.only_start_date}}` | 6 de março de 2026 |
+| Hora de início | `{{this.only_start_time}}` | 4:30 PM |
+| Fuso horário | `{{this.timezone}}` | GMT-04:00 America/Santo_Domingo |
+| Nome do adicional | `{{this.addonName}}` | Coloração |
+| Preço do adicional | `{{this.addonPrice}}` | 25 |
+| Duração do adicional | `{{this.addonDuration}}` | 15 min |
+| Quantidade do adicional | `{{this.addonQuantity}}` | 1 |
+| Nome do usuário atribuído | `{{this.user.name}}` | Juana Soto |
+| E-mail do usuário atribuído | `{{this.user.email}}` | juana@ejemplo.com |
+| Telefone do usuário atribuído | `{{this.user.phone}}` | (809) 555-2345 |
+| Telefone sem formatação do usuário atribuído | `{{this.user.phone_raw}}` | +18095552345 |
+| Assinatura do usuário atribuído | `{{this.user.email_signature}}` | Juana Soto, juana@ejemplo.com |
+
+## IA de voz
+
+Nas instruções (prompts) dos seus agentes de IA de voz, você pode usar campos de mesclagem para personalizar a ligação com dados do contato, da empresa, do agendamento, do calendário ou do seu negócio, desde que estejam disponíveis no contexto da ligação. Insira-os pelo seletor de valores personalizados do construtor de IA de voz.
+
+| Dado | Campo | Exemplo de uso |
+| --- | --- | --- |
+| Nome do contato | `{{contact.first_name}}` | "Olá, `{{contact.first_name}}`, obrigado por ligar." |
+| Nome completo | `{{contact.name}}` | "Vejo que seu nome é `{{contact.name}}`." |
+| E-mail do contato | `{{contact.email}}` | "Temos seu e-mail como `{{contact.email}}`." |
+| Telefone do contato | `{{contact.phone}}` | "O `{{contact.phone}}` ainda é o melhor número para falar com você?" |
+| Nome da empresa | `{{company.name}}` | "Vejo que você está ligando da `{{company.name}}`." |
+| Nome do negócio | `{{location.name}}` | "Obrigado por ligar para `{{location.name}}`." |
+| Telefone do negócio | `{{location.phone}}` | "Você também pode ligar para `{{location.phone}}`." |
+| E-mail do negócio | `{{location.email}}` | "Vamos escrever para você pelo `{{location.email}}`." |
+| Início do agendamento | `{{appointment.start_time}}` | "Seu agendamento é em `{{appointment.start_time}}`." |
+| Nome do calendário | `{{calendar.name}}` | "O agendamento está no calendário `{{calendar.name}}`." |
+
+Os campos disponíveis dependem do campo da instrução, de a ligação ser recebida ou feita e dos dados existentes. Se faltar um dado, o campo fica vazio durante a conversa. Mais detalhes em [Valores personalizados na IA de voz](/pt/ia/valores-personalizados-en-voz-ia).
+
+## IA conversacional
+
+Na IA conversacional, você pode usar campos de mesclagem nas instruções do bot, nos objetivos, nas respostas geradas e nas ações compatíveis. Insira-os pelo seletor para garantir que aquele ponto da configuração os aceita.
+
+| Dado | Campo | Exemplo de uso |
+| --- | --- | --- |
+| Nome do contato | `{{contact.first_name}}` | "Olá, `{{contact.first_name}}`, como posso ajudar?" |
+| Nome completo | `{{contact.name}}` | "Obrigado, `{{contact.name}}`. Vou te ajudar com isso." |
+| E-mail do contato | `{{contact.email}}` | "Tenho seu e-mail como `{{contact.email}}`." |
+| Telefone do contato | `{{contact.phone}}` | "O `{{contact.phone}}` é o melhor número para continuar?" |
+| Nome da empresa | `{{company.name}}` | "Vejo que o assunto é a `{{company.name}}`." |
+| E-mail da empresa | `{{company.email}}` | "O e-mail da empresa é `{{company.email}}`." |
+| Telefone da empresa | `{{company.phone}}` | "O telefone da empresa é `{{company.phone}}`." |
+| Nome do negócio | `{{location.name}}` | "Você está falando com `{{location.name}}`." |
+| E-mail do negócio | `{{location.email}}` | "Vamos escrever para você pelo `{{location.email}}`." |
+| Telefone do negócio | `{{location.phone}}` | "Você também pode ligar para `{{location.phone}}`." |
+
+A disponibilidade depende da área que você está editando, do canal, da configuração do bot e da existência dos dados do contato, da empresa ou do seu negócio. Depois de adicionar campos, teste as respostas do bot antes de ativá-lo com clientes reais.
+
+## Campos vazios e valores alternativos
+
+Se um registro não tiver o dado, o campo é substituído por um espaço vazio e a frase pode ficar incompleta (por exemplo, "Olá ,"). Nos e-mails, você pode evitar isso com um **texto alternativo**: clique na etiqueta do campo dentro do editor de e-mail e escreva o texto que deve aparecer quando o dado faltar. Veja [Campos de mesclagem e valores alternativos](/pt/configuracion/campos-de-combinacion-y-valores-de-reemplazo).
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O que acontece se um campo não tiver valor?">
+    Ele é substituído por um espaço vazio, o que pode deixar frases pela metade, como "Olá ,". Nos e-mails, configure um texto alternativo. Em outros canais, use blocos de conteúdo condicional ou confira se o dado existe antes de enviar.
+  </Accordion>
+  <Accordion title="Qual é a diferença entre o telefone normal e o telefone sem formatação?">
+    O formato sem formatação (`_raw`) remove parênteses, espaços e hífens e inclui o código do país. É melhor para links, parâmetros de rastreamento e números internacionais.
+  </Accordion>
+  <Accordion title="Posso usar campos em faturas e mensagens de pagamento?">
+    Sim. Você pode inserir número da fatura, totais, datas de vencimento, dados do cliente e o link de pagamento.
+  </Accordion>
+  <Accordion title="Por que vejo campos diferentes dos de outra conta ou de outro editor?">
+    Os campos disponíveis mudam conforme os recursos ativos, a configuração da sua conta e o tipo de registro que você está editando. Por isso, o ideal é sempre inseri-los pelo seletor.
+  </Accordion>
+  <Accordion title="Como evito saudações vazias quando falta o nome?">
+    Nos e-mails, adicione um texto alternativo ao campo de nome. Você também pode usar blocos condicionais: um com o nome, exibido se o dado existir, e outro com uma saudação genérica, exibido se estiver vazio.
+  </Accordion>
+</AccordionGroup>
+
+## Se um campo não for preenchido corretamente
+
+Confirme que o registro tem o dado necessário (nome, e-mail, horário do agendamento), que você inseriu o campo pelo seletor e que a mensagem é enviada a partir do contexto correto (contato, agendamento, fatura ou reserva). Se o problema continuar, escreva para o suporte da Chateea em **soporte@mail.chateea.com** e inclua o nome do campo, onde você o usa e um exemplo do resultado que recebe.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Campos de mesclagem e valores alternativos" icon="code" href="/pt/configuracion/campos-de-combinacion-y-valores-de-reemplazo">
+    Como inserir, testar e evitar lacunas.
+  </Card>
+  <Card title="Variáveis e campos personalizados" icon="code" href="/pt/configuracion/introduccion-3">
+    Todos os tipos de variáveis e quando usar cada um.
+  </Card>
+  <Card title="Usar valores personalizados" icon="tags" href="/pt/configuracion/usar-valores-personalizados">
+    Dados reutilizáveis que você altera em um só lugar.
+  </Card>
+  <Card title="Criar e gerenciar campos personalizados" icon="list-check" href="/pt/configuracion/crear-y-gestionar-campos-personalizados">
+    Salve dados próprios do seu negócio em cada registro.
+  </Card>
+</CardGroup>

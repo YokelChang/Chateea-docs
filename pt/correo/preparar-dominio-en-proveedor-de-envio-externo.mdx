@@ -1,0 +1,112 @@
+---
+title: "Preparar seu domínio em um serviço de envio externo"
+description: "Crie seu domínio de envio em um serviço externo, escolha subdomínio ou domínio principal, publique os registros DNS e verifique."
+icon: "server"
+---
+
+Se você decidir enviar seus e-mails pela sua própria conta em um serviço externo de envio em massa, em vez do e-mail da Chateea, primeiro precisa preparar seu domínio nesse serviço: criar a conta, adicionar um domínio de envio, publicar os registros DNS e verificá-lo. Este guia explica o processo completo e as decisões que convém tomar antes de começar.
+
+<Note>
+  A maioria das empresas não precisa disso: o e-mail da Chateea já funciona desde o primeiro dia e só exige verificar seu domínio. Use um serviço externo se você já tem um com boa reputação ou precisa gerenciar sua própria infraestrutura. Antes, revise as limitações em [Adicionar seu próprio serviço SMTP](/pt/correo/agregar-tu-propio-servicio-smtp).
+</Note>
+
+## Antes de começar
+
+- Você só pode adicionar **domínios que pertencem a você**. O serviço vai pedir que você publique registros DNS para comprovar que é o dono ou um remetente autorizado.
+- Você precisa de acesso ao painel de DNS do seu domínio (onde o comprou ou onde gerencia os registros).
+- Consulte os preços direto no site do provedor: os planos são cobrados conforme o volume de envio e podem mudar.
+
+## Domínio principal ou subdomínio
+
+Suponha que seu domínio seja `tunegocio.com`. Você pode configurar o domínio principal ou um subdomínio.
+
+| Opção | Exemplo | Quando usar |
+| --- | --- | --- |
+| **Subdomínio** (recomendado) | `mg.tunegocio.com`, `envios.tunegocio.com`, `respuestas.tunegocio.com` | Quase sempre. Separa a reputação dos envios em massa da do seu domínio principal. |
+| **Domínio principal** | `tunegocio.com` | Só se esse domínio **não** recebe e-mails no Google Workspace nem em nenhum outro provedor. |
+
+<Tip>
+  Com um subdomínio você pode continuar enviando de endereços do seu domínio principal, como `hola@tunegocio.com`. Configure também os registros MX do subdomínio para uma entrega ideal.
+</Tip>
+
+<Warning>
+  Se seu domínio principal já recebe e-mails no Google Workspace, Microsoft 365 ou outro provedor, **não** o use como domínio de envio no serviço externo. Mudar os registros MX dele interromperia o recebimento do seu e-mail de trabalho. Use um subdomínio.
+</Warning>
+
+## Passo a passo
+
+<Steps>
+  <Step title="Crie sua conta no serviço de envio">
+    Cadastre-se no provedor e confirme seu endereço de e-mail pela mensagem de verificação que ele enviar.
+  </Step>
+  <Step title="Adicione um domínio de envio">
+    No painel do provedor, procure a opção para adicionar um novo domínio de envio e digite o subdomínio ou o domínio que você escolheu. Se pedir para escolher a região, selecione **Estados Unidos** (US), não União Europeia (EU).
+  </Step>
+  <Step title="Descubra onde seu DNS é gerenciado">
+    Se você não sabe quem administra o DNS do seu domínio, procure no [MXToolbox](https://mxtoolbox.com/SuperTool.aspx). Digite apenas o domínio, sem `http://` na frente. No final dos resultados você verá uma nota do tipo “reported by” com o nome do seu provedor de DNS.
+  </Step>
+  <Step title="Publique os registros DNS">
+    O serviço vai mostrar os registros que você deve criar. O comum são cinco:
+
+    | Registro | Tipo | Para que serve |
+    | --- | --- | --- |
+    | SPF | `TXT` | Autoriza o serviço a enviar em nome do seu domínio |
+    | DKIM | `TXT` | Assina seus e-mails para provar que são legítimos |
+    | MX (dois registros) | `MX` | Permitem receber bounces e respostas no domínio de envio |
+    | Rastreamento | `CNAME` | Registra aberturas e cliques |
+
+    Crie-os no painel do seu provedor de DNS copiando os valores exatos que o serviço fornece. Se precisar de ajuda com a interface, siga o guia de [registros DNS de e-mail por provedor de domínio](/pt/correo/registros-dns-de-correo-por-proveedor-de-dominio) (GoDaddy, HostGator, Namecheap e Cloudflare).
+  </Step>
+  <Step title="Verifique o domínio">
+    Volte ao serviço de envio e clique no botão para verificar a configuração de DNS. Se algum registro não aparecer em verde, espere alguns minutos e verifique de novo. A propagação costuma levar menos de uma hora, mas pode chegar a 48 horas.
+  </Step>
+  <Step title="Conecte o serviço à Chateea">
+    Com o domínio verificado, copie as credenciais de envio que o provedor fornece (usuário e senha SMTP, ou a chave de API privada, conforme o tipo de integração) e adicione-as em **Configurações → Serviços de e-mail**. Veja [Adicionar seu próprio serviço SMTP](/pt/correo/agregar-tu-propio-servicio-smtp).
+  </Step>
+  <Step title="Envie um e-mail de teste">
+    Pelas **Conversas**, envie um e-mail para um endereço pessoal e confirme que ele chega e que o remetente aparece corretamente.
+  </Step>
+</Steps>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Uso meu domínio principal ou um subdomínio?">
+    Um subdomínio é quase sempre a opção mais segura. Mantém seus envios em massa separados da reputação do domínio principal e não interfere no e-mail que você já recebe no Google Workspace ou em outro provedor.
+  </Accordion>
+  <Accordion title="Por que é importante escolher a região dos Estados Unidos?">
+    A região determina qual infraestrutura do provedor envia seus e-mails. Para a integração com a Chateea, escolha sempre Estados Unidos ao adicionar o domínio.
+  </Accordion>
+  <Accordion title="Não sei quem é meu provedor de DNS. Como descubro?">
+    Pesquise seu domínio no MXToolbox. Nos resultados aparece uma nota “reported by” com o nome do seu provedor de DNS. Depois pesquise “[nome do provedor] registros DNS” para encontrar o painel dele.
+  </Accordion>
+  <Accordion title="Meu provedor de domínio não aparece nos guias. O que faço?">
+    Use qualquer um dos guias como referência. Criar registros TXT, MX e CNAME é muito parecido em todos os provedores; só mudam os nomes dos campos.
+  </Accordion>
+  <Accordion title="Quanto tempo leva para os registros serem verificados?">
+    De alguns minutos a 48 horas, mas a maioria é verificada em menos de uma hora.
+  </Accordion>
+  <Accordion title="Meu e-mail de teste não chegou. O que reviso primeiro?">
+    Se os cinco registros aparecem verificados no serviço de envio e se você copiou corretamente as credenciais na Chateea. Depois, veja [Solucionar problemas de entrega SMTP](/pt/correo/solucion-de-problemas).
+  </Accordion>
+  <Accordion title="Posso trocar de domínio de envio mais tarde?">
+    Sim, mas será preciso adicionar o novo domínio no serviço, publicar os registros DNS e verificá-lo de novo. Lembre-se de aquecê-lo com volumes pequenos no começo.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Registros DNS de e-mail por provedor" icon="server" href="/pt/correo/registros-dns-de-correo-por-proveedor-de-dominio">
+    Como criar os registros no GoDaddy, HostGator, Namecheap e Cloudflare.
+  </Card>
+  <Card title="Adicionar seu próprio serviço SMTP" icon="plug" href="/pt/correo/agregar-tu-propio-servicio-smtp">
+    Conecte o serviço à sua conta da Chateea.
+  </Card>
+  <Card title="Domínios e e-mail" icon="globe" href="/pt/configuracion/introduccion">
+    O que são SPF, DKIM e DMARC.
+  </Card>
+  <Card title="Requisitos do Google e do Yahoo" icon="shield-check" href="/pt/correo/requisitos-de-google-y-yahoo-para-remitentes">
+    O que você precisa cumprir para chegar ao Gmail e ao Yahoo.
+  </Card>
+</CardGroup>

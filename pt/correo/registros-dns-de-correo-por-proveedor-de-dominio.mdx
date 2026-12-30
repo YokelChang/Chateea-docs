@@ -1,0 +1,195 @@
+---
+title: "Registros DNS de e-mail no GoDaddy, HostGator, Namecheap e Cloudflare"
+description: "Como criar os registros TXT, MX e CNAME do seu domínio de envio no GoDaddy, HostGator, Namecheap e Cloudflare."
+icon: "sitemap"
+---
+
+Para enviar e-mails com seu domínio, você precisa criar registros DNS no painel do provedor onde gerencia esse domínio. Tanto faz se você está configurando um domínio de envio com o e-mail da Chateea ou preparando seu domínio em um serviço de envio externo: os tipos de registro são os mesmos (TXT, MX e CNAME) e o que muda é a tela de cada provedor. Aqui estão as regras comuns e os passos exatos no GoDaddy, HostGator, Namecheap e Cloudflare.
+
+## Os registros que você vai criar
+
+O comum em um domínio de envio são cinco registros. Os valores exatos são fornecidos pelo serviço de envio: **copie e cole, nunca digite à mão**.
+
+| # | Tipo | Registro | Para que serve |
+| --- | --- | --- | --- |
+| 1 | `TXT` | SPF | Autoriza o serviço a enviar em nome do seu domínio. Começa com `v=spf1` |
+| 2 | `TXT` | DKIM | Assina seus e-mails. É um valor muito longo e único para seu domínio |
+| 3 | `MX` | Primeiro servidor de e-mail | Recebe bounces e respostas do domínio de envio. Prioridade `10` |
+| 4 | `MX` | Segundo servidor de e-mail | Reserva do anterior. Prioridade `10` |
+| 5 | `CNAME` | Rastreamento | Registra aberturas e cliques |
+
+## A regra de ouro do campo Host
+
+Em quase todos os provedores, o campo **Host** (ou **Nome**) **não leva o domínio raiz**: o provedor o adiciona sozinho. Se você digitar completo, o registro fica duplicado (por exemplo, `mg.tunegocio.com.tunegocio.com`) e a verificação falha.
+
+| Se você configurar | Em Host, digite |
+| --- | --- |
+| `mg.tunegocio.com` | `mg` |
+| `respuestas.tunegocio.com` | `respuestas` |
+| O domínio principal `tunegocio.com` | `@` |
+
+Para os registros DKIM e CNAME, copie do nome fornecido pelo serviço **tudo o que vem antes do domínio raiz**:
+
+| Nome completo fornecido pelo serviço | Em Host, digite |
+| --- | --- |
+| `mx._domainkey.mg.tunegocio.com` | `mx._domainkey.mg` |
+| `email.mg.tunegocio.com` | `email.mg` |
+| `email.tunegocio.com` (domínio principal) | `email` |
+
+<Warning>
+  Se seu domínio principal já recebe e-mails no Google Workspace, Microsoft 365 ou outro provedor, use um **subdomínio** para o envio. Criar registros MX novos no domínio principal pode interromper o recebimento do seu e-mail de trabalho.
+</Warning>
+
+## Passos por provedor
+
+<Tabs>
+  <Tab title="GoDaddy">
+    <Steps>
+      <Step title="Abra as configurações de DNS">
+        Faça login no seu [portfólio de domínios do GoDaddy](https://dcc.godaddy.com/control/portfolio). Clique nos três pontos ao lado do seu domínio e escolha **Editar DNS** (Edit DNS). Pode ser preciso rolar a tela para ver a opção.
+      </Step>
+      <Step title="Adicione o registro SPF">
+        Clique em **Adicionar** (Add). Em **Tipo**, escolha `TXT`; em **Host**, digite o subdomínio (por exemplo, `mg`) ou `@` se for o domínio principal; e em **Valor TXT**, cole o registro SPF. Salve.
+      </Step>
+      <Step title="Adicione o registro DKIM">
+        Clique em **Adicionar** novamente. Tipo `TXT`, Host com o nome DKIM sem o domínio raiz (por exemplo, `mx._domainkey.mg`) e em Valor cole o registro longo. Salve.
+      </Step>
+      <Step title="Adicione os dois registros MX">
+        Para cada um: Tipo `MX`, Host igual ao do SPF (`mg` ou `@`), **Aponta para** com o servidor de e-mail fornecido pelo serviço e **Prioridade** `10`. Salve cada registro.
+      </Step>
+      <Step title="Adicione o registro CNAME">
+        Tipo `CNAME`, Host com o nome de rastreamento sem o domínio raiz (por exemplo, `email.mg`) e **Aponta para** com o destino fornecido pelo serviço. Salve.
+      </Step>
+    </Steps>
+
+    <Tip>
+      Se você não vir **Editar DNS**, confirme que está no portfólio de domínios e no domínio certo. Se o DNS do seu domínio é gerenciado em outro lugar (por exemplo, no provedor de hospedagem), você terá que criar os registros lá. O GoDaddy explica o processo no guia para [adicionar um registro TXT](https://www.godaddy.com/help/add-a-txt-record-19232).
+    </Tip>
+  </Tab>
+  <Tab title="HostGator (cPanel)">
+    <Steps>
+      <Step title="Abra o editor de zona">
+        Faça login no **cPanel**. Na seção **Domínios**, clique em **Editor de zona** (Zone Editor). Procure seu domínio e clique em **Gerenciar** (Manage) para ver todos os registros.
+      </Step>
+      <Step title="Adicione o registro SPF">
+        Clique em **+ Adicionar registro** e escolha **Adicionar registro “TXT”**. Em **Nome**, digite o subdomínio (por exemplo, `mg`) ou `@`, e em **Registro**, cole o SPF. Clique em **Adicionar registro**.
+      </Step>
+      <Step title="Adicione o registro DKIM">
+        De novo, **Adicionar registro “TXT”**. Em Nome, o nome DKIM sem o domínio raiz (por exemplo, `mx._domainkey.mg`), e em Registro, o valor longo.
+      </Step>
+      <Step title="Adicione os dois registros MX">
+        Escolha **Adicionar registro “MX”**. Nome igual ao do SPF, **Prioridade** `10` e em **Destino** o primeiro servidor de e-mail. Clique em **Salvar registro** e repita com o segundo servidor.
+      </Step>
+      <Step title="Adicione o registro CNAME">
+        Escolha **Adicionar registro “CNAME”**. Em Nome, o nome de rastreamento sem o domínio raiz (por exemplo, `email.mg`), e em Registro, o destino fornecido pelo serviço. Clique em **Salvar registro**.
+      </Step>
+    </Steps>
+
+    <Note>
+      No Editor de zona do cPanel, o campo Nome só precisa da parte do subdomínio: o domínio raiz é adicionado automaticamente.
+    </Note>
+  </Tab>
+  <Tab title="Namecheap">
+    <Steps>
+      <Step title="Abra as configurações avançadas de DNS">
+        Faça login na Namecheap, vá em **Domain List**, clique em **Manage** ao lado do seu domínio e entre na aba **Advanced DNS**.
+      </Step>
+      <Step title="Adicione o registro SPF">
+        Em **Host Records**, clique em **Add New Record** e escolha **TXT Record**. Em **Host**, digite o subdomínio (por exemplo, `mg`) ou `@`; em **Value**, cole o SPF e clique na marca verde para salvar.
+      </Step>
+      <Step title="Adicione o registro DKIM">
+        Outro **TXT Record**. Em Host, o nome DKIM sem o domínio raiz, e em Value, o registro longo. Salve com a marca verde.
+      </Step>
+      <Step title="Ative os registros MX personalizados">
+        Role até **Mail Settings** e mude o menu para **Custom MX**.
+
+        <Warning>
+          Se você tinha o Gmail selecionado nesse menu, mudar para Custom MX remove os registros MX do Google Workspace do domínio principal e você deixa de receber e-mails. Antes de continuar, adicione novamente os cinco registros MX do Google:
+
+          | Host | TTL | Prioridade | Valor |
+          | --- | --- | --- | --- |
+          | `@` | 3600 | 1 | `ASPMX.L.GOOGLE.COM` |
+          | `@` | 3600 | 5 | `ALT1.ASPMX.L.GOOGLE.COM` |
+          | `@` | 3600 | 5 | `ALT2.ASPMX.L.GOOGLE.COM` |
+          | `@` | 3600 | 10 | `ALT3.ASPMX.L.GOOGLE.COM` |
+          | `@` | 3600 | 10 | `ALT4.ASPMX.L.GOOGLE.COM` |
+
+          Consulte os valores vigentes no [guia de registros MX do Google](https://support.google.com/a/answer/140034?hl=pt-BR).
+        </Warning>
+      </Step>
+      <Step title="Adicione os dois registros MX de envio">
+        Clique em **Add New Record**. Em Host, o subdomínio (por exemplo, `mg`) ou `@`; em **Value**, o primeiro servidor de e-mail; em **Priority**, `10`. Salve e repita com o segundo servidor.
+      </Step>
+      <Step title="Adicione o registro CNAME">
+        Volte a **Host Records**, clique em **Add New Record** e escolha **CNAME Record**. Em Host, o nome de rastreamento sem o domínio raiz (por exemplo, `email.mg`), e em Value, o destino fornecido pelo serviço. Salve.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Cloudflare">
+    <Steps>
+      <Step title="Abra os registros DNS">
+        Faça login no [painel da Cloudflare](https://dash.cloudflare.com/login), escolha sua conta e seu domínio e vá em **DNS → Records**.
+      </Step>
+      <Step title="Adicione o registro SPF">
+        Clique em **+ Add record**. Em **Type**, escolha `TXT`; em **Name**, digite o subdomínio (por exemplo, `mg`) ou `@`; e em **Content**, cole o SPF. Salve.
+      </Step>
+      <Step title="Adicione o registro DKIM">
+        Outro registro `TXT`. Em Name, o nome DKIM sem o domínio raiz, e em Content, o valor longo. Salve.
+      </Step>
+      <Step title="Adicione os dois registros MX">
+        Type `MX`, Name igual ao do SPF, **Mail server** com o primeiro servidor de e-mail e **Priority** `10`. Salve e repita com o segundo servidor.
+      </Step>
+      <Step title="Adicione o registro CNAME no modo DNS only">
+        Type `CNAME`, Name com o nome de rastreamento sem o domínio raiz (por exemplo, `email.mg`) e **Target** com o destino fornecido pelo serviço.
+
+        Antes de salvar, clique na **nuvem laranja** para mudar o status de **Proxied** para **DNS only** (nuvem cinza). Salve.
+      </Step>
+    </Steps>
+
+    <Warning>
+      Se o registro CNAME ficar em **Proxied**, o serviço de envio não consegue verificá-lo e o rastreamento falha. Só o CNAME precisa desse ajuste: os registros TXT e MX não podem ser colocados em modo proxy.
+    </Warning>
+
+    <Tip>
+      A Cloudflare explica o processo no guia para [criar registros DNS](https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/).
+    </Tip>
+  </Tab>
+</Tabs>
+
+## Verifique os registros
+
+Depois de criar os cinco registros, volte à tela do seu serviço de envio e clique no botão de verificar. Se algum registro não aparecer em verde, espere alguns minutos e tente de novo: a propagação do DNS costuma ser rápida, mas às vezes leva algumas horas.
+
+## Problemas frequentes
+
+<AccordionGroup>
+  <Accordion title="O registro não verifica">
+    Revise, nesta ordem: se o Host não inclui o domínio raiz, se não há espaços no início ou no fim do valor, se o registro não está duplicado e se você o criou no provedor que realmente gerencia seu DNS. Para outros casos, veja [Solucionar erros de conexão de domínio](/pt/configuracion/errores-de-conexion).
+  </Accordion>
+  <Accordion title="Deixei de receber e-mails no meu domínio">
+    Você modificou os registros MX do domínio principal. Restaure os do seu provedor de e-mail (por exemplo, os do Google Workspace) e use um subdomínio para o envio.
+  </Accordion>
+  <Accordion title="Os valores mudam se eu usar um subdomínio ou o domínio principal?">
+    Só muda o Host (`mg`, `respuestas` ou `@`). Os valores de SPF, MX e CNAME costumam ser os mesmos; o do DKIM é único para cada domínio. Copie sempre os que seu serviço mostrar.
+  </Accordion>
+  <Accordion title="Meu provedor de domínio não aparece aqui">
+    Os cinco registros são os mesmos em qualquer provedor; só mudam os nomes dos campos. Use qualquer uma destas abas como referência, ou pesquise “[nome do provedor] adicionar registro DNS”.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Preparar seu domínio em um serviço externo" icon="server" href="/pt/correo/preparar-dominio-en-proveedor-de-envio-externo">
+    O processo completo antes de conectar seu serviço de envio.
+  </Card>
+  <Card title="Domínios e e-mail" icon="globe" href="/pt/configuracion/introduccion">
+    O que cada registro faz e como cuidar da sua reputação.
+  </Card>
+  <Card title="Requisitos do Google e do Yahoo" icon="shield-check" href="/pt/correo/requisitos-de-google-y-yahoo-para-remitentes">
+    Como criar seu registro DMARC.
+  </Card>
+  <Card title="Erros de conexão de domínio" icon="triangle-exclamation" href="/pt/configuracion/errores-de-conexion">
+    Diagnóstico quando um registro não verifica.
+  </Card>
+</CardGroup>

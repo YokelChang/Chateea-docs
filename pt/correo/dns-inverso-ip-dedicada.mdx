@@ -1,0 +1,90 @@
+---
+title: "DNS reverso (rDNS) do seu IP dedicado"
+description: "Configure o registro PTR do seu IP dedicado para que ele se identifique com seu próprio domínio e melhore sua entregabilidade."
+icon: "server"
+---
+
+Se você tem um IP de envio dedicado, configurar o DNS reverso (rDNS) faz com que esse IP se identifique com um nome do seu próprio domínio, como `mail.tunegocio.com`, em vez do nome genérico de um serviço de terceiros. Os provedores de e-mail usam essa verificação para confirmar que o servidor que envia é legítimo, por isso um rDNS correto melhora sua entregabilidade, reduz o risco de spam e reforça a imagem da sua marca.
+
+<Note>
+O DNS reverso só pode ser configurado em um **IP dedicado**. IPs compartilhados não o aceitam, porque cada IP só pode resolver para um único nome de host.
+</Note>
+
+## O que é DNS reverso
+
+Uma consulta DNS normal traduz um nome de domínio em um endereço IP. O DNS reverso faz o contrário: traduz um endereço IP (IPv4 ou IPv6) no nome de host associado, por meio de um registro **PTR** (ponteiro).
+
+Quando seu e-mail chega, o provedor do destinatário consulta o rDNS do IP que o enviou para confirmar que ele pertence a um domínio legítimo. Se a resposta for um nome do seu domínio, sua identidade de remetente fica respaldada.
+
+<Info>
+Configurar o rDNS do seu IP dedicado não é a mesma coisa que os registros CNAME que você adiciona ao verificar o domínio de envio. São configurações diferentes: o rDNS só controla qual nome de host aparece quando alguém consulta seu IP de envio.
+</Info>
+
+## Erros comuns
+
+| Erro | O que acontece | Como evitar |
+| --- | --- | --- |
+| **Registro PTR incorreto ou ausente** | O provedor não consegue confirmar que o servidor corresponde ao IP do e-mail. | Garanta que o PTR retorne um nome de host válido para seu IP. |
+| **Nome de host que não coincide (falha de FCrDNS)** | O nome que o PTR retorna precisa resolver de volta para o mesmo IP. Se não coincidirem, a consulta falha e a confiança cai. | Se o PTR do IP `203.0.113.10` retorna `mail.tunegocio.com`, esse nome precisa resolver para `203.0.113.10`. |
+| **Nome de host que não resolve** | Se o nome do PTR não aponta para nenhum IP, o provedor considera um problema grave de confiança e pode rejeitar seus e-mails. | Publique o registro A antes de solicitar a configuração do rDNS. |
+
+Resumindo: o PTR deve apontar para um nome de host válido, e o registro A desse nome deve resolver para o mesmo IP. As duas direções precisam ser coerentes.
+
+## Como configurar o DNS reverso
+
+<Steps>
+<Step title="Escolha o nome de host">
+Use um subdomínio do seu domínio de envio, por exemplo `mail.tunegocio.com`. Não precisa ser idêntico ao domínio do remetente, mas precisa ser um domínio que você controla.
+</Step>
+<Step title="Crie um registro A no seu provedor de DNS">
+Entre no painel do seu provedor de DNS e adicione um registro A que aponte esse nome de host para seu IP dedicado:
+
+```text
+Tipo: A
+Nome: mail
+Valor: 203.0.113.10 (seu IP dedicado)
+```
+</Step>
+<Step title="Solicite a atualização do registro PTR">
+Escreva para o suporte da Chateea em **soporte@mail.chateea.com** informando seu IP dedicado e o nome de host que você configurou no registro A. A equipe vai atualizar o registro PTR para que seu IP aponte para esse nome.
+</Step>
+<Step title="Confira o resultado">
+Quando a mudança for aplicada, faça uma consulta reversa do seu IP com o [MXToolbox](https://mxtoolbox.com/ReverseLookup.aspx) ou pela linha de comando. Ela deve retornar seu nome de host, e uma consulta normal desse nome deve retornar seu IP.
+
+```text
+dig -x 203.0.113.10
+nslookup mail.tunegocio.com
+```
+</Step>
+</Steps>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Posso configurar rDNS em um IP compartilhado?">
+Não. Um IP só pode resolver para um nome de host, e IPs compartilhados são usados por vários remetentes. Você precisa de um IP dedicado.
+</Accordion>
+<Accordion title="O rDNS substitui o SPF ou o DKIM?">
+Não, eles se complementam. O DKIM assina o conteúdo do e-mail, o SPF autoriza os IPs que podem enviar pelo seu domínio e o rDNS verifica a identidade do IP que envia. Para a melhor entregabilidade, configure os três.
+</Accordion>
+<Accordion title="Quanto tempo leva para a mudança valer?">
+A atualização do PTR costuma ser aplicada rapidamente, mas a propagação de DNS pode levar de alguns minutos a 48 horas, conforme o TTL e o cache dos servidores.
+</Accordion>
+<Accordion title="Meus contatos vão notar a diferença?">
+Com um rDNS correto, seu domínio aparece nos cabeçalhos técnicos do e-mail no lugar do nome de um provedor externo. Isso melhora a percepção de legitimidade, principalmente em clientes de e-mail que mostram os dados do servidor de envio.
+</Accordion>
+<Accordion title="Como consigo um IP dedicado?">
+É um serviço adicional com custo mensal. Escreva para o suporte da Chateea em **soporte@mail.chateea.com** para solicitar.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Microsoft SNDS: monitoramento do seu IP dedicado" icon="chart-line" href="/pt/correo/microsoft-snds">
+Acompanhe a saúde do seu IP no Outlook e no Hotmail.
+</Card>
+<Card title="Boas práticas e aquecimento de e-mail" icon="envelope" href="/pt/correo/buenas-practicas-y-calentamiento-de-correo">
+Tudo o que você precisa para chegar à caixa de entrada.
+</Card>
+</CardGroup>

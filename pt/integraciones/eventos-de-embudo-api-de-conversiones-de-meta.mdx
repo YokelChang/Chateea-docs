@@ -1,0 +1,113 @@
+---
+title: "Eventos de funil com a API de Conversões da Meta"
+description: "Crie o pixel na Meta, adicione-o ao seu funil ou site e envie eventos por um fluxo com a API de Conversões."
+icon: "chart-line"
+---
+
+A API de Conversões da Meta (Conversions API ou CAPI) envia os eventos do seu site direto do servidor para a Meta, sem depender só dos cookies do navegador. Combinada com o pixel da Meta nos seus funis e sites da Chateea, ela dá à Meta dados mais completos sobre quem se cadastra, reserva ou compra, o que ajuda seus anúncios a serem otimizados melhor, reduzirem o custo por resultado e medirem com mais precisão.
+
+Neste guia você configura um **evento de funil** (Funnel Event): eventos do seu site, como o envio de um formulário, uma reserva ou um pedido, enviados à Meta por um fluxo de trabalho.
+
+<Info>
+A Chateea aceita dois tipos de eventos para a API de Conversões: **eventos de funil** (o que acontece no seu site) e **eventos de lead** (como um lead avança no seu pipeline). Para os segundos, consulte [Leads de conversão da Meta](/pt/integraciones/leads-de-conversion-de-meta).
+</Info>
+
+## Passo 1: Crie o pixel (conjunto de dados) na Meta
+
+<Steps>
+  <Step title="Abra o Gerenciador de Eventos">
+    Acesse o [Meta Business Suite](https://business.facebook.com) e abra o [Gerenciador de Eventos](https://www.facebook.com/events_manager2/). Confirme que está na conta de anúncios certa e que tem acesso total à página.
+  </Step>
+  <Step title="Conecte uma fonte de dados">
+    Na barra lateral, clique em **Conectar fontes de dados**, escolha **Web** e clique em **Avançar**.
+  </Step>
+  <Step title="Crie ou escolha o pixel">
+    Clique em **Criar novo pixel** ou escolha um que você já tenha e depois em **Continuar**.
+  </Step>
+  <Step title="Adicione seu domínio">
+    Digite o domínio do funil ou site da Chateea onde vai colocar o pixel e clique em **Verificar**. Se aparecer a marca verde, clique em **Avançar**.
+  </Step>
+  <Step title="Escolha o método de conexão">
+    Selecione **Pixel da Meta e API de Conversões**. Depois, em API de Conversões, clique em **Ver instruções**; abre-se a implementação manual. Leia a visão geral e clique em **Continuar**.
+  </Step>
+  <Step title="Selecione os eventos">
+    Escolha o setor da sua empresa e marque os eventos que quer enviar à Meta. Clique em **Continuar**.
+  </Step>
+  <Step title="Selecione os parâmetros">
+    Em **Parâmetros de detalhes do evento**, marque também **ID do evento** (a Meta recomenda para evitar duplicados). Em **Parâmetros de informações do cliente**, além do agente de usuário que já vem marcado, marque **endereço IP do cliente**, **nome**, **sobrenome**, **e-mail**, **ID do cliente** e **ID da empresa**.
+  </Step>
+  <Step title="Revise e conclua">
+    Revise os parâmetros de cada evento, clique em **Continuar** e depois em **Concluir**.
+  </Step>
+  <Step title="Copie o código do pixel">
+    Clique em **Configurar o pixel da Meta**, escolha **Instalar código manualmente** e clique em **Copiar código**. Deixe esta aba aberta.
+  </Step>
+</Steps>
+
+## Passo 2: Adicione o pixel ao seu funil ou site
+
+<Steps>
+  <Step title="Abra seu site na Chateea">
+    Vá em **Sites** e entre em **Funis** ou **Sites**, conforme onde você criou a página que usa o domínio registrado na Meta.
+  </Step>
+  <Step title="Escolha onde medir">
+    - **Só em uma página ou etapa**: clique em **Editar** (de preferência em uma nova aba) para abrir o construtor, clique no ícone de código e cole o código em **Código de rastreamento do cabeçalho** (Header Tracking). Salve.
+    - **Em todas as páginas**: abra a configuração do funil ou site e cole o código em **Código de rastreamento do cabeçalho** (Head tracking code).
+  </Step>
+  <Step title="Salve as alterações">
+    Salve e publique seu funil ou site.
+  </Step>
+</Steps>
+
+## Passo 3: Crie o fluxo da API de Conversões
+
+<Steps>
+  <Step title="Crie um fluxo">
+    Vá em **Automação → Fluxos de trabalho** e crie um fluxo novo.
+  </Step>
+  <Step title="Adicione o gatilho">
+    Clique em **Adicionar gatilho** e use um ou vários destes: **Formulário enviado**, **Cliente reservou um agendamento**, **Pesquisa enviada** ou **Envio de formulário de pedido**. Adicione filtros para escolher o formulário, calendário, pesquisa ou formulário de pedido específico que quer medir.
+  </Step>
+  <Step title="Adicione a ação">
+    Adicione a ação **API de Conversões do Facebook** (Facebook Conversion API). Se quiser, dê um nome e, em **Tipo de evento**, escolha **Evento de funil** (Funnel Event).
+  </Step>
+  <Step title="Cole o token de acesso">
+    No Gerenciador de Eventos, entre na sua fonte de dados, abra **Configurações**, role para baixo e clique em **Gerar token de acesso**. Copie-o e cole no campo **Token de acesso** da ação.
+  </Step>
+  <Step title="Cole o ID do pixel">
+    Na mesma tela de **Configurações**, copie o **ID do conjunto de dados** (é o ID do pixel) e cole no campo **ID do pixel** da ação.
+  </Step>
+  <Step title="Salve e publique">
+    Salve a ação e depois salve e publique o fluxo.
+  </Step>
+</Steps>
+
+<Tip>
+Se você não vende online, atribua um valor estimado a cada lead (por exemplo, 1000 ou 2000). Assim dá para ver na Meta quanto cada lead agrega ao seu pipeline e comparar campanhas por valor, não só por volume.
+</Tip>
+
+## Mapeamento personalizado de parâmetros
+
+A ação da API de Conversões permite um mapeamento personalizado dos parâmetros de rastreamento, como no Google Ads.
+
+- Vem **desativado** por padrão. Ative-o no botão de ativação para usar.
+- Com o mapeamento ativo, você pode indicar de onde tirar o **FBCLID** (identificador de clique do Facebook) nos eventos de funil, ou o **ID do lead do Facebook** nos eventos de lead.
+- Se preencher esses campos, eles têm prioridade sobre os valores do sistema.
+- Se deixar vazios, a Chateea usa os valores internos por padrão.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="API de Conversões da Meta em fluxos" icon="bolt" href="/pt/integraciones/api-de-conversiones-de-meta-en-flujos">
+    Gatilhos compatíveis, parâmetros e perguntas frequentes.
+  </Card>
+  <Card title="Configurar o token de acesso da API de Conversões" icon="key" href="/sitios/configurar-el-token-de-acceso-a-la-api-de-meta-conversions">
+    Gere o token e localize as opções no Gerenciador de Eventos.
+  </Card>
+  <Card title="Códigos de rastreamento e pixels" icon="code" href="/sitios/codigos-de-seguimiento-y-pixeles">
+    Onde colar códigos de rastreamento nos seus sites.
+  </Card>
+  <Card title="A API de Conversões não funciona" icon="circle-question" href="/pt/automatizaciones/conversion-api-de-facebook-no-funciona">
+    Causas comuns quando os eventos não chegam.
+  </Card>
+</CardGroup>

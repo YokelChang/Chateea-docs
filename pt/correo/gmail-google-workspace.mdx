@@ -1,0 +1,136 @@
+---
+title: "Usar o Gmail ou Google Workspace como provedor SMTP"
+description: "Configure sua conta do Google para enviar os e-mails da Chateea a partir do seu próprio endereço."
+icon: "google"
+---
+
+SMTP é o protocolo responsável por **enviar** e-mails. Quando você configura um provedor SMTP próprio, os e-mails da Chateea saem pela sua conta do Google em vez da infraestrutura de envio padrão.
+
+## Vale a pena para você?
+
+|  | Envio padrão | SMTP próprio com Google |
+| --- | --- | --- |
+| **Configuração** | Já funciona, você só verifica seu domínio | Exige configurar a conta do Google |
+| **Volume** | Alto, pensado para campanhas em massa | Limitado pelas cotas diárias do Google |
+| **Reputação de envio** | Compartilhada e gerenciada | A da sua própria conta do Google |
+| **Cópia em Enviados** | Não fica no seu Gmail | Cada e-mail fica na sua pasta de Enviados |
+| **Ideal para** | Campanhas, newsletters, automações em massa | E-mails individuais e transacionais de baixo volume |
+
+<Warning>
+  **Não use o Gmail para campanhas em massa.** As contas do Google têm limites diários de envio pensados para correspondência normal, não para marketing. Ultrapassá-los pode provocar a suspensão temporária do envio na sua conta do Google, o que afeta também o seu e-mail de trabalho.
+
+  Para campanhas, use o envio padrão com seu [domínio verificado](/pt/configuracion/introduccion).
+</Warning>
+
+## Pré-requisito: verificação em duas etapas
+
+O Google não permite que aplicativos externos se conectem com a senha normal da sua conta. Você precisa de uma **senha de app**, e essa opção **só aparece se a verificação em duas etapas estiver ativada**.
+
+<Steps>
+  <Step title="Entre na segurança da sua conta do Google">
+    Pelo gerenciamento da sua Conta do Google, seção **Segurança**.
+  </Step>
+  <Step title="Ative a verificação em duas etapas">
+    Siga o assistente. Você vai precisar de um telefone para receber o código.
+  </Step>
+  <Step title="Confirme antes de continuar">
+    Se a verificação em duas etapas não estiver ativa, o menu de senhas de app simplesmente não existe. É a causa número um do “não encontro essa opção”.
+  </Step>
+</Steps>
+
+<Note>
+  No **Google Workspace**, o administrador pode ter desativado as senhas de app para toda a organização. Se você é usuário e não vê a opção mesmo com a verificação em duas etapas ativa, fale com seu administrador.
+</Note>
+
+## Gere a senha de app
+
+<Steps>
+  <Step title="Procure “senhas de app”">
+    Na seção de segurança da sua Conta do Google.
+  </Step>
+  <Step title="Crie uma nova">
+    Dê um nome que você reconheça depois, por exemplo `Chateea`.
+  </Step>
+  <Step title="Copie a senha gerada">
+    O Google mostra uma chave de **16 caracteres**, normalmente agrupada em quatro blocos de quatro.
+
+    <Warning>
+      **Ela aparece uma única vez.** Copie nesse momento. Se perder, será preciso gerar outra.
+    </Warning>
+  </Step>
+</Steps>
+
+<Tip>
+  Ao colar na Chateea, você pode escrevê-la com ou sem espaços: os dois formatos funcionam. O que ela **não** pode ter são espaços no início ou no fim, que costumam entrar sem querer na hora de copiar.
+</Tip>
+
+## Configure a Chateea
+
+Vá em **Configurações → E-mail → Serviços de e-mail** e adicione um provedor SMTP com estes valores:
+
+| Campo | Valor |
+| --- | --- |
+| **Servidor SMTP** | `smtp.gmail.com` |
+| **Porta** | `587` com TLS, ou `465` com SSL |
+| **Criptografia** | TLS para a porta 587, SSL para a 465 |
+| **Usuário** | Seu endereço de e-mail **completo**, incluindo o domínio |
+| **Senha** | A senha de app de 16 caracteres |
+| **E-mail do remetente** | O mesmo endereço do usuário |
+| **Nome do remetente** | O nome do seu negócio, como você quer que apareça |
+
+<Warning>
+  No campo de usuário vai o endereço **completo**. `contacto` não funciona; `contacto@tunegocio.com`, sim.
+</Warning>
+
+<Note>
+  Se a porta 587 não conectar, tente a 465 com SSL. Algumas redes e servidores bloqueiam uma das duas.
+</Note>
+
+## Verifique se funciona
+
+<Steps>
+  <Step title="Envie um e-mail de teste">
+    Pela própria tela de configuração, para um endereço pessoal ao qual você tenha acesso.
+  </Step>
+  <Step title="Revise o remetente">
+    Devem aparecer seu endereço e o nome do seu negócio, não um endereço genérico.
+  </Step>
+  <Step title="Veja se foi para o spam">
+    Se caiu no spam, revise a autenticação do seu domínio. Veja [Domínios e e-mail](/pt/configuracion/introduccion).
+  </Step>
+  <Step title="Confira sua pasta de Enviados">
+    Com o SMTP do Google, o e-mail fica registrado lá. É um bom sinal de que o envio saiu mesmo pela sua conta.
+  </Step>
+</Steps>
+
+## Limites de envio
+
+O Google aplica cotas diárias que variam conforme o tipo de conta e podem mudar com o tempo. Em linhas gerais, uma conta gratuita do Gmail tem um limite bem baixo, e as contas do Google Workspace, um maior.
+
+<Warning>
+  Consulte as cotas vigentes na documentação do Google antes de planejar seus envios. Ao ultrapassar o limite, o Google bloqueia o envio temporariamente, normalmente por cerca de 24 horas, e isso afeta **toda** a sua conta de e-mail, não só a Chateea.
+</Warning>
+
+O limite conta destinatários, não mensagens: um e-mail enviado a 50 pessoas consome 50.
+
+## Quando usar cada um
+
+<CardGroup cols={2}>
+  <Card title="SMTP do Google" icon="envelope">
+    E-mails individuais, respostas pela caixa de entrada, confirmações e notificações de baixo volume.
+  </Card>
+
+  <Card title="Envio padrão" icon="paper-plane">
+    Campanhas, newsletters, sequências de automação e qualquer envio para dezenas ou centenas de pessoas.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Você pode usar os dois: SMTP do Google para o transacional e o envio padrão para o envio em massa. É a configuração mais robusta.
+</Tip>
+
+## Próximo passo
+
+<Card title="Solucionar problemas de entrega SMTP" icon="wrench" href="/pt/correo/solucion-de-problemas">
+  O que fazer quando os e-mails não chegam.
+</Card>

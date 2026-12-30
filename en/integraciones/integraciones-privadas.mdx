@@ -1,0 +1,327 @@
+---
+title: "Private integrations"
+description: "Connect Chateea to your own systems with tokens that have controlled permissions, and rotate or revoke them safely."
+icon: "key"
+---
+
+<Note>
+  **Available on the Pro and Business plans.**
+</Note>
+
+Private integrations let you connect your Chateea account to any external application or internal system with a token that you generate, with permissions that you decide. They're ideal for in-house tools, internal syncs and custom automations that need API access without building a public app.
+
+## When you need one
+
+If you want to connect your account to an external application, you have two options:
+
+<CardGroup cols={2}>
+  <Card title="Install an existing app" icon="puzzle-piece">
+    Find the app in the App Marketplace and install it. No development required.
+
+    If it exists, it's always the simplest option.
+  </Card>
+
+  <Card title="Build your own integration" icon="code">
+    When there's no app for what you need, you build the connection yourself or with a developer, using the API.
+
+    That's what private integrations are for.
+  </Card>
+</CardGroup>
+
+Their two main advantages:
+
+- **Simplicity.** You generate and manage tokens from your account settings, without writing code to get them.
+- **Security.** You define exactly which parts of your account that developer or app can access.
+
+## How they differ from API keys
+
+Private integrations are the modern, more secure alternative to traditional API keys.
+
+|  | Private integrations | API keys |
+| --- | --- | --- |
+| **Security** | You restrict the permissions a developer can access in your account | The developer gets unrestricted access to all the data in your account |
+| **Technology** | They access API v2.0, the current, maintained version | They work with API v1.0, which reached end of life and is no longer maintained |
+| **Features** | v2.0 is more powerful and supports webhooks, which notify an external app when something happens in your account | v1.0 has limited functionality |
+
+### Why use private integration tokens for new credentials
+
+Private integration tokens are the recommended replacement for legacy API keys:
+
+- **You can no longer create new v1 keys.** Any new credential must be a private integration token.
+- **Unused legacy keys expire.** An API key that goes unused for more than 90 days may show as **Expired** in settings.
+
+<Warning>
+  If you still depend on an API key, migrate that connection to a private integration as soon as you can. v1.0 isn't maintained, and a leaked key exposes your **entire** account with no way to limit the damage.
+</Warning>
+
+## How they differ from OAuth2 tokens
+
+In short: a private integration **is** an OAuth2 access token, but a static one.
+
+|  | Private integrations | OAuth2 access tokens |
+| --- | --- | --- |
+| **How they're generated** | From the interface, in a few clicks | Programmatically, by exchanging the authorization code for the token through the API |
+| **Lifetime** | Static and fixed. They don't renew on their own: they only change if you rotate them from the interface | They expire daily and have to be refreshed automatically |
+
+<Tip>
+  That's why private integrations are the practical choice for internal connections: you don't have to program token refresh logic. For a public app meant for many accounts, OAuth2 is still the right way.
+</Tip>
+
+## How the token is used
+
+The token goes in the authorization header of every request to the Chateea API, just like any other access token.
+
+<Note>
+  To get the Chateea API base URL and the documentation for the available endpoints, write to support at **soporte@mail.chateea.com**. In the examples, replace `API_BASE_URL` with that address.
+</Note>
+
+Example that looks up a contact:
+
+```bash
+curl --request GET \
+  --url https://API_BASE_URL/contacts/CONTACT_ID \
+  --header 'Accept: application/json' \
+  --header 'Authorization: Bearer YOUR_PRIVATE_INTEGRATION_TOKEN' \
+  --header 'Version: 2021-07-28'
+```
+
+Three headers are required on every call:
+
+| Header | What it's for |
+| --- | --- |
+| `Authorization` | Your private integration token |
+| `Version` | The API version you're using |
+| `Accept` | The response format you expect |
+
+<Warning>
+  If you leave out the `Version` header, the request fails. It's the most common error on the first call.
+</Warning>
+
+## Test your integration by creating a contact
+
+A simple way to check that the token works is to create a test contact:
+
+```bash
+curl --request POST \
+  --url https://API_BASE_URL/contacts/ \
+  --header 'Authorization: Bearer YOUR_PRIVATE_INTEGRATION_TOKEN' \
+  --header 'Content-Type: application/json' \
+  --header 'Version: 2021-07-28' \
+  --data '{
+    "firstName": "John",
+    "lastName": "Smith",
+    "email": "john.smith@example.com",
+    "phone": "+18095550123",
+    "locationId": "YOUR_ACCOUNT_ID"
+  }'
+```
+
+Before running it:
+
+- Replace `YOUR_ACCOUNT_ID` with the identifier of your Chateea account.
+- Replace `YOUR_PRIVATE_INTEGRATION_TOKEN` with the token you generated.
+- Make sure the token has write permission for contacts.
+
+If the call works, the contact appears in **Contacts**. Delete it after the test.
+
+## Who can create them
+
+By default, **all administrators** on the account can create and manage private integrations.
+
+You can restrict that permission user by user in **Settings → My Staff → edit the administrator → Roles & Permissions**, turning **Private Integrations** on or off for that person.
+
+<Tip>
+  It's worth restricting. An administrator who can create tokens can grant access to your data without going through anyone else.
+</Tip>
+
+## Where to find them
+
+In **Settings**, scroll down to the **Other Settings** section of the left side menu and open **Private Integrations**.
+
+<Note>
+  If the option doesn't appear, check that the feature is enabled in **Labs**.
+</Note>
+
+## Create a private integration
+
+<Steps>
+  <Step title="Click Create new integration">
+    From the private integrations screen.
+  </Step>
+  <Step title="Give it a name and description">
+    So you and your team can tell what it's for.
+
+    Name it by system, not by person: `Accounting system sync` is better than `John's integration`. A year from now you'll need to know what breaks if you delete that token.
+  </Step>
+  <Step title="Select the permissions">
+    Check the scopes you want this integration to access in your account.
+
+    <Warning>
+      **Select only the permissions you need.** If the system only reads contacts, don't give it write or delete permission. The day that token leaks, the damage is limited to what you authorized.
+    </Warning>
+  </Step>
+  <Step title="Copy the generated token">
+    And share it only with the developer of your external app.
+
+    <Warning>
+      **The token is shown only once.** You won't be able to see it again. Copy it and store it somewhere safe right then.
+
+      Share it only with people you trust and never publicly.
+    </Warning>
+  </Step>
+</Steps>
+
+<Info>
+  You can have up to **20 private integration tokens** per account.
+</Info>
+
+## Rotate your tokens every 90 days
+
+It's the recommended practice to stay secure, even when nothing has happened.
+
+Rotating means generating a new token while allowing time to update the external app before the old one stops working.
+
+<Steps>
+  <Step title="Open the integration">
+    In private integrations, click the one you created.
+  </Step>
+  <Step title="Choose Rotate and expire this token later">
+    This is the option for preventive rotation, with no urgency.
+  </Step>
+  <Step title="Confirm the warning">
+    Click **Continue** if you're sure.
+  </Step>
+  <Step title="Copy the new token and update your app">
+    You have **7 days** during which **both tokens work**, the old one and the new one. It gives your developer time to make the change without anything going down.
+
+    During those 7 days you can:
+
+    - **Cancel rotation**, if your developer needs more time
+    - **Expire now**, if the app has already been updated with the new token
+
+    After 7 days, the old token expires automatically.
+  </Step>
+</Steps>
+
+<Note>
+  Remember to copy the new token right away: you won't be able to see it later either.
+</Note>
+
+## If your token was exposed
+
+There's no grace period here: cut it off immediately.
+
+<Steps>
+  <Step title="Open the affected integration">
+    In private integrations, click it.
+  </Step>
+  <Step title="Choose Rotate and expire this token now">
+    Unlike preventive rotation, this option **invalidates the old token instantly**.
+  </Step>
+  <Step title="Confirm the warning">
+    Click **Continue**.
+  </Step>
+  <Step title="Copy the new token and update your app">
+    As soon as possible, because the integration is down from the moment you rotate.
+  </Step>
+</Steps>
+
+<Warning>
+  Use it only when you really suspect exposure: a token published in a repository, sent over an insecure channel, or in the hands of someone who should no longer have it. Everything that depends on that token stops working on the spot.
+</Warning>
+
+## Edit permissions without changing the token
+
+You can change an integration's name, description and permissions at any time after creating it.
+
+<Steps>
+  <Step title="Select Edit">
+    From the integration's three-dot menu.
+  </Step>
+  <Step title="Update the name and description">
+    If needed. Click **Next**.
+  </Step>
+  <Step title="Adjust the permissions">
+    Check or uncheck the scopes. Keep granting only what's necessary. Click **Update**.
+  </Step>
+</Steps>
+
+<Note>
+  **Editing an integration doesn't generate a new token.** The existing token keeps working, now with the updated permissions. You don't need to touch your external app.
+</Note>
+
+<Tip>
+  This allows something useful: start with minimal permissions and add only the ones that turn out to be necessary, without interrupting anything.
+</Tip>
+
+## Delete an integration
+
+When you stop using the external app, delete the integration from the three-dot menu, **Delete** option.
+
+<Warning>
+  Once deleted, the token stops working permanently. First confirm which systems are using it: if a sync runs in the background, it stops without telling anyone.
+</Warning>
+
+## Best practices
+
+<AccordionGroup>
+  <Accordion title="One token per system">
+    Don't reuse the same token in several places. If you have to rotate or delete it, you want only one thing to go down.
+  </Accordion>
+
+  <Accordion title="Never put it in public code">
+    Not in a repository, not in your website code, not in anything that runs in the user's browser. Anyone can read it there.
+  </Accordion>
+
+  <Accordion title="Store it as an environment variable">
+    On the server that uses it, never written directly in the program file.
+  </Accordion>
+
+  <Accordion title="Share it over a secure channel">
+    If you have to give it to a developer, use a password manager, not WhatsApp or email.
+  </Accordion>
+
+  <Accordion title="Document each integration">
+    Which system uses it, who maintains it and what it does. A token with no known owner is a risk nobody dares to delete.
+  </Accordion>
+
+  <Accordion title="Review the list every six months">
+    And delete what's no longer used. Remember the limit is 20 tokens per account.
+  </Accordion>
+</AccordionGroup>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Authorization error">
+    The token was copied incorrectly, was rotated or deleted, or lacks the permission for that specific operation.
+  </Accordion>
+
+  <Accordion title="It works for reading but not for writing">
+    The write permission for that area is missing. Read and write are independent permissions. Edit them without generating a new token.
+  </Accordion>
+
+  <Accordion title="The request fails with no clear message">
+    Check that you're sending the `Version` header. Without it, the call isn't processed.
+  </Accordion>
+
+  <Accordion title="It suddenly stopped working">
+    Check whether someone rotated or deleted the token, whether the 7 days of a pending rotation passed, or whether the account moved to a plan that doesn't include this feature.
+  </Accordion>
+
+  <Accordion title="My old API key shows as expired">
+    Legacy API keys that go unused for more than 90 days may be marked as expired, and you can no longer create new keys. Create a private integration with the permissions you need and update your system with the new token.
+  </Accordion>
+
+  <Accordion title="I can't create more tokens">
+    You reached the limit of 20 tokens per account. Delete the ones you no longer use.
+  </Accordion>
+
+  <Accordion title="I don't see the option in Settings">
+    Look in the **Other Settings** section of the side menu. If it still doesn't appear, enable the feature in **Labs**, or confirm that your user has the permission turned on.
+  </Accordion>
+</AccordionGroup>
+
+## Need help?
+
+This feature requires technical knowledge. If you don't have a developer, write to us at **soporte@mail.chateea.com** and we'll check whether what you need can be solved with an [automation](/en/automatizaciones/introduccion), with [Zapier](/en/integraciones/conectar-zapier) or with an [existing integration](/en/integraciones/introduccion), which is almost always simpler and needs no maintenance.

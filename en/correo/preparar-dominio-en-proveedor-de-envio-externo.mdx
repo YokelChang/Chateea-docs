@@ -1,0 +1,112 @@
+---
+title: "Set up your domain in an external sending service"
+description: "Create your sending domain in an external service, choose a subdomain or root domain, publish its DNS records, and verify it."
+icon: "server"
+---
+
+If you decide to send your emails through your own account with an external bulk sending service instead of Chateea's email, you first have to set up your domain in that service: create the account, add a sending domain, publish its DNS records, and verify it. This guide explains the whole process and the decisions to make before you start.
+
+<Note>
+  Most businesses don't need this: Chateea's email works from day one and only requires verifying your domain. Use an external service if you already have one with a good reputation or need to manage your own infrastructure. First check the limitations in [Add your own SMTP service](/en/correo/agregar-tu-propio-servicio-smtp).
+</Note>
+
+## Before you start
+
+- You can only add **domains you own**. The service will ask you to publish DNS records to prove you're the owner or an authorized sender.
+- You need access to your domain's DNS panel (where you bought it or where you manage its records).
+- Check pricing directly on the provider's site: plans are charged by sending volume and can change.
+
+## Root domain or subdomain
+
+Say your domain is `tunegocio.com`. You can set up the root domain or a subdomain.
+
+| Option | Example | When to use it |
+| --- | --- | --- |
+| **Subdomain** (recommended) | `mg.tunegocio.com`, `envios.tunegocio.com`, `respuestas.tunegocio.com` | Almost always. It separates the reputation of your bulk sends from your main domain's. |
+| **Root domain** | `tunegocio.com` | Only if that domain does **not** receive email in Google Workspace or any other provider. |
+
+<Tip>
+  With a subdomain you can still send from addresses on your main domain, such as `hola@tunegocio.com`. Also set up the subdomain's MX records for optimal delivery.
+</Tip>
+
+<Warning>
+  If your main domain already receives email in Google Workspace, Microsoft 365, or another provider, **don't** use it as the sending domain in the external service. Changing its MX records would interrupt your work email. Use a subdomain.
+</Warning>
+
+## Step by step
+
+<Steps>
+  <Step title="Create your account with the sending service">
+    Sign up with the provider and confirm your email address from the verification message they send you.
+  </Step>
+  <Step title="Add a sending domain">
+    In the provider's panel, find the option to add a new sending domain and enter the subdomain or domain you chose. If it asks you to choose a region, select **United States** (US), not the European Union (EU).
+  </Step>
+  <Step title="Find out where your DNS is managed">
+    If you don't know who manages your domain's DNS, look it up in [MXToolbox](https://mxtoolbox.com/SuperTool.aspx). Enter just the domain, without `http://` in front. At the bottom of the results you'll see a “reported by” note with the name of your DNS provider.
+  </Step>
+  <Step title="Publish the DNS records">
+    The service will show you the records you need to create. There are usually five:
+
+    | Record | Type | What it's for |
+    | --- | --- | --- |
+    | SPF | `TXT` | Authorizes the service to send on behalf of your domain |
+    | DKIM | `TXT` | Signs your emails to prove they're legitimate |
+    | MX (two records) | `MX` | Let you receive bounces and replies on the sending domain |
+    | Tracking | `CNAME` | Records opens and clicks |
+
+    Create them in your DNS provider's panel, copying the exact values the service gives you. If you need help with the interface, follow the guide to [email DNS records by domain provider](/en/correo/registros-dns-de-correo-por-proveedor-de-dominio) (GoDaddy, HostGator, Namecheap, and Cloudflare).
+  </Step>
+  <Step title="Verify the domain">
+    Go back to the sending service and click the button to verify the DNS setup. If any record doesn't show in green, wait a few minutes and verify again. Propagation usually takes less than an hour, though it can take up to 48 hours.
+  </Step>
+  <Step title="Connect the service to Chateea">
+    Once the domain is verified, copy the sending credentials the provider gives you (SMTP username and password, or the private API key depending on the integration type) and add them in **Settings → Email services**. See [Add your own SMTP service](/en/correo/agregar-tu-propio-servicio-smtp).
+  </Step>
+  <Step title="Send a test email">
+    From **Conversations**, send yourself an email at a personal address and confirm that it arrives and the sender looks right.
+  </Step>
+</Steps>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Should I use my main domain or a subdomain?">
+    A subdomain is almost always the safest option. It keeps your bulk sends separate from your main domain's reputation and doesn't interfere with the email you already receive in Google Workspace or another provider.
+  </Accordion>
+  <Accordion title="Why does it matter to choose the United States region?">
+    The region determines which of the provider's infrastructure sends your emails. For the Chateea integration, always choose United States when adding the domain.
+  </Accordion>
+  <Accordion title="I don't know who my DNS provider is. How do I find out?">
+    Look up your domain in MXToolbox. The results include a “reported by” note with your DNS provider's name. Then search “[provider name] DNS records” to find its panel.
+  </Accordion>
+  <Accordion title="My domain provider isn't in the guides. What do I do?">
+    Use any of the guides as a reference. Creating TXT, MX, and CNAME records is very similar across providers; only the field names change.
+  </Accordion>
+  <Accordion title="How long do records take to verify?">
+    Between a few minutes and 48 hours, though most verify in under an hour.
+  </Accordion>
+  <Accordion title="My test email didn't arrive. What should I check first?">
+    That all five records show as verified in the sending service and that you copied the credentials into Chateea correctly. Then see [Troubleshoot SMTP delivery problems](/en/correo/solucion-de-problemas).
+  </Accordion>
+  <Accordion title="Can I change my sending domain later?">
+    Yes, but you'll have to add the new domain in the service, publish its DNS records, and verify it again. Remember to warm it up with small volumes at first.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Email DNS records by provider" icon="server" href="/en/correo/registros-dns-de-correo-por-proveedor-de-dominio">
+    How to create the records in GoDaddy, HostGator, Namecheap, and Cloudflare.
+  </Card>
+  <Card title="Add your own SMTP service" icon="plug" href="/en/correo/agregar-tu-propio-servicio-smtp">
+    Connect the service to your Chateea account.
+  </Card>
+  <Card title="Domains and email" icon="globe" href="/en/configuracion/introduccion">
+    What SPF, DKIM, and DMARC are.
+  </Card>
+  <Card title="Google and Yahoo requirements" icon="shield-check" href="/en/correo/requisitos-de-google-y-yahoo-para-remitentes">
+    What you must meet to reach Gmail and Yahoo.
+  </Card>
+</CardGroup>

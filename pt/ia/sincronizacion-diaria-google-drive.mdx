@@ -1,0 +1,123 @@
+---
+title: "Sincronização diária de arquivos do Google Drive"
+description: "Mantenha em dia automaticamente os documentos do Google Drive da sua base de conhecimento com uma verificação a cada 24 horas."
+icon: "rotate"
+---
+
+A sincronização diária mantém em dia os arquivos que você importou do Google Drive para a sua base de conhecimento, sem precisar sincronizá-los de novo na mão. Quando você a ativa em um arquivo, a Chateea verifica o documento original a cada 24 horas e, se detectar mudanças, atualiza a base de conhecimento para que a IA responda com as informações mais recentes.
+
+É ideal para documentos que mudam com frequência: listas de preços, informações de serviços, políticas, procedimentos ou perguntas frequentes.
+
+<Info>
+Este recurso é ativado primeiro em **Configurações → Labs** enquanto estiver disponível como recurso em teste. Depois, é ativado arquivo por arquivo.
+</Info>
+
+## Para que serve
+
+- **Conhecimento sempre atualizado:** sua base reflete as últimas mudanças dos seus documentos do Drive.
+- **Menos sincronizações manuais:** você não precisa mais lembrar de clicar em **Sincronizar novamente** depois de cada mudança.
+- **Verificações eficientes:** se o arquivo não mudou, a Chateea apenas registra a verificação. Não o baixa nem o processa de novo.
+- **Controle por arquivo:** você ativa a sincronização só nos documentos que precisam.
+- **Respostas mais confiáveis:** a IA consulta a versão vigente dos seus documentos.
+
+## Arquivos compatíveis
+
+A sincronização diária funciona com estes arquivos, desde que tenham sido importados do Google Drive:
+
+- PDF
+- Google Docs
+- Microsoft Word (.doc)
+- Microsoft Word (.docx)
+
+Os arquivos que você enviou do seu computador são fontes estáticas e não podem ser sincronizados. Na lista de arquivos da base de conhecimento, os compatíveis mostram **Google Drive** na coluna **Origem**.
+
+## Como funciona
+
+A cada 24 horas, a Chateea compara o arquivo da sua base com o original no Drive:
+
+| Situação | O que a Chateea faz |
+| --- | --- |
+| O arquivo não mudou | Registra a verificação e para. Não baixa, não salva de novo, não fragmenta nem reindexa o arquivo. |
+| O arquivo mudou | Sincroniza-o novamente de forma automática. Quando o processamento termina, a IA já usa o conteúdo novo. |
+| O arquivo não existe mais ou o acesso foi perdido | Interrompe a sincronização desse arquivo e mostra o problema, em vez de continuar tentando. |
+
+A sincronização diária não substitui a opção manual. Você pode continuar usando **Sincronizar novamente** quando quiser trazer uma mudança na hora, sem esperar a próxima verificação.
+
+## Diferença em relação à sincronização do Google Sheets
+
+| | Sincronização diária do Google Drive | Sincronização do Google Sheets |
+| --- | --- | --- |
+| Para quais fontes | PDF, Google Docs, DOC e DOCX importados do Drive | Planilhas do Google Sheets conectadas como tabelas |
+| Frequência | Uma verificação a cada 24 horas | Automática, aproximadamente a cada 15 minutos |
+| Como se ativa | Por arquivo | Ao conectar a planilha |
+| Ideal para | Documentos de texto | Dados estruturados que mudam muito |
+
+Se suas informações mudam várias vezes ao dia e podem ser organizadas em linhas e colunas, vale mais a pena [conectar o Google Sheets](/pt/ia/google-sheets-base-de-conocimiento).
+
+## Como ativar a sincronização diária
+
+<Steps>
+  <Step title="Ative o recurso no Labs">
+    Vá em **Configurações → Labs**, procure **Sincronização programada para Google Drive** (Scheduled sync for google drive) e clique em **Ativar recurso**.
+  </Step>
+  <Step title="Abra a base de conhecimento">
+    Vá em **IA → Base de conhecimento** e abra (ou edite) a base que contém o arquivo que você quer monitorar.
+  </Step>
+  <Step title="Entre na aba Arquivos">
+    Revise os arquivos da base e localize os que têm **Google Drive** na coluna **Origem**. Se você ainda não importou o documento, clique em **Adicionar arquivos** ou **Importar do Google Drive**, autorize sua conta do Google, se necessário, escolha o documento e espere o status ficar **Processado**.
+  </Step>
+  <Step title="Ative a sincronização no arquivo">
+    Na coluna **Ações** do arquivo, passe o cursor sobre o controle de sincronização programada até ver **Ativar sincronização diária** (Turn on daily sync) e clique. A partir desse momento, a Chateea verificará o original a cada 24 horas.
+  </Step>
+  <Step title="Repita com outros arquivos">
+    Ative-a em cada documento que precise de acompanhamento. Por exemplo, na sua lista de preços mensal, sim; em um documento histórico que não muda, não.
+  </Step>
+  <Step title="Confira as mudanças importantes">
+    Quando uma mudança relevante for sincronizada e terminar de ser processada, use o [testador de recuperação](/pt/ia/probador-de-recuperacion-base-conocimiento) para confirmar que a IA encontra a informação nova.
+  </Step>
+</Steps>
+
+Para mais detalhes sobre como importar documentos, consulte [Importe arquivos do Google Drive para a sua base de conhecimento](/pt/ia/google-drive-base-de-conocimiento).
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso escolher o horário da sincronização?">
+    Não. Depois de ativada, a Chateea verifica o arquivo uma vez a cada 24 horas.
+  </Accordion>
+  <Accordion title="Funciona com arquivos que enviei do meu computador?">
+    Não. Só funciona com arquivos importados do Google Drive.
+  </Accordion>
+  <Accordion title="O que acontece se o arquivo não mudou?">
+    A Chateea registra a verificação e não faz mais nada: não baixa o arquivo nem o processa de novo.
+  </Accordion>
+  <Accordion title="Posso continuar sincronizando na mão?">
+    Sim. **Sincronizar novamente** continua disponível para trazer a última versão quando você quiser.
+  </Accordion>
+  <Accordion title="É ativada sozinha em todos os meus arquivos do Drive?">
+    Não. É opcional e configurada arquivo por arquivo.
+  </Accordion>
+  <Accordion title="O que acontece se eu excluir o arquivo no Drive ou perder o acesso?">
+    A sincronização desse arquivo é interrompida e a Chateea mostra o problema.
+  </Accordion>
+  <Accordion title="Como confirmo que a IA já usa o conteúdo atualizado?">
+    Espere o arquivo terminar de ser processado e faça uma pergunta sobre a mudança no testador de recuperação. Verifique se a fonte retornada tem a informação nova.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Importe arquivos do Google Drive" icon="google-drive" href="/pt/ia/google-drive-base-de-conocimiento">
+    Adicione documentos do Drive à sua base de conhecimento.
+  </Card>
+  <Card title="Conecte o Google Sheets à sua base de conhecimento" icon="table" href="/pt/ia/google-sheets-base-de-conocimiento">
+    Tabelas vivas que se atualizam a cada poucos minutos.
+  </Card>
+  <Card title="Testador de recuperação" icon="magnifying-glass" href="/pt/ia/probador-de-recuperacion-base-conocimiento">
+    Confira quais informações a IA encontra.
+  </Card>
+  <Card title="Baixe tabelas em CSV" icon="file-csv" href="/pt/ia/descargar-tablas-base-conocimiento-csv">
+    Exporte os dados que sua IA usa.
+  </Card>
+</CardGroup>

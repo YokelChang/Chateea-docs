@@ -1,0 +1,96 @@
+---
+title: "API de Conversões da Meta nos fluxos de trabalho"
+description: "Gatilhos compatíveis, parâmetros, deduplicação e perguntas frequentes sobre a ação API de Conversões do Facebook."
+icon: "bolt"
+---
+
+A ação **API de Conversões do Facebook** dos fluxos de trabalho envia suas conversões direto do servidor para a Meta, sem depender de o visitante ter o cookie do pixel no navegador. Assim a Meta recebe conversões que de outra forma se perderiam (por bloqueadores, navegadores com privacidade reforçada ou compras feitas fora do seu site) e otimiza melhor os seus anúncios.
+
+Aqui você encontra quais gatilhos pode usar, quais parâmetros são enviados e as respostas às dúvidas mais comuns.
+
+<Info>
+Para configurar passo a passo, consulte [Eventos de funil com a API de Conversões](/pt/integraciones/eventos-de-embudo-api-de-conversiones-de-meta) ou [Leads de conversão da Meta](/pt/integraciones/leads-de-conversion-de-meta).
+</Info>
+
+## Quais gatilhos você pode usar
+
+### Eventos de funil
+
+Use um destes gatilhos:
+
+- **Formulário enviado**
+- **Pesquisa enviada**
+- **Cliente reservou um agendamento** (Customer Booked Appointment)
+- **Envio de formulário de pedido** (Order Form Submission)
+
+<Note>
+Para agendamentos, funciona com **Cliente reservou um agendamento**, que é ativado quando o cliente reserva pelo widget do seu calendário. Não funciona com o gatilho geral de agendamentos.
+</Note>
+
+### Eventos de lead
+
+Os gatilhos mais usados são **Formulário de lead do Facebook enviado** e **Mudança de etapa do pipeline**, mas não são os únicos. Você também pode usar **Tag de contato adicionada**, **Status da oportunidade alterado**, **Contato modificado** ou outros gatilhos baseados no contato, desde que o contato tenha dados de atribuição do Facebook, por exemplo:
+
+- o `fbclid` ou identificador de clique do Facebook (`fbc`), ou
+- uma atribuição de redes sociais pagas (Facebook) associada ao contato.
+
+<Warning>
+O gatilho não cria os dados de atribuição. O contato já precisa tê-los de uma interação anterior com o Facebook. Se não tiver, o fluxo roda na Chateea, mas a Meta pode não receber a conversão ou não atribuí-la corretamente.
+</Warning>
+
+### Exemplos
+
+**Contato que chega por um anúncio do Facebook.** O contato é criado ao enviar um formulário do Facebook, então a primeira fonte de atribuição é redes sociais pagas (Facebook) e ele tem `fbclid`. Um fluxo com o gatilho **Formulário de lead do Facebook enviado** envia o evento à Meta. Mais adiante, quando esse contato vira oportunidade e muda de status, outro fluxo com **Status da oportunidade alterado** também pode enviar a conversão, porque o contato mantém o `fbclid`.
+
+**Contato que chega por outro canal e depois interage com o Facebook.** O contato entra pelo Google Ads, busca orgânica ou tráfego direto. Tempos depois preenche um formulário do Facebook, e a atribuição mais recente passa a ser redes sociais pagas (Facebook), com `fbclid`. A partir daí, os fluxos com **Formulário de lead do Facebook enviado** ou com **Status da oportunidade alterado** podem enviar as conversões dele à Meta.
+
+## Quais parâmetros são usados
+
+| Tipo | Parâmetros |
+| --- | --- |
+| Detalhes do evento | URL de origem do evento |
+| Informações do cliente | Endereço IP do cliente (sem criptografia), agente de usuário do cliente (sem criptografia), e-mail, nome, sobrenome, ID do navegador ou cookie `fbp` (sem criptografia), ID de clique ou cookie `fbc` (sem criptografia) |
+
+## Deduplicação de eventos
+
+A Chateea cuida disso automaticamente. Seus funis geram um `eventId` e o salvam com os dados de atribuição do contato. Quando a ação da API de Conversões é executada, esse mesmo `eventId` é enviado à Meta (se existir), e a Meta consegue reconhecer que o evento do navegador e o do servidor são o mesmo. Você não precisa configurar nada.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Posso usar valores personalizados no token de acesso e no ID do pixel?">
+    Sim. Os valores personalizados funcionam nos dois campos, o que facilita reutilizá-los em vários fluxos.
+  </Accordion>
+  <Accordion title="Por que o valor do pedido não funciona com o gatilho Envio de formulário de pedido?">
+    O valor personalizado `{{Order.Amount}}` só funciona com o gatilho **Pedido enviado** (Order Submitted), porque depende de um pagamento concluído. O gatilho **Envio de formulário de pedido** é ativado antes de o pagamento ser processado, então o valor ainda não está definido.
+  </Accordion>
+  <Accordion title="Não vejo meus eventos de teste na Meta">
+    Verifique a aba **Diagnóstico** do Gerenciador de Eventos. Um problema frequente é a Meta ter bloqueado seu domínio: em **Configurações**, role até **Domínios na sua lista de permissões** e aprove o domínio.
+  </Accordion>
+  <Accordion title="O botão Testar fluxo funciona com a API de Conversões?">
+    Sim.
+  </Accordion>
+  <Accordion title="Escolhi Lead, mas a Meta mostra como evento personalizado">
+    Isso acontece com dados de teste. Com conversões reais, a Meta mostra como **Lead**.
+  </Accordion>
+  <Accordion title="Posso enviar eventos offline com gatilhos como ligações, tags ou mudanças de status de oportunidade?">
+    Sim, desde que o contato já tenha dados de atribuição do Facebook. A Chateea usa esses dados para enviar a conversão à Meta. Por exemplo, um contato entra por um anúncio do Facebook e, tempos depois, recebe uma tag: um fluxo com esse gatilho pode enviar a conversão usando a atribuição que ele já tem.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Eventos de funil com a API de Conversões" icon="chart-line" href="/pt/integraciones/eventos-de-embudo-api-de-conversiones-de-meta">
+    Pixel nos seus funis e fluxo passo a passo.
+  </Card>
+  <Card title="Leads de conversão da Meta" icon="filter" href="/pt/integraciones/leads-de-conversion-de-meta">
+    Envie as etapas do seu pipeline para a Meta.
+  </Card>
+  <Card title="A API de Conversões não funciona" icon="circle-question" href="/pt/automatizaciones/conversion-api-de-facebook-no-funciona">
+    Causas comuns quando os eventos não chegam.
+  </Card>
+  <Card title="Configurar o token de acesso" icon="key" href="/sitios/configurar-el-token-de-acceso-a-la-api-de-meta-conversions">
+    Gere o token no Gerenciador de Eventos.
+  </Card>
+</CardGroup>

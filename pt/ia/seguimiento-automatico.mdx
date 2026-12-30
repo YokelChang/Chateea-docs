@@ -1,0 +1,126 @@
+---
+title: "Follow-up automático com IA conversacional"
+description: "Deixe o bot perceber quando um contato esfria e retomá-lo sozinho, na hora certa."
+icon: "rotate-right"
+---
+
+<Note>
+  **Recurso disponível no Labs.** Ative-o antes de configurá-lo.
+</Note>
+
+O follow-up automático permite que seu bot envie mensagens para retomar o contato com pessoas que pararam de responder, ficaram inativas ou pediram que você escrevesse mais tarde. Você não precisa fazer isso na mão nem montar fluxos complexos.
+
+Não importa se o cliente diz que está ocupado, pede um horário específico ou simplesmente para de responder: a IA reconhece a situação e programa a mensagem de acordo. **Assim que o contato responde, o follow-up se reinicia sozinho.**
+
+<Warning>
+  Mantenha intervalos razoáveis entre as mensagens. Follow-ups demais fazem as pessoas marcarem você como spam, justamente o contrário do que você quer.
+</Warning>
+
+## Por que usar
+
+Em um negócio de serviços (um salão, uma clínica, uma oficina), você encontra o tempo todo contatos que:
+
+- Dizem que estão ocupados (em uma reunião, dirigindo).
+- Pedem que você escreva mais tarde.
+- Param de responder no meio da conversa.
+
+Com o follow-up automático, o bot detecta a situação, guarda a intenção, programa a mensagem para o momento certo, respeita seu horário de trabalho e muda de canal se for preciso.
+
+| Resultado | Efeito |
+| --- | --- |
+| Mais respostas | Menos conversas perdidas |
+| Menos trabalho manual | O bot lembra por você |
+| Melhor experiência | O contato sente continuidade, não abandono |
+| Mais conversão | Mais agendamentos e vendas fechadas |
+
+## Quando não se faz follow-up
+
+Isso é tão importante quanto saber quando fazer. O bot **não** faz follow-up, ou o interrompe, nestes casos:
+
+| Situação | Comportamento |
+| --- | --- |
+| O contato diz que não tem interesse ou pede que você pare de escrever | Não há follow-up |
+| O agendamento já foi feito, mas o contato volta a escrever | Há follow-up |
+| O bot enviou o link de reserva | Faz o follow-up... |
+| ...e o contato responde que já reservou | ...ele para |
+
+## Configure passo a passo
+
+<Steps>
+  <Step title="Abra a aba Objetivos do bot">
+    Em **IA → IA conversacional → Lista de agentes**, edite seu bot, abra **Objetivos do bot** e selecione **Follow-up automático**.
+  </Step>
+  <Step title="Ative os cenários predefinidos">
+    A Chateea inclui três situações comuns:
+
+    - O contato parou de responder.
+    - O contato está ocupado (diz "estou em uma reunião", "estou dirigindo").
+    - O contato pede um horário específico para o follow-up.
+
+    Ative os que se aplicam ao seu negócio.
+  </Step>
+  <Step title="Defina a frequência">
+    Para cada cenário, defina quanto tempo passa antes de enviar a mensagem.
+
+    **Exemplo:**
+
+    | Follow-up | Quando sai |
+    | --- | --- |
+    | Primeiro | Após 5 minutos de inatividade |
+    | Segundo | 15 minutos depois do primeiro, se ainda não responder |
+
+    Se o contato responder a qualquer momento, a sequência se reinicia.
+  </Step>
+  <Step title="Personalize a mensagem">
+    Você tem três opções:
+
+    | Opção | O que faz |
+    | --- | --- |
+    | **Mensagem gerada por IA** (padrão) | O bot a escreve conforme o contexto da conversa |
+    | **Mensagem personalizada** | Você marca a caixa e escreve a sua |
+    | **Acionar um fluxo de trabalho** | Ao enviar o follow-up, dispara um fluxo para marcar com tag, atribuir ou notificar |
+
+    <Warning>
+      **Não ative outro bot a partir desse fluxo de trabalho.** Isso gera conversas inconsistentes e quebra a lógica do follow-up.
+    </Warning>
+  </Step>
+  <Step title="Defina seu horário de trabalho (opcional)">
+    Configure as **horas de trabalho ativas** para que os follow-ups saiam apenas dentro do seu horário.
+
+    **Exemplo:** se você trabalha das 8:00 às 17:00 e um follow-up estava programado para as 21:00, ele é enviado no dia seguinte às 8:00.
+  </Step>
+  <Step title="Revise a atividade">
+    Todos os follow-ups programados aparecem no painel de **Informações de resposta** de cada contato, com o horário previsto e o motivo que os disparou.
+  </Step>
+</Steps>
+
+## Troca automática de canal
+
+Se um contato parar de responder em um canal, o bot pode passar para outro:
+
+| Canal onde parou de responder | Para onde passa |
+| --- | --- |
+| Chat ao vivo | Para SMS, se houver um telefone disponível |
+| Facebook, Instagram ou WhatsApp | Para SMS após 24 horas sem resposta |
+
+Você pode deixar essa opção desativada se não quiser que ele mude de canal.
+
+## Leve em conta
+
+<AccordionGroup>
+  <Accordion title="Não são enviados follow-ups se o bot estiver inativo">
+    Se o bot estiver em repouso naquela conversa, não há follow-up. Consulte [Bot inativo (em repouso)](/pt/ia/bot-inactivo).
+  </Accordion>
+
+  <Accordion title="Não ative bots a partir de fluxos durante os follow-ups">
+    Isso quebra a lógica do follow-up e gera respostas cruzadas.
+  </Accordion>
+
+  <Accordion title="Use intervalos realistas">
+    Assim você evita que suas mensagens pareçam spam.
+  </Accordion>
+
+  <Accordion title="Qualquer resposta reinicia o ciclo">
+    Assim que o contato responde, o follow-up recomeça do zero.
+  </Accordion>
+</AccordionGroup>

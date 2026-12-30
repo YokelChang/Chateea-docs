@@ -1,0 +1,124 @@
+---
+title: "Transfers between Voice AI agents"
+description: "Hand an ongoing call to another specialized Voice AI agent without hanging up or dialing another number."
+icon: "shuffle"
+---
+
+**Agent transfer** lets a Voice AI agent hand an ongoing call to another Voice AI agent, without hanging up or dialing another number. That way you can have specialized agents (sales, support, collections, bookings or a specific language) and send each person to the one best able to help them, without making them start over.
+
+## How it works
+
+Transfer uses a model of **root agent** and **destination agents**:
+
+- **Root agent:** the agent that answers the call first and decides whether to transfer it.
+- **Destination agent:** the agent that receives the conversation and continues it with its own prompt and settings.
+- **Transfer condition:** the intent or situation that tells the root agent when to transfer.
+- **Handoff message:** an optional spoken message to let the person know about the change.
+
+For example, if someone asks about pricing, the root agent can pass the call to an agent specialized in pricing, which continues the conversation.
+
+## Benefits
+
+- **Seamless experience:** the person stays on the same call while the agent changes.
+- **More accurate answers:** a focused agent gets confused less than one with a giant prompt.
+- **Lower usage:** each specialist loads only its own context, which can reduce cost compared with a single huge agent.
+- **Reusable specialists:** the same pricing agent can be the destination of several root agents.
+- **Unified results:** data extraction, workflows and notifications from all the agents involved are combined at the end of the call.
+
+## Agent transfer or call transfer
+
+| Type | Destination | Requires a number | When to use it |
+| --- | --- | --- | --- |
+| Agent transfer | Another Voice AI agent | No | Another AI agent should continue the conversation. |
+| Call transfer | A person on your team | Yes | Someone on your team should talk with the caller. |
+
+Use **agent transfer** when the person asks about pricing, wants to book, has a support question or needs another language. Use **call transfer** when a person is needed: a high-value lead, a sensitive matter or an explicit request to talk to someone.
+
+## Conditions and handoff messages
+
+Each configuration supports **up to three destination agents**, and each needs its own condition in the **When to transfer to this agent** field. Write it in natural language:
+
+- “When the person asks about pricing.”
+- “When they want to book an appointment.”
+- “When they need help in English.”
+- “When they ask for technical support.”
+
+<Warning>
+Avoid transfer loops. If two agents transfer the call back and forth in a circle, the call can fail.
+</Warning>
+
+If you turn on **Speak During Execution**, the agent says a short message when transferring, for example: “Let me connect you with our pricing specialist” or “One moment, I’ll pass you to someone who can help you book”. If you leave it off, the change is invisible: the person only notices a natural pause and the conversation continues with another agent.
+
+<Note>
+Only the root agent’s greeting plays at the start of the call. Destination agents don’t play their greeting when they receive a transfer.
+</Note>
+
+## How to set it up
+
+<Steps>
+<Step title="Open the root agent">
+Go to **AI → Voice AI → Agent list** and open the agent that will answer the call first.
+</Step>
+<Step title="Add the action">
+Click **+ New action** and choose **Agent Transfer**.
+</Step>
+<Step title="Connect the destination agent">
+In the settings window, click **Connect agent** and choose the Voice AI agent that will receive the call. Repeat to add more destinations, up to three.
+</Step>
+<Step title="Write the condition">
+Under **When to transfer to this agent**, clearly describe when the transfer should happen. Do it for each destination.
+</Step>
+<Step title="Set up the handoff message (optional)">
+Turn on **Speak During Execution** and write the message the person will hear, or leave it off for a transfer with no notice. Set it for each destination.
+</Step>
+<Step title="Review incoming transfers">
+Use **View incoming transfers** to see which agents send calls to the selected agent. It’s useful when several root agents share the same destination.
+</Step>
+<Step title="Review the root agent’s settings">
+Check **Maximum call duration**, **Business hours** and **AI agent as backup**. These root agent settings control the whole transfer chain; the same settings on destination agents are ignored during the transfer.
+</Step>
+<Step title="Save and test">
+Click **Save changes**. Test each condition separately and review the call log, summary and transcript.
+</Step>
+</Steps>
+
+## Audit transfers in call logs
+
+After the call, go to **AI → Voice AI** and check the logs table:
+
+- If there was a transfer, the **Triggered actions** column shows **Agent transfer**. If there were several, you’ll see the number, for example **(2)**.
+- **Summary:** click **Summary** on the call’s row to see the agent chain: who started, who received the call and in what order. Hover over an agent in the diagram to see its details, or click to open its settings in another tab.
+- **Transcript:** click the transcript icon. You’ll see the exact point of the transfer marked and the name of the active agent in each segment. Use it to check whether the condition matched what the person said.
+
+Summaries, transcripts, data extraction, summary emails and workflow triggers include the activity of all the agents involved. Post-call workflows can be triggered for the root agent and for any agent in the chain.
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="How many destination agents can I connect?">
+Up to three per configuration.
+</Accordion>
+<Accordion title="Does this feature pass the call to a person?">
+No. It passes the call from one Voice AI agent to another. To send it to a person on your team, use call transfer.
+</Accordion>
+<Accordion title="Which agent controls the schedule and maximum duration?">
+The root agent. Its business hours, maximum duration and backup settings apply to the whole chain.
+</Accordion>
+<Accordion title="Can a destination agent transfer again?">
+It can have its own transfer set up, but test the paths well to avoid loops or repeated transfers.
+</Accordion>
+<Accordion title="Is it the same as inbound call routing?">
+No. Routing decides how the call reaches the root agent. Agent transfer decides whether that conversation moves to another agent.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Voice AI" icon="phone" href="/en/ia/voz-ia">
+Learn how Voice AI agents work.
+</Card>
+<Card title="Voice AI agent logs" icon="list-check" href="/en/ia/registros-de-agentes-ia-de-voz">
+Review every call step by step.
+</Card>
+</CardGroup>

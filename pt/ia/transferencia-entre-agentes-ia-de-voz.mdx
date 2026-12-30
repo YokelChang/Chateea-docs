@@ -1,0 +1,124 @@
+---
+title: "Transferência entre agentes de IA de voz"
+description: "Passe uma chamada em andamento para outro agente de IA de voz especializado sem desligar nem discar outro número."
+icon: "shuffle"
+---
+
+A **transferência entre agentes** (Agent Transfer) permite que um agente de IA de voz passe uma chamada em andamento para outro agente de IA de voz, sem desligar nem discar outro número. Assim, você pode ter agentes especializados (vendas, suporte, cobranças, reservas ou um idioma específico) e encaminhar cada pessoa para o que melhor pode atendê-la, sem que ela precise começar de novo.
+
+## Como funciona
+
+A transferência usa um modelo de **agente raiz** e **agentes de destino**:
+
+- **Agente raiz:** o agente que atende a chamada no início e decide se é preciso transferi-la.
+- **Agente de destino:** o agente que recebe a conversa e a continua com o próprio prompt e configuração.
+- **Condição de transferência:** a intenção ou situação que indica ao agente raiz quando transferir.
+- **Mensagem de passagem:** uma mensagem falada opcional para avisar a pessoa da mudança.
+
+Por exemplo, se alguém perguntar sobre preços, o agente raiz pode passar a chamada para um agente especializado em preços, que continua a conversa.
+
+## Benefícios
+
+- **Experiência fluida:** a pessoa continua na mesma chamada enquanto o agente muda.
+- **Respostas mais precisas:** um agente focado se confunde menos do que um com um prompt gigante.
+- **Menor consumo:** cada especialista carrega apenas o próprio contexto, o que pode reduzir o custo em comparação com um único agente enorme.
+- **Especialistas reutilizáveis:** o mesmo agente de preços pode ser destino de vários agentes raiz.
+- **Resultados unificados:** a extração de dados, os fluxos de trabalho e as notificações de todos os agentes que participaram são combinados no fim da chamada.
+
+## Transferência entre agentes ou transferência de chamada
+
+| Tipo | Destino | Precisa de número | Quando usar |
+| --- | --- | --- | --- |
+| Transferência entre agentes | Outro agente de IA de voz | Não | Outro agente de IA deve continuar a conversa. |
+| Transferência de chamada | Uma pessoa da sua equipe | Sim | Alguém da sua equipe precisa falar com quem liga. |
+
+Use a **transferência entre agentes** quando a pessoa perguntar sobre preços, quiser agendar, tiver uma dúvida de suporte ou precisar de outro idioma. Use a **transferência de chamada** quando for necessária uma pessoa: um cliente em potencial de alto valor, um assunto delicado ou um pedido expresso para falar com alguém.
+
+## Condições e mensagens de passagem
+
+Cada configuração aceita **até três agentes de destino**, e cada um precisa da própria condição no campo **Quando transferir para este agente** (When to transfer to this agent). Escreva em linguagem natural:
+
+- "Quando a pessoa perguntar sobre preços."
+- "Quando quiser marcar um agendamento."
+- "Quando precisar de ajuda em inglês."
+- "Quando pedir suporte técnico."
+
+<Warning>
+Evite loops de transferência. Se dois agentes transferirem a chamada entre si em círculo, a chamada pode falhar.
+</Warning>
+
+Se você ativar **Falar durante a execução** (Speak During Execution), o agente dirá uma mensagem curta ao transferir, por exemplo: "Vou passar você para o nosso especialista em preços" ou "Um momento, vou passar você para quem pode ajudar a agendar". Se você deixar desativado, a mudança é invisível: a pessoa só percebe uma pausa natural e a conversa continua com outro agente.
+
+<Note>
+Apenas a saudação do agente raiz é reproduzida no início da chamada. Os agentes de destino não reproduzem a saudação deles quando recebem uma transferência.
+</Note>
+
+## Como configurar
+
+<Steps>
+<Step title="Abra o agente raiz">
+Vá em **IA → IA de voz → Lista de agentes** e abra o agente que vai atender a chamada no início.
+</Step>
+<Step title="Adicione a ação">
+Clique em **+ Nova ação** e escolha **Transferência entre agentes** (Agent Transfer).
+</Step>
+<Step title="Conecte o agente de destino">
+Na janela de configuração, clique em **Conectar agente** e escolha o agente de IA de voz que vai receber a chamada. Repita para adicionar mais destinos, até três.
+</Step>
+<Step title="Escreva a condição">
+Em **Quando transferir para este agente**, descreva com clareza quando a transferência deve acontecer. Faça isso para cada destino.
+</Step>
+<Step title="Configure a mensagem de passagem (opcional)">
+Ative **Falar durante a execução** e escreva a mensagem que a pessoa vai ouvir, ou deixe desativado para uma transferência sem aviso. Configure para cada destino.
+</Step>
+<Step title="Revise as transferências recebidas">
+Use **Ver transferências recebidas** para saber quais agentes enviam chamadas ao agente selecionado. É útil quando vários agentes raiz compartilham o mesmo destino.
+</Step>
+<Step title="Revise as configurações do agente raiz">
+Revise **Duração máxima da chamada**, **Horário de atendimento** e **Agente de IA como reserva**. Essas configurações do agente raiz controlam toda a cadeia de transferência; as mesmas configurações dos agentes de destino são ignoradas durante a transferência.
+</Step>
+<Step title="Salve e teste">
+Clique em **Salvar alterações**. Teste cada condição separadamente e revise o registro, o resumo e a transcrição da chamada.
+</Step>
+</Steps>
+
+## Auditar transferências nos registros de chamadas
+
+Depois da chamada, vá em **IA → IA de voz** e revise a tabela de registros:
+
+- Se houve transferência, a coluna **Ações acionadas** mostra **Transferência entre agentes**. Se houve várias, você verá o número, por exemplo **(2)**.
+- **Resumo:** clique em **Resumo** na linha da chamada para ver a cadeia de agentes: quem começou, quem recebeu a chamada e em que ordem. Passe o cursor sobre um agente do diagrama para ver os dados dele, ou clique para abrir a configuração em outra aba.
+- **Transcrição:** clique no ícone de transcrição. Você verá marcado o ponto exato da transferência e o nome do agente ativo em cada trecho. Use-a para conferir se a condição correspondeu ao que a pessoa disse.
+
+Os resumos, as transcrições, a extração de dados, os e-mails de resumo e os gatilhos de fluxos de trabalho incluem a atividade de todos os agentes que participaram. Os fluxos posteriores à chamada podem ser acionados para o agente raiz e para qualquer agente da cadeia.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Quantos agentes de destino posso conectar?">
+Até três por configuração.
+</Accordion>
+<Accordion title="Este recurso passa a chamada para uma pessoa?">
+Não. Ele passa a chamada de um agente de IA de voz para outro. Para enviá-la a uma pessoa da sua equipe, use a transferência de chamada.
+</Accordion>
+<Accordion title="Qual agente controla o horário e a duração máxima?">
+O agente raiz. As configurações de horário de atendimento, duração máxima e reserva dele valem para toda a cadeia.
+</Accordion>
+<Accordion title="Um agente de destino pode transferir de novo?">
+Ele pode ter a própria transferência configurada, mas teste bem as rotas para evitar loops ou transferências repetidas.
+</Accordion>
+<Accordion title="É o mesmo que o roteamento de chamadas recebidas?">
+Não. O roteamento decide como a chamada chega ao agente raiz. A transferência entre agentes decide se essa conversa passa para outro agente.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="IA de voz" icon="phone" href="/pt/ia/voz-ia">
+Saiba como funcionam os agentes de IA de voz.
+</Card>
+<Card title="Registros de agentes de IA de voz" icon="list-check" href="/pt/ia/registros-de-agentes-ia-de-voz">
+Revise cada chamada passo a passo.
+</Card>
+</CardGroup>

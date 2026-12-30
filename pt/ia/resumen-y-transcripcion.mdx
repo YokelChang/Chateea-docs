@@ -1,0 +1,150 @@
+---
+title: "Resumo e transcrição de conversas com IA"
+description: "Gere o resumo e a transcrição de cada conversa com IA e envie para um fluxo, um campo do contato ou por e-mail."
+icon: "file-lines"
+---
+
+A IA conversacional pode gerar um **resumo** e uma **transcrição** de cada conversa quando ela fica inativa. Em vez de abrir uma conversa de quarenta mensagens para entender o que aconteceu, você lê três linhas. E pode enviar esse resumo para um fluxo de trabalho, salvá-lo na ficha do contato ou recebê-lo por e-mail.
+
+- **Resumo:** uma versão curta com os pontos principais da conversa.
+- **Transcrição:** o histórico completo de mensagens, útil para registros, acompanhamento interno ou automações.
+
+<Warning>
+  Os resumos vêm **desativados** por padrão. E mesmo que você os ative, um resumo **não é salvo sozinho** no CRM: você precisa enviá-lo para algum lugar (um fluxo, um campo personalizado ou um e-mail).
+</Warning>
+
+## Para que serve
+
+- **Revisão rápida:** você entende o resultado da conversa sem ler cada mensagem.
+- **Visibilidade interna:** os administradores, o usuário responsável ou outras pessoas ficam sabendo do que importa.
+- **Registro melhor:** você salva resumos ou transcrições como notas para fazer acompanhamento.
+- **Acompanhamento mais eficiente:** sua equipe sabe qual é o próximo passo.
+- **Automação flexível:** você usa o resumo ou a transcrição dentro dos seus fluxos de trabalho.
+
+## Como ativar o resumo
+
+<Steps>
+  <Step title="Abra o bot">
+    Vá em **Agentes de IA → IA conversacional** e abra um bot existente ou crie um novo.
+  </Step>
+  <Step title="Vá para os objetivos">
+    Entre na aba **Objetivos do bot**.
+  </Step>
+  <Step title="Ative o resumo">
+    Ative **Habilitar resumo da conversa**.
+  </Step>
+  <Step title="Configure as opções">
+    Defina o tempo de inatividade, o mínimo de mensagens e para onde enviar o resumo (veja a tabela a seguir).
+  </Step>
+  <Step title="Salve">
+    Salve a configuração do bot.
+  </Step>
+</Steps>
+
+## Opções disponíveis
+
+| Opção | O que faz |
+| --- | --- |
+| **Tempo de inatividade** | Quanto tempo sem mensagens (nem do contato nem do bot) precisa passar antes de gerar o resumo. Por exemplo, 15 minutos. Também é outra forma de colocar o bot em repouso, além do máximo de mensagens, do status por contato ou da ação de parar o bot |
+| **Mínimo de mensagens para gerar o resumo** | Se a conversa tiver menos mensagens que esse número, o resumo não é gerado mesmo que o tempo de inatividade passe. Evita resumir trocas triviais |
+| **Disparar um fluxo ao gerar o resumo ou a transcrição** | Envia o resultado para um fluxo de trabalho. É a forma de salvá-lo no CRM, por exemplo como nota |
+| **Salvar em um campo personalizado** | Salva o resumo em um campo do contato. Cada resumo novo substitui o anterior |
+| **Receber o resumo por e-mail** | Envia o resumo para: todos os administradores, todos os usuários, o usuário responsável pelo contato, usuários específicos ou um e-mail personalizado |
+
+## Quando um resumo é gerado
+
+| Momento | Detalhe |
+| --- | --- |
+| **Por inatividade** | Quando passa o tempo sem mensagens que você definiu e a conversa atinge o mínimo de mensagens |
+| **Na hora** | Quando a conversa termina porque o bot entra em repouso: o limite de mensagens foi atingido, houve uma intervenção manual ou automatizada, uma condição de parada foi atendida ou houve uma transferência |
+
+## Enviar o resumo ou a transcrição para um fluxo
+
+Para guardar o resumo ou a transcrição no CRM, envie para um fluxo de trabalho:
+
+<Steps>
+  <Step title="Crie o fluxo">
+    Vá em **Automação → Fluxos de trabalho** e crie um fluxo novo **sem gatilho**. Ele será acionado diretamente pela IA conversacional.
+  </Step>
+  <Step title="Adicione uma ação">
+    Por exemplo, **Adicionar nota**.
+  </Step>
+  <Step title="Insira os campos de mesclagem">
+    No conteúdo da ação, insira **IA conversacional → Resumo** e, se quiser o histórico completo, **IA conversacional → Transcrição**.
+  </Step>
+  <Step title="Publique o fluxo">
+    Salve e publique o fluxo.
+  </Step>
+  <Step title="Conecte-o ao bot">
+    Volte à configuração do resumo do bot, ative **Disparar um fluxo ao gerar o resumo ou a transcrição** e escolha seu fluxo no menu suspenso.
+  </Step>
+</Steps>
+
+<Tip>
+  Se você salvar o resumo em um campo personalizado, cada resumo novo substitui o anterior. Para manter o histórico completo, use o fluxo com a ação **Adicionar nota**: cada conversa fica como uma nota separada na ficha do contato.
+</Tip>
+
+## Receber o resumo por e-mail
+
+<Steps>
+  <Step title="Ative a notificação">
+    Na configuração do resumo do bot, ative **Receber o resumo da conversa por e-mail**.
+  </Step>
+  <Step title="Escolha os destinatários">
+    Todos os administradores, todos os usuários, o usuário responsável pelo contato, usuários específicos ou um e-mail personalizado. Você pode escolher vários.
+  </Step>
+  <Step title="Salve">
+    Salve a configuração do bot.
+  </Step>
+</Steps>
+
+## Regras de funcionamento
+
+- Cada resumo cobre uma sessão de conversa e vai desde o último resumo gerado, sem repetir o que já foi resumido.
+- Só são incluídas as mensagens posteriores à ativação do recurso.
+- As mensagens enviadas enquanto o recurso estava desativado não são incluídas.
+- São incluídas tanto as mensagens recebidas quanto as enviadas.
+
+## Solução de problemas
+
+| Sintoma | O que verificar |
+| --- | --- |
+| O resumo não aparece | Se o recurso está ativo, se o tempo de inatividade já passou e se o mínimo de mensagens foi atingido |
+| Faltam mensagens | Só são incluídas as mensagens enviadas depois de ativar o recurso |
+| O fluxo não é acionado | Se o fluxo está publicado e selecionado na configuração do bot |
+| Não é salvo no contato | Se a opção de salvar em um campo personalizado está ativa e o campo está escolhido |
+| Os e-mails não chegam | Se você selecionou pelo menos um destinatário |
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Qual é a diferença entre o resumo e a transcrição?">
+    O resumo é uma versão curta com os pontos principais. A transcrição é o registro completo da conversa.
+  </Accordion>
+  <Accordion title="Os resumos vêm ativados por padrão?">
+    Não. Você precisa ativar **Habilitar resumo da conversa** na aba **Objetivos do bot**.
+  </Accordion>
+  <Accordion title="O resumo é salvo sozinho no CRM?">
+    Não. Ele só é mantido se você o enviar para um fluxo, um campo personalizado, um e-mail ou outro destino configurado.
+  </Accordion>
+  <Accordion title="É gerado um resumo para cada conversa?">
+    Nem sempre. A conversa precisa ficar inativa pelo tempo configurado e atingir o mínimo de mensagens, ou terminar por uma condição que coloque o bot em repouso.
+  </Accordion>
+  <Accordion title="Posso usar o resumo e a transcrição no mesmo fluxo?">
+    Sim. Insira os dois campos de mesclagem nas ações do fluxo.
+  </Accordion>
+  <Accordion title="O e-mail inclui a transcrição?">
+    Não. O aviso por e-mail envia apenas o resumo. Para guardar a transcrição, use um fluxo com o campo de mesclagem da transcrição.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Bot inativo (em repouso)" icon="moon" href="/pt/ia/bot-inactivo">
+    As condições que colocam o bot em repouso.
+  </Card>
+  <Card title="Painel da IA conversacional" icon="chart-column" href="/pt/ia/panel-ia-conversacional">
+    Consulte resumos e transcrições pelo painel.
+  </Card>
+</CardGroup>

@@ -1,0 +1,180 @@
+---
+title: "How RCS messages are billed"
+description: "RCS message types, segment calculation by bytes, billing country, and billing differences between the United States and other countries."
+icon: "file-invoice"
+---
+
+The cost of an RCS message depends on three things: its **type** (basic RCS or rich RCS), its **direction** (outbound or inbound), and the **country** used as the reference. The rules also differ between the United States and other countries. Understanding how each message is classified helps you predict spending and design more cost-effective campaigns. Charges are deducted from your account’s **wallet**.
+
+<Info>
+  You can see current rates by country in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios). They may change over time.
+</Info>
+
+## RCS message types
+
+Each message is classified as **basic RCS** or **rich RCS** (also called individual or Single RCS). The classification decides whether it’s billed **per segment** or **per message**, and which rate applies.
+
+### Basic RCS
+
+Text-only messages. Classification depends on the country:
+
+- **United States:** a text-only message is **always basic**, regardless of length. If it’s long, it stays basic and only the number of billed segments increases.
+- **Other countries:** a text-only message is basic if it takes up **160 UTF-8 bytes or fewer**. If it goes over that, it’s billed as **rich RCS**, as a single message rather than several segments.
+
+### Rich RCS
+
+A message is rich when:
+
+- It includes an **attachment or a card with media**, in any country and with any text length.
+- Outside the United States, it’s text only but exceeds **160 UTF-8 bytes**.
+
+<Note>
+  In the United States, a long text message doesn’t become rich. It stays basic and is billed by its segments.
+</Note>
+
+## What is an RCS segment
+
+For basic RCS messages in the United States, billing is calculated by segments. One segment equals **160 UTF-8 bytes** of message text:
+
+```text
+Segments = the greater of 1 and (UTF-8 bytes of text ÷ 160, rounded up)
+```
+
+| Text size | Billed segments |
+| --- | --- |
+| Empty message | 1 |
+| 1 to 160 bytes | 1 |
+| 161 to 320 bytes | 2 |
+| 321 to 480 bytes | 3 |
+| 481 to 640 bytes | 4 |
+
+**Examples:**
+
+- “Hi there, this is a test.” takes up 25 bytes: **1 segment**.
+- A 200-character text in English takes up 200 bytes: **2 segments**.
+- 80 emojis, at 4 bytes each, take up 320 bytes: **2 segments**.
+
+### Bytes, not characters
+
+The calculation is based on **UTF-8 bytes**, not visible characters:
+
+- Most unaccented letters use 1 byte.
+- Accented letters, ñ, and many non-Latin characters use 2 or more bytes.
+- Emojis usually use 4 bytes.
+
+That’s why two messages with the same number of characters can have a different number of segments. Chateea recalculates segments directly from the message text, and an empty message counts as 1 segment.
+
+## Which country is used for billing
+
+| Direction | Reference country | Example |
+| --- | --- | --- |
+| **Outbound** | The destination number’s country | You send to a customer in the United Kingdom: the United Kingdom rate applies |
+| **Inbound** | The sending phone’s country | A customer in the United States texts you: the United States rate applies |
+
+The country is determined before the basic or rich rules are applied.
+
+## Billing in the United States
+
+| Type | Direction | Billing unit |
+| --- | --- | --- |
+| Basic RCS | Outbound | Per segment (160 UTF-8 bytes) |
+| Basic RCS | Inbound | Per segment (160 UTF-8 bytes) |
+| Rich RCS | Outbound | Per message |
+| Rich RCS | Inbound | Per message |
+
+**Examples:**
+
+- Outbound 120-byte message without an image: basic, **1 segment**.
+- Outbound 350-byte message without an image: still basic, **3 segments**.
+- Outbound message with text and an image: rich, billed **once per message**, regardless of text length.
+
+## Billing outside the United States
+
+- **Basic** (text of 160 bytes or fewer): billed once, at the country’s basic rate.
+- **Rich** (with media, or text over 160 bytes): billed once, at the country’s rich rate.
+- **Inbound:** billed per message.
+
+**Examples:**
+
+- 100-byte text without media: **basic**, one charge at the basic rate.
+- 250-byte text without media: it exceeds the limit, so it’s **rich**, one charge at the rich rate (not two basic segments).
+- 50-byte text with an image: **rich** because of the image.
+
+<Tip>
+  Outside the United States, keeping your text messages at 160 bytes or fewer makes a real price difference. Remember that accented letters, ñ, and emojis take up more than one byte.
+</Tip>
+
+## United States vs. other countries
+
+| Situation | United States | Other countries |
+| --- | --- | --- |
+| Text only, 160 bytes or fewer | Basic | Basic |
+| Text only, more than 160 bytes | Basic, with several segments | Rich |
+| With an attachment | Rich | Rich |
+| With a media card | Rich | Rich |
+| Billing unit for basic | Per segment | Per message |
+| Billing unit for rich | Per message | Per message |
+
+## Carrier fees
+
+In addition to the message charge, **carrier fees** may apply, which vary by carrier, message type, and direction. They’re billed separately from the base message charge.
+
+## Failed messages and SMS fallback
+
+| Situation | What you’re charged |
+| --- | --- |
+| RCS fails and the fallback SMS is delivered | The RCS isn’t charged. You only pay for the delivered SMS |
+| RCS fails and the fallback SMS also fails | A small flat processing fee may apply, except for certain errors (such as 30036, 30002, 30450, or 21408), which aren’t charged |
+
+The first RCS attempts that trigger the fallback aren’t charged. There can only be a charge if the final fallback SMS also fails.
+
+## How to calculate the charge step by step
+
+<Steps>
+  <Step title="Determine the country">
+    Outbound: the destination country. Inbound: the sending phone’s country.
+  </Step>
+  <Step title="Check for media">
+    If the message has an attachment or media card, it’s rich: it’s billed once at the country’s rich rate. If not, go to step 3.
+  </Step>
+  <Step title="Apply the country rule">
+    **United States:** it’s basic. Calculate the segments and multiply them by the basic rate. **Another country:** if the text takes up 160 bytes or fewer, it’s basic (one charge); if it takes up more, it’s rich (one charge).
+  </Step>
+  <Step title="Add carrier fees">
+    Add the applicable carrier fees.
+  </Step>
+</Steps>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why doesn’t the number of segments match what I expected?">
+    Because it’s calculated in UTF-8 bytes, not characters. Accented letters, ñ, non-Latin characters, and emojis take up several bytes.
+  </Accordion>
+  <Accordion title="Is a long text in the United States billed as several messages?">
+    No. It stays basic RCS and only the number of billed segments increases. It isn’t reclassified as rich.
+  </Accordion>
+  <Accordion title="Does adding an image change the charge?">
+    Yes. Any attachment or media card makes the message rich, which is billed once per message.
+  </Accordion>
+  <Accordion title="Which country is used if the customer and I are in different countries?">
+    It depends on the direction: for outbound, the destination country; for inbound, the country of the phone texting you.
+  </Accordion>
+  <Accordion title="Are carrier fees included in the message price?">
+    No. They’re billed separately, in addition to the base message charge.
+  </Accordion>
+  <Accordion title="Are the prices final?">
+    They vary by country and may change. Always check current rates in **Settings → Billing** or at [chateea.com/precios](https://chateea.com/en/precios).
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="RCS: rich messages with your brand" icon="comment-dots" href="/en/telefonia/rcs-mensajes-enriquecidos">
+    What RCS is and how to turn it on.
+  </Card>
+  <Card title="Create RCS snippets and send messages" icon="layer-group" href="/en/telefonia/fragmentos-rcs-y-envio-de-mensajes-rcs">
+    Templates, bulk sends, and workflows.
+  </Card>
+</CardGroup>

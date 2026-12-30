@@ -1,0 +1,110 @@
+---
+title: "Email DNS records in SiteGround"
+description: "Add your sending domain's TXT, MX, and CNAME records in SiteGround without affecting your current mailbox."
+icon: "globe"
+---
+
+If your domain is hosted on SiteGround, you add the DNS records you need to send email with your own domain from the **DNS Zone Editor**. This guide shows you how to create the usual five records (two TXT, two MX, and one CNAME) without affecting the email you already receive in Google Workspace, Microsoft 365, or another mailbox.
+
+The exact values (SPF, DKIM, MX servers, and CNAME destination) are shown on your sending domain's verification screen, whether in Chateea or at your external sending provider. Keep that screen open while you work in SiteGround.
+
+## Before you start
+
+- Decide whether you'll use the **root domain** (for example, `tunegocio.com`) or a **subdomain** (for example, `mg.tunegocio.com`, `envios.tunegocio.com`, or `replies.tunegocio.com`).
+- If your main domain already receives email in Google Workspace, Outlook, or another server, use a **subdomain**. A domain can only have one set of MX records, and if you replace them you'd stop receiving email in your current mailbox.
+- If you set up the domain with an external sending provider, create it in the **United States (US)** region, not Europe.
+
+<Tip>
+  Using a subdomain to send is the safest option: it separates the reputation of your bulk sends from your work email's and avoids conflicts with your current records.
+</Tip>
+
+## How to enter each record's name (host)
+
+In SiteGround, the **Name** field takes only the part that comes before your root domain. Never type the full domain.
+
+| What you're setting up | Name in TXT (SPF) and MX records | Name in the CNAME record |
+| --- | --- | --- |
+| `mg.tunegocio.com` | `mg` | `email.mg` |
+| `replies.tunegocio.com` | `replies` | `email.replies` |
+| `tunegocio.com` (root domain) | `@` or empty | `email` |
+
+## Add the records in SiteGround
+
+<Steps>
+  <Step title="Open the DNS Zone Editor">
+    Sign in to SiteGround and go to **Site Tools → Domain → DNS Zone Editor**. In the **Create New Record** section you'll repeat the process for each of the five records.
+  </Step>
+  <Step title="Create the first TXT record (SPF)">
+    1. Click the **TXT** tab.
+    2. In **Name**, enter the host according to the table above (for example, `mg`).
+    3. In **Value**, paste the SPF value shown on the verification screen. It starts with `v=spf1`.
+    4. Click **Create**.
+  </Step>
+  <Step title="Create the second TXT record (DKIM)">
+    1. Go back to the **TXT** tab.
+    2. In **Name**, copy the DKIM record name up to just before your root domain. For example, if the full name is `mx._domainkey.mg.tunegocio.com`, enter `mx._domainkey.mg`. If you use the root domain, it would be something like `mx._domainkey`.
+    3. In **Value**, paste the full DKIM value. It's the longest record on the list and is different for each domain.
+    4. Click **Create**.
+  </Step>
+  <Step title="Create the first MX record">
+    1. Click the **MX** tab and select **Add your own MX records**.
+    2. In **Name**, enter the host (for example, `mg`, or `@` if it's the root domain).
+    3. In **Priority**, enter `10`.
+    4. In **Destination**, paste the first MX server shown on the verification screen.
+    5. Click **Create**.
+  </Step>
+  <Step title="Create the second MX record">
+    Repeat the previous step with the same name and priority `10`, but with the **second** MX server on the list.
+  </Step>
+  <Step title="Create the CNAME record">
+    1. Click the **CNAME** tab.
+    2. In **Name**, enter the CNAME host according to the table (for example, `email.mg`).
+    3. In **Resolves to**, paste the destination shown on the verification screen.
+    4. Click **Create**.
+  </Step>
+  <Step title="Verify the records">
+    Go back to your domain's verification screen and click **Verify**. If any record doesn't show in green yet, wait a few minutes and verify again: DNS propagation can take a while.
+  </Step>
+</Steps>
+
+<Warning>
+  If you already have MX records for Google Workspace or another server on the root domain, don't delete them or add the new MX records alongside them. Set up sending on a subdomain.
+</Warning>
+
+## After verifying
+
+Once all five records show in green:
+
+1. If you use an external provider, connect your API key in Chateea. See [Connect an external sending provider with an API key](/en/correo/conectar-proveedor-de-envio-externo-con-clave-api).
+2. Send a test email to confirm everything works. See [Send a test email from Conversations](/en/correo/enviar-correo-de-prueba-desde-conversaciones).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Where is the DNS Zone Editor in SiteGround?">
+    Sign in to SiteGround and go to **Site Tools → Domain → DNS Zone Editor**. From there you can create TXT, MX, and CNAME records.
+  </Accordion>
+  <Accordion title="I don't see the Add your own MX records option">
+    It appears in the editor's **MX** tab. If you don't see it, confirm that you're on the right domain and that your SiteGround plan doesn't have email locked to another provider.
+  </Accordion>
+  <Accordion title="Do I use @ or leave the name empty for the root domain?">
+    In SiteGround both options represent the root domain. Use whichever the field accepts without showing an error.
+  </Accordion>
+  <Accordion title="Does this affect my Google Workspace or Gmail email?">
+    No, as long as you use a subdomain to send and leave the Google Workspace MX records on your main domain untouched.
+  </Accordion>
+  <Accordion title="How long does propagation take in SiteGround?">
+    It's usually fast, but sometimes takes a few hours. If a record doesn't show in green yet, wait a bit and verify again.
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Add and verify a sending domain" icon="globe" href="/en/correo/agregar-y-verificar-dominio-de-envio">
+    Set up your domain to send with Chateea's email.
+  </Card>
+  <Card title="DNS records by domain provider" icon="server" href="/en/correo/registros-dns-de-correo-por-proveedor-de-dominio">
+    Guides for other domain providers.
+  </Card>
+</CardGroup>

@@ -1,0 +1,132 @@
+---
+title: "Requisitos do Google e do Yahoo para remetentes de e-mail"
+description: "Os seis passos para cumprir as exigências de autenticação, cancelamento fácil e taxa de spam do Gmail e do Yahoo."
+icon: "shield-check"
+---
+
+Desde fevereiro de 2024, o [Google](https://blog.google/products/gmail/gmail-security-authentication-spam-protection/) e o [Yahoo](https://blog.postmaster.yahooinc.com/post/730172167494483968/more-secure-less-spam) exigem de quem envia e-mails que autentique o domínio, facilite o cancelamento e mantenha baixas as reclamações de spam. Se você não cumprir, seus e-mails para endereços do Gmail e do Yahoo podem atrasar, ir para o spam ou ser rejeitados. Na prática, são boas práticas de entregabilidade recomendadas há anos; esta lista ajuda a deixar sua conta da Chateea em dia.
+
+## Resumo dos requisitos
+
+| Requisito | O que fazer |
+| --- | --- |
+| Domínio de envio próprio | Configure um subdomínio de envio dedicado com sua marca. |
+| DMARC | Publique um registro DMARC no DNS do seu domínio. |
+| Coerência de marca | Envie de um endereço do mesmo domínio raiz do seu domínio de envio. |
+| Não se passar por Gmail ou Yahoo | Nunca use um endereço @gmail.com ou @yahoo.com como remetente. |
+| Cancelamento fácil | Inclua um link de cancelamento visível em todos os seus e-mails de marketing. |
+| Taxa de spam baixa | Mantenha as reclamações abaixo de 0,30%, de preferência abaixo de 0,10%. |
+
+<Steps>
+  <Step title="Configure um subdomínio de envio dedicado">
+    Um subdomínio de envio com sua marca (por exemplo, `correo.tunegocio.com`) dá controle sobre sua própria reputação e elimina o aviso genérico de “enviado por meio de” que alguns clientes de e-mail mostram. É uma boa prática de entregabilidade e uma parte essencial destes requisitos.
+
+    Depois de ativá-lo, planeje um **aquecimento gradual** de duas a quatro semanas: comece com volumes pequenos e aumente aos poucos.
+
+    Para fazer passo a passo, veja [Adicionar e verificar seu domínio de envio](/pt/correo/agregar-y-verificar-dominio-de-envio) e [Boas práticas e aquecimento de e-mail](/pt/correo/buenas-practicas-y-calentamiento-de-correo).
+  </Step>
+  <Step title="Publique um registro DMARC">
+    O DMARC (Domain-based Message Authentication, Reporting and Conformance) se apoia em SPF e DKIM e diz aos provedores o que fazer com os e-mails que não passam na autenticação. Ele protege seu domínio contra falsificação e phishing.
+
+    O Google exige isso de quem envia mais de 5.000 e-mails por dia a seus usuários, mas convém ter sempre.
+
+    1. **Veja se você já tem um.** Use um verificador gratuito como o [Dmarcian](https://dmarcian.com/dmarc-inspector/): digite seu domínio raiz (por exemplo, `tunegocio.com`) e clique em **Inspect**. Se indicar que seu registro DMARC é válido, você já cumpre este item.
+    2. **Crie um registro TXT** no painel de DNS do seu provedor de domínio (Cloudflare, GoDaddy, Namecheap etc.) com estes valores:
+
+    | Campo | Valor |
+    | --- | --- |
+    | Tipo | `TXT` |
+    | Host ou nome | `_dmarc` |
+    | Valor ou conteúdo | `v=DMARC1; p=none;` |
+
+    3. **Salve e verifique.** Confira de novo no Dmarcian (pode levar alguns minutos para propagar). Você também pode enviar um e-mail de teste para o Gmail, abrir o menu de três pontos e escolher **Mostrar original**: deve aparecer `DMARC: PASS`.
+
+    <Tip>
+      O Google recomenda endurecer a política DMARC aos poucos, de `p=none` para `p=quarantine` e depois para `p=reject`. Veja o [guia de implementação de DMARC](https://support.google.com/a/answer/10032473?hl=pt-BR). Mais detalhes em [DMARC e autenticação de e-mail](/pt/correo/dmarc-autenticacion-de-correo).
+    </Tip>
+  </Step>
+  <Step title="Alinhe seu remetente com seu domínio de envio">
+    Para cumprir o DMARC, o domínio do seu endereço de remetente precisa coincidir com o domínio raiz do seu domínio de envio.
+
+    Por exemplo, se seu domínio de envio é `correo.tunegocio.com`, o domínio raiz é `tunegocio.com`. Envie de endereços como `hola@tunegocio.com` ou `ventas@tunegocio.com`.
+
+    <Warning>
+      Revise os endereços de remetente de **todas** as suas campanhas e dos e-mails dos seus fluxos de trabalho. Uma única ação com outro domínio pode falhar no alinhamento.
+    </Warning>
+  </Step>
+  <Step title="Não use endereços do Gmail ou Yahoo como remetente">
+    O Gmail e o Yahoo aplicam uma política DMARC de quarentena nos próprios domínios. Se seu remetente diz ser `algo@gmail.com` ou `algo@yahoo.com`, mas o e-mail não sai dos servidores deles, o mais provável é que seja bloqueado ou vá para o spam.
+
+    A solução é simples: use sempre um endereço do seu próprio domínio. Se ainda não tem um, leia [Por que não usar um e-mail gratuito como SMTP](/pt/correo/por-que-no-usar-un-correo-gratuito-como-smtp).
+  </Step>
+  <Step title="Facilite o cancelamento">
+    O Google e o Yahoo exigem que cancelar a inscrição seja evidente e sem atrito.
+
+    **Cancelamento em um clique no cabeçalho:** a Chateea o adiciona automaticamente a todos os e-mails que você envia, exceto os e-mails um a um. A forma de exibição depende do cliente de e-mail do destinatário; no Gmail aparece como **Cancelar inscrição** ao lado do remetente. Veja [Cabeçalho List-Unsubscribe](/pt/correo/encabezado-list-unsubscribe).
+
+    **Link no corpo do e-mail:** revise seus modelos de campanhas e os e-mails dos seus fluxos de trabalho e confirme que todos incluam um link de cancelamento visível, normalmente no rodapé. Não precisa ser de um clique, mas precisa ser fácil de encontrar. Com o e-mail da Chateea você pode ativar para o link de cancelamento ser adicionado automaticamente ao rodapé de todos os e-mails; veja [Link de cancelamento personalizado](/pt/correo/enlace-de-baja-personalizado).
+  </Step>
+  <Step title="Mantenha sua taxa de spam abaixo de 0,30%">
+    Envie apenas para pessoas que deram permissão. Escrever para listas compradas ou contatos que nunca interagem provoca reclamações, e reclamações demais causam atrasos, envios para o spam ou rejeições.
+
+    | Taxa de spam | Impacto |
+    | --- | --- |
+    | Menos de 0,10% | Saudável: boa chegada à caixa principal |
+    | Entre 0,10% e 0,30% | Zona de alerta: tome medidas para reduzir reclamações |
+    | Mais de 0,30% | Seus e-mails podem atrasar, ir para o spam ou ser bloqueados |
+  </Step>
+</Steps>
+
+## Como acompanhar as reclamações de spam
+
+O Yahoo e o Gmail informam as reclamações de formas diferentes:
+
+- **Yahoo:** as reclamações aparecem nos relatórios de spam da Chateea.
+- **Gmail:** o Google não compartilha os dados de reclamações com plataformas de envio, então você não os verá nas estatísticas de e-mail. Para conhecê-los, use o [Google Postmaster Tools](https://postmaster.google.com/), uma ferramenta gratuita que mostra como o Gmail trata seus e-mails.
+
+<Tip>
+  Configure o Google Postmaster Tools antes de ter um problema, não depois. Ele dá visibilidade antecipada sobre sua reputação no Gmail. Veja [Google Postmaster Tools](/pt/correo/google-postmaster-tools).
+</Tip>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Esses requisitos valem para todos ou só para quem envia muito?">
+    O requisito de DMARC é pensado para quem envia mais de 5.000 e-mails por dia. O resto (domínio de envio próprio, coerência de marca, cancelamento fácil e taxa de spam baixa) vale para todos os remetentes, independentemente do volume.
+  </Accordion>
+  <Accordion title="O que acontece se eu não cumprir?">
+    Seus e-mails para usuários do Gmail ou Yahoo podem atrasar, ir para o spam ou ser rejeitados. O impacto cresce com o tempo, à medida que os provedores aplicam essas políticas com mais rigor.
+  </Accordion>
+  <Accordion title="Quanto tempo dura o aquecimento do subdomínio de envio?">
+    Planeje entre duas e quatro semanas. Comece com volumes pequenos e aumente gradualmente para construir uma reputação saudável.
+  </Accordion>
+  <Accordion title="Já tenho SPF e DKIM. Preciso mesmo de DMARC?">
+    Sim. SPF e DKIM autenticam cada mensagem, mas o DMARC diz ao provedor o que fazer quando essas verificações falham. Sem DMARC, um e-mail que falsifique seu domínio não tem nenhuma política que o barre. Os três registros funcionam juntos.
+  </Accordion>
+  <Accordion title="Posso usar meu Gmail como remetente se a conta é minha?">
+    Não. Mesmo que a caixa seja sua, se você enviar de uma plataforma externa com um endereço @gmail.com, o e-mail vai falhar no alinhamento DMARC porque não sai dos servidores do Google. Use sempre um endereço do seu domínio.
+  </Accordion>
+  <Accordion title="O cancelamento em um clique aumenta meus cancelamentos?">
+    Pode aumentar um pouco, porque é mais visível e prático. Mas é um bom sinal: cada cancelamento limpo é uma possível reclamação de spam a menos, e isso protege sua reputação.
+  </Accordion>
+  <Accordion title="Só o Gmail e o Yahoo exigem isso?">
+    Os anúncios de 2024 foram do Google e do Yahoo, mas autenticação, alinhamento do remetente, cancelamento fácil e poucas reclamações são padrões que todos os grandes provedores exigem ou valorizam.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Domínios e e-mail" icon="globe" href="/pt/configuracion/introduccion">
+    O que são SPF, DKIM e DMARC e como cuidar da sua reputação.
+  </Card>
+  <Card title="Estatísticas de entregabilidade" icon="chart-line" href="/pt/correo/estadisticas-de-entregabilidad-de-correo">
+    Faixas saudáveis e de alerta para cada métrica.
+  </Card>
+  <Card title="Cabeçalho List-Unsubscribe" icon="envelope-open" href="/pt/correo/encabezado-list-unsubscribe">
+    O cancelamento em um clique pela caixa de entrada.
+  </Card>
+  <Card title="Registros DNS de e-mail por provedor" icon="server" href="/pt/correo/registros-dns-de-correo-por-proveedor-de-dominio">
+    Como criar registros TXT, MX e CNAME no seu provedor de domínio.
+  </Card>
+</CardGroup>

@@ -1,0 +1,215 @@
+---
+title: "Troubleshoot SMTP delivery problems"
+description: "Why your emails aren’t going out over SMTP and how to fix it, starting with a sender that doesn’t match your provider."
+icon: "wrench"
+---
+
+If you connected your own SMTP provider (Gmail, Google Workspace, SendGrid, Zoho, or another) and your emails aren’t going out or aren’t arriving, this guide takes you from the most common cause to the less common ones. In most cases, the problem is fixed in minutes.
+
+## The number one cause
+
+If your SMTP is connected but most of your emails aren’t delivered, check this first:
+
+<Warning>
+  **The sender address doesn’t match the address connected in your SMTP provider.**
+
+  Your provider only lets you send from the address you authenticated with, or from addresses you verified there. If you set up SMTP with `contacto@tunegocio.com` but a workflow, calendar, or user sends from `ventas@tunegocio.com`, the provider rejects the send.
+</Warning>
+
+The confusing part is that the setup looks right: the test email worked and the connection shows as active. The problem is that **another part of the platform is sending from a different address**.
+
+### Where mismatched addresses hide
+
+| Place | What to check |
+| --- | --- |
+| Manual emails in **Conversations** | The sender defaults to your login email: change it to the connected address |
+| Email actions in your workflows | Each action can have its own sender |
+| Email campaigns | Each campaign’s sender |
+| Calendar confirmations and reminders | They often use the calendar owner’s email |
+| Team users | Each user can send from their own address |
+| Invoice and estimate emails | They may have a different sender set up |
+
+### How to fix it
+
+You have two options:
+
+1. **Unify:** change the sender in all those places so it matches the address connected over SMTP.
+2. **Verify the additional address with your provider**, if you want to keep sending from other addresses. Each provider does it its own way:
+
+| Provider | How to authorize another sender |
+| --- | --- |
+| Gmail or Google Workspace | Add the address as an alias (“Send mail as”) in your Google account |
+| SendGrid | Verify the address as a sender identity. See [Use SendGrid as your SMTP provider](/en/correo/usar-sendgrid-como-proveedor-smtp) |
+| Zoho Mail | Verify the alias in your Zoho account. See [Use Zoho Mail as your SMTP provider](/en/correo/usar-zoho-mail-como-proveedor-smtp) |
+
+## How to see the exact error
+
+When an email fails, Chateea shows you the reason your provider returned.
+
+<Steps>
+  <Step title="Send a test email from Conversations">
+    Send it to a personal address you can access, with the sender set to the address connected over SMTP.
+  </Step>
+  <Step title="Click the red triangle">
+    If the send fails, a **red triangle** icon appears next to the message. Click it to see the error details.
+  </Step>
+  <Step title="Read the provider’s message">
+    The text comes straight from your SMTP provider and almost always points to the cause, for example an unverified sender.
+  </Step>
+</Steps>
+
+<Note>
+  If you’re already sending from the connected address and the error persists, open a case with **your SMTP provider’s** support. They can check the email’s delivery status in their logs and tell you whether the problem is in sending or in the recipient’s inbox.
+</Note>
+
+## Diagnosis by symptom
+
+| Symptom | Likely cause | Fix |
+| --- | --- | --- |
+| Nothing goes out, authentication error | Wrong or revoked password, app password, or API key | Generate a new one and update it |
+| The test email works, automated ones don’t | Sender differs from the connected one | Unify the addresses or verify them with your provider |
+| It worked and suddenly stopped | Account password changed, key regenerated, or daily limit reached | Update the credentials or wait for the limit to reset |
+| Emails stay as **Sent** | SMTP providers don’t report delivery | That’s normal: the status changes when the recipient opens the email |
+| They arrive, but in spam | Missing domain authentication or poor reputation | Verify SPF, DKIM, and DMARC |
+| Only bulk sends fail | Provider’s daily limit exceeded | Use Chateea email for campaigns |
+| Can’t connect to the server | Blocked port | Try 465 with SSL instead of 587 with TLS, or the other way around |
+| Error 550 about sender identity in SendGrid | Sender not verified in SendGrid | Verify the sender in SendGrid |
+| A sender you don’t recognize shows up | A workflow or calendar with its own address | Check the table of places above |
+
+## Why my emails stay as Sent
+
+With your own SMTP, Chateea only receives the **sent**, **opened**, **click**, and **bounce** events. SMTP providers don’t report when an email is **delivered**.
+
+That’s why Chateea marks the email as delivered **only when it receives an open**. Until then, it stays as **Sent**. That doesn’t mean it failed. If you need full delivery stats, use Chateea email.
+
+## Authentication error
+
+<AccordionGroup>
+  <Accordion title="Are you using the right password?">
+    With Gmail and Google Workspace, your regular password **doesn’t work**: you need a 16-character app password. See [Use Gmail as your SMTP provider](/en/correo/gmail-google-workspace). With SendGrid, the password is your API key and the username is always `apikey`. With Zoho, if you have two-step verification, you need an app password.
+  </Accordion>
+  <Accordion title="Did you copy extra spaces?">
+    A space at the start or end is invisible and breaks authentication. Clear the field and paste the password again carefully.
+  </Accordion>
+  <Accordion title="Did you change your account password?">
+    In Google, changing your main password **revokes all app passwords**. In SendGrid, regenerating the API key stops the old one from working. In both cases, generate a new one and update it in **Settings → Email services**.
+  </Accordion>
+  <Accordion title="Did you enter the full address as the username?">
+    It must include the domain: `contacto@tunegocio.com`, not just `contacto`.
+  </Accordion>
+  <Accordion title="Is two-step verification still on?">
+    In Google, if it’s turned off, app passwords stop existing.
+  </Accordion>
+  <Accordion title="Do you use Outlook or Microsoft 365?">
+    Microsoft requires you to enable SMTP authentication for external apps. If you see “Authentication unsuccessful,” check that option. See [Add your own SMTP service](/en/correo/agregar-tu-propio-servicio-smtp).
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  To rule out a credentials problem, test them with an external tool such as the [GMass SMTP test](https://www.gmass.co/smtp-test).
+</Tip>
+
+## Emails land in spam
+
+A successful send doesn’t guarantee the email reaches the primary inbox. These are two different problems.
+
+<Steps>
+  <Step title="Verify your domain authentication">
+    SPF, DKIM, and DMARC must be set up and verified. See [Domains and email](/en/configuracion/introduccion).
+  </Step>
+  <Step title="Don’t send from a free address">
+    An @gmail.com or @yahoo.com address uses the provider’s reputation, not yours. See [Why not to use a free email as SMTP](/en/correo/por-que-no-usar-un-correo-gratuito-como-smtp).
+  </Step>
+  <Step title="Review the message content">
+    Too many capital letters, exclamation points, and aggressive promotional words trigger filters.
+  </Step>
+  <Step title="Check the image-to-text ratio">
+    An email that’s just one large image with no text gets flagged as suspicious.
+  </Step>
+  <Step title="Check who you’re writing to">
+    If you send to old contacts who haven’t engaged in years, bounces and lack of opens hurt your reputation.
+  </Step>
+  <Step title="Lower your volume for a few weeks">
+    Write only to active contacts until your reputation recovers.
+  </Step>
+</Steps>
+
+## Daily limit reached
+
+SMTP providers limit how many emails you can send per day. Gmail, for example, temporarily blocks sending when you go over the quota, usually for about 24 hours.
+
+<Warning>
+  With Gmail, the block affects your **entire** Google account, not just Chateea: your regular work email also stops sending. That’s why you shouldn’t use a personal SMTP for bulk campaigns.
+</Warning>
+
+What to do:
+
+- Wait for the block to lift.
+- Move campaigns to Chateea email and keep SMTP for one-to-one emails.
+- Remember that the limit counts **recipients**, not messages: one email to 50 people uses 50.
+
+## Checklist
+
+When something fails, go through it in this order:
+
+<AccordionGroup>
+  <Accordion title="1. Does the test email work?">
+    If not, it’s a connection or authentication problem. If it does, the problem is a sender address that doesn’t match somewhere.
+  </Accordion>
+  <Accordion title="2. What does the red triangle say?">
+    Read the error your provider returned. It usually gives the exact cause.
+  </Accordion>
+  <Accordion title="3. Are the credentials still valid?">
+    App password, API key, or two-step verification.
+  </Accordion>
+  <Accordion title="4. Do all sending addresses match the connected one?">
+    Conversations, workflows, campaigns, calendars, users, and invoices.
+  </Accordion>
+  <Accordion title="5. Is the domain authenticated?">
+    SPF, DKIM, and DMARC in green.
+  </Accordion>
+  <Accordion title="6. Did you exceed the daily limit?">
+    Check how many recipients you’ve reached today.
+  </Accordion>
+  <Accordion title="7. Is the port blocked?">
+    Try the alternative port.
+  </Accordion>
+</AccordionGroup>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="What does it mean that the sender doesn’t match my SMTP?">
+    It means the address shown as the sender is different from the one authenticated with your SMTP provider. Most providers reject those sends.
+  </Accordion>
+  <Accordion title="Can I customize the sender and avoid the error?">
+    Yes, as long as the custom address matches the one connected over SMTP or is verified with your provider.
+  </Accordion>
+  <Accordion title="Is sender verification the same with every provider?">
+    No. Google uses aliases, SendGrid uses sender identities, and Zoho verifies aliases in your account. See the provider table in this guide.
+  </Accordion>
+  <Accordion title="Who do I contact if the error continues after fixing the sender?">
+    Your SMTP provider’s support. They can check the delivery status in their logs and confirm whether the problem is in sending or in the recipient’s inbox.
+  </Accordion>
+</AccordionGroup>
+
+## Still not working?
+
+Write to us at **soporte@mail.chateea.com** with this information:
+
+- Which SMTP provider you use and which address you set as the sender
+- Whether the test email works
+- The exact error message shown by the red triangle
+- Where the failed email was sent from (a workflow, calendar, campaign, or invoice)
+- Approximate time of the attempt
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Add your own SMTP service" icon="server" href="/en/correo/agregar-tu-propio-servicio-smtp">
+    How to connect an SMTP and what limitations it has.
+  </Card>
+  <Card title="Gmail or Google Workspace as SMTP" icon="google" href="/en/correo/gmail-google-workspace">
+    Set up your Google account step by step.
+  </Card>
+</CardGroup>

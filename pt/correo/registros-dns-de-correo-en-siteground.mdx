@@ -1,0 +1,110 @@
+---
+title: "Registros DNS de e-mail na SiteGround"
+description: "Adicione na SiteGround os registros TXT, MX e CNAME do seu domínio de envio sem afetar sua caixa atual."
+icon: "globe"
+---
+
+Se seu domínio está hospedado na SiteGround, os registros DNS necessários para enviar e-mails com seu próprio domínio são adicionados no **Editor de zona DNS** (DNS Zone Editor). Este guia mostra como criar os cinco registros habituais (dois TXT, dois MX e um CNAME) sem afetar o e-mail que você já recebe no Google Workspace, Microsoft 365 ou outra caixa.
+
+Os valores exatos (SPF, DKIM, servidores MX e destino do CNAME) aparecem na tela de verificação do seu domínio de envio, seja na Chateea, seja no seu provedor de envio externo. Deixe essa tela aberta enquanto trabalha na SiteGround.
+
+## Antes de começar
+
+- Decida se vai usar o **domínio principal** (por exemplo, `tunegocio.com`) ou um **subdomínio** (por exemplo, `mg.tunegocio.com`, `envios.tunegocio.com` ou `replies.tunegocio.com`).
+- Se seu domínio principal já recebe e-mails no Google Workspace, Outlook ou outro servidor, use um **subdomínio**. Um domínio só pode ter um conjunto de registros MX, e se você os substituir deixará de receber e-mails na sua caixa atual.
+- Se você configurar o domínio em um provedor de envio externo, crie-o na região dos **Estados Unidos (US)**, não na da Europa.
+
+<Tip>
+  Usar um subdomínio para enviar é a opção mais segura: separa a reputação dos envios em massa da do seu e-mail de trabalho e evita conflitos com seus registros atuais.
+</Tip>
+
+## Como escrever o nome (host) de cada registro
+
+Na SiteGround, o campo **Nome** leva apenas a parte que vem antes do seu domínio principal. Nunca digite o domínio completo.
+
+| O que você está configurando | Nome nos registros TXT (SPF) e MX | Nome no registro CNAME |
+| --- | --- | --- |
+| `mg.tunegocio.com` | `mg` | `email.mg` |
+| `replies.tunegocio.com` | `replies` | `email.replies` |
+| `tunegocio.com` (domínio principal) | `@` ou vazio | `email` |
+
+## Adicionar os registros na SiteGround
+
+<Steps>
+  <Step title="Abra o Editor de zona DNS">
+    Faça login na SiteGround e entre em **Site Tools → Domain → DNS Zone Editor**. Na seção **Create New Record** você vai repetir o processo para cada um dos cinco registros.
+  </Step>
+  <Step title="Crie o primeiro registro TXT (SPF)">
+    1. Clique na aba **TXT**.
+    2. Em **Name**, digite o host conforme a tabela acima (por exemplo, `mg`).
+    3. Em **Value**, cole o valor SPF mostrado na tela de verificação. Ele começa com `v=spf1`.
+    4. Clique em **Create**.
+  </Step>
+  <Step title="Crie o segundo registro TXT (DKIM)">
+    1. Volte à aba **TXT**.
+    2. Em **Name**, copie o nome do registro DKIM até antes do seu domínio principal. Por exemplo, se o nome completo é `mx._domainkey.mg.tunegocio.com`, digite `mx._domainkey.mg`. Se você usa o domínio principal, ficaria algo como `mx._domainkey`.
+    3. Em **Value**, cole o valor DKIM completo. É o registro mais longo da lista e é diferente para cada domínio.
+    4. Clique em **Create**.
+  </Step>
+  <Step title="Crie o primeiro registro MX">
+    1. Clique na aba **MX** e selecione **Add your own MX records**.
+    2. Em **Name**, digite o host (por exemplo, `mg`, ou `@` se for o domínio principal).
+    3. Em **Priority**, digite `10`.
+    4. Em **Destination**, cole o primeiro servidor MX indicado na tela de verificação.
+    5. Clique em **Create**.
+  </Step>
+  <Step title="Crie o segundo registro MX">
+    Repita o passo anterior com o mesmo nome e prioridade `10`, mas com o **segundo** servidor MX da lista.
+  </Step>
+  <Step title="Crie o registro CNAME">
+    1. Clique na aba **CNAME**.
+    2. Em **Name**, digite o host do CNAME conforme a tabela (por exemplo, `email.mg`).
+    3. Em **Resolves to**, cole o destino indicado na tela de verificação.
+    4. Clique em **Create**.
+  </Step>
+  <Step title="Verifique os registros">
+    Volte à tela de verificação do seu domínio e clique em **Verificar**. Se algum registro ainda não aparecer em verde, espere alguns minutos e verifique de novo: a propagação do DNS pode demorar.
+  </Step>
+</Steps>
+
+<Warning>
+  Se você já tem registros MX do Google Workspace ou de outro servidor no domínio principal, não os apague nem adicione os novos MX junto com eles. Configure o envio em um subdomínio.
+</Warning>
+
+## Depois de verificar
+
+Quando os cinco registros aparecerem em verde:
+
+1. Se você usa um provedor externo, conecte sua chave de API na Chateea. Veja [Conectar um provedor de envio externo com chave de API](/pt/correo/conectar-proveedor-de-envio-externo-con-clave-api).
+2. Envie um e-mail de teste para confirmar que tudo funciona. Veja [Enviar um e-mail de teste pelas Conversas](/pt/correo/enviar-correo-de-prueba-desde-conversaciones).
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Onde fica o Editor de zona DNS na SiteGround?">
+    Faça login na SiteGround e entre em **Site Tools → Domain → DNS Zone Editor**. Lá você pode criar registros TXT, MX e CNAME.
+  </Accordion>
+  <Accordion title="Não vejo a opção Add your own MX records">
+    Ela aparece na aba **MX** do editor. Se não aparecer, confirme que você está no domínio correto e que seu plano da SiteGround não está com o e-mail bloqueado em outro provedor.
+  </Accordion>
+  <Accordion title="Uso @ ou deixo o nome vazio para o domínio principal?">
+    Na SiteGround as duas opções representam o domínio raiz. Use a que o campo aceitar sem mostrar erro.
+  </Accordion>
+  <Accordion title="Isso afeta meu e-mail do Google Workspace ou Gmail?">
+    Não, desde que você use um subdomínio para enviar e deixe intactos os registros MX do Google Workspace no seu domínio principal.
+  </Accordion>
+  <Accordion title="Quanto tempo leva a propagação na SiteGround?">
+    Normalmente é rápida, mas às vezes leva algumas horas. Se um registro ainda não aparecer em verde, espere um pouco e verifique de novo.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Adicionar e verificar um domínio de envio" icon="globe" href="/pt/correo/agregar-y-verificar-dominio-de-envio">
+    Configure seu domínio para enviar com o e-mail da Chateea.
+  </Card>
+  <Card title="Registros DNS por provedor de domínio" icon="server" href="/pt/correo/registros-dns-de-correo-por-proveedor-de-dominio">
+    Guias para outros provedores de domínio.
+  </Card>
+</CardGroup>

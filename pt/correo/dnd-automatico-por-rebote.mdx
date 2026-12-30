@@ -1,0 +1,101 @@
+---
+title: "Ativar DND automático quando um e-mail der bounce"
+description: "Crie um fluxo de trabalho que ative o Não perturbe de e-mail para cada contato cujo e-mail der bounce."
+icon: "ban"
+---
+
+Sempre que um e-mail dá bounce, aquele endereço não está recebendo suas mensagens, seja de forma permanente (a caixa não existe) ou temporária (caixa cheia, erro no servidor). Continuar enviando para endereços que dão bounce prejudica sua reputação de remetente. Com um fluxo de trabalho bem simples, você pode ativar automaticamente o **Não perturbe (DND)** de e-mail para cada contato cujo e-mail der bounce, sem mexer nos outros canais dele.
+
+## Por que ativar o DND quando houver bounce
+
+- **Reputação de envio:** os provedores de e-mail usam a taxa de bounce como sinal de spam.
+- **Entregabilidade:** uma taxa de bounce alta pode frear ou bloquear seu domínio, o que afeta também os contatos válidos.
+- **Envios desperdiçados:** cada e-mail para um endereço inativo não chega a ninguém.
+- **Dados limpos:** sua lista se mantém saudável sem revisão manual.
+
+## Criar o fluxo de trabalho
+
+Você só precisa de duas peças: o gatilho **Eventos de e-mail** filtrado por "Devolvido" e a ação **DND do contato** limitada a e-mail de saída.
+
+<Steps>
+  <Step title="Adicione o gatilho Eventos de e-mail">
+    Vá em **Automação → Fluxos de trabalho**, crie um fluxo novo (ou abra um existente) e clique em **Adicionar gatilho**. Procure e escolha **Eventos de e-mail** (Email Events). Esse gatilho é ativado com aberturas, cliques, bounces ou respostas.
+  </Step>
+  <Step title="Filtre apenas os bounces">
+    Dê um nome claro ao gatilho. Em **Filtros**, adicione um filtro por **Evento** e escolha **Devolvido** (Bounced). Assim o fluxo só é executado quando o e-mail der bounce.
+  </Step>
+  <Step title="Adicione a ação DND do contato">
+    Clique em **+** abaixo do gatilho e adicione a ação **DND do contato** (na tela de edição, ela aparece como **Ativar/desativar DND**).
+  </Step>
+  <Step title="Configure a ação">
+    Preencha estes campos:
+    - **Direção do DND:** **Saída**, porque você quer parar de enviar para o contato, não bloquear o que ele envia a você.
+    - **DND:** **Ativar DND para canais específicos**, para que só o e-mail seja afetado.
+    - **Canais:** **E-mail**.
+  </Step>
+  <Step title="Salve e publique">
+    Salve o gatilho e a ação. Quando o fluxo mostrar Eventos de e-mail (Devolvido) → Ativar/desativar DND → Fim, mude o status de **Rascunho** para **Publicado**.
+  </Step>
+</Steps>
+
+<Tip>
+  Adicione também uma ação que aplique uma tag como "e-mail devolvido". Assim você pode filtrar, medir e revisar esses contatos depois.
+</Tip>
+
+## Hard bounces e soft bounces
+
+Nem todo bounce significa que o endereço não serve:
+
+| Tipo | Exemplos | O que acontece |
+| --- | --- | --- |
+| **Hard bounce** | Caixa inexistente, domínio que não existe. | A Chateea marca automaticamente o e-mail como **inválido**. É o caso mais claro para ativar o DND. |
+| **Soft bounce** | Caixa cheia, erro temporário do servidor. | Costuma ser temporário e pode se resolver sozinho. |
+
+<Warning>
+  Este fluxo ativa o DND para **todos** os bounces da mesma forma, e a validação de e-mail não remove o DND depois. Se quiser diferenciar hard de soft bounces, adicione um filtro extra ou uma condição antes da ação e planeje uma revisão periódica para remover o DND dos contatos cujos endereços voltarem a funcionar.
+</Warning>
+
+## Exemplo
+
+Um negócio envia uma newsletter mensal para toda a base. Com o tempo, alguns endereços deixaram de existir. Em vez de limpar a lista manualmente todo mês:
+
+- **Gatilho:** Eventos de e-mail, com o filtro Evento é Devolvido.
+- **Ação:** DND do contato, saída, ativado só para o canal E-mail.
+- **Resultado:** assim que um e-mail dá bounce, o contato deixa de receber e-mails, mas continua disponível por SMS, chamadas e outros canais.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O fluxo remove o DND se o e-mail voltar a ser válido?">
+    Não. Nem a validação de e-mail nem um envio bem-sucedido posterior o removem. Para reativar o e-mail de um contato, use outro fluxo ou faça manualmente com a opção de desativar o DND da mesma ação.
+  </Accordion>
+  <Accordion title="Afeta SMS, chamadas ou outros canais?">
+    Não. Como o DND se limita ao canal E-mail, o contato continua disponível pelos demais canais.
+  </Accordion>
+  <Accordion title="Qual a diferença entre DND de entrada e de saída?">
+    O de **saída** controla se você pode enviar comunicações ao contato. O de **entrada** controla se mensagens ou chamadas que vêm dele são aceitas. Para bounces, use sempre o de saída.
+  </Accordion>
+  <Accordion title="Posso esperar vários bounces antes de ativar o DND?">
+    Sim. O gatilho é ativado a cada bounce, então você pode adicionar uma condição ou um contador (por exemplo, um campo que soma um a cada bounce) e executar a ação de DND só quando chegar ao número que você definir.
+  </Accordion>
+  <Accordion title="O que acontece com contatos que estão em outros fluxos?">
+    Com o DND de e-mail ativo, qualquer etapa de envio de e-mail em qualquer fluxo é pulada para esse contato. As etapas que não são de e-mail (SMS, tarefas, tags) continuam funcionando.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Não perturbe (DND)" icon="ban" href="/pt/contactos/no-molestar-dnd">
+    Como bloquear canais por contato.
+  </Card>
+  <Card title="Suspensão de envios por bounces" icon="triangle-exclamation" href="/pt/correo/suspension-por-rebotes">
+    Limites de bounce e como evitar bloqueios.
+  </Card>
+  <Card title="Primeiros passos com fluxos de trabalho" icon="diagram-project" href="/pt/automatizaciones/primeros-pasos-con-flujos-de-trabajo">
+    Crie sua primeira automação.
+  </Card>
+  <Card title="Ação Verificação de e-mail em fluxos" icon="shield-check" href="/pt/automatizaciones/accion-verificacion-de-correo">
+    Confira os endereços antes de enviar.
+  </Card>
+</CardGroup>

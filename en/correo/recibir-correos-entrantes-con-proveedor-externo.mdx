@@ -1,0 +1,94 @@
+---
+title: "Receive inbound email with an external provider"
+description: "Receive in Conversations the emails your contacts write to your domain and avoid MX record conflicts."
+icon: "inbox"
+---
+
+Besides capturing replies to your emails, you can have Chateea receive emails that a contact sends **for the first time** to an address on your domain (for example, `ventas@envios.tunegocio.com`) and show them in **Conversations**. This is useful for cold outreach campaigns, where the contact sometimes writes directly instead of replying.
+
+For this to work with an external sending provider, you need to understand a key limitation of MX records and choose carefully between the root domain and a subdomain.
+
+## The limitation: one domain, one set of MX records
+
+MX records indicate which server receives a domain's email. A domain can only have **one** set of MX records, so it can't receive email at two providers at once.
+
+| If the MX records point to... | Result |
+| --- | --- |
+| Your external sending provider | The provider processes inbound emails and forwards them to Chateea. You don't have a traditional inbox. |
+| Google Workspace, Outlook, or another mailbox | Emails arrive in your usual inbox and the sending provider doesn't receive them. |
+
+<Note>
+  API sending providers don't offer an inbox. They only route, forward, or process inbound emails through routes and webhooks.
+</Note>
+
+If you add the sending provider's MX records alongside the Google Workspace ones you already have on your main domain, delivery becomes unpredictable and emails can get lost.
+
+## Recommended setup: use a subdomain
+
+Keep your main domain with your usual mailbox and use a subdomain only for sending and receiving in Chateea.
+
+- Main domain `tunegocio.com`: stays on Google Workspace or Outlook.
+- Subdomain `envios.tunegocio.com`: set up with your external sending provider.
+
+That way you send from Chateea, receive in Conversations, and keep your usual mailbox.
+
+| Goal | Recommended setup |
+| --- | --- |
+| Send only | Subdomain at the sending provider |
+| Send and keep receiving in your mailbox | Main domain on your mailbox, subdomain at the sending provider |
+| Receive everything through provider routes | Domain MX pointing to the provider (no mailbox) |
+
+<Warning>
+  If you decide to use your main domain with the sending provider, you'll have to point its MX records to the provider. Your current mailbox (Gmail, Outlook) will stop receiving email for that domain.
+</Warning>
+
+## Steps to receive inbound email
+
+<Steps>
+  <Step title="Set up the domain at your sending provider">
+    Create the domain or subdomain at your provider, add all its DNS records (including the two MX records), and verify it. Then connect it to Chateea with your API key. See [Connect an external sending provider with an API key](/en/correo/conectar-proveedor-de-envio-externo-con-clave-api).
+  </Step>
+  <Step title="Use that domain in only one Chateea account">
+    So Chateea knows which account to deliver a new email to, the domain or subdomain must be set up in **only one** account. If you have several Chateea accounts, use a different subdomain for each, for example `sucursal-norte.tunegocio.com` and `sucursal-sur.tunegocio.com`.
+
+    If the domain is in only one account and it still doesn't work, check that it isn't also set up as a domain for another service inside Chateea. If you think a deleted account used the same domain, email Chateea support at **soporte@mail.chateea.com**.
+  </Step>
+  <Step title="Test receiving">
+    From another email account, write to any address on the configured domain. For example, if you set up `envios.tunegocio.com`, write to `hola@envios.tunegocio.com`. The message should appear in **Conversations**.
+  </Step>
+</Steps>
+
+## Common mistakes
+
+- Adding the provider's MX records without removing the ones already on the domain.
+- Trying to receive in Gmail and at the sending provider on the same domain.
+- Expecting the sending provider to work as a mailbox.
+- Using the same receiving domain in several Chateea accounts.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I use Gmail and the sending provider on the same domain?">
+    Not for receiving. A domain has only one set of MX records. If they point to Gmail, the sending provider doesn't receive those emails, and vice versa.
+  </Accordion>
+  <Accordion title="Can I send from my main domain even though it's on Google Workspace?">
+    Yes. MX records only affect receiving. You can send with the external provider even if your domain receives on another service, as long as SPF and DKIM are set up.
+  </Accordion>
+  <Accordion title="Why is a subdomain recommended?">
+    It avoids conflicts with your main mailbox, protects your domain's reputation, and makes delivery more stable.
+  </Accordion>
+  <Accordion title="Is this the same as receiving replies?">
+    No. Replies to emails you sent are captured with the technical reply address. This setup is for new emails that the contact writes directly to your domain. If replies aren't arriving, see [Email replies don't arrive in Conversations](/en/correo/respuestas-no-llegan-a-conversaciones).
+  </Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+  <Card title="Forwarding and reply addresses" icon="reply" href="/en/correo/reenvio-y-direcciones-de-respuesta">
+    Decide where your contacts' replies go.
+  </Card>
+  <Card title="Email DNS records in SiteGround" icon="globe" href="/en/correo/registros-dns-de-correo-en-siteground">
+    A complete record setup example.
+  </Card>
+</CardGroup>

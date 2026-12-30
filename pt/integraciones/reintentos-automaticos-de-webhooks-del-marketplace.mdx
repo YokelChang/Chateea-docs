@@ -1,0 +1,110 @@
+---
+title: "Novas tentativas automáticas de webhooks do Marketplace"
+description: "Como a Chateea tenta entregar de novo os webhooks aos apps do Marketplace conforme a resposta do seu servidor e como se preparar."
+icon: "rotate"
+---
+
+Se você desenvolve um app para o **Marketplace de aplicativos**, a Chateea envia os eventos ao seu servidor por webhooks. Quando seu servidor não consegue recebê-los naquele momento, a Chateea tenta a entrega de novo automaticamente para que você não perca eventos importantes. Este artigo explica quando há nova tentativa, com que frequência e como preparar seu endpoint para aproveitá-la.
+
+<Note>
+  Este guia é técnico e foi pensado para desenvolvedores de apps do Marketplace. Para ter acesso ao painel de desenvolvedores e à documentação de webhooks da API da Chateea, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+</Note>
+
+## Por que vale a pena
+
+- **Confiabilidade:** picos temporários de tráfego ou quedas breves do seu servidor já não fazem você perder eventos.
+- **Previsibilidade:** os intervalos e o número de tentativas são fixos, então você pode calcular a latência máxima.
+- **Proteção do seu servidor:** as novas tentativas são distribuídas no tempo com uma variação aleatória (jitter), para não chegarem todas de uma vez.
+- **Controle:** sua resposta HTTP decide se a Chateea continua tentando ou não.
+
+## Como as tentativas variam conforme a resposta
+
+O comportamento depende do tipo de falha que seu endpoint retorna:
+
+| Resposta do seu endpoint | O que a Chateea faz |
+| --- | --- |
+| **2xx** (200, 202, 204) | Considera o evento entregue. Não há novas tentativas |
+| **429** (muitas solicitações) | Tenta de novo a cada 10 minutos com jitter, até 6 vezes (cerca de 1 hora e 10 minutos no total) |
+| **Outras falhas temporárias** (servidor fora do ar, erros de servidor, tempos limite esgotados, problemas de rede) | Tenta de novo com espera exponencial por no máximo 3 dias |
+
+### Cronograma para respostas 429
+
+| Parâmetro | Valor |
+| --- | --- |
+| Intervalo | 10 minutos entre tentativas, com uma pequena variação aleatória |
+| Máximo de novas tentativas | 6 |
+| Janela total | Cerca de 1 hora e 10 minutos |
+
+O ciclo termina quando as 6 novas tentativas se esgotam ou quando seu endpoint retorna uma resposta diferente de 429, o que acontecer primeiro.
+
+### O que é o jitter
+
+A cada intervalo de 10 minutos soma-se ou subtrai-se uma pequena quantidade aleatória de segundos. Se muitos eventos foram freados ao mesmo tempo, as novas tentativas não chegam todas no mesmo instante, o que evita que seu servidor sobrecarregue de novo em cadeia.
+
+## Quais códigos retornar
+
+| Código | Quando usar |
+| --- | --- |
+| **200 OK** | Sempre que receber o evento. Se você o processa depois em uma fila, responda 200 mesmo assim para confirmar o recebimento |
+| **429 Too Many Requests** | Só quando você realmente precisar que a Chateea diminua o ritmo. Ativa o cronograma de tentativas de 10 minutos |
+| **408 Request Timeout** | Opcional, para indicar que seu servidor não conseguiu processar a chamada a tempo |
+| **5xx** | Quando seu servidor tem uma falha real |
+
+<Tip>
+  Responda 200 assim que receber o evento e processe-o em segundo plano. Mesmo que o processamento interno falhe depois, confirmar o recebimento evita novas tentativas desnecessárias e duplicados. Reserve os códigos de erro para quando você realmente não conseguir receber o evento.
+</Tip>
+
+## O que muda para o seu app
+
+Você não precisa configurar nada. Se o seu app já recebe webhooks do Marketplace:
+
+- O comportamento para respostas 429 continua igual.
+- As outras falhas temporárias agora também têm novas tentativas com espera exponencial.
+- Essas tentativas podem continuar por até 3 dias, o que dá mais margem para se recuperar se seu endpoint estiver instável ou fora do ar.
+
+## Projete seu endpoint para novas tentativas
+
+- **Torne-o idempotente.** O mesmo evento pode chegar mais de uma vez. Use o cabeçalho `deliveryId`, que é igual em todas as tentativas de um evento, para descartar duplicados.
+- **Calcule a carga extra.** Cada evento pode gerar até 6 chamadas adicionais se você responder 429.
+- **Fique de olho no tamanho.** Os webhooks do Marketplace têm no máximo 256 KB. Se um evento for maior, ele chega truncado com o indicador `payloadTooLarge`.
+- **Registre cada tentativa** nos seus próprios logs para poder auditar as entregas.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="A Chateea remove os duplicados entre as tentativas?">
+    Cada tentativa do mesmo evento leva o mesmo cabeçalho `deliveryId`, então você pode identificar e descartar os duplicados com segurança no seu servidor.
+  </Accordion>
+  <Accordion title="Posso mudar o intervalo ou o número de tentativas?">
+    Não. O cronograma é global para todos os apps.
+  </Accordion>
+  <Accordion title="Posso desativar as novas tentativas?">
+    Não. Elas são integradas e não podem ser desativadas por app. Projete seu endpoint para tolerar eventos repetidos.
+  </Accordion>
+  <Accordion title="Como testo em um ambiente de testes?">
+    Faça seu endpoint de testes retornar um 429 e confira que você recebe o mesmo evento 6 vezes ao longo de uns 70 minutos.
+  </Accordion>
+  <Accordion title="Isso afeta o gatilho Webhook de entrada dos fluxos de trabalho?">
+    Não. As novas tentativas se aplicam apenas aos webhooks que a Chateea envia dos apps do Marketplace para o seu servidor externo.
+  </Accordion>
+  <Accordion title="Onde vejo o histórico de entregas?">
+    Por enquanto, use os logs do seu próprio servidor para conferir cada tentativa.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Integrações privadas" icon="key" href="/pt/integraciones/integraciones-privadas">
+    Conecte seus sistemas à Chateea com tokens de permissões controladas.
+  </Card>
+  <Card title="SDK de Python e PHP para a API" icon="code" href="/pt/integraciones/sdk-de-python-y-php-para-la-api">
+    Bibliotecas oficiais que simplificam o OAuth e os webhooks.
+  </Card>
+  <Card title="Crie uma integração de pagamentos personalizada" icon="credit-card" href="/pagos/integracion-de-pagos-personalizada">
+    Guia técnico para conectar um gateway próprio como app do Marketplace.
+  </Card>
+  <Card title="Criar ações personalizadas do Marketplace" icon="bolt" href="/pt/automatizaciones/crear-acciones-personalizadas-del-marketplace">
+    Adicione ações do seu app aos fluxos de trabalho.
+  </Card>
+</CardGroup>

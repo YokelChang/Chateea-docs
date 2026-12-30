@@ -1,0 +1,172 @@
+---
+title: "Leads de conversão da Meta com a API de Conversões"
+description: "Envie à Meta como seus leads avançam pelo pipeline para que ela otimize seus anúncios pela qualidade do lead."
+icon: "filter"
+---
+
+Os leads de conversão da Meta (Conversion Leads) ensinam à Meta quais leads dos seus anúncios acabam virando clientes. A Chateea envia à Meta como cada lead avança pelo seu pipeline (por exemplo, de “Novo” para “Agendamento marcado” ou “Venda fechada”), e a Meta usa essa informação para otimizar seus anúncios de formulário instantâneo pela **qualidade** do lead, e não pela quantidade.
+
+É o jeito de parar de pagar por leads que nunca respondem e começar a atrair mais pessoas parecidas com as que realmente compram de você.
+
+## Eventos de funil e eventos de lead
+
+A Chateea envia dois tipos de eventos à API de Conversões da Meta:
+
+| Tipo | O que envia | Fonte de dados |
+| --- | --- | --- |
+| **Evento de funil** | O que acontece no seu site: visitas, formulários, reservas, compras, assinaturas. | Seu funil ou site. Veja [Eventos de funil com a API de Conversões](/pt/integraciones/eventos-de-embudo-api-de-conversiones-de-meta). |
+| **Evento de lead** | Como o lead avança entre as etapas do seu pipeline. | O CRM da Chateea. É o que os leads de conversão usam. |
+
+## Seu negócio se encaixa?
+
+A Meta recomenda essa integração se você atende ao seguinte:
+
+- Você usa anúncios de cadastro do Facebook ou do Instagram (formulários instantâneos) com o mapeamento de formulários do Facebook na Chateea.
+- O **ID do lead da Meta** (15 ou 16 dígitos) fica salvo no seu CRM.
+- Você gera **pelo menos 250 leads por mês**.
+- Você consegue enviar dados **pelo menos uma vez por dia**.
+- A etapa que você quer otimizar acontece **dentro dos 28 dias** após a criação do lead.
+- Essa etapa tem uma taxa de conversão **entre 1% e 40%**.
+
+## Antes de começar
+
+- O Facebook está conectado em **Configurações → Integrações** com um usuário que é administrador da página. Veja [Conectar o Facebook Lead Ads e várias páginas](/pt/integraciones/facebook-lead-ads-y-varias-paginas).
+- O formulário do seu anúncio está mapeado e com status ativo em **Configurações → Integrações → Mapeamento de campos de formulários do Facebook**.
+- Você tem um pipeline com as etapas pelas quais seus leads passam. Veja [Criar um pipeline](/pt/oportunidades/crear-un-pipeline).
+
+## Passo 1: conecte seu CRM no Gerenciador de Eventos
+
+<Steps>
+  <Step title="Abra o Gerenciador de Eventos">
+    No Meta Business Suite, abra o **Gerenciador de Eventos**. Confirme que você está na conta de anúncios certa e com acesso total à página.
+  </Step>
+  <Step title="Conecte uma fonte de dados">
+    Clique em **Conectar fontes de dados**, escolha **CRM** e clique em **Avançar**. Você verá algumas boas práticas da Meta; clique em **Avançar** de novo.
+  </Step>
+  <Step title="Crie ou escolha o pixel">
+    Crie um pixel novo ou escolha um existente e clique em **Continuar**.
+  </Step>
+  <Step title="Escolha o parceiro de CRM">
+    Escolha na lista o parceiro de CRM com o qual a Chateea trabalha e clique em **Avançar**. Se a Meta pedir que você entre no site do parceiro, pode ignorar: os eventos serão enviados pelos fluxos de trabalho da Chateea. Se não souber qual escolher, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+  </Step>
+  <Step title="Deixe a aba aberta">
+    Você verá seu CRM selecionado. Deixe aberta a aba **Gerenciador de Eventos → Fontes de dados → Configurações**; você vai precisar dela para copiar o token e o ID do pixel.
+  </Step>
+</Steps>
+
+## Passo 2: crie dois fluxos de trabalho
+
+Você precisa de dois fluxos:
+
+1. O primeiro recebe o lead, envia à Meta e cria a oportunidade dele na etapa certa do pipeline.
+2. O segundo avisa a Meta toda vez que esse lead muda de etapa.
+
+### Dados de que você vai precisar
+
+- **Token de acesso**: no Gerenciador de Eventos, entre em **Fontes de dados → Configurações**, role para baixo e clique em **Gerar token de acesso**. Copie-o.
+- **ID do pixel**: na mesma tela, copie o **ID do conjunto de dados**. Esse é o ID do pixel.
+
+Você pode salvar os dois como valores personalizados para reutilizá-los em vários fluxos.
+
+### Fluxo 1: criar ou atualizar a oportunidade
+
+<Steps>
+  <Step title="Crie o fluxo">
+    Vá em **Automação → Fluxos de trabalho** e crie um fluxo novo.
+  </Step>
+  <Step title="Adicione o gatilho">
+    Use **Formulário de lead do Facebook enviado** (Facebook Lead Form Submitted). Adicione um filtro para que ele só seja ativado com o formulário do seu anúncio.
+  </Step>
+  <Step title="Adicione a ação da API de Conversões">
+    Adicione a ação **API de Conversões da Meta**, escolha o tipo **Evento de lead** e preencha **Token de acesso**, **ID do pixel** e **Nome da etapa**.
+  </Step>
+  <Step title="Crie a oportunidade">
+    Adicione a ação **Criar ou atualizar oportunidade** e escolha o pipeline e a etapa inicial. Como nome da oportunidade, você pode usar o nome completo do lead com o seletor de valores personalizados.
+  </Step>
+  <Step title="Permita oportunidades duplicadas">
+    Ative **Permitir oportunidades duplicadas** nesta ação.
+  </Step>
+  <Step title="Salve e publique">
+    Salve e publique o fluxo.
+  </Step>
+</Steps>
+
+### Fluxo 2: enviar à Meta as mudanças de etapa
+
+<Steps>
+  <Step title="Crie outro fluxo">
+    Adicione o gatilho **Mudança de etapa do pipeline** (Pipeline Stage Change).
+  </Step>
+  <Step title="Adicione a ação da API de Conversões">
+    Adicione a ação **API de Conversões da Meta**, escolha **Evento de lead** e preencha **Token de acesso** e **ID do pixel**.
+  </Step>
+  <Step title="Defina o nome da etapa">
+    Em **Nome da etapa**, use o ícone de tag no final do campo para inserir o valor personalizado do pipeline e da etapa da oportunidade. Assim a Meta recebe o nome real de cada etapa e seus relatórios ficam claros.
+  </Step>
+  <Step title="Salve e publique">
+    Salve a ação e depois salve e publique o fluxo.
+  </Step>
+</Steps>
+
+<Warning>
+Nas configurações **dos dois** fluxos, ative **Permitir múltiplos** (Allow Multiple) para que o mesmo contato possa passar pelo fluxo mais de uma vez.
+</Warning>
+
+## Passo 3: teste a integração
+
+<Steps>
+  <Step title="Crie um lead de teste">
+    Abra a [ferramenta de teste de anúncios de cadastro da Meta](https://developers.facebook.com/tools/lead-ads-testing), escolha sua página e seu formulário e clique em **Criar lead**.
+  </Step>
+  <Step title="Mova o lead de etapa">
+    Em **Oportunidades**, mova a oportunidade de teste para outra das etapas que você configurou.
+  </Step>
+  <Step title="Confira os resultados">
+    Confirme que os fluxos aparecem como executados e que o evento chega ao Gerenciador de Eventos. A Meta pode levar até um dia para registrar o primeiro evento.
+  </Step>
+  <Step title="Acompanhe o progresso">
+    Na aba **Configurações** do Gerenciador de Eventos você pode ver o andamento da integração de leads de conversão.
+  </Step>
+</Steps>
+
+### Se a Meta ficar em “Aguardando sete dias de eventos do CRM”
+
+- Envie dados **todos os dias**, de forma constante.
+- Garanta **pelo menos 50 eventos em 7 dias**.
+- Os eventos de teste **não contam** como eventos reais.
+- Pelo menos **duas etapas** do seu pipeline precisam ter eventos enviados ao pixel.
+
+## Usar mudanças de etapa com eventos de funil
+
+As mudanças de etapa do pipeline costumam ser usadas com eventos de lead, mas você também pode enviar **eventos de funil** a partir de um fluxo com o gatilho **Mudança de etapa do pipeline**, desde que tenha os dados de atribuição necessários:
+
+1. Salve o **FBCLID** (identificador de clique do Facebook) quando o lead entrar na sua conta, por exemplo em um campo personalizado.
+2. Na ação da API de Conversões, ative o **mapeamento personalizado** e envie o FBCLID salvo.
+3. Assim a Meta consegue atribuir a conversão mesmo que o fluxo seja disparado por uma mudança de etapa.
+
+Exemplo: alguém envia um formulário do seu anúncio, o FBCLID fica salvo, o lead avança pelo pipeline e, ao chegar à etapa escolhida, a ação envia um evento de funil com esse FBCLID.
+
+<Note>
+Sem um FBCLID válido (ou outro dado de atribuição equivalente), a Meta pode não associar a conversão ao anúncio certo.
+</Note>
+
+### Mapeamento personalizado
+
+O mapeamento personalizado vem desativado. Ao ativá-lo, você pode informar o **FBCLID** para eventos de funil e o **ID do lead do Facebook** para eventos de lead. Se preencher esses campos, eles têm prioridade sobre os valores do sistema; se deixá-los vazios, a Chateea usa seus valores internos.
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="API de Conversões da Meta em fluxos" icon="bolt" href="/pt/integraciones/api-de-conversiones-de-meta-en-flujos">
+    Gatilhos compatíveis, parâmetros e perguntas frequentes.
+  </Card>
+  <Card title="Eventos de funil com a API de Conversões" icon="chart-line" href="/pt/integraciones/eventos-de-embudo-api-de-conversiones-de-meta">
+    Meça o que acontece nos seus funis e sites.
+  </Card>
+  <Card title="Conectar o Facebook Lead Ads e várias páginas" icon="facebook" href="/pt/integraciones/facebook-lead-ads-y-varias-paginas">
+    Conexão e mapeamento de formulários.
+  </Card>
+  <Card title="A API de Conversões não funciona" icon="circle-question" href="/pt/automatizaciones/conversion-api-de-facebook-no-funciona">
+    Causas comuns quando os eventos não chegam.
+  </Card>
+</CardGroup>

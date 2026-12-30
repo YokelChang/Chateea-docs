@@ -1,0 +1,215 @@
+---
+title: "Resolver problemas de entrega SMTP"
+description: "Por que seus e-mails não saem por SMTP e como resolver, começando pelo remetente que não coincide com o seu provedor."
+icon: "wrench"
+---
+
+Se você conectou seu próprio provedor SMTP (Gmail, Google Workspace, SendGrid, Zoho ou outro) e seus e-mails não saem ou não chegam, este guia vai da causa mais frequente às menos comuns. Na maioria dos casos, o problema se resolve em minutos.
+
+## A causa número um
+
+Se o seu SMTP está conectado, mas a maioria dos seus e-mails não é entregue, verifique isto primeiro:
+
+<Warning>
+  **O endereço do remetente não coincide com o endereço conectado no seu provedor SMTP.**
+
+  Seu provedor só permite enviar do endereço com o qual você se autenticou, ou de endereços que você verificou nele. Se você configurou o SMTP com `contacto@tunegocio.com`, mas um fluxo, um calendário ou um usuário envia de `ventas@tunegocio.com`, o provedor recusa o envio.
+</Warning>
+
+O que confunde é que a configuração parece correta: o e-mail de teste funcionou e a conexão aparece ativa. O problema é que **outra parte da plataforma está enviando de um endereço diferente**.
+
+### Onde se escondem os endereços que não coincidem
+
+| Lugar | O que verificar |
+| --- | --- |
+| E-mails manuais em **Conversas** | O remetente aparece por padrão com o seu e-mail de login: troque pelo endereço conectado |
+| Ações de e-mail nos seus fluxos de trabalho | Cada ação pode ter o próprio remetente |
+| Campanhas de e-mail | O remetente de cada campanha |
+| Confirmações e lembretes de calendário | Costumam usar o e-mail do dono do calendário |
+| Usuários da equipe | Cada usuário pode enviar do próprio endereço |
+| E-mails de faturas e orçamentos | Podem ter um remetente diferente configurado |
+
+### Como resolver
+
+Você tem dois caminhos:
+
+1. **Unificar:** troque o remetente em todos esses lugares para que coincida com o endereço conectado por SMTP.
+2. **Verificar o endereço adicional no seu provedor**, se quiser continuar enviando de outros endereços. Cada provedor faz isso do seu jeito:
+
+| Provedor | Como autorizar outro remetente |
+| --- | --- |
+| Gmail ou Google Workspace | Adicione o endereço como alias ("Enviar como") na sua conta do Google |
+| SendGrid | Verifique o endereço como identidade de remetente. Veja [Usar o SendGrid como provedor SMTP](/pt/correo/usar-sendgrid-como-proveedor-smtp) |
+| Zoho Mail | Verifique o alias na sua conta do Zoho. Veja [Usar o Zoho Mail como provedor SMTP](/pt/correo/usar-zoho-mail-como-proveedor-smtp) |
+
+## Como ver o erro exato
+
+Quando um e-mail falha, a Chateea mostra o motivo retornado pelo seu provedor.
+
+<Steps>
+  <Step title="Envie um e-mail de teste em Conversas">
+    Para um endereço pessoal ao qual você tenha acesso, com o remetente igual ao endereço conectado por SMTP.
+  </Step>
+  <Step title="Clique no triângulo vermelho">
+    Se o envio falhar, aparece um ícone de **triângulo vermelho** ao lado da mensagem. Clique para ver o detalhe do erro.
+  </Step>
+  <Step title="Leia a mensagem do provedor">
+    O texto vem diretamente do seu provedor SMTP e quase sempre aponta a causa, por exemplo um remetente não verificado.
+  </Step>
+</Steps>
+
+<Note>
+  Se você já envia do endereço conectado e o erro persiste, abra um chamado no suporte do **seu provedor SMTP**. Eles podem consultar o status de entrega do e-mail nos registros e dizer se o problema está no envio ou na caixa de entrada do destinatário.
+</Note>
+
+## Diagnóstico por sintoma
+
+| Sintoma | Causa provável | Solução |
+| --- | --- | --- |
+| Nada sai, erro de autenticação | Senha, senha de app ou chave de API incorreta ou revogada | Gere uma nova e atualize |
+| O e-mail de teste funciona, os automáticos não | Remetente diferente do conectado | Unifique os endereços ou verifique-os no seu provedor |
+| Funcionava e parou de repente | Senha da conta alterada, chave gerada novamente ou limite diário atingido | Atualize as credenciais ou espere o limite reiniciar |
+| Os e-mails ficam em **Enviado** | Os provedores SMTP não informam a entrega | É normal: o status muda quando o destinatário abre o e-mail |
+| Chegam, mas no spam | Falta autenticação do domínio ou reputação ruim | Verifique SPF, DKIM e DMARC |
+| Só os envios em massa falham | Limite diário do provedor ultrapassado | Use o e-mail da Chateea para campanhas |
+| Não conecta com o servidor | Porta bloqueada | Teste 465 com SSL em vez de 587 com TLS, ou o contrário |
+| Erro 550 de identidade do remetente no SendGrid | Remetente não verificado no SendGrid | Verifique o remetente no SendGrid |
+| Aparece um remetente que não reconheço | Um fluxo ou calendário com endereço próprio | Consulte a tabela de lugares acima |
+
+## Por que meus e-mails ficam em Enviado
+
+Com um SMTP próprio, a Chateea só recebe os eventos de **enviado**, **aberto**, **clique** e **bounce**. Os provedores SMTP não informam quando um e-mail foi **entregue**.
+
+Por isso, a Chateea marca o e-mail como entregue **só quando recebe uma abertura**. Até lá, ele fica em **Enviado**. Isso não significa que falhou. Se você precisa de estatísticas completas de entrega, use o e-mail da Chateea.
+
+## Erro de autenticação
+
+<AccordionGroup>
+  <Accordion title="Você está usando a senha correta?">
+    No Gmail e no Google Workspace, a senha normal **não funciona**: você precisa de uma senha de app de 16 caracteres. Veja [Usar o Gmail como provedor SMTP](/pt/correo/gmail-google-workspace). No SendGrid, a senha é a sua chave de API e o usuário é sempre `apikey`. No Zoho, se você usa verificação em duas etapas, precisa de uma senha de app.
+  </Accordion>
+  <Accordion title="Você copiou espaços a mais?">
+    Um espaço no início ou no fim é invisível e quebra a autenticação. Apague o campo e cole a senha novamente com cuidado.
+  </Accordion>
+  <Accordion title="Você mudou a senha da sua conta?">
+    No Google, ao mudar a senha principal, **todas as senhas de app são revogadas**. No SendGrid, ao gerar uma nova chave de API, a anterior deixa de funcionar. Nos dois casos, gere uma nova e atualize em **Configurações → Serviços de e-mail**.
+  </Accordion>
+  <Accordion title="Você colocou o endereço completo como usuário?">
+    Deve incluir o domínio: `contacto@tunegocio.com`, não apenas `contacto`.
+  </Accordion>
+  <Accordion title="A verificação em duas etapas continua ativa?">
+    No Google, se ela for desativada, as senhas de app deixam de existir.
+  </Accordion>
+  <Accordion title="Você usa Outlook ou Microsoft 365?">
+    A Microsoft exige que a autenticação SMTP seja habilitada para aplicativos externos. Se aparecer "Authentication unsuccessful", verifique essa opção. Veja [Adicionar seu próprio serviço SMTP](/pt/correo/agregar-tu-propio-servicio-smtp).
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  Para descartar um problema de credenciais, teste-as com uma ferramenta externa como o [teste SMTP do GMass](https://www.gmass.co/smtp-test).
+</Tip>
+
+## Os e-mails vão para o spam
+
+O fato de o envio sair não garante que ele chegue à caixa de entrada principal. São dois problemas diferentes.
+
+<Steps>
+  <Step title="Verifique a autenticação do seu domínio">
+    SPF, DKIM e DMARC devem estar configurados e verificados. Veja [Domínios e e-mail](/pt/configuracion/introduccion).
+  </Step>
+  <Step title="Não envie de um endereço gratuito">
+    Um endereço @gmail.com ou @yahoo.com usa a reputação do provedor, não a sua. Veja [Por que não usar um e-mail gratuito como SMTP](/pt/correo/por-que-no-usar-un-correo-gratuito-como-smtp).
+  </Step>
+  <Step title="Revise o conteúdo da mensagem">
+    Excesso de maiúsculas, pontos de exclamação e palavras de promoção agressiva acionam os filtros.
+  </Step>
+  <Step title="Revise a proporção entre imagem e texto">
+    Um e-mail que é só uma imagem grande sem texto é marcado como suspeito.
+  </Step>
+  <Step title="Confira para quem você escreve">
+    Se você envia para contatos antigos que não interagem há anos, os bounces e a falta de aberturas prejudicam sua reputação.
+  </Step>
+  <Step title="Reduza o volume por algumas semanas">
+    Escreva apenas para contatos ativos até sua reputação se recuperar.
+  </Step>
+</Steps>
+
+## Limite diário atingido
+
+Os provedores SMTP limitam quantos e-mails você pode enviar por dia. O Gmail, por exemplo, bloqueia o envio temporariamente quando a cota é ultrapassada, normalmente por cerca de 24 horas.
+
+<Warning>
+  No Gmail, o bloqueio afeta **toda** a sua conta do Google, não só a Chateea: seu e-mail de trabalho normal também deixa de enviar. Por isso, não convém usar um SMTP pessoal para campanhas em massa.
+</Warning>
+
+O que fazer:
+
+- Espere o bloqueio ser removido.
+- Passe as campanhas para o e-mail da Chateea e deixe o SMTP para e-mails individuais.
+- Lembre que o limite conta **destinatários**, não mensagens: um e-mail para 50 pessoas consome 50.
+
+## Lista de verificação
+
+Quando algo falhar, percorra nesta ordem:
+
+<AccordionGroup>
+  <Accordion title="1. O e-mail de teste funciona?">
+    Se não, o problema é de conexão ou de autenticação. Se sim, o problema está em algum endereço de remetente que não coincide.
+  </Accordion>
+  <Accordion title="2. O que diz o triângulo vermelho?">
+    Leia o erro retornado pelo seu provedor. Ele costuma indicar a causa exata.
+  </Accordion>
+  <Accordion title="3. As credenciais continuam válidas?">
+    Senha de app, chave de API ou verificação em duas etapas.
+  </Accordion>
+  <Accordion title="4. Todos os endereços de envio coincidem com o conectado?">
+    Conversas, fluxos, campanhas, calendários, usuários e faturas.
+  </Accordion>
+  <Accordion title="5. O domínio está autenticado?">
+    SPF, DKIM e DMARC em verde.
+  </Accordion>
+  <Accordion title="6. Você ultrapassou o limite diário?">
+    Veja quantos destinatários você acumulou hoje.
+  </Accordion>
+  <Accordion title="7. A porta está bloqueada?">
+    Teste a porta alternativa.
+  </Accordion>
+</AccordionGroup>
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O que significa o remetente não coincidir com o meu SMTP?">
+    Que o endereço que aparece como remetente é diferente do que está autenticado no seu provedor SMTP. A maioria dos provedores recusa esses envios.
+  </Accordion>
+  <Accordion title="Posso personalizar o remetente e evitar o erro?">
+    Sim, desde que o endereço personalizado coincida com o conectado por SMTP ou esteja verificado no seu provedor.
+  </Accordion>
+  <Accordion title="A verificação do remetente é igual em todos os provedores?">
+    Não. O Google usa alias, o SendGrid usa identidades de remetente e o Zoho verifica os alias na sua conta. Consulte a tabela de provedores deste guia.
+  </Accordion>
+  <Accordion title="Quem devo procurar se o erro continuar depois de corrigir o remetente?">
+    O suporte do seu provedor SMTP. Ele pode conferir o status de entrega nos registros e confirmar se o problema está no envio ou na caixa de entrada do destinatário.
+  </Accordion>
+</AccordionGroup>
+
+## Continua sem funcionar?
+
+Escreva para **soporte@mail.chateea.com** com estas informações:
+
+- Qual provedor SMTP você usa e qual endereço configurou como remetente
+- Se o e-mail de teste funciona ou não
+- A mensagem de erro exata que o triângulo vermelho mostra
+- De onde saiu o e-mail que falhou (um fluxo, um calendário, uma campanha, uma fatura)
+- Horário aproximado da tentativa
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Adicionar seu próprio serviço SMTP" icon="server" href="/pt/correo/agregar-tu-propio-servicio-smtp">
+    Como conectar um SMTP e quais são as limitações.
+  </Card>
+  <Card title="Gmail ou Google Workspace como SMTP" icon="google" href="/pt/correo/gmail-google-workspace">
+    Configure sua conta do Google passo a passo.
+  </Card>
+</CardGroup>

@@ -1,0 +1,327 @@
+---
+title: "Integrações privadas"
+description: "Conecte a Chateea aos seus próprios sistemas com tokens de permissões controladas e faça a rotação ou revogação deles com segurança."
+icon: "key"
+---
+
+<Note>
+  **Disponível nos planos Pro e Business.**
+</Note>
+
+As integrações privadas permitem conectar sua conta da Chateea a qualquer aplicativo externo ou sistema interno por meio de um token que você gera e cujas permissões você decide. São ideais para ferramentas próprias, sincronizações internas e automações sob medida que precisam de acesso à API sem criar um aplicativo público.
+
+## Quando você precisa dela
+
+Se você quer conectar sua conta a um aplicativo externo, há dois caminhos:
+
+<CardGroup cols={2}>
+  <Card title="Instalar um aplicativo existente" icon="puzzle-piece">
+    Você procura o aplicativo no Marketplace de aplicativos e o instala. Não exige desenvolvimento.
+
+    Se ele existir, essa é sempre a opção mais simples.
+  </Card>
+
+  <Card title="Criar sua própria integração" icon="code">
+    Quando não existe um aplicativo para o que você precisa, você mesmo ou um desenvolvedor cria a conexão usando a API.
+
+    É para isso que servem as integrações privadas.
+  </Card>
+</CardGroup>
+
+Suas duas principais vantagens:
+
+- **Simplicidade.** Você gera e administra os tokens nas configurações da sua conta, sem escrever código para obtê-los.
+- **Segurança.** Você define exatamente a quais partes da sua conta aquele desenvolvedor ou aplicativo pode ter acesso.
+
+## Diferença em relação às chaves de API
+
+As integrações privadas são a alternativa moderna e mais segura às chaves de API tradicionais.
+
+|  | Integrações privadas | Chaves de API |
+| --- | --- | --- |
+| **Segurança** | Você restringe as permissões que um desenvolvedor pode acessar na sua conta | O desenvolvedor obtém acesso sem restrições a todos os dados da sua conta |
+| **Tecnologia** | Acessam a API v2.0, a versão atual e mantida | Funcionam com a API v1.0, que chegou ao fim do ciclo de vida e não recebe mais manutenção |
+| **Recursos** | A v2.0 é mais poderosa e aceita webhooks, que avisam um aplicativo externo quando algo acontece na sua conta | A v1.0 tem funcionalidade limitada |
+
+### Por que usar tokens de integração privada em credenciais novas
+
+Os tokens de integração privada são o substituto recomendado para as chaves de API antigas:
+
+- **Não é mais possível criar chaves v1 novas.** Qualquer credencial nova precisa ser um token de integração privada.
+- **Chaves antigas sem uso expiram.** Uma chave de API que passa mais de 90 dias sem uso pode aparecer como **Expirada** nas configurações.
+
+<Warning>
+  Se você ainda depende de uma chave de API, migre essa conexão para uma integração privada assim que puder. A v1.0 não recebe manutenção, e uma chave vazada expõe **toda** a sua conta sem que você possa limitar o estrago.
+</Warning>
+
+## Diferença em relação aos tokens OAuth2
+
+Em poucas palavras: uma integração privada **é** um token de acesso OAuth2, só que estático.
+
+|  | Integrações privadas | Tokens de acesso OAuth2 |
+| --- | --- | --- |
+| **Como são gerados** | Na interface, em poucos cliques | Por programação, trocando o código de autorização pelo token por meio da API |
+| **Validade** | Estáticos e fixos. Não se renovam sozinhos: só mudam se você fizer a rotação na interface | Expiram todos os dias e precisam ser renovados automaticamente |
+
+<Tip>
+  Por isso as integrações privadas são a opção prática para conexões internas: você não precisa programar a lógica de renovação de tokens. Para um aplicativo público destinado a muitas contas, OAuth2 continua sendo o caminho certo.
+</Tip>
+
+## Como o token é usado
+
+O token vai no cabeçalho de autorização de cada requisição à API da Chateea, como qualquer outro token de acesso.
+
+<Note>
+  Para obter a URL base da API da Chateea e a documentação dos endpoints disponíveis, escreva para o suporte em **soporte@mail.chateea.com**. Nos exemplos, substitua `URL_BASE_DA_API` por esse endereço.
+</Note>
+
+Exemplo de consulta a um contato:
+
+```bash
+curl --request GET \
+  --url https://URL_BASE_DA_API/contacts/ID_DO_CONTATO \
+  --header 'Accept: application/json' \
+  --header 'Authorization: Bearer SEU_TOKEN_DE_INTEGRACAO_PRIVADA' \
+  --header 'Version: 2021-07-28'
+```
+
+Três cabeçalhos são obrigatórios em cada chamada:
+
+| Cabeçalho | Para que serve |
+| --- | --- |
+| `Authorization` | Seu token de integração privada |
+| `Version` | A versão da API que você está usando |
+| `Accept` | O formato de resposta que você espera |
+
+<Warning>
+  Se você omitir o cabeçalho `Version`, a requisição falha. É o erro mais comum na primeira chamada.
+</Warning>
+
+## Teste sua integração criando um contato
+
+Um jeito simples de confirmar que o token funciona é criar um contato de teste:
+
+```bash
+curl --request POST \
+  --url https://URL_BASE_DA_API/contacts/ \
+  --header 'Authorization: Bearer SEU_TOKEN_DE_INTEGRACAO_PRIVADA' \
+  --header 'Content-Type: application/json' \
+  --header 'Version: 2021-07-28' \
+  --data '{
+    "firstName": "João",
+    "lastName": "Silva",
+    "email": "joao.silva@exemplo.com",
+    "phone": "+18095550123",
+    "locationId": "ID_DA_SUA_CONTA"
+  }'
+```
+
+Antes de executar:
+
+- Substitua `ID_DA_SUA_CONTA` pelo identificador da sua conta da Chateea.
+- Substitua `SEU_TOKEN_DE_INTEGRACAO_PRIVADA` pelo token que você gerou.
+- Confirme que o token tem permissão de escrita em contatos.
+
+Se a chamada funcionar, o contato aparece em **Contatos**. Exclua-o depois do teste.
+
+## Quem pode criá-las
+
+Por padrão, **todos os administradores** da conta podem criar e gerenciar integrações privadas.
+
+Você pode restringir essa permissão usuário por usuário em **Configurações → Minha equipe → editar o administrador → Funções e permissões**, ativando ou desativando **Integrações privadas** para essa pessoa.
+
+<Tip>
+  Vale a pena restringir. Um administrador que pode criar tokens pode dar acesso aos seus dados sem passar por mais ninguém.
+</Tip>
+
+## Onde encontrá-las
+
+Em **Configurações**, role até a seção **Outras configurações** do menu lateral esquerdo e abra **Integrações privadas**.
+
+<Note>
+  Se a opção não aparecer, verifique se o recurso está ativado em **Labs**.
+</Note>
+
+## Criar uma integração privada
+
+<Steps>
+  <Step title="Clique em Criar nova integração">
+    Na tela de integrações privadas.
+  </Step>
+  <Step title="Dê um nome e uma descrição">
+    Para que você e sua equipe saibam para que ela serve.
+
+    Nomeie pelo sistema, não pela pessoa: `Sincronização com o sistema contábil` é melhor que `Integração do João`. Daqui a um ano, você vai precisar saber o que quebra se excluir esse token.
+  </Step>
+  <Step title="Selecione as permissões">
+    Marque os escopos aos quais você quer que essa integração tenha acesso na sua conta.
+
+    <Warning>
+      **Selecione apenas as permissões necessárias.** Se o sistema só consulta contatos, não dê permissão de escrita nem de exclusão. No dia em que esse token vazar, o estrago fica limitado ao que você autorizou.
+    </Warning>
+  </Step>
+  <Step title="Copie o token gerado">
+    E compartilhe somente com o desenvolvedor do seu aplicativo externo.
+
+    <Warning>
+      **O token é exibido uma única vez.** Você não poderá vê-lo de novo. Copie e guarde em um lugar seguro nesse momento.
+
+      Compartilhe apenas com pessoas de confiança e nunca publicamente.
+    </Warning>
+  </Step>
+</Steps>
+
+<Info>
+  Você pode ter até **20 tokens de integração privada** por conta.
+</Info>
+
+## Faça a rotação dos tokens a cada 90 dias
+
+É a prática recomendada para manter a segurança, mesmo quando nada aconteceu.
+
+Fazer a rotação significa gerar um token novo com um prazo para atualizar o aplicativo externo antes que o anterior pare de funcionar.
+
+<Steps>
+  <Step title="Abra a integração">
+    Em integrações privadas, clique na que você criou.
+  </Step>
+  <Step title="Escolha Fazer a rotação e expirar este token mais tarde">
+    É a opção para rotação preventiva, sem urgência.
+  </Step>
+  <Step title="Confirme o aviso">
+    Clique em **Continuar** se tiver certeza.
+  </Step>
+  <Step title="Copie o token novo e atualize seu aplicativo">
+    Você tem **7 dias** em que **os dois tokens funcionam**, o antigo e o novo. É a margem para que seu desenvolvedor faça a troca sem que nada pare.
+
+    Durante esses 7 dias você pode:
+
+    - **Cancelar a rotação**, se seu desenvolvedor precisar de mais tempo
+    - **Expirar agora**, se o aplicativo já foi atualizado com o token novo
+
+    Passados os 7 dias, o token anterior expira automaticamente.
+  </Step>
+</Steps>
+
+<Note>
+  Lembre-se de copiar o token novo na hora: você também não poderá vê-lo depois.
+</Note>
+
+## Se o seu token foi exposto
+
+Aqui não há período de carência: o corte é imediato.
+
+<Steps>
+  <Step title="Abra a integração afetada">
+    Em integrações privadas, clique nela.
+  </Step>
+  <Step title="Escolha Fazer a rotação e expirar este token agora">
+    Diferente da rotação preventiva, esta opção **invalida o token anterior na hora**.
+  </Step>
+  <Step title="Confirme o aviso">
+    Clique em **Continuar**.
+  </Step>
+  <Step title="Copie o token novo e atualize seu aplicativo">
+    O quanto antes, porque a integração está fora do ar desde o momento em que você fez a rotação.
+  </Step>
+</Steps>
+
+<Warning>
+  Use somente diante de uma suspeita real de exposição: token publicado em um repositório, enviado por um canal inseguro ou nas mãos de alguém que não deveria mais tê-lo. Tudo o que depende desse token para de funcionar imediatamente.
+</Warning>
+
+## Editar permissões sem trocar o token
+
+Você pode alterar o nome, a descrição e as permissões de uma integração a qualquer momento depois de criá-la.
+
+<Steps>
+  <Step title="Selecione Editar">
+    No menu de três pontos da integração.
+  </Step>
+  <Step title="Atualize o nome e a descrição">
+    Se for preciso. Clique em **Avançar**.
+  </Step>
+  <Step title="Ajuste as permissões">
+    Marque ou desmarque os escopos. Continue dando apenas o necessário. Clique em **Atualizar**.
+  </Step>
+</Steps>
+
+<Note>
+  **Editar uma integração não gera um token novo.** O token existente continua funcionando, agora com as permissões atualizadas. Você não precisa mexer no seu aplicativo externo.
+</Note>
+
+<Tip>
+  Isso permite algo útil: começar com permissões mínimas e adicionar só as que forem necessárias, sem interromper nada.
+</Tip>
+
+## Excluir uma integração
+
+Quando deixar de usar o aplicativo externo, exclua a integração no menu de três pontos, opção **Excluir**.
+
+<Warning>
+  Ao excluí-la, o token para de funcionar de forma permanente. Antes, confirme quais sistemas o estão usando: se uma sincronização roda em segundo plano, ela para sem avisar ninguém.
+</Warning>
+
+## Boas práticas
+
+<AccordionGroup>
+  <Accordion title="Um token por sistema">
+    Não reutilize o mesmo token em vários lugares. Se precisar fazer a rotação ou excluí-lo, você quer que só uma coisa pare.
+  </Accordion>
+
+  <Accordion title="Nunca o coloque em código público">
+    Nem em um repositório, nem no código do seu site, nem em nada que rode no navegador do usuário. Qualquer pessoa consegue ler ali.
+  </Accordion>
+
+  <Accordion title="Guarde como variável de ambiente">
+    No servidor que o utiliza, nunca escrito diretamente no arquivo do programa.
+  </Accordion>
+
+  <Accordion title="Compartilhe por um canal seguro">
+    Se precisar entregá-lo a um desenvolvedor, use um gerenciador de senhas, não WhatsApp nem e-mail.
+  </Accordion>
+
+  <Accordion title="Documente cada integração">
+    Qual sistema a usa, quem a mantém e o que ela faz. Um token sem dono conhecido é um risco que ninguém tem coragem de excluir.
+  </Accordion>
+
+  <Accordion title="Revise a lista a cada seis meses">
+    E exclua o que não é mais usado. Lembre-se de que o limite é de 20 tokens por conta.
+  </Accordion>
+</AccordionGroup>
+
+## Solução de problemas
+
+<AccordionGroup>
+  <Accordion title="Erro de autorização">
+    O token foi copiado errado, passou por rotação, foi excluído ou não tem a permissão para aquela operação específica.
+  </Accordion>
+
+  <Accordion title="Funciona para ler, mas não para escrever">
+    Falta a permissão de escrita nessa área. Leitura e escrita são permissões independentes. Edite-as sem precisar gerar um token novo.
+  </Accordion>
+
+  <Accordion title="A requisição falha sem mensagem clara">
+    Verifique se você está enviando o cabeçalho `Version`. Sem ele, a chamada não é processada.
+  </Accordion>
+
+  <Accordion title="Parou de funcionar de repente">
+    Veja se alguém fez a rotação ou excluiu o token, se passaram os 7 dias de uma rotação pendente ou se a conta mudou para um plano que não inclui este recurso.
+  </Accordion>
+
+  <Accordion title="Minha chave de API antiga aparece como expirada">
+    Chaves de API antigas que passam mais de 90 dias sem uso podem ser marcadas como expiradas, e não é mais possível criar chaves novas. Crie uma integração privada com as permissões necessárias e atualize seu sistema com o novo token.
+  </Accordion>
+
+  <Accordion title="Não consigo criar mais tokens">
+    Você atingiu o limite de 20 tokens por conta. Exclua os que não são mais usados.
+  </Accordion>
+
+  <Accordion title="Não vejo a opção em Configurações">
+    Procure na seção **Outras configurações** do menu lateral. Se ainda não aparecer, ative o recurso em **Labs** ou confirme se o seu usuário tem a permissão ativada.
+  </Accordion>
+</AccordionGroup>
+
+## Precisa de ajuda?
+
+Este recurso exige conhecimento técnico. Se você não tem um desenvolvedor, escreva para **soporte@mail.chateea.com** e avaliamos se o que você precisa se resolve com uma [automação](/pt/automatizaciones/introduccion), com o [Zapier](/pt/integraciones/conectar-zapier) ou com uma [integração existente](/pt/integraciones/introduccion), que quase sempre é mais simples e não exige manutenção.

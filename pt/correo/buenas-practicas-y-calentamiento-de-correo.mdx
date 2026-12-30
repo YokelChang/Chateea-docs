@@ -1,0 +1,219 @@
+---
+title: "Boas práticas e aquecimento de e-mail"
+description: "Configure seu domínio, aqueça seus envios e use ferramentas gratuitas para que seus e-mails cheguem à caixa de entrada."
+icon: "envelope"
+---
+
+Chegar à caixa de entrada não depende de um único ajuste: é a soma de uma boa configuração técnica, uma lista saudável e um ritmo de envio constante. Este guia reúne as boas práticas que você deve aplicar antes de enviar suas primeiras campanhas, como aquecer um domínio novo, as ferramentas gratuitas para medir sua saúde de envio e o que verificar se seus e-mails caírem no spam.
+
+<Warning>
+Ignorar estas práticas é a causa mais comum de e-mails que vão parar no spam. Leia e aplique antes de começar a enviar.
+</Warning>
+
+## Para quem é este guia
+
+Serve para qualquer pessoa que envie e-mails pela Chateea, mas foi pensado principalmente para quem usa o **e-mail da Chateea** com um **domínio dedicado**. Se você envia com seu próprio provedor SMTP, a configuração, a conformidade e a entregabilidade dependem desse provedor, e o suporte da Chateea poderá ajudar de forma mais limitada.
+
+## Boas práticas de envio
+
+### 1. Configure um domínio de envio dedicado
+
+**O que é:** em vez de compartilhar um domínio com outros remetentes, você usa um próprio (de preferência um subdomínio, como `mail.tunegocio.com`) só para seus envios.
+
+**Por que importa:** sem um domínio dedicado, é comum que os e-mails caiam no spam mesmo que você faça tudo certo. Com um próprio, você controla sua reputação do início ao fim.
+
+**Como fazer:** siga o guia [Adicionar e verificar seu domínio de envio](/pt/correo/agregar-y-verificar-dominio-de-envio).
+
+<Tip>
+Se você já tem um domínio dedicado e os e-mails continuam indo para o spam depois do aquecimento, costuma ser melhor criar um subdomínio novo do que tentar recuperar a reputação de um já prejudicado.
+</Tip>
+
+### 2. Considere um IP de envio dedicado
+
+**O que é:** um endereço IP exclusivo para seus e-mails, que você não compartilha com ninguém. Os provedores de e-mail também avaliam a reputação do IP.
+
+**Por que importa:** mesmo com um domínio dedicado, por padrão o IP de envio é compartilhado. Um IP dedicado isola totalmente sua reputação, algo especialmente útil se você envia mais de 200.000 e-mails por semana.
+
+**Como obter:** é um serviço adicional com custo mensal. Escreva para o suporte da Chateea em **soporte@mail.chateea.com** para solicitar. Depois, configure o [DNS reverso do seu IP dedicado](/pt/correo/dns-inverso-ip-dedicada).
+
+### 3. Ative a verificação de e-mails
+
+**O que é:** confere se um endereço é válido antes de enviar o primeiro e-mail para ele.
+
+**Por que importa:** enviar para endereços inexistentes gera bounces, prejudica a reputação do domínio e pode fazer seus e-mails serem rejeitados ou irem para o spam.
+
+**Como fazer:** em **Configurações → Perfil do negócio**, marque a caixa para verificar o endereço quando o primeiro e-mail for enviado a um contato novo. O custo é descontado da sua carteira. Veja [Verificação de e-mails](/pt/correo/verificacion-de-correos).
+
+### 4. Adicione seu registro DMARC
+
+**O que é:** um registro DNS que informa aos servidores o que fazer com os e-mails que não passam em SPF e DKIM alinhados.
+
+**Por que importa:** um DMARC ausente ou mal configurado tira pontos da sua reputação e empurra seus e-mails para o spam.
+
+**Como fazer:** no seu provedor de DNS, adicione este registro:
+
+| Campo | Valor |
+| --- | --- |
+| Tipo | TXT |
+| Nome | `_dmarc` |
+| Conteúdo | `v=DMARC1; p=reject` |
+
+Se você nunca configurou DMARC, pode começar com `p=none` e endurecer depois. Confira seu registro com o [verificador de domínios da dmarcian](https://dmarcian.com/domain-checker/) e veja [DMARC: o que é e como configurar](/pt/correo/dmarc-autenticacion-de-correo). O Google também tem guias úteis sobre [como adicionar seu registro DMARC](https://support.google.com/a/answer/2466563) e [os relatórios DMARC](https://support.google.com/a/answer/10032472).
+
+### 5. Use o endereço de remetente correto
+
+**O que é:** o endereço que seus contatos veem no campo "De". Seu domínio de envio pode ser `mail.tunegocio.com` e o remetente `tu@tunegocio.com` ou `tu@mail.tunegocio.com`.
+
+**Por que importa:** se o remetente for de um domínio diferente do de envio, o DMARC não se alinha e a entregabilidade cai.
+
+**Regra:** use um remetente do mesmo domínio organizacional do seu domínio de envio. Com SPF, DKIM e DMARC bem configurados, a entregabilidade é a mesma com o domínio raiz ou com o subdomínio.
+
+| Domínio de envio | Remetente | Válido? |
+| --- | --- | --- |
+| `respuestas.tunegocio.com` | `ventas@tunegocio.com` | Sim |
+| `respuestas.tunegocio.com` | `ventas@respuestas.tunegocio.com` | Sim |
+| `mail.tunegocio.com` | `hola@otramarca.com` | Não |
+
+### 6. Inclua um link para cancelar a inscrição
+
+**O que é:** um link para o destinatário deixar de receber seus e-mails.
+
+**Por que importa:** não incluí-lo prejudica gravemente sua entregabilidade e pode fazer com que marquem você como spam.
+
+**Como fazer:** use o elemento **Rodapé** do editor de e-mails, que inclui o link de cancelamento padrão. Se quiser uma página de cancelamento com a sua marca, siga [Criar um link de cancelamento personalizado](/pt/correo/enlace-de-baja-personalizado).
+
+### 7. Use confirmação dupla (double opt-in)
+
+**O que é:** o assinante confirma o interesse duas vezes, por exemplo preenchendo um formulário e depois clicando em um link de confirmação enviado por e-mail.
+
+**Por que importa:** quem confirma duas vezes abre, clica e interage mais, e esses são sinais positivos para os provedores.
+
+### 8. Pare de enviar para contatos que não interagem
+
+**O que é:** parar de enviar para quem não abre nem clica ao longo de várias campanhas.
+
+**Por que importa:** o baixo engajamento empurra seus e-mails para o spam. Se alguém não reagir depois de várias semanas, reduza a frequência ou retire a pessoa da lista.
+
+**É melhor parar de enviar para quem não interage do que esperar que a pessoa cancele a inscrição ou marque você como spam.**
+
+### 9. Envie com regularidade, sem exagerar
+
+Enviar muito pouco (uma vez por mês) ou demais (várias vezes por dia) prejudica sua reputação, principalmente se você mudar de ritmo de repente. Uma cadência recomendada:
+
+- Contatos recém-inscritos: envios diários por um curto período para impulsionar a conversão.
+- Sem interação depois de 1 ou 2 semanas: passe para envios semanais.
+- Sem interação depois de 2 meses de envios semanais: pare de enviar.
+- Promoções em massa: espaçadas e breves. É sempre melhor enviar de menos do que de mais.
+
+## Aquecimento do e-mail
+
+Os provedores costumam mandar para o spam os e-mails de domínios novos, porque qualquer pessoa, até um spammer, pode registrar um domínio. Aquecer o domínio significa aumentar o volume aos poucos para ganhar a confiança deles.
+
+Domínios dedicados novos começam na **etapa 1** (até 1.000 e-mails por dia) e avançam à medida que você envia de forma saudável: a etapa 2 permite 2.500 por dia, e assim por diante. A etapa não depende só do tempo que você tem o domínio, mas também da sua fase de envio e da saúde do domínio naquele momento. Veja a tabela completa em [Aquecimento de domínio por etapas](/pt/correo/calentamiento-de-dominio-por-etapas).
+
+Recomendações para os primeiros envios:
+
+- Aplique todas as boas práticas acima.
+- Fique dentro do volume da sua etapa e, se puder, envie menos que o máximo.
+- Distribua os envios ao longo do dia em vez de mandar tudo de uma vez (na primeira etapa, de preferência no máximo 100 por hora). Use o envio em lotes das ações em massa ou das suas automações.
+- Envie só para contatos que se inscreveram e têm alta chance de interagir. E-mail frio durante o aquecimento costuma prejudicar a entregabilidade.
+- Mantenha o conteúdo curto e direto, com uma imagem adequada se fizer sentido.
+- Não use encurtadores de links públicos (bit.ly, tinyurl etc.): são um sinal clássico de spam.
+
+## Ferramentas gratuitas
+
+### Meça o quanto seu e-mail parece "spam"
+
+O próprio conteúdo afeta a entregabilidade: texto demais, palavras-gatilho ou encurtadores de links podem acionar filtros. Use o [mail-tester.com](https://www.mail-tester.com/):
+
+<Steps>
+<Step title="Copie o endereço de teste">
+Acesse o Mail-Tester e copie o endereço de e-mail que ele mostrar.
+</Step>
+<Step title="Crie um contato de teste">
+Em **Contatos**, crie um contato com esse endereço.
+</Step>
+<Step title="Envie seu e-mail">
+Envie para esse contato o e-mail que você quer avaliar.
+</Step>
+<Step title="Veja sua pontuação">
+Volte ao Mail-Tester, clique no botão para ver sua pontuação e aplique as melhorias sugeridas.
+</Step>
+</Steps>
+
+### Verifique a saúde do seu domínio
+
+Digite seu domínio de envio no [relatório de saúde de e-mail do MXToolbox](https://mxtoolbox.com/emailhealth) para detectar listas negras, DMARC ausente, erros de MX e outros problemas comuns. É um bom ponto de partida para qualquer diagnóstico.
+
+### Monitore sua reputação no Gmail
+
+O [Google Postmaster Tools](https://postmaster.google.com/) usa os dados de todos os usuários do Gmail para quem você envia e informa sobre taxa de spam, reputação de IP e de domínio, autenticação, criptografia e erros de entrega. Você pode conectá-lo à Chateea para ver esses dados dentro da sua conta: veja [Google Postmaster Tools](/pt/correo/google-postmaster-tools).
+
+<Note>
+O Google pode levar até dois dias para mostrar dados. Se não aparecer nada, atualize a página, limpe o cache ou teste em uma janela anônima.
+</Note>
+
+## Se seus e-mails caem no spam
+
+<Steps>
+<Step title="Veja há quanto tempo você está enviando">
+Um domínio pode levar até 4 semanas para aquecer. Se você está nesse período, mantenha a constância e as boas práticas e acompanhe seu progresso com as ferramentas acima.
+</Step>
+<Step title="Confira seus registros MX">
+Confirme que seus registros MX estão instalados e resolvendo corretamente com o [relatório de saúde do MXToolbox](https://mxtoolbox.com/emailhealth).
+</Step>
+<Step title="Garanta que você tem DMARC">
+Confirme que seu registro DMARC está publicado e é válido.
+</Step>
+<Step title="Escreva para o suporte">
+Se você verificou tudo acima e o problema continua, escreva para o suporte da Chateea em **soporte@mail.chateea.com**.
+</Step>
+</Steps>
+
+Para um diagnóstico mais detalhado, veja [Por que meus e-mails caem no spam?](/pt/correo/por-que-mis-correos-llegan-a-spam).
+
+## Perguntas frequentes
+
+<AccordionGroup>
+<Accordion title="Posso enviar e-mail frio?">
+Em geral não é recomendável, ainda menos com um domínio novo. Se fizer: verifique os endereços, envie em lotes pequenos e lentos, aqueça o domínio antes e nunca use seu domínio de envio principal para prospecção fria. Existem ferramentas externas especializadas em e-mail frio que ajudam a qualificar leads antes de passá-los para a Chateea.
+</Accordion>
+<Accordion title="Meu IP está em uma lista negra. O que faço?">
+Escreva para o suporte da Chateea em **soporte@mail.chateea.com** para analisarmos seu caso.
+</Accordion>
+<Accordion title="Posso usar o mesmo domínio de envio para vários negócios?">
+Não é recomendável. Cada negócio deve ter seu próprio domínio dedicado para que a reputação de um não afete os outros.
+</Accordion>
+<Accordion title="Quanto tempo leva para um domínio aquecer por completo?">
+Em geral, cerca de 4 semanas de envios constantes. Siga as boas práticas durante todo o processo e use as ferramentas gratuitas para monitorar sua reputação.
+</Accordion>
+<Accordion title="O que acontece se eu enviar mais que o volume recomendado?">
+Enviar demais e cedo demais pode prejudicar a reputação do domínio e fazer seu domínio ou IP irem parar em uma lista negra. Respeite o volume da sua etapa.
+</Accordion>
+<Accordion title="Qual é a diferença entre o e-mail da Chateea e um provedor SMTP próprio?">
+O e-mail da Chateea é a solução integrada: inclui ferramentas de entregabilidade, verificação de e-mails, configuração de domínio dedicado e acompanhamento do suporte. Com um provedor SMTP próprio, você é responsável por toda a configuração e solução de problemas, e o suporte da Chateea pode ajudar de forma mais limitada.
+</Accordion>
+<Accordion title="O que é um bounce?">
+É um e-mail que não pôde ser entregue. Um **hard bounce** significa que o endereço não existe ou é inválido: exclua esse contato imediatamente. Um **soft bounce** é um problema temporário, como caixa cheia ou atraso no servidor, e o envio pode ser tentado novamente.
+</Accordion>
+<Accordion title="O que é a reputação de domínio?">
+É a nota de confiança que os provedores de e-mail dão ao seu domínio como remetente. Uma boa reputação leva você à caixa de entrada; uma ruim, ao spam. Ela é construída com envios constantes para contatos que interagem.
+</Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+<Card title="Adicionar e verificar seu domínio de envio" icon="globe" href="/pt/correo/agregar-y-verificar-dominio-de-envio">
+Configure seu domínio dedicado passo a passo.
+</Card>
+<Card title="Aquecimento de domínio por etapas" icon="fire" href="/pt/correo/calentamiento-de-dominio-por-etapas">
+Limites diários de cada etapa e como avançar.
+</Card>
+<Card title="DMARC: o que é e como configurar" icon="shield-check" href="/pt/correo/dmarc-autenticacion-de-correo">
+Proteja seu domínio e melhore sua entregabilidade.
+</Card>
+<Card title="Verificação de e-mails" icon="envelope-circle-check" href="/pt/correo/verificacion-de-correos">
+Evite enviar para endereços inválidos.
+</Card>
+</CardGroup>

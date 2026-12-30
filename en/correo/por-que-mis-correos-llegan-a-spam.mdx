@@ -1,0 +1,189 @@
+---
+title: "Why do my emails go to spam?"
+description: "The most common reasons your emails end up in spam, how to fix them, and a step-by-step diagnosis."
+icon: "circle-question"
+---
+
+Gmail, Outlook, and Yahoo analyze dozens of signals before deciding whether an email reaches the inbox. If your emails are ending up in spam, the cause is almost always one of these: the domain you send from, authentication, list quality, your sending pace, content, or your reputation.
+
+This guide goes over the most common causes and their fixes, and ends with a step-by-step diagnosis: how to read an email's headers to check SPF, DKIM, and DMARC, and how to check your reputation with Google Postmaster Tools.
+
+## Common causes and how to fix them
+
+### 1. You send from a public domain
+
+If your sender is a **gmail.com**, **yahoo.com**, or **outlook.com** address, most providers will send your emails to spam, because those domains' DMARC policies forbid others from sending on their behalf.
+
+**Fix:** send from your own domain that matches your brand, such as `hola@tunegocio.com`. See [Add and verify your sending domain](/en/correo/agregar-y-verificar-dominio-de-envio).
+
+### 2. SPF, DKIM, or DMARC authentication is missing
+
+If your domain has a DMARC policy but you didn't authenticate it to send from Chateea, your emails won't align and will end up in spam.
+
+| Record | What it does |
+| --- | --- |
+| **SPF** | States which servers can send email with your domain. |
+| **DKIM** | Signs your emails to prove they weren't altered along the way. |
+| **DMARC** | Tells receivers what to do if SPF or DKIM fail (`none`, `quarantine`, or `reject`). |
+
+**Fix:** verify your domain in **Settings → Email services**, add the SPF and DKIM records to your DNS, and confirm DMARC is aligned. See [DMARC: what it is and how to set it up](/en/correo/dmarc-autenticacion-de-correo).
+
+### 3. Your list isn't healthy
+
+With the technical side sorted, **list quality** becomes the most important factor. A dirty list or one without consent sinks even a perfectly authenticated sender. Check that:
+
+- Everyone on your list gave **direct consent** to receive marketing emails.
+- You regularly clean out inactive subscribers.
+- Your forms use **double opt-in** or reCAPTCHA to block bots.
+
+**Fix:** never buy lists. Remove hard bounces right away. Suppress people who haven't engaged in more than 90 days, and try a re-engagement campaign first. See [Introduction to email deliverability](/en/correo/introduccion-a-la-entregabilidad).
+
+### 4. You send internal emails
+
+Sending from and to the same domain (for example, from `info@tunegocio.com` to `ana@tunegocio.com`) often ends up in spam. Your server sees a message “from itself” that Chateea actually sent, and treats it as **spoofing**.
+
+**Fix:** for tests, use a free inbox such as Gmail. If you need to send legitimate internal emails, ask your email administrator to allowlist the sending servers you use.
+
+### 5. Volume or frequency problems
+
+Providers watch how much and how often you send. Sudden spikes, especially from a new or inactive domain, look like spam.
+
+**Fix:**
+
+- Warm up your domain **gradually**. See [Staged domain warm-up](/en/correo/calentamiento-de-dominio-por-etapas).
+- Keep a **steady sending schedule**, without quiet periods followed by mass sends.
+- Split large lists and send in batches.
+
+### 6. The content triggers filters
+
+Even with perfect authentication, **content** can trigger filters, especially on new or low-reputation domains. What causes the most trouble:
+
+- Too many promotional words (“Free”, “Act now”, “Limited time”, “Guaranteed”).
+- Lots of images and little text.
+- Link shorteners such as bit.ly or tinyurl.
+- Heavy attachments or unusual formats.
+- Broken HTML, unclosed tags, or styles copied from Word.
+- Subject lines in ALL CAPS, too many marks (!!!) or emojis.
+
+**Fix:** write in a **clear, friendly** tone, balance images and text (your message should make sense even if images don't load), link directly to your site, and test your email with a spam checker before sending it.
+
+### 7. Poor reputation and high complaints
+
+Every domain and IP has a reputation that providers calculate from your history. If your **spam complaint rate** goes above roughly **0.3%** or your **bounce rate** passes 5%, providers start filtering hard.
+
+**Fix:**
+
+- Monitor your reputation with [Google Postmaster Tools](/en/correo/google-postmaster-tools) and, if you have a dedicated IP, with [Microsoft SNDS](/en/correo/microsoft-snds).
+- Suppress anyone who marks you as spam right away.
+- Send only to engaged contacts and shrink the audience if complaints rise.
+- Check whether your domain is on blocklists with [MXToolbox](https://mxtoolbox.com/blacklists.aspx).
+
+### 8. Misleading subject lines or unclear sender
+
+Tricky subject lines like “Re: Your order #2095642” may raise opens briefly, but they destroy trust and generate complaints. A generic or empty sender name has the same effect.
+
+**Fix:** use clear, honest subject lines that reflect the content, a recognizable sender name (for example, “Sara from Your Business” instead of “noreply”), and subject lines under about 50 characters so they read well on a phone.
+
+### 9. The unsubscribe link is missing
+
+Gmail and Yahoo **require** bulk senders to include a one-click unsubscribe header (List-Unsubscribe). Without it, or without a visible unsubscribe link, your messages get throttled or go to spam.
+
+**Fix:** always include a visible unsubscribe link in the footer of your marketing emails. Chateea's email adds the one-click unsubscribe header automatically. If you want a branded unsubscribe page, see [Create a custom unsubscribe link](/en/correo/enlace-de-baja-personalizado).
+
+### 10. You send to role addresses or spam traps
+
+Role addresses such as `info@`, `admin@`, `ventas@`, or `soporte@` are usually distribution lists that never subscribed. **Spam traps**, abandoned addresses that providers reactivate to detect old lists, do even more damage.
+
+**Fix:** filter out role addresses or ask for explicit consent, verify your list before large sends with [email verification](/en/correo/verificacion-de-correos), and never import lists you didn't collect yourself.
+
+## Step-by-step diagnosis
+
+If your emails still go to spam, check the authentication in the headers first, and then your reputation in Google Postmaster Tools.
+
+### Check the email headers
+
+<Steps>
+<Step title="Send a test email to Gmail">
+Send an email from your sending domain to a Gmail account you control.
+</Step>
+<Step title="Open the original message">
+In Gmail, click the three dots next to the **Reply** button and choose **Show original**. A window with the full headers will open.
+</Step>
+<Step title="Check the results">
+Verify that SPF, DKIM, and DMARC show **PASS**.
+</Step>
+</Steps>
+
+- If you see `SPF: FAIL`, the sending server isn't authorized in the domain's SPF record.
+- If you see `DMARC: FAIL`, even though SPF or DKIM pass on their own, alignment with the sender domain is broken.
+
+If all three show PASS, authentication is fine: go straight to checking your reputation.
+
+### Fix authentication failures
+
+**If SPF or DKIM fail:** add the records Chateea shows you to your DNS and verify the domain again in **Settings → Email services**. Allow up to 24 hours for propagation before testing again.
+
+**If DMARC fails because the sending domain and sender domain differ:** when they don't match and either one has a `reject` or `quarantine` policy, authentication fails. Send from the same domain as the sender or, as a temporary measure, change the DMARC policy to `v=DMARC1; p=none;`.
+
+**If DMARC fails even though the domains match:** it's usually an error in the DMARC record itself. Analyze it with [dmarcian](https://dmarcian.com/domain-checker/) for a full diagnosis and, if needed, temporarily set the record for both the root domain and the sending subdomain to `v=DMARC1; p=none;`.
+
+### Check your reputation with Google Postmaster Tools
+
+If authentication is fine and you still land in spam, the problem is probably your reputation: a low or bad reputation sends emails to spam no matter the authentication.
+
+<Steps>
+<Step title="Open Google Postmaster Tools in Chateea">
+Go to **Settings → Email services → Postmaster tools → Google Postmaster Tool**. If you haven't connected it yet, follow [Google Postmaster Tools](/en/correo/google-postmaster-tools).
+</Step>
+<Step title="Review the data">
+Explore domain and IP reputation, spam rate, authentication, and delivery errors. Look for any value in the **Bad** or **Low** categories.
+</Step>
+</Steps>
+
+<Warning>
+The most frequent cause of a **bad** reputation is recipients marking your emails as spam. It's the most damaging signal. To recover:
+
+- Stop any cold outreach immediately.
+- Warm up your domain again following [Email best practices and warm-up](/en/correo/buenas-practicas-y-calentamiento-de-correo).
+- For several weeks, send only to engaged recipients.
+- Review your content: misleading subject lines, a missing unsubscribe link, or too high a frequency.
+</Warning>
+
+If the problem continues after all this, email Chateea support at **soporte@mail.chateea.com**. Have Google Postmaster Tools connected before you write: without that data, the team can't review your reputation or your Gmail spam rate.
+
+## FAQ
+
+<AccordionGroup>
+<Accordion title="How do I know if my email will go to spam before sending it to my list?">
+Use tools such as Mail-Tester, GlockApps, or Litmus to analyze your content and reputation. Also send tests to Gmail, Yahoo, and Outlook to see where it lands in each one.
+</Accordion>
+<Accordion title="My domain has a bad reputation. What do I do?">
+Increase your volume gradually, remove inactive subscribers, and focus on generating engagement (opens, clicks, and replies). Track your progress with Google Postmaster Tools and expect several weeks to recover.
+</Accordion>
+<Accordion title="How often should I clean my list?">
+At least every 6 to 12 months. Remove people who haven't opened or clicked in more than 90 days and all hard bounces.
+</Accordion>
+<Accordion title="My authentication is fine. Why am I still in spam?">
+Because authentication is necessary but not enough. Check engagement, content quality, list cleanliness, and sending consistency. Also check whether your domain is on a blocklist with [MXToolbox](https://mxtoolbox.com/blacklists.aspx).
+</Accordion>
+<Accordion title="How long does it take for reputation to recover?">
+Usually **4 to 8 weeks** of consistent good practices. Reduce volume, send only to engaged people, and create content that invites replies and clicks. There are no shortcuts.
+</Accordion>
+</AccordionGroup>
+
+## Related articles
+
+<CardGroup cols={2}>
+<Card title="Email best practices and warm-up" icon="envelope" href="/en/correo/buenas-practicas-y-calentamiento-de-correo">
+Everything you need to reach the inbox.
+</Card>
+<Card title="Introduction to email deliverability" icon="envelope-open-text" href="/en/correo/introduccion-a-la-entregabilidad">
+The factors that decide where your email lands.
+</Card>
+<Card title="Email list risk assessment" icon="shield-check" href="/en/correo/evaluacion-de-riesgo-de-listas">
+Analyze the quality of your imports.
+</Card>
+<Card title="Email provider blocks" icon="ban" href="/en/correo/bloqueos-de-proveedores-de-correo">
+What to do if your sends are restricted.
+</Card>
+</CardGroup>

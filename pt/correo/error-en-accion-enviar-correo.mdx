@@ -1,0 +1,63 @@
+---
+title: "Erro ao enviar e-mail de uma campanha ou fluxo de trabalho"
+description: "Revise variáveis, valores personalizados e endereços quando a ação Enviar e-mail falhar ou mostrar um erro."
+icon: "triangle-exclamation"
+---
+
+Se ao enviar um e-mail de teste pela etapa de e-mail de uma campanha ou pela ação **Enviar e-mail** de um fluxo de trabalho você vir a mensagem “Ocorreu um erro, tente novamente” (An error occurred, please try again), ou se a ação simplesmente não for executada, quase sempre há um problema de formatação no conteúdo ou nos endereços. Revise estes quatro pontos.
+
+## Lista de verificação
+
+<Steps>
+  <Step title="Sintaxe das variáveis">
+    As variáveis (campos de mesclagem) usam duas chaves de abertura e duas de fechamento, por exemplo `{{contact.first_name}}`. Revise o conteúdo do e-mail (e do SMS, se houver) e procure:
+
+    - Uma chave de fechamento faltando: `{{contact.first_name}`
+    - Chaves sobrando: `{{{contact.first_name}}`
+
+    Se uma variável estiver escrita errado, o sistema não consegue resolvê-la e a ação falha.
+  </Step>
+  <Step title="Valores personalizados válidos">
+    Confira se os valores personalizados que você usa existem e estão escritos corretamente, principalmente os que contêm links. Veja [Variáveis](/pt/configuracion/introduccion-3) para conhecer a sintaxe correta.
+  </Step>
+  <Step title="Endereços de e-mail válidos">
+    Veja se os endereços de destino, CC e CCO têm um formato correto. Um erro típico é digitar uma vírgula no lugar de um ponto: `prueba@gmail,com` faz a ação falhar.
+  </Step>
+  <Step title="Remetente em formato de e-mail">
+    O campo **E-mail do remetente** (From) deve conter um endereço de e-mail real, não um nome. Por exemplo, troque `Mi Empresa` por `info@miempresa.com`. O nome do seu negócio vai no campo **Nome do remetente**.
+  </Step>
+</Steps>
+
+<Warning>
+  Uma única variável ou um único valor personalizado escrito errado pode impedir o envio do e-mail **inteiro**, não só da linha onde está. Revise todas as variáveis, não apenas a suspeita.
+</Warning>
+
+## Se o problema continuar
+
+- Revise as condições do gatilho e as etapas anteriores do fluxo: pode ser que o contato nunca chegue à ação de e-mail. Veja [Registros de execução e histórico de inscrição](/pt/automatizaciones/registros-de-ejecucion-e-historial-de-inscripcion).
+- Se tudo parecer correto, escreva para o suporte da Chateea em **soporte@mail.chateea.com** com o nome do fluxo ou da campanha e uma captura do erro.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Essa revisão também vale para a ação Enviar SMS?">
+    Sim, em parte. A sintaxe das variáveis e a validade dos valores personalizados (os dois primeiros pontos) valem igualmente para o SMS. Os dois últimos pontos são específicos do e-mail.
+  </Accordion>
+  <Accordion title="O nome do remetente precisa combinar com o e-mail do remetente?">
+    Não. O importante é que o campo do e-mail do remetente tenha um endereço em formato válido. Um nome junto de um e-mail válido está certo; um nome sem e-mail, não.
+  </Accordion>
+  <Accordion title="Onde vejo as variáveis disponíveis?">
+    No editor do e-mail, use o seletor de variáveis para inseri-las sem erros de digitação. Você também pode consultar [Variáveis](/pt/configuracion/introduccion-3).
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Solução de problemas de fluxos de trabalho" icon="diagram-project" href="/pt/automatizaciones/solucion-de-problemas">
+    Outras causas que impedem um fluxo de avançar.
+  </Card>
+  <Card title="Enviar um e-mail de teste pelas Conversas" icon="paper-plane" href="/pt/correo/enviar-correo-de-prueba-desde-conversaciones">
+    Descarte problemas de envio na sua conta.
+  </Card>
+</CardGroup>

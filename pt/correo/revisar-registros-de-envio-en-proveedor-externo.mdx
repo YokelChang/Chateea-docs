@@ -1,0 +1,78 @@
+---
+title: "Revisar os registros de envio no seu provedor externo"
+description: "Consulte o status de entrega de um e-mail no seu provedor externo e resolva bounces, cancelamentos e erros de autenticação."
+icon: "magnifying-glass"
+---
+
+Se você envia com seu próprio provedor de envio externo conectado por API e um contato diz que não recebeu um e-mail, o registro de envios (logs) do seu provedor mostra exatamente o que aconteceu com a mensagem: se foi entregue, se deu bounce ou se foi bloqueada. Aqui você vê como procurar um e-mail específico, como interpretar o resultado e como resolver os erros mais frequentes.
+
+<Note>
+  Você precisa de acesso ao painel do seu provedor de envio externo, na conta que tem seu domínio de envio. Se você usa o e-mail da Chateea, o status de cada envio aparece direto na conversa do contato.
+</Note>
+
+## Procurar um e-mail nos registros de envio
+
+<Steps>
+  <Step title="Entre no painel do seu provedor">
+    Faça login no painel do seu provedor de envio externo.
+  </Step>
+  <Step title="Abra os registros">
+    Vá em **Sending → Logs** (ou na seção equivalente de registros de envio).
+  </Step>
+  <Step title="Selecione o domínio correto">
+    Os registros são filtrados por um domínio de cada vez. Escolha o domínio ou subdomínio que sua conta da Chateea usa.
+  </Step>
+  <Step title="Filtre por destinatário">
+    Clique em **Add Filter**, escolha **Recipient** e cole o e-mail do contato. Depois clique em **Filter**.
+  </Step>
+  <Step title="Revise os detalhes">
+    Quando encontrar o e-mail, abra o menu da mensagem (ícone de engrenagem) e escolha **Quick view** para ver uma prévia e o status de entrega.
+  </Step>
+</Steps>
+
+<Tip>
+  Se o status diz **delivered** (entregue), mas o contato não o vê, peça que ele verifique a pasta de spam. Se não estiver lá, fale com o suporte do seu provedor para confirmar se o servidor do destinatário está bloqueando em silêncio.
+</Tip>
+
+## Erros comuns e como resolvê-los
+
+| Erro | O que significa | Solução |
+| --- | --- | --- |
+| Não é entregue a um endereço que já deu bounce | O endereço está na lista de supressão de bounces | Em **Sending → Suppressions**, escolha o domínio, procure o e-mail e exclua-o da aba **Bounces** |
+| O destinatário cancelou a inscrição por engano | O endereço está na lista de cancelamentos | Na mesma seção, abra a aba **Unsubscribes** e exclua o e-mail |
+| E-mail não autenticado do seu domínio | Sua política DMARC é rígida e o envio não está alinhado com SPF ou DKIM | Mude temporariamente a política DMARC do seu domínio para `p=none` enquanto corrige a autenticação |
+| E-mail não autenticado de yahoo.com, hotmail.com, aol.com ou outlook.com | Esses provedores não permitem que terceiros enviem em nome deles | Mude o remetente para um endereço do seu próprio domínio |
+
+<Warning>
+  Exclua um endereço das supressões apenas se tiver certeza de que é válido e de que o contato quer receber seus e-mails. Voltar a enviar para endereços que dão bounce ou que cancelaram a inscrição prejudica sua reputação de envio.
+</Warning>
+
+Se seu domínio está no Google Workspace, o Google explica como ajustar o registro DMARC na [documentação oficial](https://support.google.com/a/answer/10032169). Para entender melhor as políticas, veja [DMARC e autenticação de e-mail](/pt/correo/dmarc-autenticacion-de-correo). Para mudar o remetente, veja [Remetente dos seus e-mails](/pt/correo/remitente-de-tus-correos).
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Não encontro o e-mail nos registros">
+    Confira se o domínio correto está selecionado e se o intervalo de datas inclui o momento do envio. Os registros mostram apenas um domínio de cada vez.
+  </Accordion>
+  <Accordion title="Qual é a diferença entre um bounce e um cancelamento?">
+    Um bounce significa que o servidor do destinatário rejeitou a mensagem (endereço inválido, caixa cheia etc.). Um cancelamento significa que o destinatário pediu para não receber mais e-mails. Os dois bloqueiam envios futuros, mas são removidos em abas diferentes.
+  </Accordion>
+  <Accordion title="Por quanto tempo os registros são guardados?">
+    Depende do plano que você tem com seu provedor. Se precisar de um envio antigo, veja o período de retenção do seu plano ou consulte o suporte dele.
+  </Accordion>
+  <Accordion title="Por que o DMARC causa um erro de e-mail não autenticado?">
+    Se seu domínio tem uma política rígida (quarantine ou reject) e o envio não está alinhado com SPF ou DKIM, os provedores de e-mail o marcam como não autenticado. Colocar o DMARC em `none` relaxa a política enquanto você corrige a autenticação.
+  </Accordion>
+</AccordionGroup>
+
+## Artigos relacionados
+
+<CardGroup cols={2}>
+  <Card title="Enviar um e-mail de teste pelas Conversas" icon="paper-plane" href="/pt/correo/enviar-correo-de-prueba-desde-conversaciones">
+    Confira o envio e as respostas passo a passo.
+  </Card>
+  <Card title="Por que não usar um e-mail gratuito como remetente" icon="triangle-exclamation" href="/pt/correo/por-que-no-usar-un-correo-gratuito-como-smtp">
+    Os riscos de enviar do Gmail, Yahoo ou Outlook.
+  </Card>
+</CardGroup>
